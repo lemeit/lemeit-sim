@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regresión de ΣIM 01–10 contra referencias Windows versionadas.
+"""Regresión de SimProx 01–10 contra referencias Windows versionadas.
 
 Ejecuta la API LOCAL de Debian secuencialmente. No modifica el motor ni publica.
 El informe contiene datos calculados reales y tolerancias, no secretos.
@@ -195,7 +195,7 @@ def main(argv=None):
         for name in names:
             references[name] = {"source": path, "data": data["cases"][name]}
     result = {
-        "simulator": "ΣIM", "portal_version": "0.9.1",
+        "simulator": "SimProx", "portal_version": "0.9.1",
         "date_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "method": "API local Debian /api/simulate; comparación con informes Windows versionados",
         "limitations": "No es validación experimental ni comparación independiente de DWSIM; no demuestra disponibilidad pública del túnel.",

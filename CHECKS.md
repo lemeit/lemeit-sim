@@ -1,4 +1,4 @@
-# Comprobaciones de ΣIM
+# Comprobaciones de SimProx
 
 ## Revalidación Debian · 26/11/2026 · portal 0.51.6
 
@@ -258,7 +258,7 @@ error HTTP 400 con mensaje escapado, duración y conservación del estado online
 otra comprueba que un GET de catálogo no borre un cálculo completado. Build con
 comprobación de versión correcto. No cambia el motor ni el backend.
 
-## ΣIM y edición directa · 0.3.0
+## SimProx y edición directa · 0.3.0
 
 37 pruebas JS aprobadas. Las pruebas nuevas verifican orientación automática con
 un valor orientation heredado, vista previa de desconexión y cambio de eje del
@@ -282,7 +282,7 @@ comprobarse en Chrome/Edge compatibles una vez desplegado sobre HTTPS.
 
 ## Ejemplos básicos · 0.5.0
 
-Se ejecutaron cinco casos con el motor MCP de ΣIM y con la API Automation3 de las
+Se ejecutaron cinco casos con el motor MCP de SimProx y con la API Automation3 de las
 bibliotecas instaladas de DWSIM Open Source 10.2.15.0. Procesos separados por caso,
 archivos nativos exportados de las mismas entradas. Una segunda corrida con las
 propiedades y caudales de salida borrados también pasó las cinco comparaciones.
@@ -346,7 +346,7 @@ el portal, su versión, los motores, los túneles ni sus credenciales.
 - Vista ajustada al abrir ejemplos; Acerca de 0.8.0 revisado tras recargar. Capturas de guía y diagrama del caso 10.
 - 60 pruebas JS, build:verified y deploy:check correctos. Sin validación experimental ni comparación separada con Automation3 para los casos nuevos; no se prueban cargas de clase.
 
-## ΣIM 0.9.0 · 12 de noviembre de 2026
+## SimProx 0.9.0 · 12 de noviembre de 2026
 
 - 68 pruebas JavaScript: conversiones SI/anglosajonas, temperatura absoluta y diferencias, presión manométrica explícita, fracciones másicas/molares, caudales y regresiones del portal.
 - Compilación verificada y preparación de despliegue sin publicación.
@@ -358,7 +358,7 @@ el portal, su versión, los motores, los túneles ni sus credenciales.
 - Ayuda → Acerca de revisado después de recargar: versión 0.9.0.
 - CSTR/PFR: auditoría y etapas documentadas; no se habilitaron reacciones cinéticas ni perfiles. Sin cambios en motor Windows, Debian, túneles ni selección manual de motor.
 
-## ΣIM 0.9.1 · 12 de noviembre de 2026
+## SimProx 0.9.1 · 12 de noviembre de 2026
 
 - 68 pruebas aprobadas y build:verified correcto.
 - Navegador tras recargar: Acerca de muestra 0.9.1; Ayuda contiene guía de uso, tutoriales DWSIM en inglés y Acerca de. La guía de ejercicios permanece en Ejemplos.
@@ -410,7 +410,7 @@ el portal, su versión, los motores, los túneles ni sus credenciales.
 
 - 162 pruebas aprobadas; build correcto.
 - Navegador: biblioteca con flecha recta para materia y zigzag verde para energía,
-  comprobadas en ΣIM y DWSIM sobre el ejemplo de calentamiento de agua.
+  comprobadas en SimProx y DWSIM sobre el ejemplo de calentamiento de agua.
 - Acerca de verificado en 0.23.3. SVG de la biblioteca reutilizado en la vista
   previa de arrastre; sin cambios en datos físicos ni dibujo del lienzo.
 

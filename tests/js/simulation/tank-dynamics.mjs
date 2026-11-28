@@ -57,7 +57,7 @@ test('Dinámica: valida parámetros físicos y límite de intervalos',()=>{
 test('Dinámica: CSV numérico en español distingue explícitamente el modelo',()=>{
  const run=tank.simulate({...defaults,durationS:20,stepS:10});
  const csv=tank.csv(run);
- assert.ok(csv.startsWith('\uFEFFModelo;Didáctico ΣIM (no DWSIM)'));
+ assert.ok(csv.startsWith('\uFEFFModelo;Didáctico SimProx (no DWSIM)'));
  assert.match(csv,/Tiempo \[s\];Volumen \[m3\];Nivel \[m\]/);
  assert.match(csv,/0;0,5;0,2/);
  assert.equal(csv.trim().split('\r\n').length,6);

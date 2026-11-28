@@ -16,9 +16,9 @@ La aplicación y su integración se distribuyen bajo GPL-3.0-or-later.
 El servidor y la interfaz propios están en este repositorio; no se modificó el motor.
 Este proyecto es una integración pedagógica independiente y no una edición oficial de DWSIM.
 
-## Diseño ΣIM y antecedentes
+## Diseño SimProx y antecedentes
 
-ΣIM UI (antes SIMPROX) es el sistema visual propio en desarrollo de este simulador: estética
+SimProx UI (antes SIMPROX) es el sistema visual propio en desarrollo de este simulador: estética
 retro tecnológica inspirada en Robotech, con negro, blanco y rojo. Los tokens y
 el cambio de tema activos están en simprox-theme.css y theme-toggle.js; no cargan
 lemeit-theme.css ni importan tipografías de Google Fonts. Se usan fuentes locales.
@@ -42,7 +42,7 @@ Los ejemplos son cálculos de modelos, no mediciones experimentales.
 
 Pie, marca tipográfica y control de tema: adaptación del sitio propio https://tex.lemeit.ar/ (lemeit/aboutme, apps/tex/site). No se reutiliza el logotipo TeX como identidad del simulador.
 
-Marca ΣIM: reconstrucción vectorial propia basada en la referencia del usuario, opción 02 Retro técnico. El logo activo es assets/sim-logo.svg; la bajada está convertida en curvas, sin incrustar archivos de fuente. La propuesta PNG anterior de SIMPROX queda solo como antecedente.
+Marca SimProx: logotipo vectorial propio en assets/sim-logo.svg.
 
 ### Masas molares para la calculadora
 
@@ -56,7 +56,7 @@ DWSIM indicadas arriba; las propiedades no disponibles no se completan artificia
 Port a SVG del modo de dibujo predeterminado de DWSIM (DrawMode 0).
 Copyright Daniel Wagner Oliveira de Medeiros y colaboradores de DWSIM.
 El port se distribuye bajo GNU GPL versión 3, incluida en DWSIM-GPL-3.txt.
-ΣIM se distribuye bajo GPL-3.0-or-later, compatible con el port bajo GPLv3.
+SimProx se distribuye bajo GPL-3.0-or-later, compatible con el port bajo GPLv3.
 
 Fuente principal: https://github.com/DanWBR/dwsim10/tree/c8cdb6593f0c58d02ffe9dd1f9a47cd4c16eca12/engine/DWSIM.Drawing.SkiaSharp/GraphicObjects
 

@@ -1,4 +1,4 @@
-# Interpretación de balances energéticos en intercambiadores (ΣIM)
+# Interpretación de balances energéticos en intercambiadores (SimProx)
 
 Revisión: 24/11/2026 · corrección 0.47.5 propuesta (aún no publicada).
 
@@ -33,7 +33,7 @@ Agua IAPWS-IF97, dos alimentaciones de 1 kg/s:
 
 El signo del residuo depende de la convención de resta. Debe informarse siempre el orden de operación. Un residuo cercano a cero no significa transferencia de calor cero.
 
-## Aparición en ΣIM
+## Aparición en SimProx
 
 - **Balances en pantalla**: se muestran las cuatro magnitudes calculadas al disponer de los dos lados.
 - **Explorar proceso**: presenta la ecuación usada, los valores y una nota sobre la diferencia entre intercambio interno y balance neto.

@@ -1,7 +1,7 @@
 """Ejercicio experimental de tanque dinámico con DWSIM MCP.
 
 Solo el MCP ejecuta la integración. No sustituye resultados por el modelo de
-Euler de ΣIM cuando la ejecución falla o el motor carece de estas herramientas.
+Euler de SimProx cuando la ejecución falla o el motor carece de estas herramientas.
 La topología se basa en el tutorial oficial de tanque entre dos válvulas.
 """
 import math

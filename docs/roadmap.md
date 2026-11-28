@@ -1,4 +1,4 @@
-# Hoja de ruta de ΣIM
+# Hoja de ruta de SimProx
 
 > Nota de mantenimiento (24/11/2026): los hitos detallados más abajo incluyen instantáneas históricas y no sustituyen el historial de versiones. El código principal declara 0.47.4; los cambios de interpretación de intercambiadores se trabajan en 0.47.5 y están pendientes de CI/publicación. Ver [CHANGELOG](CHANGELOG.md) y [balances de intercambiadores](interpretacion-intercambiadores.md).
 

@@ -36,7 +36,7 @@ async function poll() {
     const finished = render(...await invoke('startup_status'));
     if (!finished) window.setTimeout(poll, 180);
   } catch {
-    message.textContent = 'No se pudo consultar el arranque. Cerrá y volvé a abrir ΣIM Desktop.';
+    message.textContent = 'No se pudo consultar el arranque. Cerrá y volvé a abrir SimProx Desktop.';
   }
 }
 

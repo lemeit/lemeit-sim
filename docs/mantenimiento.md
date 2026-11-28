@@ -1,4 +1,4 @@
-# Consolidación de ΣIM
+# Consolidación de SimProx
 
 ## Estructura y pruebas
 

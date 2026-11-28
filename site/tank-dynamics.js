@@ -1,4 +1,4 @@
-/* ΣIM · Modelo DIDÁCTICO de tanque abierto a densidad constante.
+/* SimProx · Modelo DIDÁCTICO de tanque abierto a densidad constante.
  * NO llama a DWSIM: balances integrales de materia con Euler explícito y eventos.
  * Mantener independiente de cálculos estacionarios y del gateway DWSIM. */
 'use strict';
@@ -63,13 +63,13 @@ globalThis.SimTankDynamics=(()=>{
      if(event)break;
    }
    const massResidualKg=(volume-p.initialVolume)*p.density-integratedNetMass;
-   return {source:'sim-simplified-tank',model:'Modelo didáctico ΣIM · densidad constante · Euler explícito',assumptions:'Tanque abierto, líquido incompresible, sección constante, sin balance energético ni control de presión.',
+   return {source:'sim-simplified-tank',model:'Modelo didáctico SimProx · densidad constante · Euler explícito',assumptions:'Tanque abierto, líquido incompresible, sección constante, sin balance energético ni control de presión.',
      config:p,points,event,simulatedDurationS:time,massResidualKg,completed:!event&&Math.abs(time-p.duration)<=1e-7};
  }
  function csv(result){
    if(result?.source!=='sim-simplified-tank'||!Array.isArray(result.points))throw new TypeError('Serie no válida.');
    const n=v=>Number.isFinite(v)?Number(v.toPrecision(11)).toString().replace('.',','):'';
-   const rows=['Modelo;Didáctico ΣIM (no DWSIM)','Método;Euler explícito de balance de masa','Tiempo [s];Volumen [m3];Nivel [m];Masa [kg];Llenado [%];Entrada [m3/s];Salida [m3/s]'];
+   const rows=['Modelo;Didáctico SimProx (no DWSIM)','Método;Euler explícito de balance de masa','Tiempo [s];Volumen [m3];Nivel [m];Masa [kg];Llenado [%];Entrada [m3/s];Salida [m3/s]'];
    for(const p of result.points)rows.push([p.time_s,p.volume_m3,p.level_m,p.mass_kg,p.fill_pct,p.inlet_m3_s,p.outlet_m3_s].map(n).join(';'));
    return '\uFEFF'+rows.join('\r\n')+'\r\n';
  }

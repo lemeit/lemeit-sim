@@ -1,4 +1,4 @@
-# Despliegue automático de ΣIM
+# Despliegue automático de SimProx
 
 ## Estado actual · revisión 16/11/2026
 
@@ -99,7 +99,7 @@ Ver [selección manual y operación](seleccion-manual-motores.md).
 2. En cada equipo, revisar cambios locales (`git status --short`), rama y versión; no sobrescribir archivos modificados ni secretos locales.
 3. Mantener la selección del motor **manual**; nunca activar failover implícito. Actualizar un gateway por vez para poder comprobarlo y conservar el otro como alternativa.
 
-### Debian (gateway ΣIM, puerto 5910)
+### Debian (gateway SimProx, puerto 5910)
 
 ```bash
 cd ~/lemeit-sim
@@ -120,7 +120,7 @@ print("Operaciones:", ", ".join(data.get("supported_equipment", [])))
 
 Esperar una versión igual a `package.json` cuando el servicio ejecute ese árbol; verificar las operaciones requeridas. **No reiniciar** `dwsim-mcp.service` ni `cloudflared.service` si funcionan. Si falla, consultar `sudo journalctl -u lemeit-sim.service -n 60 --no-pager` sin divulgar tokens.
 
-### Windows (gateway ΣIM)
+### Windows (gateway SimProx)
 
 En PowerShell, en el equipo Windows, comprobar primero que no haya cálculos en curso ni cambios locales:
 

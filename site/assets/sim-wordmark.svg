@@ -1,2 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="500 368 690 174" role="img" aria-labelledby="title"><title id="title">ΣiM</title><path fill="#101215" d="M500 368H1190V542H500Z"/><g xmlns="http://www.w3.org/2000/svg" aria-label="ΣiM"><path fill="#CF263B" d="M595 375H788L768 408L760 413L645 414L674 446L607 488H733L714 525L705 533H510L529 499L543 484L606 449L573 414L572 408Z" /><g fill="#F4F3EE"><path d="M831 375H891L877 414H817Z M806 436H866L830 534H770Z" /><path d="M946 375H1007L1032 443L1116 375H1181L1120 534H1060L1091 448L1005 525L974 449L941 534H880Z" /></g></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" role="img" aria-labelledby="title">
+<title id="title">SimProx</title>
+<rect width="840" height="240" fill="#101215"/>
+<g transform="translate(100 68) skewX(-9)" stroke="#f4f3ee" stroke-width="17" stroke-linecap="square" stroke-linejoin="round" fill="none">
+<path d="M77 9H23Q5 9 5 28T23 49H63Q81 49 81 68T63 89H9" stroke="#cf263b"/>
+<path d="M115 38V89M115 12V13 M150 89V38H179Q196 38 196 56V89M196 38H225Q242 38 242 56V89 M282 89V9H333Q355 9 355 30T333 51H282 M391 89V38H416Q429 38 435 46 M466 64Q466 38 496 38T526 64Q526 89 496 89T466 64Z M558 38L609 89M609 38L558 89"/>
+</g>
+
 </svg>

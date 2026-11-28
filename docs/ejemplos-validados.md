@@ -1,10 +1,10 @@
-# Cinco ejemplos validados · ΣIM 0.5.0
+# Cinco ejemplos validados · SimProx 0.5.0
 
 Los casos 06–08 se ejecutaron posteriormente con el motor Windows en 0.7.0.
 Ver [informe y alcance](validacion-windows-0.7.0.md); la comparación separada
 con la API de escritorio descrita aquí corresponde a los casos 01–05.
 
-Resultados de modelos, no mediciones experimentales. Se comparó el motor de ΣIM
+Resultados de modelos, no mediciones experimentales. Se comparó el motor de SimProx
 con la API Automation3 de DWSIM Open Source 10.2.15.0 instalado en la PC.
 Ambos comparten la familia de modelos DWSIM: esto comprueba la integración, no
 constituye una validación experimental independiente de esos modelos.
@@ -19,7 +19,7 @@ Mezclá 1 kg/s de agua a 20 °C con 1 kg/s a 80 °C. Revisá por qué el resulta
 - Entrada 1: 1 kg/s, 20 °C, 101.325 kPa absolutos; Water 1 kg/kg
 - Entrada 2: 1 kg/s, 80 °C, 101.325 kPa absolutos; Water 1 kg/kg
 
-[ΣIM JSON](../site/examples/mix.json) · [DWSIM DWXML](../site/examples/dwsim/mix.dwxml)
+[SimProx JSON](../site/examples/mix.json) · [DWSIM DWXML](../site/examples/dwsim/mix.dwxml)
 | 02 · Calentamiento de agua | Steam Tables (IAPWS-IF97) | 60.000000 | 1.000000 | 167.209679 |
 
 ## 02 · Calentamiento de agua
@@ -27,7 +27,7 @@ Calentá 1 kg/s de agua de 20 a 60 °C y consultá la potencia térmica. Se espe
 
 - Entrada 1: 1 kg/s, 20 °C, 101.325 kPa absolutos; Water 1 kg/kg
 
-[ΣIM JSON](../site/examples/HeaterWater.json) · [DWSIM DWXML](../site/examples/dwsim/HeaterWater.dwxml)
+[SimProx JSON](../site/examples/HeaterWater.json) · [DWSIM DWXML](../site/examples/dwsim/HeaterWater.dwxml)
 | 03 · Enfriamiento de agua | Steam Tables (IAPWS-IF97) | 30.000000 | 1.000000 | -209.157884 |
 
 ## 03 · Enfriamiento de agua
@@ -35,7 +35,7 @@ Enfriá 1 kg/s de agua de 80 a 30 °C. El balance usa calor positivo hacia el fl
 
 - Entrada 1: 1 kg/s, 80 °C, 101.325 kPa absolutos; Water 1 kg/kg
 
-[ΣIM JSON](../site/examples/CoolerWater.json) · [DWSIM DWXML](../site/examples/dwsim/CoolerWater.dwxml)
+[SimProx JSON](../site/examples/CoolerWater.json) · [DWSIM DWXML](../site/examples/dwsim/CoolerWater.dwxml)
 | 04 · División de una corriente | Steam Tables (IAPWS-IF97) | 20.000000 | 0.700000 | 0.000000 |
 
 ## 04 · División de una corriente
@@ -43,7 +43,7 @@ Dividí 1 kg/s de agua: 70 % hacia la salida 1 y 30 % hacia la salida 2. Compar�
 
 - Entrada 1: 1 kg/s, 20 °C, 101.325 kPa absolutos; Water 1 kg/kg
 
-[ΣIM JSON](../site/examples/SplitterWater.json) · [DWSIM DWXML](../site/examples/dwsim/SplitterWater.dwxml)
+[SimProx JSON](../site/examples/SplitterWater.json) · [DWSIM DWXML](../site/examples/dwsim/SplitterWater.dwxml)
 | 05 · Mezcla agua–etanol con NRTL | NRTL | 51.671926 | 2.000000 | 0.000000 |
 
 ## 05 · Mezcla agua–etanol con NRTL
@@ -52,7 +52,7 @@ Mezclá 1 kg/s de agua–etanol 80/20 % másico a 20 °C con 1 kg/s 30/70 % más
 - Entrada 1: 1 kg/s, 20 °C, 101.325 kPa absolutos; Water 0.8 kg/kg, Ethanol 0.2 kg/kg
 - Entrada 2: 1 kg/s, 80 °C, 101.325 kPa absolutos; Water 0.3 kg/kg, Ethanol 0.7 kg/kg
 
-[ΣIM JSON](../site/examples/WaterEthanol.json) · [DWSIM DWXML](../site/examples/dwsim/WaterEthanol.dwxml)
+[SimProx JSON](../site/examples/WaterEthanol.json) · [DWSIM DWXML](../site/examples/dwsim/WaterEthanol.dwxml)
 
 ## Qué se comparó
 
@@ -67,12 +67,12 @@ Los valores |Q| menores que 1e-5 kW se presentan como cero en la tabla, no se ca
 
 En la interfaz de escritorio se abrieron y recalcularon mezcla de agua y calentamiento.
 Las cinco comparaciones numéricas se ejecutaron mediante la API de las bibliotecas instaladas,
-cada una en un proceso separado. Los archivos DWXML se exportaron del caso de ΣIM y se
+cada una en un proceso separado. Los archivos DWXML se exportaron del caso de SimProx y se
 recalcularon: no se construyeron manualmente desde cero en el editor de DWSIM.
 
 ## Repetir la comparación
 
-Requiere Python 3.11+, el motor MCP de ΣIM, DWSIM Open Source 10.2.15.0 instalado
+Requiere Python 3.11+, el motor MCP de SimProx, DWSIM Open Source 10.2.15.0 instalado
 y PowerShell sobre .NET 10 (probado con PowerShell 7.6). Usar una carpeta de salida nueva:
 
 ```powershell

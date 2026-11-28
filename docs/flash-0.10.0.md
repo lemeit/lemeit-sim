@@ -1,4 +1,4 @@
-# ΣIM 0.10.0 · Separador flash líquido-vapor
+# SimProx 0.10.0 · Separador flash líquido-vapor
 
 ## Motor y método
 

@@ -88,5 +88,5 @@
       "toIndex": 1
     }
   ],
-  "learning": "17 · Balance de materia sin reacción y con recirculación estacionaria. Alimentación fresca: 1 kg/s de agua a 25 °C y 101,325 kPa abs. El divisor envía 60 % al producto y 40 % al reciclado. Resultado analítico: 1,666667 kg/s al divisor, 1,000000 kg/s de producto y 0,666667 kg/s de reciclado. ΣIM resuelve este lazo simple mediante corriente virtual de corte y comprueba convergencia contra DWSIM. No se admiten aquí recirculaciones generales ni reactores dentro del lazo. Guía: ejemplos.html#RecycleWater."
+  "learning": "17 · Balance de materia sin reacción y con recirculación estacionaria. Alimentación fresca: 1 kg/s de agua a 25 °C y 101,325 kPa abs. El divisor envía 60 % al producto y 40 % al reciclado. Resultado analítico: 1,666667 kg/s al divisor, 1,000000 kg/s de producto y 0,666667 kg/s de reciclado. SimProx resuelve este lazo simple mediante corriente virtual de corte y comprueba convergencia contra DWSIM. No se admiten aquí recirculaciones generales ni reactores dentro del lazo. Guía: ejemplos.html#RecycleWater."
 }

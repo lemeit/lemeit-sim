@@ -1,23 +1,25 @@
-# ΣiM Desktop — prototipo de desarrollo
+# SimProx Desktop — prototipo de desarrollo
 
-Base científica y frontend compartido: ΣIM 0.53.5, desde la rama `main`. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
+Base científica y frontend compartido: SimProx 0.53.5, desde la rama `main`. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
 
-**Estado al 28/11/2026:** prototipo 0.53.5-alpha.4. El editor se probó en Debian x86_64 con el motor local. El flujo de CI genera un paquete piloto Debian para el motor local existente. La distribución autónoma sigue pendiente.
+**Estado al 28/11/2026:** prototipo 0.53.7-alpha.1. El editor se probó en Debian x86_64 con el motor local. El flujo de CI genera un paquete piloto Debian para el motor local existente. La distribución autónoma sigue pendiente.
 
 Al iniciar, la bienvenida muestra el estado del servicio local, DWSIM y el catálogo termodinámico. Cuando termine la carga, elegí **Abrir editor**. Si el arranque se detiene, corregí la configuración indicada y elegí **Reintentar**.
 
 ## Paquete piloto Debian 12 amd64
 
-GitHub Actions construye `sim-desktop` y deja el `.deb` y su SHA-256 como artefactos de prueba. El paquete instala la ventana, el editor y el gateway. APT instala Python y las bibliotecas del sistema. El DWSIM MCP local existente sigue siendo necesario para calcular.
+GitHub Actions construye `simprox` y deja el `.deb` y su SHA-256 como artefactos de prueba. El paquete instala la ventana, el editor y el gateway. APT instala Python y las bibliotecas del sistema. El DWSIM MCP local existente sigue siendo necesario para calcular.
 
 Para construirlo en Debian 12 con las dependencias de desarrollo ya instaladas:
 
 ```bash
 bash desktop/scripts/build-debian.sh
-sudo apt install ./desktop/dist/sim-desktop_0.53.5~alpha.4_amd64.deb
+sudo apt install ./desktop/dist/simprox_0.53.7~alpha.1_amd64.deb
 ```
 
-Para iniciarlo desde la terminal, exportá `SIM_DESKTOP_MCP_TOKEN_FILE` como en las instrucciones de desarrollo y ejecutá `sim-desktop`. Para usar el menú de aplicaciones, configurá un enlace en `~/.config/sim-desktop/mcp-token` que apunte al archivo autorizado del motor local. El paquete no copia tokens ni modifica servicios.
+Si ya tenés el paquete piloto `sim-desktop`, instalá el nuevo `.deb` con APT. El paquete `simprox` reemplaza al anterior y admite la ruta anterior del token.
+
+Para iniciarlo desde la terminal, exportá `SIM_DESKTOP_MCP_TOKEN_FILE` como en las instrucciones de desarrollo y ejecutá `simprox`. Para usar el menú de aplicaciones, configurá un enlace en `~/.config/simprox/mcp-token` que apunte al archivo autorizado del motor local. El paquete no copia tokens ni modifica servicios.
 
 ## Arquitectura actual
 
@@ -94,9 +96,9 @@ El script detecta MSVC y SDK instalados y usa por defecto el runtime existente e
 
 ## Primera distribución y actualizaciones
 
-El objetivo es instalar una vez con un instalador de Windows (.exe o .msi) o un paquete .deb y abrir ΣiM desde el menú de aplicaciones. El script PowerShell corresponde al prototipo. Git solo se necesita para traer cambios al worktree de desarrollo.
+El objetivo es instalar una vez con un instalador de Windows (.exe o .msi) o un paquete .deb y abrir SimProx desde el menú de aplicaciones. El script PowerShell corresponde al prototipo. Git solo se necesita para traer cambios al worktree de desarrollo.
 
-ΣiM Online se actualiza en el servidor al desplegar una versión. Desktop lleva su propia versión para funcionar sin Internet. Para que la aplicación avise de nuevas versiones y las instale, falta configurar y probar las actualizaciones firmadas de Tauri. En Debian, las actualizaciones del .deb se pueden distribuir con APT si se publica un repositorio o instalando un paquete nuevo. El actualizador integrado de Tauri para Linux usa AppImage.
+SimProx Online se actualiza en el servidor al desplegar una versión. Desktop lleva su propia versión para funcionar sin Internet. Para que la aplicación avise de nuevas versiones y las instale, falta configurar y probar las actualizaciones firmadas de Tauri. En Debian, las actualizaciones del .deb se pueden distribuir con APT si se publica un repositorio o instalando un paquete nuevo. El actualizador integrado de Tauri para Linux usa AppImage.
 
 ## Próximos hitos y criterios para liberar
 
@@ -116,4 +118,4 @@ No reutilizar credenciales de producción en los paquetes. Restringir origen, ho
 
 ## Interfaz compartida 0.51.10
 
-El PFD y la distribución de grupos de herramientas comparten la implementación de Online. F1 abre el manual incluido. Los enlaces externos permitidos se abren con Tauri Opener. La biblioteca local guarda proyectos en el perfil de ΣiM Desktop de este equipo. El menú Archivo permite guardar una copia JSON.
+El PFD y la distribución de grupos de herramientas comparten la implementación de Online. F1 abre el manual incluido. Los enlaces externos permitidos se abren con Tauri Opener. La biblioteca local guarda proyectos en el perfil de SimProx Desktop de este equipo. El menú Archivo permite guardar una copia JSON.

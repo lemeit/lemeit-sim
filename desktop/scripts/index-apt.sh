@@ -8,17 +8,17 @@ package=$(realpath "$1")
 output=$2
 fingerprint=$3
 [[ "$fingerprint" =~ ^[A-Fa-f0-9]{40}$ ]]
-[[ "$(dpkg-deb -f "$package" Package)" == sim-desktop ]]
+[[ "$(dpkg-deb -f "$package" Package)" == simprox ]]
 [[ "$(dpkg-deb -f "$package" Architecture)" == amd64 ]]
 version=$(dpkg-deb -f "$package" Version)
 dpkg --validate-version "$version"
 mkdir -p "$output"
 cd "$output"
-pool=pool/main/s/sim-desktop
+pool=pool/main/s/simprox
 dist=dists/bookworm
 index=$dist/main/binary-amd64
 mkdir -p "$pool" "$index/by-hash/SHA256"
-dest="$pool/sim-desktop_${version}_amd64.deb"
+dest="$pool/simprox_${version}_amd64.deb"
 if [[ -e "$dest" ]]; then
     cmp "$package" "$dest"
 else
@@ -30,7 +30,7 @@ trap 'rm -rf -- "$work"' EXIT
 dpkg-scanpackages --multiversion "$pool" /dev/null > "$work/Packages"
 gzip -n -c "$work/Packages" > "$work/Packages.gz"
 {
-    printf '%s\n' 'Origin: Lemeit' 'Label: ΣIM Desktop' 'Suite: bookworm' 'Codename: bookworm' 'Architectures: amd64' 'Components: main' 'Acquire-By-Hash: yes'
+    printf '%s\n' 'Origin: Lemeit' 'Label: SimProx Desktop' 'Suite: bookworm' 'Codename: bookworm' 'Architectures: amd64' 'Components: main' 'Acquire-By-Hash: yes'
     printf 'Date: %s\nSHA256:\n' "$(LC_ALL=C date -Ru)"
     for file in Packages Packages.gz; do
         digest=$(sha256sum "$work/$file")

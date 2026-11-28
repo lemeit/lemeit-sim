@@ -1,10 +1,14 @@
-# Historial de versiones de ΣIM (antes SIMPROX)
+# Historial de versiones de SimProx
 
 La numeración del portal comienza en 0.1.0; las entregas anteriores no tenían versión explícita.
 Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.0;
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
+
+## 0.53.7 — 2026-11-28
+
+- SimProx pasa a ser el nombre del portal, Desktop y la documentación. El paquete Debian se instala como simprox.
 
 ## 0.53.6 — 2026-11-28
 

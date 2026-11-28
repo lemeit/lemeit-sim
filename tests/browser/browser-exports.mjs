@@ -238,7 +238,7 @@ test('Archivo ordenado y vista previa de reporte Oficio con rótulo y tablas',as
  await dlg.locator('#diagram-print-preview:not([hidden]) img').waitFor();
  const img=await dlg.locator('#diagram-preview-image').getAttribute('src');
  assert.ok(img.includes('data:image/svg+xml'));
- assert.ok(decodeURIComponent(img).includes('ΣIM'));
+ assert.ok(decodeURIComponent(img).includes('SimProx'));
  assert.ok((await dlg.locator('#diagram-preview-caption').textContent()).includes('OFICIO'));
  const pdf=await download(page,()=>dlg.getByRole('button',{name:'Descargar',exact:true}).click());
  assert.match(pdf.bytes.toString('latin1'),/^%PDF-/);
@@ -813,7 +813,7 @@ test('Explorador contextual: el lienzo permanece fijo al avanzar y ampliar detal
  assert.equal(await controls.isVisible(),false);
 });
 
-test('ΣIM 0.47.9: iconografía coherente y detalles informativos sin flechas nativas',async t=>{
+test('SimProx 0.47.9: iconografía coherente y detalles informativos sin flechas nativas',async t=>{
  const page=await browserPage(t);
  await openProject(page,example);
  const equipment=page.locator('#toolbar-equipment>summary>svg');
@@ -918,7 +918,7 @@ test('Tanque: el módulo didáctico genera curva propia sin llamar al gateway de
  assert.match(await dialog.locator('#tank-dynamic-status').innerText(),/Residuo de masa/);
  assert.equal(simulations,0,'Este prototipo no debe invocar DWSIM');
  const csv=await download(page,()=>dialog.locator('#tank-dynamic-download').click());
- assert.match(csv.bytes.toString('utf8'),/Didáctico ΣIM \(no DWSIM\)/);
+ assert.match(csv.bytes.toString('utf8'),/Didáctico SimProx \(no DWSIM\)/);
  await page.keyboard.press('Escape');
  assert.equal(await dialog.isVisible(),false);
 });
@@ -954,7 +954,7 @@ test('Dinámica DWSIM MCP: curva real identificada y CSV diferente del didáctic
  assert.ok(await dialog.locator('#tank-dynamic-chart path').count()>0);
  const exported=await download(page,()=>dialog.locator('#tank-dynamic-download').click());
  assert.match(exported.bytes.toString('utf8'),/DWSIM MCP · integración dinámica real/);
- assert.doesNotMatch(exported.bytes.toString('utf8'),/Modelo;Didáctico ΣIM/);
+ assert.doesNotMatch(exported.bytes.toString('utf8'),/Modelo;Didáctico SimProx/);
  await page.locator('#charts-from-tank').click();
  await page.locator('#charts-content').waitFor();
  assert.equal(await page.locator('#charts-model-section').isVisible(),false);

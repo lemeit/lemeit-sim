@@ -92,7 +92,7 @@ const SimDiagramFiles=(()=>{
     const page=pdf.internal.pageSize,W=page.getWidth(),H=page.getHeight(),margin=36;
     const fontName='DWSIM Asap';
     pdf.setFont(fontName,'bold');pdf.setTextColor(30,37,42);pdf.setFontSize(13);
-    pdf.text('ΣIM  ·  TABLAS DEL PROCESO',margin,margin+8);
+    pdf.text('SimProx  ·  TABLAS DEL PROCESO',margin,margin+8);
     pdf.setFontSize(9);
     pdf.text(textValue(title),margin,margin+25);
     const owner=textValue(report?.student||identity?.student_name||'');
@@ -166,7 +166,7 @@ const SimDiagramFiles=(()=>{
     const fontName='DWSIM Asap';
     pdf.addFileToVFS('Asap-SemiBold.ttf',fontData);
     pdf.addFont('Asap-SemiBold.ttf',fontName,'bold');
-    pdf.setProperties({title,creator:'ΣIM'});
+    pdf.setProperties({title,creator:'SimProx'});
     // svg2pdf busca el peso por su nombre registrado en jsPDF.
     for(const text of svg.querySelectorAll('text'))text.setAttribute('font-weight','bold');
     const page=pdf.internal.pageSize;

@@ -25,17 +25,17 @@ struct Startup {
 type StartupState = Arc<Mutex<Startup>>;
 
 fn gateway_command() -> Result<Command, &'static str> {
-    let binary = std::env::current_exe().map_err(|_| "No se pudo ubicar ΣIM Desktop.")?;
+    let binary = std::env::current_exe().map_err(|_| "No se pudo ubicar SimProx Desktop.")?;
     let root = if cfg!(target_os = "linux")
-        && binary.parent() == Some(Path::new("/usr/lib/sim-desktop"))
+        && binary.parent() == Some(Path::new("/usr/lib/simprox"))
     {
-        PathBuf::from("/usr/share/sim-desktop")
+        PathBuf::from("/usr/share/simprox")
     } else {
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
     };
     let server = root.join("server.py");
     if !server.is_file() || !root.join("site/index.html").is_file() {
-        return Err("Faltan archivos de ΣIM Desktop. Revisá la instalación.");
+        return Err("Faltan archivos de SimProx Desktop. Revisá la instalación.");
     }
 
     let python = std::env::var_os("SIM_DESKTOP_PYTHON")
@@ -79,8 +79,8 @@ fn prepare_gateway(startup: &StartupState) -> Result<(), &'static str> {
     std::thread::spawn(move || {
         for line in BufReader::new(stdout).lines().map_while(Result::ok) {
             let phase = match line.trim() {
-                "ΣIM Desktop: engine" => "engine",
-                "ΣIM Desktop: catalog" => "catalog",
+                "SimProx Desktop: engine" => "engine",
+                "SimProx Desktop: catalog" => "catalog",
                 "Simulador local: http://127.0.0.1:5920" => "ready",
                 _ => continue,
             };
@@ -105,7 +105,7 @@ fn prepare_gateway(startup: &StartupState) -> Result<(), &'static str> {
             Err(mpsc::RecvTimeoutError::Timeout) => return Err("El arranque superó 90 segundos. Revisá DWSIM y volvé a intentar."),
             Err(mpsc::RecvTimeoutError::Disconnected) => {
                 return Err(if state.phase == "service" {
-                    "El servicio local se cerró. Revisá si hay otra instancia de ΣIM Desktop abierta."
+                    "El servicio local se cerró. Revisá si hay otra instancia de SimProx Desktop abierta."
                 } else if cfg!(windows) {
                     "DWSIM no pudo cargar su catálogo. Revisá los archivos del motor y volvé a intentar."
                 } else {
@@ -186,7 +186,7 @@ async fn open_project(
     } else {
         window.dialog().file().set_parent(&window)
             .set_title("Abrir proyecto")
-            .add_filter("Proyectos ΣIM", &["sim", "json"])
+            .add_filter("Proyectos SimProx", &["sim", "json"])
             .blocking_pick_file()
             .map(|selection| selection.into_path())
             .transpose().map_err(|error| error.to_string())?
@@ -222,7 +222,7 @@ async fn save_project_copy(
     if contents.len() as u64 > PROJECT_LIMIT {
         return Err("El proyecto supera los 2 MB admitidos para volver a abrirlo.".into());
     }
-    save_file(window, filename, contents.as_bytes(), "sim", "Proyecto ΣIM", "Guardar proyecto")
+    save_file(window, filename, contents.as_bytes(), "sim", "Proyecto SimProx", "Guardar proyecto")
 }
 
 #[tauri::command]
@@ -294,7 +294,7 @@ fn main() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("No se pudo iniciar ΣIM Desktop");
+        .expect("No se pudo iniciar SimProx Desktop");
     app.run(|handle, event| {
         if let tauri::RunEvent::Exit = event {
             if let Some(state) = handle.try_state::<StartupState>() {

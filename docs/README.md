@@ -1,4 +1,4 @@
-# Documentación de ΣIM
+# Documentación de SimProx
 
 Revisión del 28/11/2026 · Guías para Online 0.53.4 y Desktop 0.53.4-alpha.1 · DWSIM 10.2.15.
 

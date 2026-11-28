@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+if [ -z "${SIM_DESKTOP_MCP_TOKEN_FILE:-}" ]; then
+    SIM_DESKTOP_MCP_TOKEN_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/simprox/mcp-token"
+    if [ ! -r "$SIM_DESKTOP_MCP_TOKEN_FILE" ]; then
+        SIM_DESKTOP_MCP_TOKEN_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/sim-desktop/mcp-token"
+    fi
+    export SIM_DESKTOP_MCP_TOKEN_FILE
+fi
+
+exec /usr/lib/simprox/simprox "$@"

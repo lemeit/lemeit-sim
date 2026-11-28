@@ -28,7 +28,7 @@ globalThis.SimDiagnostics=(()=>{
     return '['+time+'] ['+entry.level+'] '+entry.event+(extra?' · '+extra:'');
   }
   function exportReport({project,model,engine,portalVersion,review,lastCalculation,connectionCheck,gatewayCheck,events}){
-    return JSON.stringify({source:'ΣIM · consola local (no son logs internos de DWSIM)',
+    return JSON.stringify({source:'SimProx · consola local (no son logs internos de DWSIM)',
       exported_at:new Date().toISOString(),portal_version:portalVersion,project:redact(project),
       model:redact(model),engine,review:(review||[]).map(redact),last_calculation:lastCalculation?
         {time:lastCalculation.time,engine:lastCalculation.engine,state:lastCalculation.state,
