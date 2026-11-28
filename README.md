@@ -21,11 +21,11 @@ Es un piloto, no una réplica completa del editor de DWSIM.
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | Portal 0.53.5 | Prototipo funcional en Debian; 0.53.5-alpha.4 en desarrollo |
+| Estado | Portal 0.53.6 | Prototipo funcional en Debian; 0.53.5-alpha.4 en desarrollo |
 
 En Desktop, **Archivo → Guardar…** abre el selector del sistema. La ruta del archivo aparece al terminar. En Online, **Guardar en nube** conserva el proyecto por alumno y **Descargar copia JSON** crea un archivo portable. [Guía Desktop](desktop/README.md) · [Guía de trabajo](docs/workflow.md).
 
-El panel inicial de resultados muestra los balances generales de materia por componente y energía.
+El panel inicial de resultados muestra los balances generales de materia por componente y energía con fracciones, subíndices y términos que se ajustan al ancho disponible.
 
 El [paquete piloto Debian](desktop/README.md#paquete-piloto-debian-12-amd64) instala el editor y el gateway para probarlos con un motor MCP local ya configurado.
 

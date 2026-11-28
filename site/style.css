@@ -2581,8 +2581,21 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 
 /* Balance references in the empty results panel wrap to fit its docked width. */
 .sim-shell .results-empty{min-height:0;justify-content:flex-start;text-align:left}
-.empty-balances{display:grid;gap:6px;color:var(--spx-text-dim)}
-.empty-balances strong{display:block;color:var(--spx-text);font-size:11px}
-.empty-balances span{font-size:13px}
-.empty-balances span span{display:inline-block}
-.empty-balances p{margin:0}
+.empty-balances {
+  display: grid;
+  gap: 9px;
+  padding: 4px 0;
+  color: var(--spx-text-dim);
+}
+.balance-reference { display: grid; gap: 3px; }
+.balance-reference strong { color: var(--spx-text); font-size: 12px; }
+.balance-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
+  color: var(--spx-text);
+  font-size: 15px;
+}
+.balance-formula math { display: block; font-family: math, serif; font-size: 1em; }
+.empty-balances p { margin: 0; }
