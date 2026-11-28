@@ -2597,5 +2597,5 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
   color: var(--spx-text);
   font-size: 15px;
 }
-.balance-formula math { display: block; font-family: math, serif; font-size: 1em; }
+.balance-formula math { font-family: math, serif; font-size: 1em; }
 .empty-balances p { margin: 0; }
