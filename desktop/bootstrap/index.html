@@ -13,13 +13,30 @@
     <section class="identity" aria-label="SimProx Desktop">
       <img class="logo" src="sim-logo.svg" alt="SimProx · Simulación de procesos" width="840" height="240">
       <div class="schematic" aria-hidden="true">
-        <div class="process">
-          <span class="inlet"></span>
-          <span class="vessel"></span>
-          <span class="pipe"></span>
-          <span class="exchanger"></span>
-          <span class="outlet"></span>
-        </div>
+        <svg class="process" viewBox="0 0 420 190" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="vessel">
+              <path d="M156 63c0-12 23-22 52-22s52 10 52 22v75c0 12-23 22-52 22s-52-10-52-22z"/>
+            </clipPath>
+            <linearGradient id="liquid" x2="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#f64c63" stop-opacity=".72"/>
+              <stop offset="1" stop-color="#cf263b" stop-opacity=".24"/>
+            </linearGradient>
+          </defs>
+          <path class="pipe" d="M22 83h93V24h93v17M260 123h38m58 0h42m-8-7 8 7-8 7"/>
+          <path class="flow" pathLength="100" d="M22 83h93V24h93v17"/>
+          <path class="flow discharge" pathLength="100" d="M260 123h38m58 0h42"/>
+          <g clip-path="url(#vessel)">
+            <path class="vessel-back" d="M156 63c0-12 23-22 52-22s52 10 52 22v75c0 12-23 22-52 22s-52-10-52-22z"/>
+            <g class="liquid-level">
+              <path fill="url(#liquid)" d="M150 64h116v119H150z"/>
+              <path class="liquid-surface" d="M150 64h116"/>
+            </g>
+          </g>
+          <path class="equipment" d="M156 63c0-12 23-22 52-22s52 10 52 22v75c0 12-23 22-52 22s-52-10-52-22zm0 0c0 12 23 22 52 22s52-10 52-22m-52-22v85m-20 0h40"/>
+          <circle class="equipment exchanger" cx="327" cy="123" r="29"/>
+          <path class="exchanger-core" d="m314 122 26-11m-26 24 26-11"/>
+        </svg>
       </div>
       <footer><span>Desktop</span><span id="version"></span></footer>
     </section>
@@ -28,7 +45,9 @@
       <div class="status">
         <h1 id="heading">Bienvenido a SimProx</h1>
         <p id="message" role="status">Preparando el servicio local…</p>
-        <progress id="progress" max="3" value="0" aria-label="Etapas completadas"></progress>
+        <div class="progress-track">
+          <progress id="progress" max="3" value="0" aria-label="Etapas completadas"></progress>
+        </div>
       </div>
       <details open>
         <summary>Detalles del arranque</summary>
@@ -40,7 +59,7 @@
       </details>
       <div class="actions">
         <button id="retry" type="button" hidden>Reintentar</button>
-        <button id="open" type="button" disabled>Abrir editor <span aria-hidden="true">→</span></button>
+        <button id="open" type="button" hidden>Abrir editor <span aria-hidden="true">→</span></button>
       </div>
     </section>
   </main>

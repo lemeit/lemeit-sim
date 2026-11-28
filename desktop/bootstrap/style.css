@@ -46,65 +46,25 @@ body {
   background-size: 20px 20px;
   mask-image: linear-gradient(transparent, #000 12% 88%, transparent);
 }
-.process {
-  display: flex;
-  align-items: center;
-  width: 84%;
-  color: #aaafb7;
+.process { display: block; width: 100%; height: auto; }
+.pipe, .equipment { stroke: #aab2bb; stroke-width: 2; }
+.vessel-back, .exchanger { fill: var(--background); }
+.exchanger-core, .liquid-surface { stroke: var(--signal); stroke-width: 2; }
+.flow {
+  stroke: var(--signal);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 13 87;
+  filter: drop-shadow(0 0 4px var(--signal));
+  animation: flow 1.35s linear infinite;
 }
-.inlet, .pipe, .outlet {
-  height: 2px;
-  flex: 1;
-  background: currentColor;
-  position: relative;
+.discharge { animation-delay: -.55s; }
+.liquid-level { transform: translateY(88px); animation: fill 2.2s ease-out both; }
+body[data-startup="failed"] .flow, body[data-startup="failed"] .liquid-level {
+  animation-play-state: paused;
 }
-.inlet::before, .pipe::before, .outlet::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  height: 2px;
-  width: 35%;
-  background: var(--signal);
-  animation: flow 1.8s ease-in-out infinite alternate;
-}
-.pipe::before { animation-delay: .3s; }
-.outlet::before { animation-delay: .6s; }
-.outlet::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: -4px;
-  width: 8px;
-  height: 8px;
-  border: solid currentColor;
-  border-width: 2px 2px 0 0;
-  transform: rotate(45deg);
-}
-.vessel, .exchanger {
-  border: 2px solid currentColor;
-  background: var(--background);
-}
-.vessel {
-  width: 25%;
-  height: 96px;
-  border-radius: 42% / 17%;
-  background: linear-gradient(#101215 53%, #cf263b50 53%, #cf263b1f);
-}
-.exchanger {
-  position: relative;
-  width: 19%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-}
-.exchanger::after {
-  content: "";
-  position: absolute;
-  inset: 35% 19%;
-  border: solid var(--signal);
-  border-width: 2px 0;
-  transform: skewY(-23deg);
-}
-@keyframes flow { to { transform: translateX(172%); } }
+@keyframes flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes fill { to { transform: translateY(28px); } }
 .identity footer {
   display: flex;
   justify-content: space-between;
@@ -125,6 +85,17 @@ h1 {
   margin: 0;
 }
 #message { color: var(--muted); min-height: 2.7em; line-height: 1.35; margin: 14px 0 8px; }
+.progress-track { position: relative; overflow: hidden; }
+body:not([data-startup]) .progress-track::after,
+body[data-startup="loading"] .progress-track::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, #ffafba, transparent);
+  animation: scan 1.4s linear infinite;
+}
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(315%); } }
 progress {
   display: block;
   width: 100%;
@@ -174,8 +145,10 @@ button:disabled { background: #2c3036; color: #aeb4bc; cursor: default; }
   .welcome { grid-template-columns: 1fr; }
   .identity { border-right: 0; border-bottom: 1px solid var(--line); gap: 14px; }
   .logo { width: min(100%, 230px); }
-  .schematic { display: none; }
+  .schematic { min-height: 100px; margin: 0; }
+  .process { max-width: 330px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .inlet::before, .pipe::before, .outlet::before { animation: none; }
+  .flow, .liquid-level, .progress-track::after { animation: none !important; }
+  .liquid-level { transform: translateY(42px); }
 }
