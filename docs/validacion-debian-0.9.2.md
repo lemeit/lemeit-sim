@@ -1,4 +1,4 @@
-# Validación cruzada Windows–Debian · ΣIM 0.9.2
+# Validación cruzada Windows–Debian · SimProx 0.9.2
 
 ## Resultado registrado: 14/11/2026
 

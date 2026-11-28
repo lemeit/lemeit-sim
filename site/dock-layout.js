@@ -1,4 +1,4 @@
-/* Paneles acoplables de ΣIM: manejo estilo CAD de las ventanas del proyecto.
+/* Paneles acoplables de SimProx: manejo estilo CAD de las ventanas del proyecto.
  * Los datos de distribución son locales; no modifican proyectos ni resultados. */
 'use strict';
 globalThis.SimDockLayout=(()=>{

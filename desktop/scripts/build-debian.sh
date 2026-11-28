@@ -17,18 +17,20 @@ trap 'rm -rf -- "$target"' EXIT
 cargo build --manifest-path "$manifest" --release --target-dir "$target/build"
 
 stage=$target/stage
-install -d "$stage/DEBIAN" "$stage/usr/share/sim-desktop" "$stage/usr/share/doc/sim-desktop"
-install -Dm755 "$target/build/release/sim-desktop" "$stage/usr/lib/sim-desktop/sim-desktop"
-install -Dm755 desktop/debian/sim-desktop "$stage/usr/bin/sim-desktop"
+install -d "$stage/DEBIAN" "$stage/usr/share/simprox" "$stage/usr/share/doc/simprox"
+install -Dm755 "$target/build/release/simprox" "$stage/usr/lib/simprox/simprox"
+install -Dm755 desktop/debian/simprox "$stage/usr/bin/simprox"
 install -Dm644 desktop/debian/ar.lemeit.sim.desktop "$stage/usr/share/applications/ar.lemeit.sim.desktop"
 install -Dm644 desktop/debian/ar.lemeit.sim.desktop.xml "$stage/usr/share/mime/packages/ar.lemeit.sim.desktop.xml"
 install -Dm644 desktop/src-tauri/icons/icon.png "$stage/usr/share/icons/hicolor/256x256/apps/ar.lemeit.sim.desktop.png"
-install -m644 server.py dynamic_tank_mcp.py recycle.py package.json "$stage/usr/share/sim-desktop/"
-cp -R site "$stage/usr/share/sim-desktop/"
-install -m644 desktop/README.md desktop/DISTRIBUTION.md "$stage/usr/share/doc/sim-desktop/"
-install -m644 LICENSE "$stage/usr/share/doc/sim-desktop/copyright"
+install -m644 server.py dynamic_tank_mcp.py recycle.py package.json "$stage/usr/share/simprox/"
+cp -R site "$stage/usr/share/simprox/"
+install -m644 desktop/README.md desktop/DISTRIBUTION.md "$stage/usr/share/doc/simprox/"
+install -m644 LICENSE "$stage/usr/share/doc/simprox/copyright"
 cat > "$stage/DEBIAN/control" <<CONTROL
-Package: sim-desktop
+Package: simprox
+Conflicts: sim-desktop
+Replaces: sim-desktop
 Version: $version
 Section: science
 Priority: optional
@@ -42,6 +44,6 @@ Description: Simulador educativo de procesos (paquete piloto Desktop)
 CONTROL
 out=${1:-desktop/dist}
 mkdir -p "$out"
-name="sim-desktop_${version}_amd64.deb"
+name="simprox_${version}_amd64.deb"
 dpkg-deb --root-owner-group --build "$stage" "$out/$name"
 (cd "$out" && sha256sum "$name" > "$name.sha256")

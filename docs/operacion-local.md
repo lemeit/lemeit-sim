@@ -1,4 +1,4 @@
-# Operación y recuperación de ΣIM · Windows y Debian
+# Operación y recuperación de SimProx · Windows y Debian
 
 Configuración adicional: [selección de motores](seleccion-manual-motores.md). Los scripts PowerShell administran Windows.
 
@@ -53,7 +53,7 @@ No afecta Debian ni la vista de desarrollo 5910.
 
 El gateway Windows inicia un proceso DWSIM aislado por cálculo. No necesita MCP
 HTTP 5901. `verify-server.py` comprueba ese MCP opcional; no arranca el gateway.
-Por eso `stop-server.ps1` no apaga el servicio online de ΣIM.
+Por eso `stop-server.ps1` no apaga el servicio online de SimProx.
 
 El apagado online detecta gateways del mismo runtime y su túnel aunque se hayan
 iniciado desde otra copia del código. No detiene vistas locales independientes,

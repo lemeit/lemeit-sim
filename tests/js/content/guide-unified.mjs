@@ -9,7 +9,7 @@ test('trece fichas con la misma secuencia didactica',()=>{
     assert.ok(start>0,id+' no aparece');
     const end=html.indexOf('</details></section>',start);
     const content=html.slice(start,end);
-    const order=['Objetivo:', 'Datos y enunciado','Resolución paso a paso','Resultados','Actividades para practicar','Alcance y validación','Descargar para ΣIM'];
+    const order=['Objetivo:', 'Datos y enunciado','Resolución paso a paso','Resultados','Actividades para practicar','Alcance y validación','Descargar para SimProx'];
     const positions=order.map(s=>content.indexOf(s));
     assert.ok(positions.every(n=>n>=0),id+' sin secciones: '+order.filter((_,i)=>positions[i]<0).join(','));
     assert.deepEqual(positions,[...positions].sort((a,b)=>a-b),id+' tiene secciones desordenadas');

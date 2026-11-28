@@ -1,9 +1,0 @@
-#!/bin/sh
-set -eu
-
-if [ -z "${SIM_DESKTOP_MCP_TOKEN_FILE:-}" ]; then
-    SIM_DESKTOP_MCP_TOKEN_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/sim-desktop/mcp-token"
-    export SIM_DESKTOP_MCP_TOKEN_FILE
-fi
-
-exec /usr/lib/sim-desktop/sim-desktop "$@"

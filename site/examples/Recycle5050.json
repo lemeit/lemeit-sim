@@ -88,5 +88,5 @@
       "toIndex": 1
     }
   ],
-  "learning": "19 · Ejercicio propuesto 50/50 del tutorial oficial DWSIM, adaptado a la topología Mixer + Splitter admitida actualmente por ΣIM. Valores analíticos, pendientes de validación física en Windows y Debian. Agua pura, T fresca 300 K, presión 101,325 kPa abs, caudal fresco 1 kg/s; producto 50 %, reciclado 50 %. Referencia de materia: total 2.000000 kg/s, retorno 1.000000 kg/s y producto 1,000000 kg/s. Guía: ejemplos.html#Recycle5050."
+  "learning": "19 · Ejercicio propuesto 50/50 del tutorial oficial DWSIM, adaptado a la topología Mixer + Splitter admitida actualmente por SimProx. Valores analíticos, pendientes de validación física en Windows y Debian. Agua pura, T fresca 300 K, presión 101,325 kPa abs, caudal fresco 1 kg/s; producto 50 %, reciclado 50 %. Referencia de materia: total 2.000000 kg/s, retorno 1.000000 kg/s y producto 1,000000 kg/s. Guía: ejemplos.html#Recycle5050."
 }

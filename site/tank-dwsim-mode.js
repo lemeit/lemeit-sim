@@ -1,5 +1,5 @@
 /* Integración optativa DWSIM MCP. Nunca sustituye fallos del motor por el
- * integrador didáctico de ΣIM, ni altera el cálculo estacionario. */
+ * integrador didáctico de SimProx, ni altera el cálculo estacionario. */
 'use strict';
 globalThis.SimTankDwsimMode=(()=>{
  const $=id=>document.getElementById(id);
@@ -11,9 +11,9 @@ globalThis.SimTankDwsimMode=(()=>{
    const isReal=real();
    $('tank-dynamic-hint').textContent=isReal?
      'DWSIM construye y resuelve un flowsheet temporal independiente de agua, con válvula de entrada, tanque y válvula de salida. La curva corresponde al integrador de DWSIM; las variables derivadas y las aproximaciones se indican en los resultados.':
-     'Modelo didáctico de ΣIM: balance integral de masa a densidad constante, con caudal constante o descarga por gravedad; no usa DWSIM.';
+     'Modelo didáctico de SimProx: balance integral de masa a densidad constante, con caudal constante o descarga por gravedad; no usa DWSIM.';
    $('tank-dynamic-mcp-parameters').hidden=!isReal;
-   $('tank-dynamic-model-label').textContent=isReal?'DWSIM MCP · integración temporal real (experimental)':'Modelo didáctico de ΣIM · no calculado con DWSIM';
+   $('tank-dynamic-model-label').textContent=isReal?'DWSIM MCP · integración temporal real (experimental)':'Modelo didáctico de SimProx · no calculado con DWSIM';
    for(const id of ['tank-dynamic-area','tank-dynamic-density','tank-dynamic-initial']){
      $(id).closest('label').hidden=isReal;
    }

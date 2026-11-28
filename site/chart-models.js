@@ -21,7 +21,7 @@ globalThis.SimChartModels=(()=>{
    return id==='kinetics'?{time_s,concentration:p.C0*e,conversion:100*(1-e)}:{time_s,temperature:p.Ta+(p.T0-p.Ta)*e};
   });
   if(points.some(row=>Object.values(row).some(v=>!Number.isFinite(v))))throw Error('El modelo excede el rango numérico.');
-  return {points,columns:d.columns,defaultX:gas?'specificVolume':'time_s',defaultY:gas?'pressure':d.columns[1].key,title:d.name,source:'ΣIM · modelo analítico',assumptions:d.note+' No son resultados de DWSIM.'};
+  return {points,columns:d.columns,defaultX:gas?'specificVolume':'time_s',defaultY:gas?'pressure':d.columns[1].key,title:d.name,source:'SimProx · modelo analítico',assumptions:d.note+' No son resultados de DWSIM.'};
  }
  function available(graph,result,selectedId){
  const nodes=graph?.nodes||[];

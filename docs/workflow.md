@@ -37,7 +37,7 @@ Abrir el simulador, elegir **Alumno** e ingresar el código de clase. No se nece
 
 ## Crear el proyecto
 
-1. Después de validar el acceso, ΣIM abre sin proyecto. La biblioteca queda inactiva.
+1. Después de validar el acceso, SimProx abre sin proyecto. La biblioteca queda inactiva.
 2. Elegir Archivo → Nuevo proyecto. Definir nombre, componentes y un modelo de
    propiedades adecuado a las sustancias y condiciones del caso.
 3. Crear el proyecto: el diagrama está vacío. Los componentes/modelo son metadatos,
@@ -258,11 +258,11 @@ Al mover un extremo se reinicia el codo manual para adaptar el recorrido a la
 nueva disposición. Los proyectos antiguos conservan sus extremos; la orientación
 manual antigua deja de forzar la dirección de la flecha.
 
-## Instalar ΣIM · 0.4.0
+## Instalar SimProx · 0.4.0
 
 Abrir sim.lemeit.ar en un navegador compatible. Usar el icono de instalación de
 la barra de direcciones o la opción de instalar del menú del navegador. Si el
-navegador emite beforeinstallprompt, también aparece Ayuda → Instalar ΣIM.
+navegador emite beforeinstallprompt, también aparece Ayuda → Instalar SimProx.
 No se muestra un botón sin acción cuando el navegador no ofrece instalación.
 La instalación crea un acceso con la sigma roja y abre una ventana independiente;
 no instala el motor DWSIM ni permite calcular sin servidor. No requiere registro.

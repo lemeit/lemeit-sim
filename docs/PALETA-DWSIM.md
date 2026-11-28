@@ -4,9 +4,9 @@ Versión 0.23.1 lista para publicación. Rama feature/paleta-dwsim.
 
 ## Uso y alcance
 
-El selector «Símbolos» de la biblioteca Equipos y corrientes alterna ΣIM y DWSIM.
+El selector «Símbolos» de la biblioteca Equipos y corrientes alterna SimProx y DWSIM.
 La apariencia se aplica simultáneamente a biblioteca, vista previa de arrastre
-y equipos del diagrama. ΣIM sigue siendo el valor inicial y conserva sus SVG.
+y equipos del diagrama. SimProx sigue siendo el valor inicial y conserva sus SVG.
 Las corrientes conservan su representación y enrutamiento actuales.
 
 Se cubren bomba, mezclador, divisor, intercambiador, separador flash, válvula,
@@ -23,7 +23,7 @@ para tipos no cubiertos. Se carga antes del editor. Los eventos de la biblioteca
 se enlazan una sola vez aunque sus botones se vuelvan a dibujar.
 
 La preferencia se guarda en lemeit-visual-palette-v1 y se propaga con storage
-a las demás ventanas del mismo origen. Valores inválidos recuperan ΣIM y el
+a las demás ventanas del mismo origen. Valores inválidos recuperan SimProx y el
 almacenamiento bloqueado permite seguir cambiando durante la sesión.
 No se escribe en graph, no se invoca changed ni persist ni se transmite al motor.
 Se mantienen versión del proyecto, IDs, coordenadas, dimensiones, escala,

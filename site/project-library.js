@@ -3,7 +3,7 @@
 const SimProjectLibrary=(()=>{
   const KEY='sim-project-library-v1',LIMIT=30;
   let getGraph,hasProject,loadGraph,notice,closeMenus,onSave,activeId=null;
-  const libraryLocation=()=>globalThis.SimDesktop?'en la biblioteca local de ΣIM Desktop':'en la biblioteca de este navegador';
+  const libraryLocation=()=>globalThis.SimDesktop?'en la biblioteca local de SimProx Desktop':'en la biblioteca de este navegador';
   const $=id=>document.getElementById(id);
   const read=()=>{
     const data=JSON.parse(localStorage.getItem(KEY)||'[]');
@@ -52,7 +52,7 @@ const SimProjectLibrary=(()=>{
       };
       const remove=document.createElement('button');remove.type='button';remove.textContent='Eliminar';
       remove.onclick=()=>{
-        if(!window.confirm('¿Eliminar «'+item.title+'» '+(globalThis.SimDesktop?'de la biblioteca local de ΣIM Desktop':'de la biblioteca de este navegador')+'?'))return;
+        if(!window.confirm('¿Eliminar «'+item.title+'» '+(globalThis.SimDesktop?'de la biblioteca local de SimProx Desktop':'de la biblioteca de este navegador')+'?'))return;
         try{write(read().filter(i=>i.id!==item.id));if(activeId===item.id)activeId=null;render();}
         catch(error){notice('No se pudo eliminar: '+error.message,true);}
       };

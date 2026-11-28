@@ -1,4 +1,4 @@
-/* ΣIM — renderer científico independiente de la fuente de datos. */
+/* SimProx — renderer científico independiente de la fuente de datos. */
 'use strict';
 globalThis.SimScientificCharts=(()=>{
  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');

@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=ΣIM Desktop
+Name=SimProx Desktop
 Comment=Simulación educativa de procesos
-Exec=sim-desktop %f
+Exec=simprox %f
 Icon=ar.lemeit.sim.desktop
 Terminal=false
 MimeType=application/x-lemeit-sim;

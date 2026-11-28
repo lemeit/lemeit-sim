@@ -1,9 +1,9 @@
 // Rasterize the official favicon geometry without an external build dependency.
-const SIGMA: &[(f64,f64)] = &[(85.266,48.5),(238.,48.5),(222.173,81.5),(215.842,86.5),(124.835,87.5),(147.784,119.5),(94.763,161.5),(194.475,161.5),(179.439,198.5),(172.317,206.5),(18.,206.5),(33.036,172.5),(44.115,157.5),(93.971,122.5),(67.856,87.5),(67.065,81.5)];
+const MARK: &[(f64,f64)] = &[(76.,48.),(212.,48.),(187.,84.),(101.,84.),(89.,110.),(168.,110.),(185.,134.),(159.,193.),(137.,208.),(37.,208.),(62.,172.),(133.,172.),(145.,146.),(66.,146.),(49.,122.),(70.,61.)];
 fn inside(x:f64,y:f64)->bool {
     let mut hit=false;
-    for i in 0..SIGMA.len() {
-        let (a,b)=SIGMA[i]; let (c,d)=SIGMA[(i+1)%SIGMA.len()];
+    for i in 0..MARK.len() {
+        let (a,b)=MARK[i]; let (c,d)=MARK[(i+1)%MARK.len()];
         if (b>y)!=(d>y) && x<(c-a)*(y-b)/(d-b)+a { hit=!hit; }
     }
     hit
@@ -51,7 +51,7 @@ fn write_if_changed(path:&str,data:&[u8]){
 fn main(){
     let logo = "../../site/assets/sim-logo.svg";
     println!("cargo:rerun-if-changed={logo}");
-    write_if_changed("../bootstrap/sim-logo.svg", &std::fs::read(logo).expect("read ΣIM logo"));
+    write_if_changed("../bootstrap/sim-logo.svg", &std::fs::read(logo).expect("read SimProx logo"));
     std::fs::create_dir_all("icons").expect("create icons");
     write_if_changed("icons/icon.png",&png(256));
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref()==Ok("windows"){

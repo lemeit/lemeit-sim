@@ -1,4 +1,4 @@
-/* Layout imprimible de ΣIM: rótulo compacto y lámina a escala de papel. */
+/* Layout imprimible de SimProx: rótulo compacto y lámina a escala de papel. */
 'use strict';
 const SimSheetLayout=(()=>{
  const ns='http://www.w3.org/2000/svg';
@@ -26,7 +26,7 @@ const SimSheetLayout=(()=>{
    svg.setAttribute('width',W);svg.setAttribute('height',h+bh+20);
    const group=el('g'),d=identityFields(title,options);
    rectangle(group,bx,top,bw,bh);rectangle(group,bx,top,bw,14,'#f3f5f7');
-   text(group,bx+7,top+10,'ΣIM · DIAGRAMA DE PROCESO',8,true);
+   text(group,bx+7,top+10,'SimProx · DIAGRAMA DE PROCESO',8,true);
    field(group,bx+7,top+22,'PROYECTO',d.project,28);
    field(group,bx+185,top+22,'ALUMNO / AUTOR',d.student,24);
    field(group,bx+7,top+45,'CLASE / MATERIA',d.klass+' · '+d.subject,28);
@@ -166,7 +166,7 @@ const SimSheetLayout=(()=>{
    const fresh=()=>{
      paper=attr(el('svg'),{viewBox:'0 0 '+width+' '+height,width,height});
      rectangle(paper,0,0,width,height);rectangle(paper,margin,margin,width-2*margin,height-2*margin,'none');
-     text(paper,left,margin+14,'ΣIM · ACTIVIDAD DEL PROYECTO',11,true,64);
+     text(paper,left,margin+14,'SimProx · ACTIVIDAD DEL PROYECTO',11,true,64);
      text(paper,left,margin+28,title,8,false,90);
      y=top+29;pages.push(paper);
    };
@@ -219,7 +219,7 @@ const SimSheetLayout=(()=>{
      const d=identityFields(title,options);
      const bw=Math.min(320,width-2*margin),bx=width-margin-bw,by=height-margin-82;
      rectangle(paper,bx,by,bw,82);rectangle(paper,bx,by,bw,14,'#f3f5f7');
-     text(paper,bx+8,by+10,'ΣIM · LÁMINA DE PROCESO',8,true);
+     text(paper,bx+8,by+10,'SimProx · LÁMINA DE PROCESO',8,true);
      field(paper,bx+8,by+22,'PROYECTO',d.project,27);
      field(paper,bx+bw*.53,by+22,'AUTOR / ID',d.student+' · '+d.studentId,24);
      field(paper,bx+8,by+45,'CLASE / MATERIA',d.klass+' · '+d.subject,27);

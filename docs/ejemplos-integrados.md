@@ -1,4 +1,4 @@
-# Ejercicios integrados 09 y 10 · ΣIM 0.8.0
+# Ejercicios integrados 09 y 10 · SimProx 0.8.0
 
 La guía del portal reúne los diez ejercicios 01–10 con resoluciones numeradas paso a paso. Esta entrega incorpora dos casos integrados:
 

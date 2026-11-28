@@ -1,4 +1,4 @@
-"""Comparar los ejemplos de ΣIM con la API oficial del DWSIM instalado."""
+"""Comparar los ejemplos de SimProx con la API oficial del DWSIM instalado."""
 import argparse,json,math,os,subprocess,sys,xml.etree.ElementTree as ET
 from datetime import datetime,timezone
 from pathlib import Path
@@ -37,7 +37,7 @@ def compare(graph,engine,desktop):
  return {'case':graph['title'],'model':graph['model'],'max_abs_difference':maxima,'streams':desktop,'heat_to_fluid_kW':heat,'mass_residual_kg_s':sum(s['mass_flow_kg_s'] for s in outgoing)-sum(s['mass_flow_kg_s'] for s in incoming)}
 def main():
  p=argparse.ArgumentParser();p.add_argument('--engine-root',required=True);p.add_argument('--desktop-root',default=str(Path(os.environ.get('LOCALAPPDATA',''))/'Programs/DWSIM'));p.add_argument('--output',required=True);args=p.parse_args();output=Path(args.output).resolve();output.mkdir(parents=True,exist_ok=True)
- report={'simulator':'ΣIM','version':json.loads((ROOT/'package.json').read_text(encoding='utf-8'))['version'],'engine':'DWSIM MCP 10.2.15','reference':'DWSIM Open Source instalado 10.2.15.0 · Automation3','method':'Procesos aislados por caso. Archivos nativos con las mismas entradas; recálculo explícito por API de la instalación local. No son mediciones experimentales ni validación independiente del modelo físico.','utc':datetime.now(timezone.utc).isoformat(),'tolerances_absolute':TOL,'cases':{}}
+ report={'simulator':'SimProx','version':json.loads((ROOT/'package.json').read_text(encoding='utf-8'))['version'],'engine':'DWSIM MCP 10.2.15','reference':'DWSIM Open Source instalado 10.2.15.0 · Automation3','method':'Procesos aislados por caso. Archivos nativos con las mismas entradas; recálculo explícito por API de la instalación local. No son mediciones experimentales ni validación independiente del modelo físico.','utc':datetime.now(timezone.utc).isoformat(),'tolerances_absolute':TOL,'cases':{}}
  for key in CASES:
   graph=json.loads((ROOT/f'site/examples/{key}.json').read_text(encoding='utf-8'));dest=output/f'{key}-reference.dwxml'
   result=subprocess.run(['pwsh','-NoProfile','-File',str(ROOT/'tools/run-desktop-reference.ps1'),'-InputFile',str(ROOT/f'site/examples/dwsim/{key}.dwxml'),'-OutputFile',str(dest),'-DesktopHome',args.desktop_root],capture_output=True,text=True,timeout=60)

@@ -178,7 +178,7 @@ function updateControls(){
 function nodeById(id){return graph.nodes.find(n=>n.id===id);}
 function isStream(n){return n.type.endsWith('Stream');}
 function isFeed(n){return n.type==='MaterialStream'&&!graph.edges.some(e=>e.to===n.id);}
-// Fractions of the DWSIM graphic bounds. Edge indices remain those of ΣIM projects.
+// Fractions of the DWSIM graphic bounds. Edge indices remain those of SimProx projects.
 const equipmentPorts = {
   Mixer: [[0,.2],[0,.5],[0,.8],[1,.5]],
   Splitter: [[0,.5],[1,.2],[1,.8]],
@@ -499,7 +499,7 @@ function renderInspector(){
   if(n.type==='MaterialStream')html+=renderStreamInspector(n,r);
   if(n.type==='Heater'||n.type==='Cooler')html+=`<p class="inspector-description">Especificación: temperatura de salida. El motor calcula el calor transferido al fluido. Caída de presión nula.</p>${streamField(n,'outlet_C')}`;
   if(n.type==='HeatExchanger')html+=`<p class="inspector-description">Intercambiador de dos corrientes sin mezcla. Puerto 1: caliente, puerto 2: frío. Se especifica únicamente la potencia térmica transferida del caliente al frío (kW); DWSIM calcula ambas temperaturas de salida. El modelo inicial no incluye pérdidas externas ni caídas de presión.</p>${field('heat_duty_kW','Calor transferido','kW',n.heat_duty_kW,{min:0.000001})}`;
-  if(TYPES[n.type].diagramOnly)html+='<p class="inspector-description">Disponible para dibujar y conectar en el PFD. Cálculo sin implementar en ΣIM.</p>';
+  if(TYPES[n.type].diagramOnly)html+='<p class="inspector-description">Disponible para dibujar y conectar en el PFD. Cálculo sin implementar en SimProx.</p>';
   if(n.type==='Tank'&&SimDynamics.regime(graph)==='dynamic')html+=`<p class="inspector-description">Tanque dinámico: nivel y caudales variables con el tiempo. El estado inicial lo define DWSIM.</p>${field('volume_m3','Volumen útil','m³',n.volume_m3,{min:0.000001})}`;
   if(n.type==='Tank'&&SimDynamics.regime(graph)!=='dynamic')html+=`<button type="button" class="outline-button tank-dynamic-open" data-tank-dynamic="${esc(n.id)}" title="Estudiar el llenado mediante DWSIM real o el modelo didáctico">Dinámica del tanque · nivel y curvas…</button><p class="inspector-description">Tanque de líquido en régimen estacionario. Especificá volumen útil y pérdida de presión. DWSIM calcula el tiempo de residencia V/Q y el estado de salida. No simula nivel, llenado, vaciado ni separación de fases.</p>${field('volume_m3','Volumen útil','m³',n.volume_m3,{min:0.000001})}${field('pressure_drop_kPa','Pérdida de presión','kPa',n.pressure_drop_kPa,{min:0})}${Number.isFinite(result?.equipment[n.id]?.residence_time_s)?`<p class="reading-row">Tiempo de residencia: <strong>${fmt(result.equipment[n.id].residence_time_s/60,3)} min</strong></p>`:''}`;
   if(n.type==='Expander')html+=`<p class="inspector-description">Expansión adiabática de gas con producción de trabajo de eje. Especificá una presión absoluta de descarga menor que la entrada y la eficiencia isentrópica. Solo alimentación vapor; sin curvas ni modo politrópico.</p>${field('outlet_pressure_kPa','Presión de descarga','kPa abs',n.outlet_pressure_kPa,{min:0.001})}${field('efficiency_pct','Eficiencia isentrópica','%',n.efficiency_pct,{min:0.01})}${Number.isFinite(result?.equipment[n.id]?.shaft_power_generated_kW)?`<p class="reading-row">Potencia de eje producida: <strong>${fmt(result.equipment[n.id].shaft_power_generated_kW,3)} kW</strong></p>`:''}`;
@@ -1068,7 +1068,7 @@ function bindEvents(){
     }
     const invoke=globalThis.__TAURI__?.core?.invoke;
     if(!invoke){
-      notice('Abrí el proyecto en la aplicación ΣIM Desktop para guardar un archivo .sim.',true);
+      notice('Abrí el proyecto en la aplicación SimProx Desktop para guardar un archivo .sim.',true);
       return;
     }
     savingCopy=true;
@@ -1554,12 +1554,7 @@ function renderConnectionTrace(){
   const consoleView=$('connection-console');if(!consoleView)return;
   const atBottom=consoleView.scrollHeight-consoleView.scrollTop-consoleView.clientHeight<35;
   // Banner inicial dentro del historial: se desplaza junto con los eventos, no es una cabecera fija.
-  const asciiLogo=String.raw` _____   _____   __  __
-\  ___| |_   _| |  \/  |
- \ \      | |   | |\/| |
- / /__   _| |_  | |  | |
-/_____| |_____| |_|  |_|`;
-  const banner=`<div class="console-boot" aria-label="ΣIM · Simulación de procesos"><pre class="boot-classic boot-logo" aria-hidden="true">${esc(asciiLogo)}</pre><div class="boot-title">Simulación de procesos</div><div>Desarrollado por Ing. Luciano Lamaita</div><div>Motor de cálculo: DWSIM 10.2.15 · Daniel Wagner Oliveira de Medeiros y colaboradores</div><div>GNU GPL v3 · Créditos y licencias en «Acerca de»</div><div class="boot-ready">----------------------------------------------------</div></div>`;
+  const banner=`<div class="console-boot" aria-label="SimProx · Simulación de procesos"><div class="boot-classic boot-logo" aria-hidden="true">SimProx</div><div class="boot-title">Simulación de procesos</div><div>Desarrollado por Ing. Luciano Lamaita</div><div>Motor de cálculo: DWSIM 10.2.15 · Daniel Wagner Oliveira de Medeiros y colaboradores</div><div>GNU GPL v3 · Créditos y licencias en «Acerca de»</div><div class="boot-ready">----------------------------------------------------</div></div>`;
   const events=connectionTrace.map(v=>{const calculation=v.kind==='calculation';const status=v.http?' · HTTP '+v.http:calculation?(v.state==='running'?' · En curso':' · Sin respuesta HTTP'):' · Sin respuesta HTTP';const duration=Number.isFinite(v.ms)?(calculation?' · Duración '+fmt(v.ms/1000,2)+' s':' · '+v.ms+' ms'):'';return `<div class="trace-${v.state}"><time>${esc(new Date(v.time).toLocaleTimeString('es-AR'))}</time> ${calculation?'CÁLCULO':'CONEXIÓN'} · ${esc(v.engine==='debian'?'Motor alternativo':'Motor principal')} · ${esc(v.operation)}${esc(status+duration)}<br><span>${esc(v.message)}</span></div>`;}).join('');
   consoleView.innerHTML=banner+events;
   if(atBottom&&connectionTrace.length>2)consoleView.scrollTop=consoleView.scrollHeight;

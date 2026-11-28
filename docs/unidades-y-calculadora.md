@@ -1,4 +1,4 @@
-# Sistemas de unidades y calculadora · ΣIM 0.9.0
+# Sistemas de unidades y calculadora · SimProx 0.9.0
 
 ## Configuración del proyecto
 
