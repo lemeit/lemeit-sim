@@ -1,6 +1,6 @@
 {
-  "productName": "ΣiM Desktop",
-  "version": "0.53.5-alpha.3",
+  "productName": "ΣIM Desktop",
+  "version": "0.53.5-alpha.4",
   "identifier": "ar.lemeit.sim.desktop",
   "build": {
     "frontendDist": "../bootstrap"
@@ -9,7 +9,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "ΣiM Desktop · prototipo",
+        "title": "ΣIM Desktop",
         "width": 1200,
         "height": 800,
         "minWidth": 800,
@@ -17,7 +17,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'"
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self'; object-src 'none'; base-uri 'none'"
     },
     "withGlobalTauri": true
   },
