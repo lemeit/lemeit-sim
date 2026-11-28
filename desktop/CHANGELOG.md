@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.53.8-alpha.1 — 2026-11-28
+
+- Bienvenida animada con el estado real del arranque y entrada automática al editor.
+
 ## 0.53.7-alpha.1 — 2026-11-28
 
 - Nueva marca SimProx y paquete Debian simprox, que reemplaza el paquete piloto sim-desktop.

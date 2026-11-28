@@ -6,6 +6,10 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.53.8 — 2026-11-28
+
+- Desktop incorpora una bienvenida animada con un reactor, flujo en las tuberías y apertura automática del editor al completar el arranque.
+
 ## 0.53.7 — 2026-11-28
 
 - SimProx pasa a ser el nombre del portal, Desktop y la documentación. El paquete Debian se instala como simprox.

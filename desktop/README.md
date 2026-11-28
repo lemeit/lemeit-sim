@@ -2,9 +2,9 @@
 
 Base científica y frontend compartido: SimProx 0.53.5, desde la rama `main`. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
 
-**Estado al 28/11/2026:** prototipo 0.53.7-alpha.1. El editor se probó en Debian x86_64 con el motor local. El flujo de CI genera un paquete piloto Debian para el motor local existente. La distribución autónoma sigue pendiente.
+**Estado al 28/11/2026:** prototipo 0.53.8-alpha.1. El editor se probó en Debian x86_64 con el motor local. El flujo de CI genera un paquete piloto Debian para el motor local existente. La distribución autónoma sigue pendiente.
 
-Al iniciar, la bienvenida muestra el estado del servicio local, DWSIM y el catálogo termodinámico. Cuando termine la carga, elegí **Abrir editor**. Si el arranque se detiene, corregí la configuración indicada y elegí **Reintentar**.
+Al iniciar, la bienvenida muestra el estado del servicio local, DWSIM y el catálogo termodinámico. El diagrama animado se muestra durante el arranque y el editor se abre automáticamente al completar la carga. Si el arranque es rápido, la bienvenida permanece visible durante al menos 2,6 segundos. Si el arranque se detiene, corregí la configuración indicada y elegí **Reintentar**.
 
 ## Paquete piloto Debian 12 amd64
 
@@ -14,7 +14,7 @@ Para construirlo en Debian 12 con las dependencias de desarrollo ya instaladas:
 
 ```bash
 bash desktop/scripts/build-debian.sh
-sudo apt install ./desktop/dist/simprox_0.53.7~alpha.1_amd64.deb
+sudo apt install ./desktop/dist/simprox_0.53.8~alpha.1_amd64.deb
 ```
 
 Si ya tenés el paquete piloto `sim-desktop`, instalá el nuevo `.deb` con APT. El paquete `simprox` reemplaza al anterior y admite la ruta anterior del token.

@@ -6,7 +6,7 @@ const messages = {
   service: 'Preparando el servicio local…',
   engine: 'Verificando el motor DWSIM…',
   catalog: 'Cargando compuestos y modelos termodinámicos…',
-  ready: 'Todo listo para abrir el editor.'
+  ready: 'Abriendo el editor…'
 };
 const stageLabels = { pending: 'En espera', active: 'En curso', done: 'Listo', failed: 'Revisar' };
 const message = document.getElementById('message');
@@ -14,6 +14,9 @@ const progress = document.getElementById('progress');
 const versionLabel = document.getElementById('version');
 const retry = document.getElementById('retry');
 const open = document.getElementById('open');
+const minimumSplashMs = 2600;
+const pollIntervalMs = 180;
+let visibleSince = performance.now();
 
 function render(phase, error, version) {
   const completed = phase === 'ready' ? stages.length : stages.findIndex(stage => stage.dataset.phase === phase);
@@ -26,17 +29,51 @@ function render(phase, error, version) {
   versionLabel.textContent = version;
   const text = error || messages[phase];
   if (message.textContent !== text) message.textContent = text;
+  document.body.dataset.startup = error ? 'failed' : phase === 'ready' ? 'ready' : 'loading';
   retry.hidden = !error;
-  open.disabled = Boolean(error) || phase !== 'ready';
-  return Boolean(error) || phase === 'ready';
+}
+
+function showStartupError(text) {
+  message.textContent = text;
+  document.body.dataset.startup = 'failed';
+  retry.hidden = false;
+}
+
+async function openEditor() {
+  open.hidden = true;
+  try {
+    await invoke('open_editor');
+  } catch (error) {
+    try {
+      const status = await invoke('startup_status');
+      if (status[1]) {
+        render(...status);
+        return;
+      }
+    } catch {
+      showStartupError('Se perdió la comunicación con el servicio local. Volvé a intentar.');
+      return;
+    }
+    document.body.dataset.startup = 'failed';
+    message.textContent = String(error);
+    open.hidden = false;
+  }
 }
 
 async function poll() {
   try {
-    const finished = render(...await invoke('startup_status'));
-    if (!finished) window.setTimeout(poll, 180);
+    const [phase, error, version] = await invoke('startup_status');
+    render(phase, error, version);
+    if (error) return;
+    if (phase === 'ready') {
+      const remaining = Math.max(0, minimumSplashMs - (performance.now() - visibleSince));
+      if (remaining > 0) window.setTimeout(openEditor, remaining);
+      else void openEditor();
+    } else {
+      window.setTimeout(poll, pollIntervalMs);
+    }
   } catch {
-    message.textContent = 'No se pudo consultar el arranque. Cerrá y volvé a abrir SimProx Desktop.';
+    showStartupError('No se pudo consultar el arranque. Volvé a intentar.');
   }
 }
 
@@ -44,22 +81,15 @@ retry.addEventListener('click', async () => {
   retry.disabled = true;
   try {
     await invoke('retry_startup');
+    visibleSince = performance.now();
     await poll();
   } catch {
-    message.textContent = 'No se pudo reiniciar la carga. Volvé a intentar.';
+    showStartupError('No se pudo reiniciar la carga. Volvé a intentar.');
   } finally {
     retry.disabled = false;
   }
 });
 
-open.addEventListener('click', async () => {
-  open.disabled = true;
-  try {
-    await invoke('open_editor');
-  } catch (error) {
-    await poll();
-    if (retry.hidden) message.textContent = String(error);
-  }
-});
+open.addEventListener('click', openEditor);
 
 if (invoke) void poll();
