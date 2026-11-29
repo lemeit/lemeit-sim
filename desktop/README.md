@@ -6,6 +6,8 @@ Base científica y frontend compartido: SimProX 0.53.12. Motor: DWSIM MCP 10.2.1
 
 La bienvenida comparte el logotipo y el diagrama animado con la pantalla de acceso Online. Al iniciar, la bienvenida muestra el estado del servicio local, DWSIM y el catálogo termodinámico. El monograma Σ con X blanca se abre en 2,2 segundos. Un pulso recorre el PFD de flujo abierto e ilumina la bomba, el mezclador, el intercambiador de placas y el filtro y las etapas se actualizan durante el arranque y el editor se abre automáticamente al completar la carga. Si el arranque es rápido, la bienvenida permanece visible durante al menos 4,1 segundos. Si el arranque se detiene, corregí la configuración indicada y elegí **Reintentar**.
 
+El [runtime privado](packaging/README.md) permite elegir un DWSIM MCP instalado por separado y operarlo por stdio.
+
 ## Paquete piloto Debian 12 amd64
 
 GitHub Actions construye `simprox` y deja el `.deb` y su SHA-256 como artefactos de prueba. El paquete instala la ventana, el editor y el gateway. APT instala Python y las bibliotecas del sistema. El motor DWSIM MCP se instala y configura por separado en la computadora de destino. En Debian 12 amd64, con el MCP local operativo y su token configurado, el editor y los cálculos pueden funcionar sin conexión a SimProX Online.

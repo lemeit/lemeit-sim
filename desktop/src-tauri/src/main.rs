@@ -43,14 +43,19 @@ fn gateway_command() -> Result<Command, &'static str> {
     let mut command = Command::new(python);
     command.current_dir(&root).arg("-B").arg(server)
         .args(["--desktop", "--port", "5920"]);
-    if cfg!(windows) {
-        let runtime = std::env::var_os("SIM_DESKTOP_ENGINE_ROOT")
-            .map(PathBuf::from)
-            .ok_or("Configurá SIM_DESKTOP_ENGINE_ROOT con la carpeta del motor DWSIM.")?;
-        if !runtime.join("local-token.txt").is_file() || !runtime.join("server/dwsim-mcp.exe").is_file() {
-            return Err("Revisá que la carpeta del motor incluya local-token.txt y server/dwsim-mcp.exe.");
+    let engine_name = if cfg!(windows) { "dwsim-mcp.exe" } else { "dwsim-mcp" };
+    let packaged_runtime = root.join("engine");
+    let runtime = std::env::var_os("SIM_DESKTOP_ENGINE_ROOT")
+        .map(PathBuf::from)
+        .or_else(|| packaged_runtime.join("server").join(engine_name).is_file().then_some(packaged_runtime));
+    if let Some(runtime) = runtime {
+        let runtime = runtime.canonicalize().map_err(|_| "No se encontró la carpeta del motor privado.")?;
+        if !runtime.join("server").join(engine_name).is_file() {
+            return Err("La carpeta del motor privado debe incluir el ejecutable DWSIM MCP dentro de server.");
         }
         command.arg("--engine-root").arg(runtime);
+    } else if cfg!(windows) {
+        return Err("Configurá SIM_DESKTOP_ENGINE_ROOT con la carpeta del motor privado DWSIM MCP.");
     } else {
         let token = std::env::var_os("SIM_DESKTOP_MCP_TOKEN_FILE")
             .map(PathBuf::from)
@@ -106,10 +111,8 @@ fn prepare_gateway(startup: &StartupState) -> Result<(), &'static str> {
             Err(mpsc::RecvTimeoutError::Disconnected) => {
                 return Err(if state.phase == "service" {
                     "El servicio local se cerró. Revisá si hay otra instancia de SimProx Desktop abierta."
-                } else if cfg!(windows) {
-                    "DWSIM no pudo cargar su catálogo. Revisá los archivos del motor y volvé a intentar."
                 } else {
-                    "DWSIM no pudo cargar su catálogo. Verificá que el servicio MCP local esté activo y que el token coincida."
+                    "DWSIM no pudo cargar su catálogo. Revisá los archivos del motor privado o la configuración del servicio MCP local."
                 });
             }
         }

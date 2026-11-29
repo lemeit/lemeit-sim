@@ -4,8 +4,10 @@ from dynamic_tank_mcp import capabilities as dynamic_capabilities, run_tank as r
 import hmac
 import json
 import math
+import os
 import re
 import subprocess
+import sys
 import threading
 import time
 from collections import deque
@@ -107,10 +109,18 @@ class RemoteMcpEngine(Engine):
 class IsolatedEngine(Engine):
     """Un proceso de DWSIM por trabajo, sin puerto HTTP y con límite total real."""
     def __enter__(self):
-        executable = self.root / 'server' / 'dwsim-mcp.exe'
+        name = 'dwsim-mcp.exe' if os.name == 'nt' else 'dwsim-mcp'
+        executable = (self.root / 'server' / name).resolve()
         if not executable.is_file(): raise RuntimeError('Falta el ejecutable local del motor DWSIM.')
+        environment = None
+        if sys.platform.startswith('linux') and getattr(sys, 'frozen', False):
+            environment = os.environ.copy()
+            if 'LD_LIBRARY_PATH_ORIG' in environment:
+                environment['LD_LIBRARY_PATH'] = environment.pop('LD_LIBRARY_PATH_ORIG')
+            else:
+                environment.pop('LD_LIBRARY_PATH', None)
         self.process = subprocess.Popen([str(executable), '--stdio'], cwd=executable.parent,
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=environment,
             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         self.timer = threading.Timer(45, self.process.kill)
         self.timer.daemon = True
@@ -128,6 +138,8 @@ class IsolatedEngine(Engine):
         if not line: raise RuntimeError('DWSIM terminó el trabajo o alcanzó el límite de 45 segundos.')
         try: text = line.decode('utf-8')
         except UnicodeDecodeError:
+            if os.name != 'nt':
+                raise RuntimeError('El motor devolvió una respuesta que no es UTF-8.') from None
             import ctypes
             text = line.decode('cp' + str(ctypes.windll.kernel32.GetOEMCP()))
         payload = json.loads(text)
@@ -536,7 +548,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if not self.valid_host(): return self.json_response(403, {'error': 'Acceso local únicamente.'})
         if self.path == '/desktop-mode.js' and getattr(self.server, 'desktop_mode', False):
-            body = ('globalThis.SimDesktop = true;\nglobalThis.SimDesktopEngine = ' + json.dumps('debian' if self.server.shared_mcp else 'windows') + ';\n').encode('utf-8')
+            body = ('globalThis.SimDesktop = true;\nglobalThis.SimDesktopEngine = ' + json.dumps('windows' if os.name == 'nt' else 'debian') + ';\n').encode('utf-8')
             self.send_response(200)
             self.send_header('Content-Type', 'application/javascript')
             self.send_header('Content-Length', str(len(body)))
@@ -613,7 +625,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--engine-root', help='Carpeta del motor Windows con local-token.txt')
+    parser.add_argument('--engine-root', help='Carpeta con server/dwsim-mcp (Debian) o server/dwsim-mcp.exe (Windows)')
     parser.add_argument('--mcp-token-file', help='Token privado para el servicio MCP HTTP de Debian')
     parser.add_argument('--mcp-url', default='http://127.0.0.1:5901/mcp', help='URL del MCP HTTP local de Debian')
     parser.add_argument('--port', type=int, default=5910)
