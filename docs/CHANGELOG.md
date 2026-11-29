@@ -6,6 +6,10 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.53.10 — 2026-11-28
+
+- Logo de Acerca de con contraste sobre fondo grafito en Online y Desktop. La bienvenida ocupa menos espacio y usa un boceto de proceso sin rótulos.
+
 ## 0.53.9 — 2026-11-28
 
 - Bienvenida de Desktop con un punto luminoso que recorre el diagrama y etapas de carga visibles. Nueva identidad visual ΣimProX y monograma Σ× para los iconos.
