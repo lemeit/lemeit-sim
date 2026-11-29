@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.53.12-alpha.1 — 2026-11-28
+
+- La bienvenida comparte el logotipo y el diagrama de flujo abierto animado con Online.
+
 ## 0.53.11-alpha.1 — 2026-11-28
 
 - Selector de apariencia con Papel cálido y Petróleo.

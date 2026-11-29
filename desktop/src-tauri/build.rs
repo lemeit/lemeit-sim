@@ -62,9 +62,11 @@ fn write_if_changed(path:&str,data:&[u8]){
     if std::fs::read(path).ok().as_deref()!=Some(data){std::fs::write(path,data).expect("write generated icon");}
 }
 fn main(){
-    let logo = "../../site/assets/sim-logo.svg";
-    println!("cargo:rerun-if-changed={logo}");
-    write_if_changed("../bootstrap/sim-logo.svg", &std::fs::read(logo).expect("read SimProx logo"));
+    for asset in ["sim-logo.svg", "welcome-flow.svg"] {
+        let source = format!("../../site/assets/{asset}");
+        println!("cargo:rerun-if-changed={source}");
+        write_if_changed(&format!("../bootstrap/{asset}"), &std::fs::read(source).expect("read welcome asset"));
+    }
     std::fs::create_dir_all("icons").expect("create icons");
     write_if_changed("icons/icon.png",&png(256));
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref()==Ok("windows"){

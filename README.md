@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![Portal 0.53.11](https://img.shields.io/badge/portal-0.53.11-CF263B?style=flat-square&labelColor=101215&color=CF263B)](https://sim.lemeit.ar)
+[![Portal 0.53.12](https://img.shields.io/badge/portal-0.53.12-CF263B?style=flat-square&labelColor=101215&color=CF263B)](https://sim.lemeit.ar)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=101215)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=101215)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-CF263B?style=flat-square&labelColor=101215)](LICENSE)
@@ -14,7 +14,9 @@ Sitio: https://sim.lemeit.ar · Identidad propia SimProX, inspirada en tecnolog�
 Es un piloto, no una réplica completa del editor de DWSIM.
 [Catálogo de objetos](https://sim.lemeit.ar/catalogo.html) · [Hoja de ruta](docs/roadmap.md).
 
-El selector **Apariencia** recuerda la paleta elegida en el editor. La versión 0.53.11 incorpora Papel cálido y Petróleo junto a Claro y Oscuro originales.
+**SimProX Online** muestra la bienvenida en la pantalla de acceso, antes de ingresar el código de clase. Comparte el logotipo y el diagrama animado de flujo abierto con **SimProX Desktop**, que muestra el progreso del arranque local.
+
+El selector **Apariencia** ofrece Claro original, Oscuro original, Papel cálido y Petróleo en ambos editores y en el acceso Online. El portal conserva la elección al pasar del acceso al editor.
 
 ## Modalidades de SimProX
 
@@ -23,7 +25,7 @@ El selector **Apariencia** recuerda la paleta elegida en el editor. La versión 
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | Portal 0.53.11 | Prototipo funcional en Debian; 0.53.11-alpha.1 en desarrollo |
+| Estado | Portal 0.53.12 | Prototipo funcional en Debian; 0.53.12-alpha.1 en desarrollo |
 
 En Desktop, **Archivo → Guardar…** abre el selector del sistema. La ruta del archivo aparece al terminar. En Online, **Guardar en nube** conserva el proyecto por alumno y **Descargar copia JSON** crea un archivo portable. [Guía Desktop](desktop/README.md) · [Guía de trabajo](docs/workflow.md).
 
@@ -31,7 +33,7 @@ El panel inicial de resultados muestra los balances generales de materia por com
 
 El [paquete piloto Debian](desktop/README.md#paquete-piloto-debian-12-amd64) instala el editor y el gateway para probarlos con un motor MCP local ya configurado.
 
-Desktop comparte el código científico y el formato de proyectos de Online, pero dispone de una capa visual específica. No hay todavía instaladores autónomos publicados. El prototipo requiere Python y un servicio DWSIM MCP existente; la independencia completa y las pruebas sin Internet siguen pendientes.
+Desktop y Online comparten el editor, el código científico y el formato de proyectos. Desktop añade el marco de ventana y los diálogos de archivo del sistema. No hay todavía instaladores autónomos publicados. El prototipo requiere Python y un servicio DWSIM MCP existente; la independencia completa y las pruebas sin Internet siguen pendientes.
 
 [Desarrollo de Desktop](desktop/README.md) · [Historial de Desktop](desktop/CHANGELOG.md) · [PR #167](https://github.com/lemeit/lemeit-sim/pull/167).
 

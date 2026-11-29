@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" role="img" aria-labelledby="title">
 <title id="title">SimProX</title>
+<rect width="840" height="240" rx="16" fill="#101215"/>
 <g transform="translate(100 68) skewX(-9)" stroke="#f4f3ee" stroke-width="22" stroke-linecap="square" stroke-linejoin="round" fill="none">
 <path d="M81 9H6L42 49L6 89H81" stroke="#eb193b"/>
 <path d="M115 38V89M115 12V13 M150 89V38H179Q196 38 196 56V89M196 38H225Q242 38 242 56V89 M282 89V9H333Q355 9 355 30T333 51H282 M391 89V38H416Q429 38 435 46 M466 64Q466 38 496 38T526 64Q526 89 496 89T466 64Z"/>

@@ -12,3 +12,4 @@ node_modules/
 .dev.vars
 .dev.vars.*
 desktop/bootstrap/sim-logo.svg
+desktop/bootstrap/welcome-flow.svg

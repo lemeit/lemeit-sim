@@ -6,6 +6,11 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.53.12 — 2026-11-28
+
+- Bienvenida Online integrada en el acceso de alumnos y administración, con el mismo diagrama de flujo abierto animado de Desktop.
+- Cuatro apariencias en el acceso Online, con preferencia compartida con el editor. Logotipo común con fondo grafito en el README, la bienvenida y Acerca de.
+
 ## 0.53.11 — 2026-11-28
 
 - El editor permite elegir entre Claro original, Oscuro original, Papel cálido y Petróleo. La elección se conserva al reabrir.

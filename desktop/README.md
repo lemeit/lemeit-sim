@@ -1,10 +1,10 @@
 # SimProX Desktop — prototipo de desarrollo
 
-Base científica y frontend compartido: SimProX 0.53.5, desde la rama `main`. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
+Base científica y frontend compartido: SimProX 0.53.12. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
 
-**Estado al 28/11/2026:** prototipo 0.53.11-alpha.1. El editor se probó en Debian x86_64 con el motor local. El flujo de CI genera un paquete piloto Debian para el motor local existente. La distribución autónoma sigue pendiente.
+**Estado al 28/11/2026:** prototipo 0.53.12-alpha.1 en desarrollo. El editor se probó en Debian x86_64 con el motor local. El flujo de CI genera un paquete piloto Debian para el motor local existente. La distribución autónoma sigue pendiente.
 
-Al iniciar, la bienvenida muestra el estado del servicio local, DWSIM y el catálogo termodinámico. El monograma Σ con X blanca se abre en 2,2 segundos. Un pulso recorre el PFD de flujo abierto e ilumina la bomba, el mezclador, el intercambiador de placas y el filtro y las etapas se actualizan durante el arranque y el editor se abre automáticamente al completar la carga. Si el arranque es rápido, la bienvenida permanece visible durante al menos 4,1 segundos. Si el arranque se detiene, corregí la configuración indicada y elegí **Reintentar**.
+La bienvenida comparte el logotipo y el diagrama animado con la pantalla de acceso Online. Al iniciar, la bienvenida muestra el estado del servicio local, DWSIM y el catálogo termodinámico. El monograma Σ con X blanca se abre en 2,2 segundos. Un pulso recorre el PFD de flujo abierto e ilumina la bomba, el mezclador, el intercambiador de placas y el filtro y las etapas se actualizan durante el arranque y el editor se abre automáticamente al completar la carga. Si el arranque es rápido, la bienvenida permanece visible durante al menos 4,1 segundos. Si el arranque se detiene, corregí la configuración indicada y elegí **Reintentar**.
 
 ## Paquete piloto Debian 12 amd64
 
@@ -14,7 +14,7 @@ Para construirlo en Debian 12 con las dependencias de desarrollo ya instaladas:
 
 ```bash
 bash desktop/scripts/build-debian.sh
-sudo apt install ./desktop/dist/simprox_0.53.11~alpha.1_amd64.deb
+sudo apt install ./desktop/dist/simprox_0.53.12~alpha.1_amd64.deb
 ```
 
 Si ya tenés el paquete piloto `sim-desktop`, instalá el nuevo `.deb` con APT. El paquete `simprox` reemplaza al anterior y admite la ruta anterior del token.
