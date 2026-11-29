@@ -10,7 +10,7 @@
 .sim-desktop .sim-shell .app-header{height:33px;min-height:33px;padding:0 9px;gap:14px}
 .sim-desktop .app-header .app-menu > summary{padding:5px 9px;font-size:12px}
 .sim-desktop .sim-brand img{width:70px;height:auto}
-.sim-desktop .app-header #theme-toggle{width:25px;height:25px}
+.sim-desktop .app-header .skin-select{height:25px}
 .sim-desktop .command-bar{padding:5px 8px;gap:7px}
 .sim-desktop .command-bar button:not(:disabled):hover{border-color:var(--spx-border)}
 .sim-desktop .command-bar .file-tools{gap:3px;padding-right:8px}
@@ -209,3 +209,10 @@
 .sim-desktop #desktop-help-dialog .desktop-help-body :is(th,td){padding:7px 9px;text-align:left;border-bottom:1px solid var(--spx-border)}
 
 /* Keep the default desktop toolbar compact and identical in order to Online. */
+
+:root:is([data-skin="paper"],[data-skin="petrol"]) .desktop-titlebar {
+ background:var(--spx-titlebar);color:var(--spx-titlebar-text);
+}
+:root:is([data-skin="paper"],[data-skin="petrol"]).desktop-custom-frame .sim-shell .app-header {
+ background:var(--spx-surface);color:var(--spx-text);
+}
