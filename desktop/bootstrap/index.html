@@ -11,31 +11,40 @@
 <body>
   <main class="welcome">
     <header>
-      <h1><img src="sim-logo.svg" alt="SimProX · Simulación de procesos" width="840" height="240"></h1>
+      <h1 class="brand"><img src="sim-logo.svg" alt="SimProX · Simulación de procesos" width="840" height="240">
+        <svg class="brand-symbols" viewBox="0 0 840 240" aria-hidden="true" focusable="false"><g transform="translate(302 19) scale(.76)"><g class="brand-sigma"><path fill="#eb193b" d="M49 48H207V78H87L131 128L87 178H207V208H49V180L95 128L49 76Z"/></g><g class="brand-x"><path fill="#f4f3ee" d="M123 91H146L164 114L182 91H205L175 127L207 165H183L164 141L145 165H121L153 127Z"/></g></g></svg>
+      </h1>
       <span id="version" class="version"></span>
     </header>
 
     <div class="schematic" aria-hidden="true">
-      <svg class="process" viewBox="0 0 500 116" fill="none">
-        <defs>
-          <path id="route" d="M26 78 Q62 80 97 78 Q115 77 115 58 Q115 41 131 41 L185 42 Q211 42 211 65 Q211 86 232 87 L286 87 Q313 86 313 64 Q313 46 335 45 L379 45 Q395 45 395 62 Q395 77 413 77 L475 76"/>
-        </defs>
-        <use href="#route" class="pipe"/>
-        <g class="sketch">
-          <path d="M146 63q-5-18 1-35 6-10 28-9 21 1 25 12l-1 29q-2 15-25 15-23-1-28-12z"/>
-          <path d="M147 30q12 12 50 2m-46 17q9 4 16 3m12 0 9-1m-25 25-3 7m24-9 3 7"/>
-          <path d="M245 89q-3-11 2-22 13-22 35-13 11 5 13 18 3 25-21 29-18 3-29-12z"/>
-          <path d="m253 82 6-5m6 3 7-6m6 3 7-6m-20 30-6 5m21-6 6 5"/>
-          <path d="M344 33q8-8 19-6 15 1 17 14l-1 17q-2 9-15 10-16 1-20-10z"/>
-          <path d="M348 37q13 7 25 0m-22 17 17 1m-9 13 1 7"/>
-          <path class="sketch-accent" d="m55 65 7-6m4 6 4-4m53 31 6 4m-2-7 7 3m84-57 9-5m6 0 4-3m64 67 8 2m-4 3 9 2m115-37 8-5m3 2 8-4"/>
-        </g>
-        <g class="signal">
-          <circle r="8" class="halo"/>
-          <circle r="3" class="dot"/>
-          <animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#route"/></animateMotion>
-        </g>
-      </svg>
+      <svg class="process" viewBox="0 0 500 190" fill="none" aria-hidden="true">
+  <defs><path id="flow-route" d="M29 45 H408 Q444 45 444 81 V111 Q444 147 408 147 H29"/></defs>
+  <use href="#flow-route" class="pipe"/>
+  <path class="flow-arrow" d="M35 39l9 6-9 6m3 90-9 6 9 6"/>
+  <g class="sketch">
+    <g class="equipment pump">
+      <circle class="machine" cx="152" cy="45" r="23"/>
+      <path d="M144 34l18 11-18 11z M142 68l-8 10h37l-8-10"/>
+    </g>
+    <g class="equipment mixer">
+      <path class="machine" d="M318 20h27q16 0 16 16v19q0 15-16 15h-27q-16 0-16-15V36q0-16 16-16z"/>
+      <path d="M331 12v44m-11 0 22-9m-22 0 22 9"/>
+    </g>
+    <g class="equipment plate">
+      <rect class="machine" x="296" y="123" width="70" height="48" rx="6"/>
+      <path d="m307 161 13-28m1 28 13-28m1 28 13-28m1 28 7-15"/>
+    </g>
+    <g class="equipment filter">
+      <path class="machine" d="M132 119h35v43l-18 14-17-14z"/>
+      <path d="M132 130h35m-29 15h22m-20 6h18m-15 6h12"/>
+    </g>
+  </g>
+  <g class="signal">
+    <circle r="9" class="halo"/><circle r="3.2" class="dot"/>
+    <animateMotion id="pulse-motion" dur="4s" repeatCount="indefinite"><mpath href="#flow-route"/></animateMotion>
+  </g>
+</svg>
     </div>
 
     <section class="startup" aria-label="Estado del arranque">

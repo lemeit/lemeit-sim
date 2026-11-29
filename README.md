@@ -14,7 +14,7 @@ Sitio: https://sim.lemeit.ar · Identidad propia SimProX, inspirada en tecnolog�
 Es un piloto, no una réplica completa del editor de DWSIM.
 [Catálogo de objetos](https://sim.lemeit.ar/catalogo.html) · [Hoja de ruta](docs/roadmap.md).
 
-El selector **Apariencia** recuerda la paleta elegida en el editor. En desarrollo, 0.53.11 incorpora Papel cálido y Petróleo junto a Claro y Oscuro originales.
+El selector **Apariencia** recuerda la paleta elegida en el editor. La versión 0.53.11 incorpora Papel cálido y Petróleo junto a Claro y Oscuro originales.
 
 ## Modalidades de SimProX
 

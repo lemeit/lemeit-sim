@@ -9,6 +9,7 @@ La versión del portal es independiente de la versión del motor DWSIM.
 ## 0.53.11 — 2026-11-28
 
 - El editor permite elegir entre Claro original, Oscuro original, Papel cálido y Petróleo. La elección se conserva al reabrir.
+- Bienvenida Desktop con monograma animado y PFD de flujo abierto en verde petróleo. El pulso ilumina cada equipo al pasar.
 
 ## 0.53.10 — 2026-11-28
 

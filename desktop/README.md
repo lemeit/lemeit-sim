@@ -4,7 +4,7 @@ Base científica y frontend compartido: SimProX 0.53.5, desde la rama `main`. Mo
 
 **Estado al 28/11/2026:** prototipo 0.53.11-alpha.1. El editor se probó en Debian x86_64 con el motor local. El flujo de CI genera un paquete piloto Debian para el motor local existente. La distribución autónoma sigue pendiente.
 
-Al iniciar, la bienvenida muestra el estado del servicio local, DWSIM y el catálogo termodinámico. Un punto luminoso recorre un boceto de proceso y las etapas se actualizan durante el arranque y el editor se abre automáticamente al completar la carga. Si el arranque es rápido, la bienvenida permanece visible durante al menos 3,3 segundos. Si el arranque se detiene, corregí la configuración indicada y elegí **Reintentar**.
+Al iniciar, la bienvenida muestra el estado del servicio local, DWSIM y el catálogo termodinámico. El monograma Σ con X blanca se abre en 2,2 segundos. Un pulso recorre el PFD de flujo abierto e ilumina la bomba, el mezclador, el intercambiador de placas y el filtro y las etapas se actualizan durante el arranque y el editor se abre automáticamente al completar la carga. Si el arranque es rápido, la bienvenida permanece visible durante al menos 4,1 segundos. Si el arranque se detiene, corregí la configuración indicada y elegí **Reintentar**.
 
 ## Paquete piloto Debian 12 amd64
 

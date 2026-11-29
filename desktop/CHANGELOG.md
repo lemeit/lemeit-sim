@@ -2,9 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
-## 0.53.11-alpha.1 — En desarrollo
+## 0.53.11-alpha.1 — 2026-11-28
 
 - Selector de apariencia con Papel cálido y Petróleo.
+- Bienvenida Desktop con monograma animado y PFD de flujo abierto en verde petróleo. El pulso ilumina cada equipo al pasar.
 
 ## 0.53.10-alpha.1 — 2026-11-28
 

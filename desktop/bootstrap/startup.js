@@ -13,7 +13,7 @@ const message = document.getElementById('message');
 const progress = document.getElementById('progress');
 const versionLabel = document.getElementById('version');
 const retry = document.getElementById('retry');
-const minimumSplashMs = 3300;
+const minimumSplashMs = 4100;
 const pollIntervalMs = 180;
 let visibleSince = performance.now();
 
