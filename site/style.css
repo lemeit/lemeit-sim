@@ -1056,6 +1056,7 @@ dialog::backdrop{background:#06090d99}
 .dialog-heading .dialog-close:active,.results-tools #results-close:active{transform:translateY(1px)}
 #about-dialog{width:640px;max-width:calc(100vw - 32px)}
 .about-product{font-family:var(--spx-font-mono);letter-spacing:1px;font-size:12px;line-height:1.6}
+.about-product img{display:block;background:#101215;border-radius:8px;max-width:100%;height:auto}
 .about-product strong{font-size:23px;font-style:italic;color:var(--spx-accent);letter-spacing:1.5px}
 
 /* Franja de estado: conexión y referencias agrupadas; marca en el margen. */
