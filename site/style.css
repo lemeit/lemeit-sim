@@ -2600,3 +2600,15 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 }
 .balance-formula math { font-family: math, serif; font-size: 1em; }
 .empty-balances p { margin: 0; }
+
+:root:is([data-skin="paper"],[data-skin="petrol"]) .sim-shell .app-header {
+ background:var(--spx-titlebar);color:var(--spx-titlebar-text);
+}
+:root:is([data-skin="paper"],[data-skin="petrol"]) .sim-shell .canvas-wrap {
+ background-color:var(--spx-canvas);
+ background-image:radial-gradient(var(--spx-grid) .7px,transparent .7px);
+}
+:root:is([data-skin="paper"],[data-skin="petrol"]) #diagram {
+ background-color:var(--spx-canvas);
+}
+:root[data-theme="dark"][data-skin="petrol"] {--spx-accent-fg:#102522}

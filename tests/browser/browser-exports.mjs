@@ -761,8 +761,14 @@ test('Calcular propio, tema único y navegación integrada',async t=>{
   assert.equal(await page.locator('#view-menu [data-toolbar-action="fit-button"]').count(),0,'Vista no repite el encuadre de la barra');
   const admin=page.locator('#admin-nav-link');
   assert.equal(await admin.getAttribute('target'),null,'Administración no abre otra pestaña');
-  await page.locator('#theme-toggle').click();
-  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  const appearance=page.locator('#theme-toggle');
+  for (const [skin, theme] of [['dark','dark'], ['paper','light'], ['petrol','dark']]) {
+    await appearance.selectOption(skin);
+    assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+    assert.equal(await page.locator('html').getAttribute('data-skin'),skin);
+  }
+  await page.reload({waitUntil:'networkidle'});
+  assert.equal(await appearance.inputValue(),'petrol');
   await page.goto(new URL('/admin.html',page.url()).href,{waitUntil:'networkidle'});
   assert.equal(await page.locator('#theme-toggle').count(),1);
   assert.equal(await page.locator('.admin-header-navigation a[href="/"]').count(),1);

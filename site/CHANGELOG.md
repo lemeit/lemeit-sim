@@ -6,6 +6,11 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.53.11 — 2026-11-28
+
+- El editor permite elegir entre Claro original, Oscuro original, Papel cálido y Petróleo. La elección se conserva al reabrir.
+- Bienvenida Desktop con monograma animado y PFD de flujo abierto en verde petróleo. El pulso ilumina cada equipo al pasar. Las flechas de entrada y salida usan la forma del editor. La X final adopta el mismo rojo y lenguaje gráfico de la Σ.
+
 ## 0.53.10 — 2026-11-28
 
 - Logo de Acerca de con contraste sobre fondo grafito en Online y Desktop. La bienvenida ocupa menos espacio y usa un boceto de proceso sin rótulos. El nombre gráfico gana peso y la bajada abarca todo su ancho.
