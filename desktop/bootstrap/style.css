@@ -126,5 +126,5 @@ button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 @keyframes equipment-pulse{0%,13%,100%{stroke:#c0dcd3;filter:none}5%{stroke:#a2ffe6;filter:drop-shadow(0 0 4px #64e7cc)}}
 @media(prefers-reduced-motion:reduce){.equipment{animation:none}}
 
-.flow-arrow{stroke:var(--signal);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.flow-arrow{fill:#284c43;stroke:var(--signal);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
 body[data-startup="failed"] .equipment{animation:none}
