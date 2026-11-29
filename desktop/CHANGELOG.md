@@ -5,6 +5,7 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 ## 0.53.12-alpha.1 — 2026-11-28
 
 - La bienvenida comparte el logotipo y el diagrama de flujo abierto animado con Online.
+- Ver → Apariencia reúne los cuatro temas. El sol y la luna alternan entre Claro y Oscuro originales.
 
 ## 0.53.11-alpha.1 — 2026-11-28
 

@@ -16,7 +16,7 @@ Es un piloto, no una réplica completa del editor de DWSIM.
 
 **SimProX Online** muestra la bienvenida en la pantalla de acceso, antes de ingresar el código de clase. Comparte el logotipo y el diagrama animado de flujo abierto con **SimProX Desktop**, que muestra el progreso del arranque local.
 
-El selector **Apariencia** ofrece Claro original, Oscuro original, Papel cálido y Petróleo en ambos editores y en el acceso Online. El portal conserva la elección al pasar del acceso al editor.
+**Ver → Apariencia** ofrece Claro original, Oscuro original, Papel cálido y Petróleo en ambos editores. El botón de sol y luna alterna entre los dos modos originales. El acceso Online también permite elegir la apariencia y el portal conserva la elección al entrar al editor.
 
 ## Modalidades de SimProX
 

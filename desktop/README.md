@@ -8,7 +8,7 @@ La bienvenida comparte el logotipo y el diagrama animado con la pantalla de acce
 
 ## Paquete piloto Debian 12 amd64
 
-GitHub Actions construye `simprox` y deja el `.deb` y su SHA-256 como artefactos de prueba. El paquete instala la ventana, el editor y el gateway. APT instala Python y las bibliotecas del sistema. El DWSIM MCP local existente sigue siendo necesario para calcular.
+GitHub Actions construye `simprox` y deja el `.deb` y su SHA-256 como artefactos de prueba. El paquete instala la ventana, el editor y el gateway. APT instala Python y las bibliotecas del sistema. El motor DWSIM MCP se instala y configura por separado en la computadora de destino. En Debian 12 amd64, con el MCP local operativo y su token configurado, el editor y los cálculos pueden funcionar sin conexión a SimProX Online.
 
 Para construirlo en Debian 12 con las dependencias de desarrollo ya instaladas:
 
