@@ -11,14 +11,17 @@
 <body>
   <main class="welcome">
     <header>
-      <h1><img src="sim-logo.svg" alt="SimProX · Simulación de procesos" width="840" height="240"></h1>
+      <h1 class="brand">
+        <img src="sim-logo.svg" alt="SimProX · Simulación de procesos" width="840" height="240">
+        <span class="brand-symbols" aria-hidden="true"><span>Σ</span><span>X</span></span>
+      </h1>
       <span id="version" class="version"></span>
     </header>
 
     <div class="schematic" aria-hidden="true">
-      <svg class="process" viewBox="0 0 500 116" fill="none">
+      <svg class="process" viewBox="0 0 500 150" fill="none">
         <defs>
-          <path id="route" d="M26 78 Q62 80 97 78 Q115 77 115 58 Q115 41 131 41 L185 42 Q211 42 211 65 Q211 86 232 87 L286 87 Q313 86 313 64 Q313 46 335 45 L379 45 Q395 45 395 62 Q395 77 413 77 L475 76"/>
+          <path id="route" d="M44 79 Q63 81 97 78 Q115 77 115 58 Q115 41 131 41 L185 42 Q211 42 211 65 Q211 86 232 87 L286 87 Q313 86 313 64 Q313 46 335 45 L379 45 Q395 45 395 62 Q395 77 413 77 L443 77 Q474 77 473 105 Q472 131 445 131 L65 132 Q28 133 27 106 Q26 82 44 79 Z"/>
         </defs>
         <use href="#route" class="pipe"/>
         <g class="sketch">
@@ -33,7 +36,7 @@
         <g class="signal">
           <circle r="8" class="halo"/>
           <circle r="3" class="dot"/>
-          <animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#route"/></animateMotion>
+          <animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#route"/></animateMotion>
         </g>
       </svg>
     </div>
