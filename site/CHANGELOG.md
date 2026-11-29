@@ -6,6 +6,10 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.53.13 — 2026-11-28
+
+- Desktop admite un motor DWSIM MCP privado por stdio en Debian y Windows. Configuración de prueba para empaquetar el gateway con PyInstaller.
+
 ## 0.53.12 — 2026-11-28
 
 - Bienvenida Online integrada en el acceso de alumnos y administración, con el mismo diagrama de flujo abierto animado de Desktop.
