@@ -4,63 +4,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>SimProx Desktop</title>
+  <title>SimProX Desktop</title>
   <link rel="stylesheet" href="style.css">
   <script src="startup.js" defer></script>
 </head>
 <body>
   <main class="welcome">
-    <section class="identity" aria-label="SimProx Desktop">
-      <img class="logo" src="sim-logo.svg" alt="SimProx · Simulación de procesos" width="840" height="240">
-      <div class="schematic" aria-hidden="true">
-        <svg class="process" viewBox="0 0 420 190" fill="none" aria-hidden="true">
-          <defs>
-            <clipPath id="vessel">
-              <path d="M156 63c0-12 23-22 52-22s52 10 52 22v75c0 12-23 22-52 22s-52-10-52-22z"/>
-            </clipPath>
-            <linearGradient id="liquid" x2="0" y2="1" gradientUnits="objectBoundingBox">
-              <stop stop-color="#f64c63" stop-opacity=".72"/>
-              <stop offset="1" stop-color="#cf263b" stop-opacity=".24"/>
-            </linearGradient>
-          </defs>
-          <path class="pipe" d="M22 83h93V24h93v17M260 123h38m58 0h42m-8-7 8 7-8 7"/>
-          <path class="flow" pathLength="100" d="M22 83h93V24h93v17"/>
-          <path class="flow discharge" pathLength="100" d="M260 123h38m58 0h42"/>
-          <g clip-path="url(#vessel)">
-            <path class="vessel-back" d="M156 63c0-12 23-22 52-22s52 10 52 22v75c0 12-23 22-52 22s-52-10-52-22z"/>
-            <g class="liquid-level">
-              <path fill="url(#liquid)" d="M150 64h116v119H150z"/>
-              <path class="liquid-surface" d="M150 64h116"/>
-            </g>
-          </g>
-          <path class="equipment" d="M156 63c0-12 23-22 52-22s52 10 52 22v75c0 12-23 22-52 22s-52-10-52-22zm0 0c0 12 23 22 52 22s52-10 52-22m-52-22v85m-20 0h40"/>
-          <circle class="equipment exchanger" cx="327" cy="123" r="29"/>
-          <path class="exchanger-core" d="m314 122 26-11m-26 24 26-11"/>
-        </svg>
-      </div>
-      <footer><span>Desktop</span><span id="version"></span></footer>
-    </section>
+    <header>
+      <h1><img src="sim-logo.svg" alt="SimProX · Simulación de procesos" width="840" height="240"></h1>
+      <span id="version" class="version"></span>
+    </header>
 
-    <section class="startup" aria-labelledby="heading">
-      <div class="status">
-        <h1 id="heading">Bienvenido a SimProx</h1>
-        <p id="message" role="status">Preparando el servicio local…</p>
-        <div class="progress-track">
-          <progress id="progress" max="3" value="0" aria-label="Etapas completadas"></progress>
-        </div>
+    <div class="schematic" aria-hidden="true">
+      <svg class="process" viewBox="0 0 720 208" fill="none">
+        <defs>
+          <path id="route" d="M35 134 H147 V76 H224 H282 V134 H361 H445 V76 H523 H586 V134 H685"/>
+        </defs>
+        <use href="#route" class="pipe"/>
+        <path class="pipe" d="m674 126 11 8-11 8"/>
+        <circle class="terminal" cx="35" cy="134" r="4"/>
+        <g class="equipment">
+          <circle cx="224" cy="76" r="28"/>
+          <path d="m215 64 19 12-19 12z"/>
+          <circle cx="403" cy="134" r="34"/>
+          <path d="m382 148 42-28m-11 0h11v11"/>
+          <rect x="501" y="48" width="44" height="56" rx="12"/>
+          <path d="M509 67h28m-28 18h28"/>
+        </g>
+        <g class="equipment-labels" text-anchor="middle">
+          <text x="224" y="129">Bomba</text>
+          <text x="403" y="192">Intercambiador</text>
+          <text x="523" y="129">Separador</text>
+        </g>
+        <g class="signal">
+          <circle r="12" class="halo"/>
+          <circle r="4" class="dot"/>
+          <animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#route"/></animateMotion>
+        </g>
+      </svg>
+    </div>
+
+    <section class="startup" aria-label="Estado del arranque">
+      <div class="progress-track">
+        <progress id="progress" max="3" value="0" aria-label="Etapas completadas"></progress>
       </div>
-      <details open>
-        <summary>Detalles del arranque</summary>
-        <ol class="stages">
-          <li data-phase="service" data-state="active"><span>Servicio local</span><span>En curso</span></li>
-          <li data-phase="engine" data-state="pending"><span>Motor DWSIM</span><span>En espera</span></li>
-          <li data-phase="catalog" data-state="pending"><span>Catálogo termodinámico</span><span>En espera</span></li>
-        </ol>
-      </details>
-      <div class="actions">
-        <button id="retry" type="button" hidden>Reintentar</button>
-        <button id="open" type="button" hidden>Abrir editor <span aria-hidden="true">→</span></button>
-      </div>
+      <p id="message" role="status">Preparando el servicio local…</p>
+      <ol class="stages">
+        <li data-phase="service" data-state="active"><span>Servicio local</span><span>En curso</span></li>
+        <li data-phase="engine" data-state="pending"><span>Motor DWSIM</span><span>En espera</span></li>
+        <li data-phase="catalog" data-state="pending"><span>Catálogo termodinámico</span><span>En espera</span></li>
+      </ol>
+      <button id="retry" type="button" hidden>Reintentar</button>
     </section>
   </main>
 </body>

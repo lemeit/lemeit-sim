@@ -13,8 +13,7 @@ const message = document.getElementById('message');
 const progress = document.getElementById('progress');
 const versionLabel = document.getElementById('version');
 const retry = document.getElementById('retry');
-const open = document.getElementById('open');
-const minimumSplashMs = 2600;
+const minimumSplashMs = 3300;
 const pollIntervalMs = 180;
 let visibleSince = performance.now();
 
@@ -40,7 +39,6 @@ function showStartupError(text) {
 }
 
 async function openEditor() {
-  open.hidden = true;
   try {
     await invoke('open_editor');
   } catch (error) {
@@ -54,9 +52,7 @@ async function openEditor() {
       showStartupError('Se perdió la comunicación con el servicio local. Volvé a intentar.');
       return;
     }
-    document.body.dataset.startup = 'failed';
-    message.textContent = String(error);
-    open.hidden = false;
+    showStartupError(String(error));
   }
 }
 
@@ -89,7 +85,5 @@ retry.addEventListener('click', async () => {
     retry.disabled = false;
   }
 });
-
-open.addEventListener('click', openEditor);
 
 if (invoke) void poll();

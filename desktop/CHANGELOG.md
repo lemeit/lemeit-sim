@@ -1,6 +1,10 @@
-# Historial de SimProx Desktop
+# Historial de SimProX Desktop
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
+
+## 0.53.9-alpha.1 — 2026-11-28
+
+- Bienvenida con un recorrido luminoso por el diagrama y etapas de carga sin desplegables. Monograma Σ× en el icono de la aplicación.
 
 ## 0.53.8-alpha.1 — 2026-11-28
 
