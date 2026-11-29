@@ -2,12 +2,10 @@
   color-scheme: dark;
   font: 16px "Segoe UI", Arial, sans-serif;
   --background: #101215;
-  --panel: #191c20;
-  --line: #353b42;
+  --line: #353b44;
   --text: #f4f3ee;
-  --muted: #b0b5bc;
-  --accent: #cf263b;
-  --signal: #ff697b;
+  --muted: #b0bac6;
+  --signal: #ff6279;
 }
 * { box-sizing: border-box; }
 body {
@@ -15,140 +13,95 @@ body {
   margin: 0;
   display: grid;
   place-items: center;
-  padding: 32px;
-  background: var(--background);
+  padding: clamp(16px, 4vw, 52px);
   color: var(--text);
+  background: radial-gradient(ellipse at 50% 36%, #291a22, var(--background) 69%);
 }
 .welcome {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: min(100%, 960px);
-  min-height: 432px;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--accent);
-  box-shadow: 0 20px 70px #0005;
+  width: min(100%, 850px);
+  overflow: hidden;
+  border: 1px solid #44323b;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #231820, #171b22 60%);
+  box-shadow: 0 25px 85px #0009;
 }
-.identity {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  min-width: 0;
-  padding: clamp(24px, 4vw, 48px);
-  border-right: 1px solid var(--line);
-}
-.logo { display: block; width: min(100%, 320px); height: auto; }
-.schematic {
-  display: grid;
-  place-items: center;
-  min-height: 156px;
-  margin: 25px 0;
-  background-image: linear-gradient(#32363d60 1px, transparent 1px),
-    linear-gradient(90deg, #32363d60 1px, transparent 1px);
-  background-size: 20px 20px;
-  mask-image: linear-gradient(transparent, #000 12% 88%, transparent);
-}
-.process { display: block; width: 100%; height: auto; }
-.pipe, .equipment { stroke: #aab2bb; stroke-width: 2; }
-.vessel-back, .exchanger { fill: var(--background); }
-.exchanger-core, .liquid-surface { stroke: var(--signal); stroke-width: 2; }
-.flow {
-  stroke: var(--signal);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 13 87;
-  filter: drop-shadow(0 0 4px var(--signal));
-  animation: flow 1.35s linear infinite;
-}
-.discharge { animation-delay: -.55s; }
-.liquid-level { transform: translateY(88px); animation: fill 2.2s ease-out both; }
-body[data-startup="failed"] .flow, body[data-startup="failed"] .liquid-level {
-  animation-play-state: paused;
-}
-@keyframes flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-@keyframes fill { to { transform: translateY(28px); } }
-.identity footer {
+header {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 12px;
-  color: var(--muted);
-  font: .76rem Consolas, "Liberation Mono", monospace;
+  padding: 26px clamp(18px, 5vw, 46px) 0;
 }
-.startup {
-  display: flex;
-  flex-direction: column;
-  padding: clamp(23px, 3.8vw, 44px);
-  background: var(--panel);
+h1 { margin: 0; }
+h1 img { display: block; width: min(100%, 305px); height: auto; }
+.version { padding-top: 12px; color: var(--muted); font: .78rem monospace; white-space: nowrap; }
+.schematic {
+  margin: 2px clamp(12px, 3vw, 28px) 8px;
+  padding: 0 12px;
+  background: radial-gradient(circle, #a3b2c12e 1px, transparent 1px) 0 0 / 16px 16px;
 }
-h1 {
-  font-size: clamp(1.75rem, 3.3vw, 2.6rem);
-  line-height: 1.08;
-  letter-spacing: -.045em;
-  margin: 0;
-}
-#message { color: var(--muted); min-height: 2.7em; line-height: 1.35; margin: 14px 0 8px; }
-.progress-track { position: relative; overflow: hidden; }
+.process { display: block; width: 100%; height: auto; }
+.pipe { stroke: #7f8c9f; stroke-width: 2; stroke-linejoin: round; }
+.terminal { fill: #a1adbf; }
+.equipment { stroke: #d3d9e2; stroke-width: 2; fill: #1b2029; }
+.equipment-labels { fill: #ccd3df; font: 14px "Segoe UI", Arial, sans-serif; }
+.signal { filter: drop-shadow(0 0 7px var(--signal)); }
+.halo { fill: var(--signal); opacity: .27; }
+.dot { fill: #fff4f6; }
+.startup { padding: 15px clamp(18px, 5vw, 46px) 26px; }
+.progress-track { position: relative; overflow: hidden; border-radius: 999px; background: var(--line); }
+progress { display: block; width: 100%; height: 4px; appearance: none; border: 0; accent-color: var(--signal); }
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--signal); transition: width .25s ease; }
+progress::-moz-progress-bar { background: var(--signal); }
 body:not([data-startup]) .progress-track::after,
 body[data-startup="loading"] .progress-track::after {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
-  width: 32%;
-  background: linear-gradient(90deg, transparent, #ffafba, transparent);
-  animation: scan 1.4s linear infinite;
+  width: 24%;
+  background: linear-gradient(90deg, transparent, #ffd1db, transparent);
+  animation: scan 1.5s linear infinite;
 }
-@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(315%); } }
-progress {
-  display: block;
-  width: 100%;
-  height: 5px;
-  appearance: none;
-  border: 0;
-  background: var(--line);
-  accent-color: var(--signal);
-}
-progress::-webkit-progress-bar { background: var(--line); }
-progress::-webkit-progress-value { background: var(--signal); }
-progress::-moz-progress-bar { background: var(--signal); }
-details { margin: 23px 0 20px; }
-summary { cursor: pointer; width: fit-content; font-weight: 600; font-size: .85rem; }
-.stages { padding: 0; margin: 8px 0 0; list-style: none; }
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(420%); } }
+#message { margin: 14px 0; min-height: 1.4em; font-size: .94rem; line-height: 1.4; color: #e6e9ef; }
+.stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0; margin: 0; list-style: none; }
 .stages li {
   display: grid;
-  grid-template-columns: 8px minmax(0, 1fr) auto;
+  grid-template-columns: 8px 1fr;
   align-items: center;
-  gap: 10px;
-  min-height: 36px;
-  border-bottom: 1px solid var(--line);
-  font-size: .85rem;
+  gap: 3px 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #10141b7a;
+  font-size: .81rem;
 }
-.stages li::before { content: ""; width: 7px; height: 7px; border: 1px solid #89909a; border-radius: 50%; }
-.stages li[data-state="active"]::before { background: var(--signal); border-color: var(--signal); }
-.stages li[data-state="done"]::before { background: #91bd7c; border-color: #91bd7c; }
-.stages li[data-state="failed"]::before { border: 2px solid var(--signal); }
-.stages li span:last-child { color: var(--muted); font-size: .75rem; }
-.actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: auto; }
+.stages li::before { content: ""; width: 7px; height: 7px; border: 1px solid #8b96a7; border-radius: 50%; }
+.stages li span:last-child { grid-column: 2; color: var(--muted); font-size: .73rem; }
+.stages li[data-state="active"] { border-color: #b75167; background: #7f314730; }
+.stages li[data-state="active"]::before { background: var(--signal); box-shadow: 0 0 8px var(--signal); }
+.stages li[data-state="done"]::before { background: #a5d397; border-color: #a5d397; }
+.stages li[data-state="failed"]::before { background: var(--signal); }
+body[data-startup="failed"] .signal { display: none; }
 button {
-  border: 1px solid transparent;
-  border-radius: 3px;
-  min-height: 42px;
+  margin-top: 14px;
+  min-height: 40px;
   padding: 0 14px;
-  font: 600 .88rem "Segoe UI", Arial, sans-serif;
-  color: #fff;
-  background: #b82034;
+  border: 1px solid #a95065;
+  border-radius: 7px;
+  font: inherit;
+  color: var(--text);
+  background: #69263a;
   cursor: pointer;
 }
-button span { margin-left: 9px; }
-button:enabled:hover { background: #a21023; }
-button:disabled { background: #2c3036; color: #aeb4bc; cursor: default; }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
-@media (max-width: 680px) {
-  body { padding: 18px; }
-  .welcome { grid-template-columns: 1fr; }
-  .identity { border-right: 0; border-bottom: 1px solid var(--line); gap: 14px; }
-  .logo { width: min(100%, 230px); }
-  .schematic { min-height: 100px; margin: 0; }
-  .process { max-width: 330px; }
+button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .stages { grid-template-columns: 1fr; gap: 6px; }
+  .stages li { grid-template-columns: 8px 1fr auto; }
+  .stages li span:last-child { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flow, .liquid-level, .progress-track::after { animation: none !important; }
-  .liquid-level { transform: translateY(42px); }
+  .signal, .progress-track::after { display: none; }
+  progress::-webkit-progress-value { transition: none; }
 }

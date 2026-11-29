@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "SimProx · Simulación de procesos",
-  "short_name": "SimProx",
+  "name": "SimProX · Simulación de procesos",
+  "short_name": "SimProX",
   "description": "Simulación de procesos con motor DWSIM. Los cálculos requieren conexión al servidor.",
   "lang": "es-AR",
   "start_url": "/",

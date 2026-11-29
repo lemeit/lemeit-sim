@@ -1,10 +1,12 @@
 // Rasterize the official favicon geometry without an external build dependency.
-const MARK: &[(f64,f64)] = &[(76.,48.),(212.,48.),(187.,84.),(101.,84.),(89.,110.),(168.,110.),(185.,134.),(159.,193.),(137.,208.),(37.,208.),(62.,172.),(133.,172.),(145.,146.),(66.,146.),(49.,122.),(70.,61.)];
-fn inside(x:f64,y:f64)->bool {
-    let mut hit=false;
-    for i in 0..MARK.len() {
-        let (a,b)=MARK[i]; let (c,d)=MARK[(i+1)%MARK.len()];
-        if (b>y)!=(d>y) && x<(c-a)*(y-b)/(d-b)+a { hit=!hit; }
+const SIGMA: &[(f64, f64)] = &[(49.,48.),(207.,48.),(207.,78.),(87.,78.),(131.,128.),(87.,178.),(207.,178.),(207.,208.),(49.,208.),(49.,180.),(95.,128.),(49.,76.)];
+const X: &[(f64, f64)] = &[(123.,91.),(146.,91.),(164.,114.),(182.,91.),(205.,91.),(175.,127.),(207.,165.),(183.,165.),(164.,141.),(145.,165.),(121.,165.),(153.,127.)];
+fn inside(shape: &[(f64, f64)], x: f64, y: f64) -> bool {
+    let mut hit = false;
+    for i in 0..shape.len() {
+        let (a,b) = shape[i];
+        let (c,d) = shape[(i+1)%shape.len()];
+        if (b>y)!=(d>y) && x<(c-a)*(y-b)/(d-b)+a { hit = !hit; }
     }
     hit
 }
@@ -23,11 +25,22 @@ fn png(size:usize)->Vec<u8>{
     for y in 0..size {
         raw.push(0);
         for x in 0..size {
-            let mut n=0u16;
-            for sy in 0..4 {for sx in 0..4 {
-                if inside((x as f64+(sx as f64+0.5)/4.)*256./size as f64,(y as f64+(sy as f64+0.5)/4.)*256./size as f64){n+=1;}
-            }}
-            for (bg,fg) in [(16u16,207u16),(18,38),(21,59)] {raw.push(((bg*(16-n)+fg*n)/16) as u8);}
+            let mut channels = [0u16; 3];
+            for sy in 0..4 {
+                for sx in 0..4 {
+                    let px = (x as f64 + (sx as f64 + 0.5) / 4.) * 256. / size as f64;
+                    let py = (y as f64 + (sy as f64 + 0.5) / 4.) * 256. / size as f64;
+                    let color = if inside(X, px, py) {
+                        [244, 243, 238]
+                    } else if inside(SIGMA, px, py) {
+                        [235, 25, 59]
+                    } else {
+                        [16, 18, 21]
+                    };
+                    for (sum, sample) in channels.iter_mut().zip(color) { *sum += sample; }
+                }
+            }
+            raw.extend(channels.map(|sum| (sum / 16) as u8));
             raw.push(255);
         }
     }

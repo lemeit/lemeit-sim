@@ -1,6 +1,6 @@
 {
-  "productName": "SimProx Desktop",
-  "version": "0.53.8-alpha.1",
+  "productName": "SimProX Desktop",
+  "version": "0.53.9-alpha.1",
   "identifier": "ar.lemeit.sim.desktop",
   "build": {
     "frontendDist": "../bootstrap"
@@ -9,7 +9,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "SimProx Desktop",
+        "title": "SimProX Desktop",
         "width": 1200,
         "height": 800,
         "minWidth": 800,

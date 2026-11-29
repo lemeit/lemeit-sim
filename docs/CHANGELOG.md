@@ -1,10 +1,14 @@
-# Historial de versiones de SimProx
+# Historial de versiones de SimProX
 
 La numeración del portal comienza en 0.1.0; las entregas anteriores no tenían versión explícita.
 Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.0;
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
+
+## 0.53.9 — 2026-11-28
+
+- Bienvenida de Desktop con un punto luminoso que recorre el diagrama y etapas de carga visibles. Nueva identidad visual ΣimProX y monograma Σ× para los iconos.
 
 ## 0.53.8 — 2026-11-28
 

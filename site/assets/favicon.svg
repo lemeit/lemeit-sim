@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SimProx">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SimProX">
   <rect width="256" height="256" fill="#101215"/>
-  <path fill="#cf263b" d="M76 48H212L187 84H101L89 110H168L185 134L159 193L137 208H37L62 172H133L145 146H66L49 122L70 61Z"/>
+  <path fill="#eb193b" d="M49 48H207V78H87L131 128L87 178H207V208H49V180L95 128L49 76Z"/>
+  <path fill="#f4f3ee" d="M123 91H146L164 114L182 91H205L175 127L207 165H183L164 141L145 165H121L153 127Z"/>
 </svg>
