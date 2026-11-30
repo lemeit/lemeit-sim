@@ -1,7 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::{io::{BufRead, BufReader}, path::PathBuf, process::{Child, Command, Stdio}, sync::{mpsc, Arc, Mutex}, time::Duration};
-use std::{io::Write, path::Path};
+use std::{io::Write, path::Path, sync::atomic::{AtomicBool, Ordering}};
 use tauri::{Manager, State, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
 
@@ -275,7 +275,26 @@ fn save_file(
 }
 
 fn main() {
+    let editor_opened = AtomicBool::new(false);
     let app = tauri::Builder::default()
+        .on_page_load(move |webview, payload| {
+            if webview.label() != "main"
+                || payload.event() != tauri::webview::PageLoadEvent::Finished
+                || payload.url().scheme() != "http"
+                || payload.url().host_str() != Some("127.0.0.1")
+                || payload.url().port() != Some(5920)
+                || payload.url().path() != "/"
+                || editor_opened.swap(true, Ordering::Relaxed)
+            {
+                return;
+            }
+            let window = webview.window();
+            let _ = window.set_resizable(true);
+            let _ = window.set_maximizable(true);
+            let _ = window.set_min_size(Some(tauri::LogicalSize::new(800.0, 600.0)));
+            let _ = window.set_size(tauri::LogicalSize::new(1200.0, 800.0));
+            let _ = window.center();
+        })
         .plugin(tauri_plugin_dialog::init())
         .manage(StartupProject(Mutex::new(std::env::args_os().nth(1).map(PathBuf::from))))
         .invoke_handler(tauri::generate_handler![

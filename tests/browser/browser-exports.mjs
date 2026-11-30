@@ -777,10 +777,10 @@ test('Calcular propio, tema único y navegación integrada',async t=>{
   }
   await page.reload({waitUntil:'networkidle'});
   assert.equal(await appearance.inputValue(),'retro');
-  await page.locator('#workspace-view').selectOption('simple');
+  await page.locator('#workspace-view').click();
   assert.equal(await page.locator('html').getAttribute('data-skin'),'dark');
   assert(!await appearance.isVisible());
-  await page.locator('#workspace-view').selectOption('complete');
+  await page.locator('#workspace-view').click();
   assert.equal(await page.locator('html').getAttribute('data-skin'),'retro');
   await shortcut.click();
   assert.equal(await appearance.inputValue(),'light');
@@ -792,12 +792,14 @@ test('Calcular propio, tema único y navegación integrada',async t=>{
   assert.equal(await page.locator('.access-welcome').count(),0);
   assert(await page.getByRole('heading',{name:'Ingresá a ΣimProX'}).isVisible());
   assert(await page.locator('#access-code').isVisible());
+  assert.equal(await page.locator('#access-identity-caption').textContent(),'Nombre o ID de la clase');
   assert(await page.locator('button#theme-toggle').isVisible());
   await page.locator('#theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-skin'),'dark');
   await page.goto(new URL('/acceso.html?role=admin',page.url()).href,{waitUntil:'networkidle'});
   assert(await page.locator('#access-password').isVisible());
   assert(!await page.locator('#access-code').isVisible());
+  assert.equal(await page.locator('#access-identity-caption').textContent(),'Usuario');
 });
 
 test('Explorador contextual: el lienzo permanece fijo al avanzar y ampliar detalle',async t=>{
@@ -1362,7 +1364,7 @@ test('Desktop: Abrir usa el selector nativo y Exportar PDF confirma el archivo e
 test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   const picker=page.locator('#workspace-view');
-  assert.equal(await picker.inputValue(),'simple');
+  assert.equal(await picker.getAttribute('aria-pressed'),'false');
   await page.locator('#theme-toggle').click();
   assert.equal(await page.locator('#diagram').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(43, 36, 29)');
   assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).getPropertyValue('--spx-accent').trim()),'#D9691F');
@@ -1375,9 +1377,9 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
     assert(mode.x+mode.width<=width);
   }
   await page.keyboard.press('Alt+Shift+KeyV');
-  assert.equal(await picker.inputValue(),'complete');
+  assert.equal(await picker.getAttribute('aria-pressed'),'true');
   await page.keyboard.press('Alt+Shift+KeyV');
-  assert.equal(await picker.inputValue(),'simple');
+  assert.equal(await picker.getAttribute('aria-pressed'),'false');
   await page.locator('#examples-menu > summary').click();
   const numeric=page.getByText('Por número',{exact:true});
   await numeric.click();
@@ -1434,10 +1436,10 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   await page.locator('#process-explorer-next').click();
   const stage=await page.locator('#process-explorer-counter').innerText();
   const diagram=await page.locator('#diagram').getAttribute('viewBox');
-  await picker.selectOption('complete');
+  await picker.click();
   assert.equal(await page.locator('main > .command-bar').count(),1);
   assert(await page.locator('#tools-menu').isVisible());
-  await picker.selectOption('simple');
+  await picker.click();
   assert.equal(await page.locator('#process-explorer-counter').innerText(),stage);
   assert.equal(await page.locator('#diagram').getAttribute('viewBox'),diagram);
   assert.equal(await page.evaluate(()=>resultValidity),'valid');

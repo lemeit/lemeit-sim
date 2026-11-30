@@ -110,12 +110,17 @@ export async function authRoute(request,env){
    // Comparación de digests de longitud idéntica; credencial larga solo en secreto Worker.
    const a=await digest(env.SIM_SESSION_SECRET,'admin:'+provided);
    const b=await digest(env.SIM_SESSION_SECRET,'admin:'+env.SIM_ADMIN_PASSWORD);
-   success=a===b;role='admin';
+   const username=typeof body.username==='string'?body.username.trim():'';
+   const adminUsername=env.SIM_ADMIN_USERNAME||'admin';
+   success=a===b&&(body.username===undefined||username===adminUsername);role='admin';
   }else{
    const code=typeof body.code==='string'?body.code.toUpperCase().replace(/[-\s]/g,''):'';
    if(/^[A-HJ-NP-Z2-9]{12}$/.test(code)){
-    const row=await env.SIM_AUTH_DB.prepare('SELECT id FROM classes WHERE code_digest=? AND active=1 AND expires_at>?').bind(await digest(env.SIM_SESSION_SECRET,'code:'+code),now()).first();
-    if(row){success=true;classId=row.id;}
+    const row=await env.SIM_AUTH_DB.prepare('SELECT id,label FROM classes WHERE code_digest=? AND active=1 AND expires_at>?').bind(await digest(env.SIM_SESSION_SECRET,'code:'+code),now()).first();
+    const identity=typeof body.class==='string'?body.class.trim().normalize('NFC').toLocaleLowerCase('es-AR'):'';
+    if(row&&(body.class===undefined||identity===row.id||identity===row.label.trim().normalize('NFC').toLocaleLowerCase('es-AR'))){
+     success=true;classId=row.id;
+    }
    }
    role='student';
   }

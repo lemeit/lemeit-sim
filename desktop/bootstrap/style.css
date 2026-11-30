@@ -13,7 +13,7 @@ body {
   margin: 0;
   display: grid;
   place-items: center;
-  padding: clamp(16px, 4vw, 52px);
+  padding: 14px;
   color: var(--text);
   background: radial-gradient(ellipse at 50% 36%, #23403b, var(--background) 69%);
 }
@@ -23,7 +23,7 @@ body {
   border: 1px solid #426660;
   border-radius: 18px;
   background: radial-gradient(ellipse at 50% 40%,#223f3b,#142825 74%);
-  box-shadow: 0 25px 85px #0009;
+  box-shadow: 0 8px 22px #0005;
 }
 header {
   display: flex;

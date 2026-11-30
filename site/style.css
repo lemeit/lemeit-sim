@@ -2642,3 +2642,18 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 :root:is([data-skin="light"],[data-skin="dark"]) body:not([data-workspace-view="simple"]) .app-header #admin-nav-link {
  color:var(--spx-titlebar-text);border-color:var(--spx-border);
 }
+
+.access-page .access-layout { max-width:485px; }
+.access-page .access-card { padding:0;overflow:hidden; }
+.access-intro {
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,44%);align-items:center;gap:12px;
+ background:radial-gradient(ellipse at 75% 45%,#23403b,#102322);color:#f4f3ee;
+ padding:18px 24px;
+}
+.access-intro img { width:100%;height:auto; }
+.access-body { padding:0 26px 24px; }
+.access-body .access-description { margin-top:18px; }
+@media(max-width:600px){
+ .access-page .access-card { padding:0; }
+ .access-intro,.access-body { padding-inline:17px; }
+}

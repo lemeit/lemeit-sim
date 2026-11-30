@@ -6,6 +6,10 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.54.9 — 2026-11-30
+
+- Portada de acceso integrada para alumnos y administradores. Botón compacto para alternar las vistas y bienvenida Desktop en una ventana de tamaño reducido hasta abrir el editor.
+
 ## 0.54.8 — 2026-11-30
 
 - Vista Simple permite ajustar el ancho del panel Explorar proceso desde el borde izquierdo. En celular el panel se ubica debajo del diagrama.
