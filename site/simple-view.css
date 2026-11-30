@@ -226,3 +226,11 @@ body[data-workspace-view="simple"] #charts-simple-edit {
   margin:0 0 8px;min-height:36px;padding-inline:10px;color:var(--spx-text);
   background:var(--spx-surface);border:1px solid var(--spx-border);border-radius:6px;
 }
+
+/* Lemeit oscuro usa superficies elevadas para evitar un lienzo casi negro. */
+:root[data-skin="dark"] .sim-shell :is(.canvas-wrap,#diagram) {
+  background-color:var(--spx-surface-2);
+}
+:root[data-skin="dark"] .sim-shell :is(.app-header,.site-footer,.desktop-titlebar,.diagram-toolbar) {
+  background-color:var(--spx-surface)!important;
+}

@@ -6,6 +6,10 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.54.6 — 2026-11-30
+
+- Paleta oscura de Design Lemeit, con superficie secundaria para dar más claridad al diagrama.
+
 ## 0.54.5 — 2026-11-30
 
 - Barra compacta y atajo Alt + Mayús + V. Ejemplos con acceso numérico y filtros temáticos. Gráficas en Vista Simple con edición desplegable para títulos, ejes, colores y segunda serie.

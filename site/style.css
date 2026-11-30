@@ -2525,7 +2525,7 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 :root[data-theme=dark]{color-scheme:dark;--spx-accent-fg:#fff}
 :root[data-theme=dark] .sim-shell dialog :is(select,input:not([type=checkbox]):not([type=radio]):not([type=color]),textarea){background-color:var(--spx-bg);color:var(--spx-text);border-color:var(--spx-border)}
 :root[data-theme=dark] .sim-shell dialog select option{background:var(--spx-surface);color:var(--spx-text)}
-:root[data-theme=dark] .sim-shell dialog :is(.calculate-button,.primary-button):not(:disabled){background:#b52236;color:#fff;border-color:#ef6374}
+:root[data-theme=dark] .sim-shell dialog :is(.calculate-button,.primary-button):not(:disabled){background:var(--spx-accent);color:var(--spx-accent-fg,#fff);border-color:var(--spx-accent)}
 :root[data-theme=dark] .sim-shell dialog :is(.calculate-button,.primary-button):disabled{background:var(--spx-surface-2);color:var(--spx-text-dim);border:1px solid var(--spx-border);opacity:1}
 .sim-shell dialog .sim-dialog-drag{cursor:move;touch-action:none;user-select:none}.sim-shell dialog .sim-dialog-drag :is(button,input,select,a){cursor:pointer}
 .sim-shell dialog.sim-dialog-positioned[open]{position:fixed!important;right:auto!important;bottom:auto!important;margin:0!important;max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;overflow:auto!important;transform:none!important;resize:none!important}

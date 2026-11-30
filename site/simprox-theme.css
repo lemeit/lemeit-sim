@@ -11,11 +11,19 @@
  --spx-close-bg:#CF263B; --spx-close-hover:#a21023; --spx-close-fg:#fff;
 }
 :root[data-theme="dark"] {
- --spx-bg:#1a1612; --spx-surface:#221e18; --spx-surface-2:#302820;
- --spx-text:#faf7f2; --spx-text-dim:#d9c6b4; --spx-border:#4a3d30;
- --spx-accent:#ffb773; --spx-accent-dim:#54341d; --spx-accent-fg:#1a1612;
- --spx-good:#91bd7c; --spx-moderate:#dbb45c; --spx-bad:#ff7a89;
- --spx-shadow:#00000066;
+ --spx-bg:#1A1612;
+ --spx-surface:#221E18;
+ --spx-surface-2:#2B241D;
+ --spx-border:#3D3028;
+ --spx-text:#F2ECE4;
+ --spx-text-dim:#C9BEB2;
+ --spx-accent:#D9691F;
+ --spx-accent-dim:#3D2A1A;
+ --spx-good:#8FB56B;
+ --spx-moderate:#D9A441;
+ --spx-bad:#D9736F;
+ --spx-shadow:rgba(0, 0, 0, 0.4);
+ --spx-accent-fg:#1a1612;
 }
 :root[data-skin="retro"] {
  --spx-titlebar:#101215; --spx-titlebar-text:#f4f3ee;

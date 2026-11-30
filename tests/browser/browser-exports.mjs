@@ -1363,6 +1363,10 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const page=await browserPage(t,result,undefined,'simple');
   const picker=page.locator('#workspace-view');
   assert.equal(await picker.inputValue(),'simple');
+  await page.locator('#theme-toggle').click();
+  assert.equal(await page.locator('#diagram').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(43, 36, 29)');
+  assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).getPropertyValue('--spx-accent').trim()),'#D9691F');
+  await page.locator('#theme-toggle').click();
   for (const width of [1280,1422]){
     await page.setViewportSize({width,height:800});
     const toolbar=await page.locator('#calculate-button').boundingBox();
