@@ -788,18 +788,21 @@ test('Calcular propio, tema único y navegación integrada',async t=>{
   assert.equal(await page.locator('#theme-toggle').count(),1);
   assert.equal(await page.locator('.admin-header-navigation a[href="/"]').count(),1);
   await page.goto(new URL('/acceso.html',page.url()).href,{waitUntil:'networkidle'});
-  assert.equal(await page.locator('#theme-toggle').count(),1);
-  assert.equal(await page.locator('.access-welcome').count(),0);
-  assert(await page.getByRole('heading',{name:'Ingresá a ΣimProX'}).isVisible());
-  assert(await page.locator('#access-code').isVisible());
-  assert.equal(await page.locator('#access-identity-caption').textContent(),'Nombre o ID de la clase');
-  assert(await page.locator('button#theme-toggle').isVisible());
-  await page.locator('#theme-toggle').click();
-  assert.equal(await page.locator('html').getAttribute('data-skin'),'dark');
-  await page.goto(new URL('/acceso.html?role=admin',page.url()).href,{waitUntil:'networkidle'});
-  assert(await page.locator('#access-password').isVisible());
-  assert(!await page.locator('#access-code').isVisible());
-  assert.equal(await page.locator('#access-identity-caption').textContent(),'Usuario');
+  assert.equal(await page.locator('.access-page > header').count(),0);
+  assert(await page.getByRole('heading',{name:'SimProX'}).isVisible());
+  assert(await page.getByLabel('Usuario',{exact:true}).isVisible());
+  assert(await page.getByLabel('Clave',{exact:true}).isVisible());
+  assert.equal(await page.locator('#access-form input').count(),2);
+  assert.equal(await page.locator('.access-footer a').count(),3);
+  await page.route('**/api/auth/login',async route=>{
+    assert.deepEqual(route.request().postDataJSON(),{username:'lab-ind',password:'TEST-CLASS-CODE'});
+    await route.fulfill({status:401,json:{error:'Credencial incorrecta o código vencido.'}});
+  });
+  await page.getByLabel('Usuario',{exact:true}).fill('lab-ind');
+  await page.getByLabel('Clave',{exact:true}).fill('TEST-CLASS-CODE');
+  await page.getByRole('button',{name:'Ingresar',exact:true}).click();
+  await page.getByText('Credencial incorrecta o código vencido.').waitFor();
+
 });
 
 test('Explorador contextual: el lienzo permanece fijo al avanzar y ampliar detalle',async t=>{

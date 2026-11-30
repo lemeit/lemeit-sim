@@ -86,6 +86,11 @@ export async function authorize(request,env,role='student'){
   return {ok:true,session:s};
  }catch{return {ok:false,response:json({error:'No se pudo verificar el acceso; no se enviará el cálculo.'},503)};}
 }
+const normalizeUsername=value=>typeof value==='string'?value.trim().toLowerCase():'';
+const adminUsername=env=>normalizeUsername(env.SIM_ADMIN_USERNAME||'admin');
+const validClassUsername=(username,env)=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(username)&&username.length>=3&&username.length<=32&&username!=='admin'&&username!==adminUsername(env);
+const classUsernameTaken=async(env,username,id)=>!!(await env.SIM_AUTH_DB.prepare('SELECT id FROM classes WHERE username=? AND id<>?').bind(username,id).first());
+
 export async function authRoute(request,env){
  if(!configured(env))return json({error:'Acceso sin configurar. Contactá al administrador.'},503);
  const u=new URL(request.url),path=u.pathname;
@@ -101,7 +106,9 @@ export async function authRoute(request,env){
  if(!['POST'].includes(request.method))return json({error:'Operación no disponible.'},404);
  let body;try{body=await bodyJson(request);}catch{return json({error:'Solicitud JSON inválida.'},400);}
  if(path==='/api/auth/login'){
-  const kind=body.role==='admin'?'admin':'student';
+  const unified=body.role===undefined;
+  const username=normalizeUsername(body.username);
+  const kind=(unified?username===adminUsername(env):body.role==='admin')?'admin':'student';
   const actor=await actorKey(request,env,kind);
   if(await limited(env.SIM_AUTH_DB,actor))return json({error:'Demasiados intentos. Probá nuevamente en 15 minutos.'},429);
   let role,classId=null,success=false;
@@ -110,15 +117,16 @@ export async function authRoute(request,env){
    // Comparación de digests de longitud idéntica; credencial larga solo en secreto Worker.
    const a=await digest(env.SIM_SESSION_SECRET,'admin:'+provided);
    const b=await digest(env.SIM_SESSION_SECRET,'admin:'+env.SIM_ADMIN_PASSWORD);
-   const username=typeof body.username==='string'?body.username.trim():'';
-   const adminUsername=env.SIM_ADMIN_USERNAME||'admin';
-   success=a===b&&(body.username===undefined||username===adminUsername);role='admin';
+   success=a===b&&((!unified&&body.username===undefined)||username===adminUsername(env));role='admin';
   }else{
-   const code=typeof body.code==='string'?body.code.toUpperCase().replace(/[-\s]/g,''):'';
+   const secret=unified?body.password:body.code;
+   const code=typeof secret==='string'?secret.toUpperCase().replace(/[-\s]/g,''):'';
    if(/^[A-HJ-NP-Z2-9]{12}$/.test(code)){
-    const row=await env.SIM_AUTH_DB.prepare('SELECT id,label FROM classes WHERE code_digest=? AND active=1 AND expires_at>?').bind(await digest(env.SIM_SESSION_SECRET,'code:'+code),now()).first();
-    const identity=typeof body.class==='string'?body.class.trim().normalize('NFC').toLocaleLowerCase('es-AR'):'';
-    if(row&&(body.class===undefined||identity===row.id||identity===row.label.trim().normalize('NFC').toLocaleLowerCase('es-AR'))){
+    const row=await env.SIM_AUTH_DB.prepare('SELECT id,label,username FROM classes WHERE code_digest=? AND active=1 AND expires_at>?').bind(await digest(env.SIM_SESSION_SECRET,'code:'+code),now()).first();
+    const input=unified?body.username:body.class;
+    const identity=typeof input==='string'?input.trim().normalize('NFC').toLocaleLowerCase('es-AR'):'';
+    const matches=row&&(unified&&row.username?identity===row.username:identity===row.id||identity===row.label.trim().normalize('NFC').toLocaleLowerCase('es-AR'));
+    if(row&&(matches||(!unified&&body.class===undefined))){
      success=true;classId=row.id;
     }
    }
@@ -169,14 +177,26 @@ export async function authRoute(request,env){
  }
  const s=await sessionFor(request,env);
  if(s?.role!=='admin')return json({error:'Se requiere acceso de administrador.'},403);
- if(path==='/api/auth/create-class'){
+ if(path==='/api/auth/create-class'||path==='/api/auth/update-class'){
+  const editing=path.endsWith('update-class');
   const label=typeof body.label==='string'?body.label.trim():'';
+  const username=normalizeUsername(body.username);
+  if((editing||body.username!==undefined)&&!validClassUsername(username,env))return json({error:'Usá un usuario de 3 a 32 caracteres con letras sin acento, números o guiones. No puede coincidir con el de administración.'},422);
+  const id=editing?(typeof body.id==='string'?body.id:''):crypto.randomUUID();
+  if(username&&await classUsernameTaken(env,username,id))return json({error:'Ese usuario ya está asignado a otra clase.'},409);
+  if(editing){
+   if(!label||label.length>80)return json({error:'Ingresá un nombre de clase de hasta 80 caracteres.'},422);
+   const updated=await env.SIM_AUTH_DB.prepare('UPDATE OR IGNORE classes SET label=?,username=? WHERE id=? RETURNING id').bind(label,username,id).first();
+   if(!updated)return json({error:'La clase no existe o el usuario ya está en uso.'},409);
+   return json({id,label,username});
+  }
   const hours=Number(body.hours);
   if(!label||label.length>80||!Number.isInteger(hours)||hours<1||hours>720)return json({error:'Ingresá nombre de clase y duración de 1 a 720 horas.'},422);
-  const id=crypto.randomUUID(),code=randomClassCode(),created=now(),expires=created+hours*3600;
+  const code=randomClassCode(),created=now(),expires=created+hours*3600;
   const encrypted=await encryptClassCode(env,id,code);
-  await env.SIM_AUTH_DB.prepare('INSERT INTO classes(id,label,code_digest,active,created_at,expires_at,code_encrypted) VALUES(?,?,?,1,?,?,?)').bind(id,label,await digest(env.SIM_SESSION_SECRET,'code:'+code),created,expires,encrypted).run();
-  return json({id,label,code,expires_at:expires},201);
+  const inserted=await env.SIM_AUTH_DB.prepare('INSERT OR IGNORE INTO classes(id,label,code_digest,active,created_at,expires_at,code_encrypted,username) VALUES(?,?,?,1,?,?,?,?) RETURNING id').bind(id,label,await digest(env.SIM_SESSION_SECRET,'code:'+code),created,expires,encrypted,username||null).first();
+  if(!inserted)return json({error:'No se pudo reservar el usuario de acceso.'},409);
+  return json({id,label,username,code,expires_at:expires},201);
  }
  if(path==='/api/auth/renew-class'){
    const id=typeof body.id==='string'?body.id:'';
@@ -195,7 +215,7 @@ export async function authRoute(request,env){
   return json({ok:true});
  }
  if(path==='/api/auth/list-classes'){
-  const rows=await env.SIM_AUTH_DB.prepare('SELECT id,label,active,created_at,expires_at,code_encrypted FROM classes ORDER BY created_at DESC LIMIT 100').all();
+  const rows=await env.SIM_AUTH_DB.prepare('SELECT id,label,username,active,created_at,expires_at,code_encrypted FROM classes ORDER BY created_at DESC LIMIT 100').all();
   const classes=await Promise.all((rows.results||[]).map(async row=>{
    const {code_encrypted,...entry}=row;
    const code=row.active===1&&row.expires_at>now()?await decryptClassCode(env,row.id,code_encrypted):null;

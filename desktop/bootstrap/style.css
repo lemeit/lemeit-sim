@@ -34,18 +34,6 @@ header {
 }
 .brand { position: relative; width: min(100%, 242px); min-width: 0; margin: 0; }
 .brand img { display: block; width: 100%; height: auto; }
-@media (prefers-reduced-motion: no-preference) {
-  .brand img { animation: reveal-brand 2.2s ease-out both; }
-  .brand-symbols { display: block; animation: hide-symbols 2.2s ease-out both; }
-  .brand-symbols .brand-sigma, .brand-symbols .brand-x { animation: separate-symbol 2.2s ease-out both; }
-}
-.brand-symbols { position:absolute; inset:0; width:100%; height:auto; pointer-events:none; overflow:visible; }
-.brand-sigma { --destination: -300px; }
-.brand-x { --destination: 315px; }
-@media (prefers-reduced-motion: reduce) { .brand-symbols { display:none; } }
-@keyframes reveal-brand { 0%, 47% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes hide-symbols { 0%, 48% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes separate-symbol { 0%, 18% { transform: translateX(0); } 100% { transform: translateX(var(--destination)); } }
 .version { padding-top: 12px; color: var(--muted); font: .78rem monospace; white-space: nowrap; }
 .schematic {
   max-width: 460px;
