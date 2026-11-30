@@ -1421,3 +1421,25 @@ test('Gráficas se abre sobre el editor Simple en celular y tableta',async t=>{
     assert(!await panel.isVisible());
   }
 });
+
+test('La ventana de Gráficas se mueve y redimensiona en Vista Simple',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await page.locator('#charts-open').click();
+  const panel=page.locator('#charts-dialog');
+  async function drag(handle,dx,dy){
+    const box=await handle.boundingBox();
+    assert(box);
+    const x=box.x+box.width/2,y=box.y+box.height/2;
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+dx,y+dy,{steps:5});
+    await page.mouse.up();
+  }
+  const initial=await panel.boundingBox();
+  await drag(panel.locator('.panel-heading h2'),-50,30);
+  const moved=await panel.boundingBox();
+  assert(moved.x<initial.x&&moved.y>initial.y);
+  await drag(panel.locator('.sim-cad-size-grip'),50,30);
+  const resized=await panel.boundingBox();
+  assert(resized.width>moved.width&&resized.height>moved.height);
+});

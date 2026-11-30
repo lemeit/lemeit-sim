@@ -181,3 +181,20 @@ body[data-workspace-view="simple"] .simple-start h2 { font-size:25px; }
   body[data-workspace-view="simple"] .app-header .command-bar { order:2; }
   body[data-workspace-view="simple"] .app-header .command-bar > .simulation-tools { flex:1 1 100%; }
 }
+
+@media (min-width:761px) {
+  body[data-workspace-view="simple"] #charts-dialog[data-sim-cad-mode="float"] > .sim-cad-size-grip {
+    display:grid!important;
+  }
+  body[data-workspace-view="simple"] #charts-dialog .panel-heading { cursor:move; }
+  body[data-workspace-view="simple"] #charts-dialog .sim-cad-controls { display:none; }
+}
+body[data-workspace-view="simple"] #charts-dialog[data-sim-cad-mode="float"] { z-index:2000!important; }
+body[data-workspace-view="simple"] .simple-start button {
+  min-height:44px;color:var(--spx-text);background:var(--spx-surface);
+  border:1px solid var(--spx-border);border-radius:6px;font-weight:600;cursor:pointer;
+}
+body[data-workspace-view="simple"] .simple-start button[data-start="examples"] {
+  color:var(--spx-accent-fg,#fff);background:var(--spx-accent);border-color:var(--spx-accent);
+}
+body[data-workspace-view="simple"] .simple-start button:hover { border-color:var(--spx-accent); }
