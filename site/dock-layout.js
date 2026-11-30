@@ -83,8 +83,9 @@ globalThis.SimDockLayout=(()=>{
     let z=900,gesture=null,saveTimer=null;
     const mobile=()=>innerWidth<=760;
     const simple=()=>document.body.dataset.workspaceView==='simple';
+    const floatingChart=p=>p.id==='charts'&&(simple()||mobile()||p.presentation);
     const simpleModes={equipment:'left',inspector:'right',results:'bottom',charts:'bottom'};
-    const activeMode=p=>simple()?(mobile()?'bottom':simpleModes[p.id]):mobile()?(['charts','explorer'].includes(p.id)?'bottom':DEFAULT[p.id]):p.mode;
+    const activeMode=p=>floatingChart(p)?'float':simple()?(mobile()&&p.id!=='equipment'?'bottom':simpleModes[p.id]):mobile()?(['charts','explorer'].includes(p.id)?'bottom':DEFAULT[p.id]):p.mode;
     const visible=p=>!p.el.hidden&&(!simple()||(
       p.id==='equipment'?document.body.classList.contains('simple-palette'):
       p.id==='results'?document.body.classList.contains('simple-balances'):
@@ -226,6 +227,7 @@ globalThis.SimDockLayout=(()=>{
       updateSlots();if(save)store();
     }
     function place(p,mode){
+      p.presentation=false;
       if(p.id==='explorer')p.el.classList.remove('explorer-expanded');
       if(mode==='reset'){
         p.mode=DEFAULT[p.id];p.lastDock=['charts','explorer'].includes(p.id)?'bottom':DEFAULT[p.id];
@@ -420,7 +422,7 @@ globalThis.SimDockLayout=(()=>{
     },true);
     revealPanel=(id,{presentation=false}={})=>{
       const p=panels[id];if(!p)return;
-      if(presentation&&['charts','explorer'].includes(id)){p.mode='float';p.box=recover(null,innerWidth,innerHeight)[id].box;}
+      p.presentation=presentation;
       p.el.hidden=false;apply(p,false);
     };
     updateSlots();store();

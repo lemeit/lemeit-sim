@@ -80,3 +80,48 @@ body[data-workspace-view="simple"] .app-header #admin-nav-link {
 body[data-workspace-view="simple"] .app-header #admin-nav-link:hover {
   background: var(--spx-accent-dim);
 }
+
+/* Paleta táctil y navegación compacta en pantallas pequeñas. */
+body[data-workspace-view="simple"] #palette {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+}
+body[data-workspace-view="simple"] #palette .palette-group {
+  grid-column:1/-1;margin:8px 0 0;
+}
+body[data-workspace-view="simple"] #palette .palette-item {
+  flex-direction:column;justify-content:center;gap:5px;min-width:0;
+  min-height:76px;padding:7px 4px;text-align:center;overflow-wrap:anywhere;
+  border:1px solid var(--spx-border);border-radius:6px;background:var(--spx-surface);
+}
+body[data-workspace-view="simple"] #palette .palette-item img { width:34px;height:34px; }
+body[data-workspace-view="simple"] .equipment-panel :is(.hint,.palette-help,.catalog-link) { display:none; }
+
+@media (max-width: 1024px) {
+  body[data-workspace-view="simple"] .sim-cad-workspace > .sim-cad-slot[data-edge="left"] {
+    overflow:auto;
+  }
+  body[data-workspace-view="simple"] .app-header :is(summary,#workspace-view,#theme-toggle) { min-height:40px; }
+  body[data-workspace-view="simple"] .command-bar :is(button,#project-title) { min-height:44px; }
+  body[data-workspace-view="simple"] .app-header .header-actions { flex-wrap:wrap; }
+}
+@media (max-width: 760px) {
+  body[data-workspace-view="simple"] .sim-cad-workspace > .diagram-panel { min-height:360px; }
+  body[data-workspace-view="simple"] .sim-cad-workspace > .sim-cad-slot:not([hidden]) { overflow:visible; }
+  body[data-workspace-view="simple"] #palette {
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));
+  }
+  body[data-workspace-view="simple"] .equipment-panel #palette { max-height:55dvh;overflow:auto; }
+  body[data-workspace-view="simple"] .app-header { height:auto; }
+  body[data-workspace-view="simple"] .app-header .app-menus { height:auto; }
+  body[data-workspace-view="simple"] .canvas-wrap > #diagram {
+    width:100%;min-width:0;height:100%;position:absolute;
+  }
+  .sim-shell #charts-dialog[data-sim-cad-mode="float"]:not([hidden]) {
+    position:fixed!important;inset:8px!important;width:auto!important;height:auto!important;
+    margin:0!important;max-width:none!important;max-height:none!important;
+    flex-direction:column;overflow:hidden;border:1px solid var(--spx-border);
+    border-radius:8px;background:var(--spx-surface);
+  }
+  #charts-dialog :is(.sim-cad-tools,.sim-cad-size-grip) { display:none!important; }
+  #charts-dialog :is(#charts-close,.charts-navigation button,.charts-source-picker select) { min-height:44px; }
+}
