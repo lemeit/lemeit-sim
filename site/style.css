@@ -1344,7 +1344,7 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
 /* Portal de acceso y administración: controles y superficies compartidos. */
 .portal-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:38px;padding:8px 14px;border:1px solid var(--spx-border);border-radius:5px;background:var(--spx-surface);color:var(--spx-text);font:600 12px/1.4 var(--spx-font-sans);text-decoration:none;cursor:pointer;white-space:normal;text-align:center}
 .portal-button:hover{background:var(--spx-surface-2)}
-.portal-button.primary{background:var(--spx-accent);border-color:var(--spx-accent);color:#fff}.portal-button.primary:hover{filter:brightness(.93)}
+.portal-button.primary{background:var(--spx-accent);border-color:var(--spx-accent);color:var(--spx-accent-fg,#fff)}.portal-button.primary:hover{filter:brightness(.93)}
 .portal-button:disabled{opacity:.55;cursor:wait}
 .portal-field{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:600;min-width:0;color:var(--spx-text)}
 .portal-field :is(input,select){width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--spx-border);border-radius:5px;background:var(--spx-surface);color:var(--spx-text);font:400 14px/1.4 var(--spx-font-sans);margin:0}
@@ -2524,7 +2524,7 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 #process-explorer-panel [data-explorer-section]+[data-explorer-section]{margin-top:12px}#process-explorer-panel[data-dynamic=true] .explorer-reading strong{font-variant-numeric:tabular-nums}
 
 /* Ventanas de configuración: contraste, movimiento y tamaño. */
-:root[data-theme=dark]{color-scheme:dark;--spx-accent-fg:#fff}
+:root[data-theme=dark]{color-scheme:dark}
 :root[data-theme=dark] .sim-shell dialog :is(select,input:not([type=checkbox]):not([type=radio]):not([type=color]),textarea){background-color:var(--spx-bg);color:var(--spx-text);border-color:var(--spx-border)}
 :root[data-theme=dark] .sim-shell dialog select option{background:var(--spx-surface);color:var(--spx-text)}
 :root[data-theme=dark] .sim-shell dialog :is(.calculate-button,.primary-button):not(:disabled){background:var(--spx-accent);color:var(--spx-accent-fg,#fff);border-color:var(--spx-accent)}
