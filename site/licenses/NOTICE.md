@@ -18,8 +18,7 @@ Este proyecto es una integración pedagógica independiente y no una edición of
 
 ## Diseño SimProx y antecedentes
 
-SimProx UI (antes SIMPROX) es el sistema visual propio en desarrollo de este simulador: estética
-retro tecnológica inspirada en Robotech, con negro, blanco y rojo. Los tokens y
+SimProX usa el monograma Σ/X en óxido y crema. La apariencia retro conserva la paleta histórica de negro, blanco y rojo. Los tokens y
 el cambio de tema activos están en simprox-theme.css y theme-toggle.js; no cargan
 lemeit-theme.css ni importan tipografías de Google Fonts. Se usan fuentes locales.
 
@@ -42,7 +41,7 @@ Los ejemplos son cálculos de modelos, no mediciones experimentales.
 
 Pie, marca tipográfica y control de tema: adaptación del sitio propio https://tex.lemeit.ar/ (lemeit/aboutme, apps/tex/site). No se reutiliza el logotipo TeX como identidad del simulador.
 
-Marca SimProx: logotipo vectorial propio en assets/sim-logo.svg.
+Marca SimProX: logotipo vectorial propio en assets/sim-logo.svg.
 
 ### Masas molares para la calculadora
 
