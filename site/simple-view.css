@@ -1,25 +1,5 @@
 body:not([data-workspace-view="simple"]) .simple-only { display: none !important; }
 #workspace-view { width: auto; min-height: 30px; }
-body[data-workspace-view="simple"] {
-  --spx-bg: #faf7f2;
-  --spx-surface: #fff;
-  --spx-surface-2: #f0ebe2;
-  --spx-border: #e0d9cc;
-  --spx-text: #2a211a;
-  --spx-text-dim: #6b5c4e;
-  --spx-accent: #9b3d00;
-  --spx-accent-dim: #f0ddcc;
-}
-:root[data-theme="dark"] body[data-workspace-view="simple"] {
-  --spx-bg: #1a1612;
-  --spx-surface: #221e18;
-  --spx-surface-2: #302820;
-  --spx-border: #4a3d30;
-  --spx-text: #faf7f2;
-  --spx-text-dim: #d9c6b4;
-  --spx-accent: #ffb773;
-  --spx-accent-dim: #54341d;
-}
 body[data-workspace-view="simple"] :is(.app-header,.desktop-titlebar) {
   background: var(--spx-bg) !important;
   color: var(--spx-text);
@@ -27,10 +7,10 @@ body[data-workspace-view="simple"] :is(.app-header,.desktop-titlebar) {
 }
 body[data-workspace-view="simple"] .app-header :is(summary, #theme-toggle, .brand-description) { color: var(--spx-text) !important; }
 body[data-workspace-view="simple"] .desktop-titlebar :is(.desktop-title-brand,.desktop-title-project,button) { color: var(--spx-text) !important; }
-body[data-workspace-view="simple"] .sim-brand img:not(.lemeit-wordmark) { display: none; }
-body[data-workspace-view="simple"] .sim-brand .lemeit-wordmark { width: 116px; height: auto; }
-body[data-workspace-view="simple"] .desktop-title-brand img { content: url("assets/sim-wordmark-lemeit.svg"); }
-:root[data-theme="dark"] body[data-workspace-view="simple"] :is(.lemeit-wordmark,.desktop-title-brand img) { content: url("assets/sim-wordmark-lemeit-dark.svg"); }
+
+
+
+
 body[data-workspace-view="simple"] .app-menus > :not(#file-menu, #examples-menu, #help-menu),
 body[data-workspace-view="simple"] .command-bar > :not(.project-tools, .simulation-tools, #simple-add),
 body[data-workspace-view="simple"] .project-tools > :not(#project-title),

@@ -2146,11 +2146,6 @@ body.results-window .results-card h3{font-size:13px;margin-bottom:9px}
 
 /* Acceso Online. */
 .access-page{padding:0}
-:root:not([data-skin="paper"],[data-skin="petrol"])[data-theme="light"] .access-page,
-:root:not([data-theme]) .access-page{
- --spx-bg:#faf7f2;--spx-surface:#fff;--spx-surface-2:#f0ebe2;
- --spx-border:#e0d9cc;--spx-text:#2a211a;--spx-text-dim:#6b5c4e;--spx-accent:#9b3d00;
-}
 :root[data-theme="dark"] .access-page .portal-brand img{content:url("assets/sim-wordmark-lemeit-dark.svg")}
 .access-page .access-portal-header{
  min-height:56px;padding:8px max(20px,calc((100vw - 1120px)/2));
@@ -2624,3 +2619,26 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
  background-color:var(--spx-canvas);
 }
 :root[data-theme="dark"][data-skin="petrol"] {--spx-accent-fg:#102522}
+
+/* La cabecera usa Lemeit con las dos apariencias principales. */
+:root:is([data-skin="light"],[data-skin="dark"]) :is(.sim-shell .app-header,.portal-header,.desktop-custom-frame .desktop-titlebar) {
+ background:var(--spx-titlebar);color:var(--spx-titlebar-text);border-color:var(--spx-border);
+}
+:root:is([data-skin="light"],[data-skin="dark"]) :is(.app-header .app-menu > summary,.portal-header-link,.portal-header #theme-toggle,.app-header #theme-toggle,.desktop-titlebar button,.desktop-title-project,.desktop-title-brand) {
+ color:var(--spx-titlebar-text);
+}
+:root:is([data-skin="light"],[data-skin="dark"]) :is(.app-header .app-menu > summary:hover,.app-header .app-menu[open] > summary,#admin-nav-link:hover,.portal-header-link:hover) {
+ background:var(--spx-surface-2);
+}
+:root:is([data-skin="light"],[data-skin="dark"]) :is(.sim-brand img,.portal-brand img,.desktop-title-brand img) {
+ content:url("assets/sim-wordmark-lemeit.svg");
+}
+:root[data-skin="dark"] :is(.sim-brand img,.portal-brand img,.desktop-title-brand img) {
+ content:url("assets/sim-wordmark-lemeit-dark.svg");
+}
+:root:is([data-skin="light"],[data-skin="dark"]) .portal-button.primary {
+ color:var(--spx-accent-fg,#fff);
+}
+:root:is([data-skin="light"],[data-skin="dark"]) body:not([data-workspace-view="simple"]) .app-header #admin-nav-link {
+ color:var(--spx-titlebar-text);border-color:var(--spx-border);
+}

@@ -770,13 +770,18 @@ test('Calcular propio, tema único y navegación integrada',async t=>{
   await page.locator('#view-menu summary').click();
   const appearance=page.locator('#view-menu #appearance-select');
   assert(await appearance.isVisible());
-  for (const [skin, theme] of [['dark','dark'], ['paper','light'], ['petrol','dark']]) {
+  for (const [skin, theme] of [['dark','dark'], ['paper','light'], ['petrol','dark'], ['retro','dark']]) {
     await appearance.selectOption(skin);
     assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
     assert.equal(await page.locator('html').getAttribute('data-skin'),skin);
   }
   await page.reload({waitUntil:'networkidle'});
-  assert.equal(await appearance.inputValue(),'petrol');
+  assert.equal(await appearance.inputValue(),'retro');
+  await page.locator('#workspace-view').selectOption('simple');
+  assert.equal(await page.locator('html').getAttribute('data-skin'),'dark');
+  assert(!await appearance.isVisible());
+  await page.locator('#workspace-view').selectOption('complete');
+  assert.equal(await page.locator('html').getAttribute('data-skin'),'retro');
   await shortcut.click();
   assert.equal(await appearance.inputValue(),'light');
   await page.goto(new URL('/admin.html',page.url()).href,{waitUntil:'networkidle'});
@@ -785,8 +790,11 @@ test('Calcular propio, tema único y navegación integrada',async t=>{
   await page.goto(new URL('/acceso.html',page.url()).href,{waitUntil:'networkidle'});
   assert.equal(await page.locator('#theme-toggle').count(),1);
   assert.equal(await page.locator('.access-welcome').count(),0);
-  assert(await page.getByRole('heading',{name:'Ingresá a SimProX'}).isVisible());
+  assert(await page.getByRole('heading',{name:'Ingresá a ΣimProX'}).isVisible());
   assert(await page.locator('#access-code').isVisible());
+  assert(await page.locator('button#theme-toggle').isVisible());
+  await page.locator('#theme-toggle').click();
+  assert.equal(await page.locator('html').getAttribute('data-skin'),'dark');
   await page.goto(new URL('/acceso.html?role=admin',page.url()).href,{waitUntil:'networkidle'});
   assert(await page.locator('#access-password').isVisible());
   assert(!await page.locator('#access-code').isVisible());
