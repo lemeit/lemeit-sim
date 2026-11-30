@@ -6,6 +6,10 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.54.7 — 2026-11-30
+
+- Desktop: ajuste de altura y tipografía de los menús en Vista Simple con la barra de título personalizada.
+
 ## 0.54.6 — 2026-11-30
 
 - Paleta oscura de Design Lemeit, con superficie secundaria para dar más claridad al diagrama.

@@ -1475,3 +1475,28 @@ test('La ventana de Gráficas se mueve y redimensiona en Vista Simple',async t=>
   const resized=await panel.boundingBox();
   assert(resized.width>moved.width&&resized.height>moved.height);
 });
+
+test('Desktop Simple reserva espacio para los menús debajo del título de ventana',async t=>{
+  const page=await browserPage(t,result,async page=>{
+    await page.route('**/desktop-mode.js',route=>route.fulfill({contentType:'text/javascript',body:"globalThis.SimDesktop=true;globalThis.SimDesktopEngine='debian';"}));
+  },'simple');
+  await page.evaluate(()=>{
+    document.documentElement.classList.add('sim-desktop','desktop-custom-frame');
+    const title=document.createElement('div');
+    title.className='desktop-titlebar';
+    document.querySelector('.app-header').before(title);
+  });
+  for(const width of [1280,900]){
+    await page.setViewportSize({width,height:800});
+    const title=await page.locator('.desktop-titlebar').boundingBox();
+    const header=await page.locator('.app-header').boundingBox();
+    assert(title&&header&&header.y>=title.y+title.height);
+    for(const id of ['file-menu > summary','calculate-button','workspace-view']){
+      const control=await page.locator('#'+id).boundingBox();
+      assert(control&&control.y>=header.y&&control.y+control.height<=header.y+header.height);
+    }
+    await page.locator('#examples-menu > summary').click();
+    assert(await page.getByText('Por número',{exact:true}).isVisible());
+    await page.locator('#examples-menu > summary').click();
+  }
+});
