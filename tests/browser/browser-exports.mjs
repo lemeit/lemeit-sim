@@ -784,7 +784,12 @@ test('Calcular propio, tema único y navegación integrada',async t=>{
   assert.equal(await page.locator('.admin-header-navigation a[href="/"]').count(),1);
   await page.goto(new URL('/acceso.html',page.url()).href,{waitUntil:'networkidle'});
   assert.equal(await page.locator('#theme-toggle').count(),1);
-  assert.equal(await page.locator('.access-brand').count(),0,'Acceso usa un solo logotipo');
+  assert.equal(await page.locator('.access-welcome').count(),0);
+  assert(await page.getByRole('heading',{name:'Ingresá a SimProX'}).isVisible());
+  assert(await page.locator('#access-code').isVisible());
+  await page.goto(new URL('/acceso.html?role=admin',page.url()).href,{waitUntil:'networkidle'});
+  assert(await page.locator('#access-password').isVisible());
+  assert(!await page.locator('#access-code').isVisible());
 });
 
 test('Explorador contextual: el lienzo permanece fijo al avanzar y ampliar detalle',async t=>{
@@ -1352,6 +1357,14 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   assert.equal(await picker.inputValue(),'simple');
   assert(await page.getByRole('button',{name:'Abrir un ejemplo',exact:true}).isVisible());
   assert(!await page.locator('#tools-menu').isVisible());
+  const admin=page.locator('#admin-nav-link');
+  const colors=await admin.evaluate(link=>{
+    link.hidden=false;
+    const {color,backgroundColor}=getComputedStyle(link);
+    return {color,backgroundColor};
+  });
+  assert.deepEqual(colors,{color:'rgb(155, 61, 0)',backgroundColor:'rgb(255, 255, 255)'});
+  await admin.evaluate(link=>{link.hidden=true;});
   await openProject(page,example);
   await page.locator('#simple-add').click();
   assert(await page.locator('.equipment-panel').isVisible());

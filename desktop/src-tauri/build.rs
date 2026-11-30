@@ -31,11 +31,11 @@ fn png(size:usize)->Vec<u8>{
                     let px = (x as f64 + (sx as f64 + 0.5) / 4.) * 256. / size as f64;
                     let py = (y as f64 + (sy as f64 + 0.5) / 4.) * 256. / size as f64;
                     let color = if inside(X, px, py) {
-                        [244, 243, 238]
+                        [42, 33, 26]
                     } else if inside(SIGMA, px, py) {
-                        [235, 25, 59]
+                        [155, 61, 0]
                     } else {
-                        [16, 18, 21]
+                        [250, 247, 242]
                     };
                     for (sum, sample) in channels.iter_mut().zip(color) { *sum += sample; }
                 }

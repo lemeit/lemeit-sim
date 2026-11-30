@@ -1,10 +1,5 @@
 name: Paquete piloto Desktop para Debian
 on:
-  pull_request:
-    paths: ['desktop/**', 'site/**', 'server.py', 'dynamic_tank_mcp.py', 'recycle.py', '.github/workflows/desktop-debian.yml']
-  push:
-    branches: [main]
-    paths: ['desktop/**', 'site/**', 'server.py', 'dynamic_tank_mcp.py', 'recycle.py', '.github/workflows/desktop-debian.yml']
   workflow_dispatch:
 permissions:
   contents: read

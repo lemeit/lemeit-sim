@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.1-alpha.1 — 2026-11-29
+
+- Icono nativo en colores Lemeit. El flujo de empaquetado Debian se ejecuta manualmente.
+
 ## 0.54.0-alpha.1 — 2026-11-29
 
 - Selector de Vista Simple y Vista Completa compartido con Online.

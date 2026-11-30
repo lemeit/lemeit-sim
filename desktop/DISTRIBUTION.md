@@ -22,7 +22,7 @@ Paquete simprox amd64 .deb construido para Debian 12. Publicar primero el .deb e
 
 ## Servicios de distribución
 
-- **GitHub Actions** compila en Debian 12, instala el piloto en CI y prepara un índice firmado con una clave efímera para verificar el proceso. **GitHub Releases** alojará paquetes aprobados y sumas SHA-256.
+- **GitHub Actions** verifica Desktop con Cargo. La ejecución manual del flujo Debian compila el paquete en Debian 12, verifica su instalación y prepara un índice firmado con una clave efímera. **GitHub Releases** alojará paquetes aprobados y sumas SHA-256.
 - **Cloudflare R2** alojará el archivo estático APT con el dominio `packages.lemeit.ar`. Guardará `pool/` y `dists/`. Cloudflare DNS vinculará el dominio. No hace falta un Worker para servir los archivos.
 - **GPG** firma `InRelease` con una clave dedicada. Guardar la clave privada fuera del repositorio y distribuir la clave pública por un canal autenticado.
 
