@@ -6,6 +6,11 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.54.12 — 2026-11-30
+
+- Autoría presenta el desarrollo de SimProX en presente y tiene una vista propia, separada de las licencias.
+- El editor siempre inicia en Vista Simple.
+
 ## 0.54.11 — 2026-11-30
 
 - Ingreso único por usuario y clave, usuarios cortos editables para las clases y bienvenida animada con ayuda, licencias y autoría públicas.

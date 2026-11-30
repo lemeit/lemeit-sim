@@ -2617,10 +2617,10 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
  background:var(--spx-surface-2);
 }
 :root:is([data-skin="light"],[data-skin="dark"]) :is(.sim-brand img,.portal-brand img,.desktop-title-brand img) {
- content:url("assets/sim-wordmark-lemeit.svg?v=0.54.11");
+ content:url("assets/sim-wordmark-lemeit.svg?v=0.54.12");
 }
 :root[data-skin="dark"] :is(.sim-brand img,.portal-brand img,.desktop-title-brand img) {
- content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.11");
+ content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.12");
 }
 :root:is([data-skin="light"],[data-skin="dark"]) .portal-button.primary {
  color:var(--spx-accent-fg,#fff);
@@ -2649,3 +2649,5 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 #class-edit-dialog{width:min(430px,calc(100% - 28px));padding:20px}
 @media(max-width:780px){.class-create-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.class-create-grid{grid-template-columns:1fr}.access-body{padding-inline:18px}}
+
+.access-body:has(> .credits-section:target) > .credits-section:not(:target){display:none}

@@ -31,7 +31,7 @@
 .desktop-window-controls button:hover{background:#363b42}
 .desktop-window-controls button.desktop-window-close:hover{background:#b91d32;color:white}
 .desktop-custom-frame .app-header .sim-brand{display:none}
-.desktop-custom-frame .sim-shell:not([data-workspace-view="simple"]) .app-header{height:29px;min-height:29px;gap:6px;background:var(--spx-surface);color:var(--spx-text);border-bottom:1px solid var(--spx-border)}
+.desktop-custom-frame .sim-shell:not([data-workspace-view="simple"]) .app-header{height:36px;min-height:36px;gap:8px;background:var(--spx-surface);color:var(--spx-text);border-bottom:1px solid var(--spx-border)}
 .desktop-custom-frame .app-header .app-menu > summary,.desktop-custom-frame .app-header .app-menu-trigger,.desktop-custom-frame .app-header #theme-toggle{color:var(--spx-text)}
 .desktop-custom-frame .app-header .app-menu[open] > summary,.desktop-custom-frame .app-header .app-menu > summary:hover{background:var(--spx-surface-2)}
 .desktop-custom-frame .app-header .app-menu > summary{padding:4px 10px}
@@ -158,28 +158,31 @@
   box-shadow:none;
 }
 
-/* Fixed dark chrome must not inherit light-theme icon or hover colors. */
-.sim-desktop .desktop-titlebar .desktop-window-controls button,
+/* Floating tools use dark chrome. The title bar follows the active appearance. */
 .sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button,
 .sim-desktop .sim-shell dialog .dialog-heading button{
   color:#ebedf0!important;
 }
 .sim-desktop .desktop-titlebar .desktop-window-controls button{
-  background:transparent!important;border:0!important;border-radius:0!important;
-  box-shadow:none!important;
+  background:transparent;border:0;border-radius:0;
+  box-shadow:none;color:inherit;
 }
-.sim-desktop .desktop-titlebar .desktop-window-controls button:hover,
 .sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button:hover,
 .sim-desktop .sim-shell dialog .dialog-heading button:hover{
   background:#363b42!important;color:#fff!important;
 }
-.sim-desktop .desktop-titlebar .desktop-window-controls .desktop-window-close:hover,
 .sim-desktop .sim-shell .sim-cad-heading :is(#results-close,#charts-close):hover,
 .sim-desktop .sim-shell dialog .dialog-heading :is(.dialog-close,[data-close-dialog]:not(.guide-back)):hover{
   background:#b91d32!important;color:white!important;
 }
+.sim-desktop .desktop-titlebar .desktop-window-controls button:hover{
+  background:var(--spx-surface-2);color:var(--spx-text);
+}
+.sim-desktop .desktop-titlebar .desktop-window-controls .desktop-window-close:hover{
+  background:var(--spx-close-hover);color:var(--spx-close-fg)!important;
+}
 .sim-desktop .desktop-titlebar .desktop-window-controls button:focus-visible{
-  outline:1px solid #aeb7c2!important;outline-offset:-3px!important;
+  outline:2px solid currentColor;outline-offset:-3px;
 }
 .sim-desktop .desktop-titlebar button svg,
 .sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button svg,
@@ -215,4 +218,19 @@
 }
 :root:is([data-skin="paper"],[data-skin="petrol"]).desktop-custom-frame .sim-shell .app-header {
  background:var(--spx-surface);color:var(--spx-text);
+}
+
+
+/* Menús y controles de la cabecera completa en Desktop. */
+.sim-desktop body[data-workspace-view="complete"] .app-header :is(.app-menu > summary,.app-menu-trigger,#workspace-view){
+  font:500 13px/1.2 var(--spx-font-sans);
+  min-height:28px;
+}
+.sim-desktop body[data-workspace-view="complete"] .app-header #workspace-view{
+  padding:3px 6px;
+  background:transparent;
+  border-color:transparent;
+}
+.sim-desktop body[data-workspace-view="complete"] .app-header #workspace-view:hover{
+  background:var(--spx-surface-2);
 }

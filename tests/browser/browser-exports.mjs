@@ -37,11 +37,27 @@ async function browserPage(t, simulationResult=result,setup,view='complete'){
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   t.after(()=>assert.deepEqual(errors,[]));
-  if(view==='complete')await page.addInitScript(()=>{if(!localStorage.getItem('simprox-workspace-view'))localStorage.setItem('simprox-workspace-view','complete');});
   await setup?.(page);
   await page.goto(`http://127.0.0.1:${server.address().port}/index.html`,{waitUntil:'networkidle'});
+  if(view==='complete')await page.locator('#workspace-view').click();
   return page;
 }
+
+async function reloadCompleteEditor(page){
+  await page.reload({waitUntil:'networkidle'});
+  await page.locator('#workspace-view').click();
+}
+
+test('El editor vuelve a Vista Simple al recargar, incluso con una preferencia antigua',async t=>{
+  const page=await browserPage(t,result,async page=>{
+    await page.addInitScript(()=>localStorage.setItem('simprox-workspace-view','complete'));
+  },'simple');
+  assert.equal(await page.locator('body').getAttribute('data-workspace-view'),'simple');
+  await page.locator('#workspace-view').click();
+  assert.equal(await page.locator('body').getAttribute('data-workspace-view'),'complete');
+  await page.reload({waitUntil:'networkidle'});
+  assert.equal(await page.locator('body').getAttribute('data-workspace-view'),'simple');
+});
 
 async function download(page,click){
   const [file]=await Promise.all([page.waitForEvent('download',{timeout:8000}),click()]);
@@ -75,7 +91,7 @@ function pdfStreams(bytes){
 
 test('Editor: Ejemplo 6 calculado, archivos de resultados y Acerca de tras recargar',async t=>{
   const page=await browserPage(t);
-  await page.reload({waitUntil:'networkidle'});
+  await reloadCompleteEditor(page);
   await page.getByText('Ayuda',{exact:true}).click();
   await page.locator('#about-button').click();
   assert.ok((await page.locator('#about-dialog').innerText()).includes('Versión del portal · '+portalVersion));
@@ -530,7 +546,7 @@ test('Explorador: diferencia cero de datos faltantes en los balances',async t=>{
 });
 test('Desplazar el lienzo con la rueda presionada o manteniendo Espacio',async t=>{
  const page=await browserPage(t);
- await page.reload({waitUntil:'networkidle'});
+ await reloadCompleteEditor(page);
  await page.getByText('Ayuda',{exact:true}).click();
  await page.locator('#about-button').click();
  assert.match(await page.locator('#about-dialog').innerText(),new RegExp('Versión del portal · '+portalVersion));
@@ -576,7 +592,7 @@ test('Desplazar el lienzo con la rueda presionada o manteniendo Espacio',async t
 
 test('Puertos visibles sin selección en todos los equipos y rotulados en el flash',async t=>{
  const page=await browserPage(t);
- await page.reload({waitUntil:'networkidle'});
+ await reloadCompleteEditor(page);
  await page.getByText('Ayuda',{exact:true}).click();
  await page.locator('#about-button').click();
  assert.ok((await page.locator('#about-dialog').innerText()).includes('Versión del portal · '+portalVersion));
@@ -775,7 +791,7 @@ test('Calcular propio, tema único y navegación integrada',async t=>{
     assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
     assert.equal(await page.locator('html').getAttribute('data-skin'),skin);
   }
-  await page.reload({waitUntil:'networkidle'});
+  await reloadCompleteEditor(page);
   assert.equal(await appearance.inputValue(),'retro');
   await page.locator('#workspace-view').click();
   assert.equal(await page.locator('html').getAttribute('data-skin'),'dark');
@@ -1017,7 +1033,7 @@ test('Dinámica DWSIM MCP: curva real identificada y CSV diferente del didáctic
  const page=await browserPage(t);await openProject(page,example);await page.locator('#calculate-button').click();await page.waitForFunction(()=>document.querySelector('#calculation-state').textContent==='Resultados vigentes');assert.equal(await page.locator('#charts-dialog').isVisible(),false);await page.locator('#charts-open').click();await page.locator('#charts-content').waitFor();assert.equal(await page.locator('#charts-dialog').getAttribute('data-sim-cad-mode'),'float');assert.equal(await page.locator('#charts-dialog').isVisible(),true);await page.waitForFunction(()=>getComputedStyle(document.querySelector('#calculate-button')).backgroundColor==='rgb(35, 115, 68)');await page.locator('#charts-dialog .sim-cad-position').selectOption('float');assert.equal(await page.locator('#charts-dialog').getAttribute('data-sim-cad-mode'),'float');await page.locator('#charts-dialog .sim-cad-position').selectOption('bottom');assert.equal(await page.locator('#charts-dialog').getAttribute('data-sim-cad-mode'),'bottom');assert.equal(await page.locator('#charts-y').inputValue(),'temperature');assert.match(await page.locator('#charts-svg').innerHTML(),/Temperatura/);await page.locator('#charts-x').selectOption('mass');assert.match(await page.locator('#charts-svg').innerHTML(),/Caudal másico/);await page.getByText('Importar o ingresar datos',{exact:true}).click();await page.locator('#charts-paste').fill('Tiempo [s];Concentración [mol/L]\\n0;1\\n5;0,5'.replaceAll('\\n','\n'));await page.locator('#charts-load-data').click();assert.equal(await page.locator('#charts-dataset').inputValue(),'manual');assert.match(await page.locator('#charts-svg').innerHTML(),/Concentración/);await page.keyboard.press('Escape');
 });
 
- test('Gráficas: abrir sin cálculo, recuperar vista solo diagrama y posición guardada',async t=>{const page=await browserPage(t);await openProject(page,example);await page.locator('#charts-open').click();await page.locator('#charts-empty').waitFor({state:'visible'});assert.equal(await page.locator('#charts-dialog').getAttribute('data-sim-cad-mode'),'float');assert.equal(await page.locator('#charts-open').getAttribute('aria-pressed'),'true');await page.locator('#charts-open').click();assert.equal(await page.locator('#charts-dialog').isVisible(),false);await page.locator('#charts-open').click();assert.equal(await page.locator('#charts-open-error').isVisible(),false);await page.locator('#charts-close').click();await page.locator('#diagram-focus').click();await page.locator('#charts-open').click();await page.locator('#charts-empty').waitFor({state:'visible'});assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('diagram-focus')),false);await page.locator('#charts-close').click();await page.evaluate(()=>{const k='sim-dock-layout-cad-v3',v=JSON.parse(localStorage.getItem(k)||'{}');v.chartsFloatingV1=true;v.charts={mode:'float',lastDock:'bottom',box:{x:99999,y:99999,w:650,h:450}};localStorage.setItem(k,JSON.stringify(v));});await page.reload({waitUntil:'networkidle'});await openProject(page,example);await page.getByText('Simulación',{exact:true}).click();await page.locator('#charts-menu-open').click();await page.locator('#charts-empty').waitFor({state:'visible'});const b=await page.locator('#charts-dialog').boundingBox();assert.ok(b.x>=0&&b.y>=0&&b.width>100&&b.height>100);});
+ test('Gráficas: abrir sin cálculo, recuperar vista solo diagrama y posición guardada',async t=>{const page=await browserPage(t);await openProject(page,example);await page.locator('#charts-open').click();await page.locator('#charts-empty').waitFor({state:'visible'});assert.equal(await page.locator('#charts-dialog').getAttribute('data-sim-cad-mode'),'float');assert.equal(await page.locator('#charts-open').getAttribute('aria-pressed'),'true');await page.locator('#charts-open').click();assert.equal(await page.locator('#charts-dialog').isVisible(),false);await page.locator('#charts-open').click();assert.equal(await page.locator('#charts-open-error').isVisible(),false);await page.locator('#charts-close').click();await page.locator('#diagram-focus').click();await page.locator('#charts-open').click();await page.locator('#charts-empty').waitFor({state:'visible'});assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('diagram-focus')),false);await page.locator('#charts-close').click();await page.evaluate(()=>{const k='sim-dock-layout-cad-v3',v=JSON.parse(localStorage.getItem(k)||'{}');v.chartsFloatingV1=true;v.charts={mode:'float',lastDock:'bottom',box:{x:99999,y:99999,w:650,h:450}};localStorage.setItem(k,JSON.stringify(v));});await reloadCompleteEditor(page);await openProject(page,example);await page.getByText('Simulación',{exact:true}).click();await page.locator('#charts-menu-open').click();await page.locator('#charts-empty').waitFor({state:'visible'});const b=await page.locator('#charts-dialog').boundingBox();assert.ok(b.x>=0&&b.y>=0&&b.width>100&&b.height>100);});
 
 test('Ejemplo 20: Calcular principal integra tiempo sin POST estacionario',async t=>{
 const page=await browserPage(t);
@@ -1073,7 +1089,7 @@ test('Gráficas conserva el formato al descargar, guardar en nube y reabrir un p
     }
     return route.fulfill({json:{project:saved}});
   });
-  await page.reload({waitUntil:'networkidle'});
+  await reloadCompleteEditor(page);
   await openProject(page,await load('../../site/examples/TankFillingDynamic.json'));
   await page.locator('#calculate-button').click();
   await page.locator('#charts-content').waitFor();
@@ -1094,7 +1110,7 @@ test('Gráficas conserva el formato al descargar, guardar en nube y reabrir un p
   assert.equal(graph.chart_settings.dynamic.color2,'#287a61');
   assert.equal(graph.chart_settings.dynamic.width2,'3');
   role='student';
-  await page.reload({waitUntil:'networkidle'});
+  await reloadCompleteEditor(page);
   await openProject(page,file.bytes);
   assert.equal(await page.locator('#project-backups').getAttribute('hidden'),'');
   const [cloudSave]=await Promise.all([
@@ -1103,7 +1119,7 @@ test('Gráficas conserva el formato al descargar, guardar en nube y reabrir un p
   ]);
   assert.deepEqual(cloudSave.postDataJSON().graph.chart_settings,graph.chart_settings);
 
-  await page.reload({waitUntil:'networkidle'});
+  await reloadCompleteEditor(page);
   await page.locator('#cloud-open-toolbar').click();
   await page.locator('#cloud-project-list').getByRole('button',{name:'Abrir'}).click();
   await page.locator('#charts-content').waitFor();
@@ -1144,7 +1160,7 @@ test('Resultados estacionarios guardados vuelven a abrirse sin recalcular',async
   await page.waitForFunction(()=>document.querySelector('#calculate-button').dataset.state==='valid');
   const saved=await page.evaluate(()=>localStorage.getItem('lemeit-process-v1'));
   assert.equal(JSON.parse(saved).saved_run.regime,'steady');
-  await page.reload({waitUntil:'networkidle'});
+  await reloadCompleteEditor(page);
   await openProject(page,Buffer.from(saved));
   await page.waitForFunction(()=>document.querySelector('#calculate-button').dataset.state==='valid');
   assert.ok(await page.locator('#results .stream-result').count());
@@ -1424,10 +1440,10 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const expanded=(await explorer.boundingBox()).width;
   assert(expanded>initial.width+50);
   await page.setViewportSize({width:390,height:844});
-  assert.equal(await explorer.evaluate(el=>el.parentElement.dataset.edge),'bottom');
+  await page.waitForFunction(edge=>document.querySelector('#process-explorer-panel').parentElement.dataset.edge===edge,'bottom');
   assert(!await grip.isVisible());
   await page.setViewportSize({width:1280,height:800});
-  assert.equal(await explorer.evaluate(el=>el.parentElement.dataset.edge),'right');
+  await page.waitForFunction(edge=>document.querySelector('#process-explorer-panel').parentElement.dataset.edge===edge,'right');
   assert.equal((await explorer.boundingBox()).width,expanded);
   const values=explorer.locator('.explorer-inline-summary');
   assert(!await values.isVisible());
@@ -1506,8 +1522,15 @@ test('Desktop Simple reserva espacio para los menús debajo del título de venta
     document.documentElement.classList.add('sim-desktop','desktop-custom-frame');
     const title=document.createElement('div');
     title.className='desktop-titlebar';
+    title.innerHTML='<div class="desktop-window-controls"><button aria-label="Minimizar">−</button></div>';
     document.querySelector('.app-header').before(title);
   });
+  const minimize=page.getByRole('button',{name:'Minimizar'});
+  for(const view of ['simple','complete']){
+    if(await page.locator('body').getAttribute('data-workspace-view')!==view)await page.locator('#workspace-view').click();
+    assert.equal(await minimize.evaluate(button=>getComputedStyle(button).color),'rgb(42, 33, 26)');
+  }
+  await page.locator('#workspace-view').click();
   for(const width of [1280,900]){
     await page.setViewportSize({width,height:800});
     const title=await page.locator('.desktop-titlebar').boundingBox();

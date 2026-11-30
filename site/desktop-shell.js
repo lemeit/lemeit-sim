@@ -93,6 +93,7 @@ globalThis.SimDesktopShell=(()=>{
       setInterval(syncTitle,500);
     }catch(error){
       bar.remove();edges.forEach(e=>e.remove());fail(error);
+      await win.setDecorations(true).catch(fail);
     }
   }
   function installHelp(){
@@ -173,7 +174,7 @@ globalThis.SimDesktopShell=(()=>{
       about.querySelector('h2').textContent='Acerca de SimProX Desktop';
       const version=[...about.querySelectorAll('strong')].find(e=>e.textContent.startsWith('Versión del portal'));
       if(version){
-        version.prepend('Desktop · 0.54.11-alpha.1 | ');
+        version.prepend('Desktop · 0.54.12-alpha.1 | ');
         const startupNote=document.createElement('p');
         startupNote.textContent='Bienvenida interactiva con el estado del servicio local, del motor DWSIM y del catálogo termodinámico.';
         version.parentElement.after(startupNote);
