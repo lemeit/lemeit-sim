@@ -7,6 +7,7 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 - Acerca de presenta SimProX como un proyecto en desarrollo.
 - El editor siempre inicia en Vista Simple.
 - La bienvenida ocupa toda la ventana inicial sin marco. Los controles del editor respetan la apariencia activa.
+- Menús más legibles y un selector de vista más compacto en la cabecera de Vista Completa.
 
 ## 0.54.11-alpha.1 — 2026-11-30
 

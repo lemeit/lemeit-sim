@@ -31,7 +31,7 @@
 .desktop-window-controls button:hover{background:#363b42}
 .desktop-window-controls button.desktop-window-close:hover{background:#b91d32;color:white}
 .desktop-custom-frame .app-header .sim-brand{display:none}
-.desktop-custom-frame .sim-shell:not([data-workspace-view="simple"]) .app-header{height:29px;min-height:29px;gap:6px;background:var(--spx-surface);color:var(--spx-text);border-bottom:1px solid var(--spx-border)}
+.desktop-custom-frame .sim-shell:not([data-workspace-view="simple"]) .app-header{height:36px;min-height:36px;gap:8px;background:var(--spx-surface);color:var(--spx-text);border-bottom:1px solid var(--spx-border)}
 .desktop-custom-frame .app-header .app-menu > summary,.desktop-custom-frame .app-header .app-menu-trigger,.desktop-custom-frame .app-header #theme-toggle{color:var(--spx-text)}
 .desktop-custom-frame .app-header .app-menu[open] > summary,.desktop-custom-frame .app-header .app-menu > summary:hover{background:var(--spx-surface-2)}
 .desktop-custom-frame .app-header .app-menu > summary{padding:4px 10px}
@@ -218,4 +218,19 @@
 }
 :root:is([data-skin="paper"],[data-skin="petrol"]).desktop-custom-frame .sim-shell .app-header {
  background:var(--spx-surface);color:var(--spx-text);
+}
+
+
+/* Menús y controles de la cabecera completa en Desktop. */
+.sim-desktop body[data-workspace-view="complete"] .app-header :is(.app-menu > summary,.app-menu-trigger,#workspace-view){
+  font:500 13px/1.2 var(--spx-font-sans);
+  min-height:28px;
+}
+.sim-desktop body[data-workspace-view="complete"] .app-header #workspace-view{
+  padding:3px 6px;
+  background:transparent;
+  border-color:transparent;
+}
+.sim-desktop body[data-workspace-view="complete"] .app-header #workspace-view:hover{
+  background:var(--spx-surface-2);
 }
