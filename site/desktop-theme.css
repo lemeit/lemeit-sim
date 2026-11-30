@@ -74,7 +74,7 @@
   padding:0!important;margin:0!important;display:inline-flex;align-items:center;justify-content:center;
   font:400 19px/1 system-ui,sans-serif!important;transform:none!important;
 }
-.sim-desktop .sim-shell dialog .dialog-heading :is(.dialog-close,[data-close-dialog]:not(.guide-back)):hover,
+.sim-desktop .sim-shell dialog:where(:not(#close-project-dialog,#replace-example-dialog,#signout-dialog)) .dialog-heading :is(.dialog-close,[data-close-dialog]:not(.guide-back)):hover,
 .sim-desktop .sim-shell :is(.sim-panel-floating,.sim-cad-panel[data-sim-cad-mode="float"]) :is(.panel-heading,.results-heading) :is(#charts-close,#results-close,.dialog-close,.sim-cad-close):hover{
   background:#b91d32!important;color:#fff!important;
 }
@@ -160,7 +160,7 @@
 
 /* Floating tools use dark chrome. The title bar follows the active appearance. */
 .sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button,
-.sim-desktop .sim-shell dialog .dialog-heading button{
+.sim-desktop .sim-shell dialog:where(:not(#close-project-dialog,#replace-example-dialog,#signout-dialog)) .dialog-heading button{
   color:#ebedf0!important;
 }
 .sim-desktop .desktop-titlebar .desktop-window-controls button{
@@ -168,11 +168,11 @@
   box-shadow:none;color:inherit;
 }
 .sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button:hover,
-.sim-desktop .sim-shell dialog .dialog-heading button:hover{
+.sim-desktop .sim-shell dialog:where(:not(#close-project-dialog,#replace-example-dialog,#signout-dialog)) .dialog-heading button:hover{
   background:#363b42!important;color:#fff!important;
 }
 .sim-desktop .sim-shell .sim-cad-heading :is(#results-close,#charts-close):hover,
-.sim-desktop .sim-shell dialog .dialog-heading :is(.dialog-close,[data-close-dialog]:not(.guide-back)):hover{
+.sim-desktop .sim-shell dialog:where(:not(#close-project-dialog,#replace-example-dialog,#signout-dialog)) .dialog-heading :is(.dialog-close,[data-close-dialog]:not(.guide-back)):hover{
   background:#b91d32!important;color:white!important;
 }
 .sim-desktop .desktop-titlebar .desktop-window-controls button:hover{
@@ -186,7 +186,7 @@
 }
 .sim-desktop .desktop-titlebar button svg,
 .sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button svg,
-.sim-desktop .sim-shell dialog .dialog-heading button svg{
+.sim-desktop .sim-shell dialog:where(:not(#close-project-dialog,#replace-example-dialog,#signout-dialog)) .dialog-heading button svg{
   color:inherit!important;stroke:currentColor!important;
 }
 .sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading :is(.sim-cad-move,.sim-cad-index){

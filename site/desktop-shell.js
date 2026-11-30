@@ -52,7 +52,7 @@ globalThis.SimDesktopShell=(()=>{
     const header=document.querySelector('.app-header');
     if(!win||!header||location.origin!=='http://127.0.0.1:5920'||location.pathname!=='/'||location.search)return;
     const bar=document.createElement('div');bar.className='desktop-titlebar';
-    bar.innerHTML='<div class="desktop-title-brand"><img src="assets/sim-wordmark.svg?v=0.54.13" alt="SimProX"><span>Desktop</span></div><div class="desktop-title-project" aria-label="Proyecto actual"></div><div class="desktop-window-controls"></div>';
+    bar.innerHTML='<div class="desktop-title-brand"><img src="assets/sim-wordmark.svg?v=0.54.14" alt="SimProX"><span>Desktop</span></div><div class="desktop-title-project" aria-label="Proyecto actual"></div><div class="desktop-window-controls"></div>';
     const title=bar.querySelector('.desktop-title-project');
     const controls=bar.querySelector('.desktop-window-controls');
     const fail=error=>console.error('Control de ventana Desktop:',error);
@@ -174,7 +174,7 @@ globalThis.SimDesktopShell=(()=>{
       about.querySelector('h2').textContent='Acerca de SimProX Desktop';
       const version=[...about.querySelectorAll('strong')].find(e=>e.textContent.startsWith('Versión del portal'));
       if(version){
-        version.prepend('Desktop · 0.54.13-alpha.1 | ');
+        version.prepend('Desktop · 0.54.14-alpha.1 | ');
         const startupNote=document.createElement('p');
         startupNote.textContent='Bienvenida interactiva con el estado del servicio local, del motor DWSIM y del catálogo termodinámico.';
         version.parentElement.after(startupNote);
