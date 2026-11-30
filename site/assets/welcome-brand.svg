@@ -6,10 +6,17 @@
   .sigma{--start:translateX(268px)}
   .x{--start:translateX(-215px)}
   .letters{animation:reveal 1.75s ease-out both}
+  .monogram{animation:opening 1.75s ease-out both}
  }
- @keyframes assemble{0%,18%{transform:var(--start)}100%{transform:translateX(0)}}
+ @keyframes assemble{0%,22%{opacity:0;transform:var(--start)}42%,100%{opacity:1}100%{transform:translateX(0)}}
+ @keyframes opening{0%,18%{opacity:1}39%,100%{opacity:0}}
+ .monogram{opacity:0}
  @keyframes reveal{0%,52%{opacity:0}100%{opacity:1}}
 </style>
+<g class="monogram" transform="translate(323 52) scale(.49)">
+<path fill="#ffb773" d="M49 48H207V78H87L131 128L87 178H207V208H49V180L95 128L49 76Z"/>
+<path fill="#faf7f2" d="M123 91H146L164 114L182 91H205L175 127L207 165H183L164 141L145 165H121L153 127Z"/>
+</g>
 <g transform="translate(100 68) skewX(-9)" stroke="#faf7f2" stroke-width="22" stroke-linecap="square" stroke-linejoin="round" fill="none">
 <path class="sigma" d="M81 9H6L42 49L6 89H81" stroke="#ffb773"/>
 <path class="letters" d="M115 46V89M115 7V8 M150 89V38H179Q196 38 196 56V89M196 38H225Q242 38 242 56V89 M282 89V9H333Q355 9 355 30T333 51H282 M391 89V38H416Q429 38 435 46 M466 64Q466 38 496 38T526 64Q526 89 496 89T466 64Z"/>

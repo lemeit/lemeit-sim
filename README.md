@@ -1,20 +1,20 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![Portal 0.54.12](https://img.shields.io/badge/portal-0.54.12-CF263B?style=flat-square&labelColor=101215&color=CF263B)](https://sim.lemeit.ar)
-[![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=101215)](https://dwsim.org/)
-[![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=101215)](docs/seleccion-manual-motores.md)
-[![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-CF263B?style=flat-square&labelColor=101215)](LICENSE)
+[![Portal 0.54.13](https://img.shields.io/badge/portal-0.54.13-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar)
+[![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
+[![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
+[![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
 
-[![Documentación de proyectos](https://img.shields.io/badge/docs-wiki.lemeit.ar-F4F3EE?style=flat-square&labelColor=101215)](https://wiki.lemeit.ar/sim/)
+[![Documentación de proyectos](https://img.shields.io/badge/docs-wiki.lemeit.ar-F4F3EE?style=flat-square&labelColor=2A211A)](https://wiki.lemeit.ar/sim/)
 
-Simulador de procesos con interfaz web en español y motor DWSIM, desarrollado con fines pedagógicos y sin finalidad comercial.
+Simulador de procesos con interfaz web en español y motor DWSIM. El Ing. Luciano Lamaita lo desarrolla con fines pedagógicos y sin finalidad comercial.
 Marca: SimProX · Simulación de procesos. El repositorio conserva el nombre lemeit-sim.
-Sitio: https://sim.lemeit.ar · Identidad propia SimProX, inspirada en tecnología retro: negro, blanco y rojo.
+Sitio: https://sim.lemeit.ar · Identidad SimProX en óxido, crema y tinta cálida.
 
 Es un piloto, no una réplica completa del editor de DWSIM.
 [Catálogo de objetos](https://sim.lemeit.ar/catalogo.html) · [Hoja de ruta](docs/roadmap.md).
 
-**SimProX Online** reúne el ingreso de alumnos y administradores en una portada. Los alumnos ingresan nombre o ID de clase y código. Administración usa el usuario `admin` por defecto y la contraseña existente. El usuario se puede configurar con `SIM_ADMIN_USERNAME`. **SimProX Desktop** muestra una ventana compacta con el progreso del arranque local.
+**SimProX Online** reúne el ingreso de alumnos y administradores en una portada. Los alumnos ingresan el usuario corto y la clave de su clase. Administración usa el usuario `admin` por defecto y la contraseña existente. El usuario se puede configurar con `SIM_ADMIN_USERNAME`. **SimProX Desktop** muestra una ventana compacta con el progreso del arranque local.
 
 El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro usa los colores de Design Lemeit y su superficie secundaria en el diagrama. En **Vista Completa → Ver → Apariencia** también están Papel cálido, Petróleo y Rojo y negro original.
 
@@ -29,7 +29,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | Portal 0.54.12 | Prototipo funcional en Debian; 0.54.12-alpha.1 en desarrollo |
+| Estado | Portal 0.54.13 | Prototipo funcional en Debian; 0.54.13-alpha.1 en desarrollo |
 
 El portal usa un único ingreso por usuario y clave. Cada clase tiene un usuario corto editable que se comparte con su clave. El panel de administración permite cambiar el nombre visible sin cambiar ese usuario. Antes de publicar 0.54.11, aplicar `migrations/0005_class_usernames.sql` a la base D1 de acceso.
 
@@ -226,20 +226,18 @@ reactor se lee de DeltaQ del motor e incluye el calor de reacción.
   composiciones másicas/molares. Caudal volumétrico global derivado de masa/densidad.
 - Proyectos anteriores compatibles: TP, kg/s y base másica por defecto.
 
-### Identidad visual · 0.3.0
+### Identidad visual
 
-La opción elegida es **02 · Retro técnico**: letras angulares e inclinadas, estética
-tecnológica de los 80 inspirada en Robotech y consolas. Σ roja e IM en blanco cálido
-sobre carbón. La bajada se presenta pequeña, espaciada y en mayúsculas.
+La marca reúne el monograma Σ/X y el nombre SimProX. Usa óxido sobre crema y una variante más clara sobre fondos oscuros.
 
 | Elemento | Archivo o color |
 | --- | --- |
-| Marca de cabecera sin bajada | [sim-wordmark.svg](site/assets/sim-wordmark.svg) |
-| Logo independiente | [sim-logo.svg](site/assets/sim-logo.svg) |
-| Favicon sigma | [favicon.svg](site/assets/favicon.svg) |
-| Carbón | `#101215` |
-| Blanco cálido | `#F4F3EE` |
-| Rojo | `#CF263B` |
+| Monograma Σ/X | [favicon.svg](site/assets/favicon.svg) |
+| Logotipo con nombre y bajada | [sim-logo.svg](site/assets/sim-logo.svg) |
+| Marca de cabecera | [sim-wordmark.svg](site/assets/sim-wordmark.svg) |
+| Óxido | `#9B3D00` |
+| Crema | `#FAF7F2` |
+| Tinta cálida | `#2A211A` |
 
 El SVG es una reconstrucción vectorial de la referencia aprobada. El nombre y la
 bajada están convertidos en curvas: no dependen de fuentes instaladas ni contienen

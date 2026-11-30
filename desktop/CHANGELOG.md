@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.13-alpha.1 — 2026-11-30
+
+- La bienvenida, la barra y Acerca de usan el monograma Σ/X y la marca SimProX en óxido.
+
 ## 0.54.12-alpha.1 — 2026-11-30
 
 - Acerca de presenta SimProX como un proyecto en desarrollo.

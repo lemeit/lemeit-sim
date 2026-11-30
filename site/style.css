@@ -1056,7 +1056,7 @@ dialog::backdrop{background:#06090d99}
 .dialog-heading .dialog-close:active,.results-tools #results-close:active{transform:translateY(1px)}
 #about-dialog{width:640px;max-width:calc(100vw - 32px)}
 .about-product{font-family:var(--spx-font-mono);letter-spacing:1px;font-size:12px;line-height:1.6}
-.about-product img{display:block;background:#101215;border-radius:8px;max-width:100%;height:auto}
+.about-product img{display:block;background:#faf7f2;border-radius:8px;max-width:100%;height:auto}
 .about-product strong{font-size:23px;font-style:italic;color:var(--spx-accent);letter-spacing:1.5px}
 
 /* Franja de estado: conexión y referencias agrupadas; marca en el margen. */
@@ -2616,11 +2616,8 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 :root:is([data-skin="light"],[data-skin="dark"]) :is(.app-header .app-menu > summary:hover,.app-header .app-menu[open] > summary,#admin-nav-link:hover,.portal-header-link:hover) {
  background:var(--spx-surface-2);
 }
-:root:is([data-skin="light"],[data-skin="dark"]) :is(.sim-brand img,.portal-brand img,.desktop-title-brand img) {
- content:url("assets/sim-wordmark-lemeit.svg?v=0.54.12");
-}
-:root[data-skin="dark"] :is(.sim-brand img,.portal-brand img,.desktop-title-brand img) {
- content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.12");
+:root[data-theme="dark"] :is(.sim-brand img,.portal-brand img,.desktop-title-brand img) {
+ content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.13");
 }
 :root:is([data-skin="light"],[data-skin="dark"]) .portal-button.primary {
  color:var(--spx-accent-fg,#fff);
