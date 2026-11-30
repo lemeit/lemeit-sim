@@ -234,3 +234,9 @@ body[data-workspace-view="simple"] #charts-simple-edit {
 :root[data-skin="dark"] .sim-shell :is(.app-header,.site-footer,.desktop-titlebar,.diagram-toolbar) {
   background-color:var(--spx-surface)!important;
 }
+
+@media (min-width:761px) {
+  body[data-workspace-view="simple"] .sim-cad-slot[data-edge="right"]:has(> #process-explorer-panel:not([hidden])) > .sim-cad-resizer {
+    display:block!important;
+  }
+}
