@@ -83,8 +83,9 @@ globalThis.SimDockLayout=(()=>{
     let z=900,gesture=null,saveTimer=null;
     const mobile=()=>innerWidth<=760;
     const simple=()=>document.body.dataset.workspaceView==='simple';
+    const floatingChart=p=>p.id==='charts'&&(simple()||mobile()||p.presentation);
     const simpleModes={equipment:'left',inspector:'right',results:'bottom',charts:'bottom'};
-    const activeMode=p=>simple()?(mobile()?'bottom':simpleModes[p.id]):mobile()?(['charts','explorer'].includes(p.id)?'bottom':DEFAULT[p.id]):p.mode;
+    const activeMode=p=>floatingChart(p)?'float':simple()?(mobile()&&p.id!=='equipment'?'bottom':simpleModes[p.id]):mobile()?(['charts','explorer'].includes(p.id)?'bottom':DEFAULT[p.id]):p.mode;
     const visible=p=>!p.el.hidden&&(!simple()||(
       p.id==='equipment'?document.body.classList.contains('simple-palette'):
       p.id==='results'?document.body.classList.contains('simple-balances'):
@@ -213,8 +214,9 @@ globalThis.SimDockLayout=(()=>{
       if(p.id==='explorer'&&!simple()){p.box=workspaceBox(p.box);updateExplorerBounds(p);}
       for(const key of ['left','top','width','height','zIndex'])p.el.style.removeProperty(key);
       if(mode==='float'){
-        Object.assign(p.el.style,{left:p.box.x+'px',top:p.box.y+'px',
-          width:p.box.w+'px',height:p.box.h+'px',zIndex:String(++z)});
+        const box=fit(p.box,innerWidth,innerHeight);
+        Object.assign(p.el.style,{left:box.x+'px',top:box.y+'px',
+          width:box.w+'px',height:box.h+'px',zIndex:String(++z)});
       }
       p.select.value=mode;
       p.select.querySelectorAll('option').forEach(o=>{
@@ -226,6 +228,7 @@ globalThis.SimDockLayout=(()=>{
       updateSlots();if(save)store();
     }
     function place(p,mode){
+      p.presentation=false;
       if(p.id==='explorer')p.el.classList.remove('explorer-expanded');
       if(mode==='reset'){
         p.mode=DEFAULT[p.id];p.lastDock=['charts','explorer'].includes(p.id)?'bottom':DEFAULT[p.id];
@@ -420,7 +423,7 @@ globalThis.SimDockLayout=(()=>{
     },true);
     revealPanel=(id,{presentation=false}={})=>{
       const p=panels[id];if(!p)return;
-      if(presentation&&['charts','explorer'].includes(id)){p.mode='float';p.box=recover(null,innerWidth,innerHeight)[id].box;}
+      p.presentation=presentation;
       p.el.hidden=false;apply(p,false);
     };
     updateSlots();store();

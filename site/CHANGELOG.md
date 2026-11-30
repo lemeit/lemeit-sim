@@ -6,6 +6,11 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.54.3 — 2026-11-29
+
+- Gráficas flotantes en Vista Simple y en pantallas pequeñas. Los cálculos dinámicos y los diagramas de estados de compresión o expansión abren su gráfica al finalizar en ambas vistas.
+- Paleta visual de objetos y controles táctiles en la Vista Simple.
+
 ## 0.54.2 — 2026-11-29
 
 - El sol y la luna alternan la paleta Lemeit. Vista Completa ofrece estilos adicionales desde Ver → Apariencia, incluido el rojo y negro original. El título de acceso muestra ΣimProX.

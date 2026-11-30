@@ -1154,7 +1154,7 @@ test('Ejemplo 14 grafica los estados y el modelo de compresión',async t=>{
   await openProject(page,await load('../../site/examples/CompressorNitrogen.json'));
   await page.locator('#calculate-button').click();
   await page.waitForFunction(()=>document.querySelector('#calculate-button').dataset.state==='valid');
-  await page.locator('#charts-open').click();
+  assert.equal(await page.locator('#charts-dialog').getAttribute('data-sim-cad-mode'),'float');
   await page.locator('#charts-content').waitFor();
   assert.equal(await page.locator('#charts-x').inputValue(),'specificVolume');
   assert.equal(await page.locator('#charts-y').inputValue(),'pressure');
@@ -1402,4 +1402,18 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   await page.locator('#help-menu summary').click();
   await page.locator('#about-button').click();
   assert.match(await page.locator('#about-dialog').innerText(),new RegExp(portalVersion.replaceAll('.', '\\.')));
+});
+
+test('Gráficas se abre sobre el editor Simple en celular y tableta',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  for(const [width,height] of [[390,844],[820,1180]]){
+    await page.setViewportSize({width,height});
+    await page.locator('#charts-open').click();
+    const panel=page.locator('#charts-dialog');
+    assert.equal(await panel.getAttribute('data-sim-cad-mode'),'float');
+    const box=await panel.boundingBox();
+    assert.ok(box.x>=0&&box.y>=0&&box.width+box.x<=width&&box.height+box.y<=height);
+    await page.locator('#charts-close').click();
+    assert(!await panel.isVisible());
+  }
 });

@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.3-alpha.1 — 2026-11-29
+
+- Gráficas flotantes y paleta visual en el editor compartido.
+
 ## 0.54.2-alpha.1 — 2026-11-29
 
 - Apariencias Lemeit claro y oscuro y estilos adicionales en Vista Completa.

@@ -91,8 +91,12 @@ globalThis.SimChartWorkspace=(()=>{
  function open(preferred){document.querySelectorAll('.app-menu[open]').forEach(m=>m.removeAttribute('open'));show(preferred);}
  function toggle(){if(!$('charts-dialog').hidden)close();else open();}
  function close(){pause();$('charts-dialog').hidden=true;syncVisibility();}
- function completed(){// No imponer una gráfica estacionaria arbitraria ni tapar el diagrama tras cada cálculo.
- if(!$('charts-dialog').hidden)show(dynamic?'dynamic':'steady0');}
+ function completed(){
+  const {graph,result,engine}=getData();
+  const index=SimChartData.stationary(graph,result,engine).findIndex(source=>source.labelPoints);
+  if(index>=0)show('steady'+index,{presentation:true});
+  else if(!$('charts-dialog').hidden)show();
+ }
  function applyView(){$('charts-svg').setAttribute('viewBox',view.join(' '));}
  function zoom(factor,cx=.5,cy=.5){const [x,y,w,h]=view;const nw=Math.max(785/16,Math.min(785,w*factor)),nh=nw*chartHeight()/785;view=[Math.max(0,Math.min(785-nw,x+(w-nw)*cx)),Math.max(0,Math.min(chartHeight()-nh,y+(h-nh)*cy)),nw,nh];applyView();}
  function renderTable(){if(!dataset)return;const host=$('charts-data-table'),table=document.createElement('table'),head=table.createTHead().insertRow();for(const name of ['#',...dataset.columns.map(c=>c.name+(c.unit?' ['+c.unit+']':''))]){const th=document.createElement('th');th.textContent=name;head.append(th);}const body=table.createTBody(),start=dataPage*100,end=Math.min(start+100,dataset.points.length);for(let i=start;i<end;i++){const row=body.insertRow();for(const value of [i+1,...dataset.columns.map(c=>fmt(dataset.points[i][c.key]))])row.insertCell().textContent=String(value);}host.replaceChildren(table);$('charts-data-count').textContent=(start+1)+'–'+end+' / '+dataset.points.length;$('charts-data-prev').disabled=start===0;$('charts-data-next').disabled=end===dataset.points.length;}
