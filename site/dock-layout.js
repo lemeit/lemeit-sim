@@ -82,8 +82,14 @@ globalThis.SimDockLayout=(()=>{
     indicator.setAttribute('aria-hidden','true');document.body.append(indicator);
     let z=900,gesture=null,saveTimer=null;
     const mobile=()=>innerWidth<=760;
-    const activeMode=p=>mobile()?(['charts','explorer'].includes(p.id)?'bottom':DEFAULT[p.id]):p.mode;
-    const visible=p=>!p.el.hidden;
+    const simple=()=>document.body.dataset.workspaceView==='simple';
+    const simpleModes={equipment:'left',inspector:'right',results:'bottom',charts:'bottom'};
+    const activeMode=p=>simple()?(mobile()?'bottom':simpleModes[p.id]):mobile()?(['charts','explorer'].includes(p.id)?'bottom':DEFAULT[p.id]):p.mode;
+    const visible=p=>!p.el.hidden&&(!simple()||(
+      p.id==='equipment'?document.body.classList.contains('simple-palette'):
+      p.id==='results'?document.body.classList.contains('simple-balances'):
+      p.id==='inspector'?document.body.classList.contains('simple-selection')&&elements.explorer.hidden:
+      true));
     function persist(){
       const value=Object.fromEntries(IDS.map(id=>[id,{mode:panels[id].mode,
         lastDock:panels[id].lastDock,box:panels[id].box}]));
@@ -175,7 +181,8 @@ globalThis.SimDockLayout=(()=>{
     function updateSlots(){
       for(const edge of EDGES){
         const el=slots[edge];
-        el.hidden=!IDS.some(id=>panels[id].el.parentNode===el&&visible(panels[id]));
+        const showingExplorer=simple()&&elements.explorer.parentNode===el&&!elements.explorer.hidden;
+        el.hidden=!showingExplorer&&!IDS.some(id=>panels[id].el.parentNode===el&&visible(panels[id]));
         setSize(edge,sizes[edge]);
         if(el.hidden)workspace.style.setProperty('--sim-cad-'+edge,'0px');
       }
@@ -202,8 +209,8 @@ globalThis.SimDockLayout=(()=>{
       p.el.dataset.simCadMode=mode;
       p.el.classList.add('sim-cad-panel');
       if(p.el.parentNode!==parent)parent.append(p.el);
-      p.box=fit(p.box,innerWidth,innerHeight);
-      if(p.id==='explorer'){p.box=workspaceBox(p.box);updateExplorerBounds(p);}
+      if(!simple())p.box=fit(p.box,innerWidth,innerHeight);
+      if(p.id==='explorer'&&!simple()){p.box=workspaceBox(p.box);updateExplorerBounds(p);}
       for(const key of ['left','top','width','height','zIndex'])p.el.style.removeProperty(key);
       if(mode==='float'){
         Object.assign(p.el.style,{left:p.box.x+'px',top:p.box.y+'px',
@@ -273,6 +280,7 @@ globalThis.SimDockLayout=(()=>{
     function onGestureUp(e){if(gesture&&e.pointerId===gesture.pointer)stopGesture();}
     function onGestureCancel(e){if(gesture&&e.pointerId===gesture.pointer)stopGesture(true);}
     function begin(e,p,mode){
+      if(simple())return;
       if(e.button!==0||mobile()||gesture)return;
       e.preventDefault();e.stopPropagation();
       if(p.id==='explorer'&&p.el.classList.contains('explorer-expanded')){p.el.classList.remove('explorer-expanded');apply(p,false);}
@@ -393,9 +401,18 @@ globalThis.SimDockLayout=(()=>{
       updateSlots();store();
       document.querySelectorAll('.app-menu[open]').forEach(m=>m.removeAttribute('open'));
     });
+    function applyWorkspaceView(){
+      const explorerParent=simple()?slots[mobile()?'bottom':'right']:document.getElementById('canvas-wrap');
+      if(elements.explorer.parentNode!==explorerParent)explorerParent.append(elements.explorer);
+      for(const id of IDS)apply(panels[id],false);
+      updateSlots();
+    }
+    document.addEventListener('simprox-view',applyWorkspaceView);
+    new MutationObserver(updateSlots).observe(elements.explorer,{attributes:true,attributeFilter:['hidden']});
+    if(simple())applyWorkspaceView();
     window.addEventListener('resize',()=>{
       if(gesture)stopGesture(true);
-      for(const id of IDS)apply(panels[id],false);
+      applyWorkspaceView();
     });
     window.addEventListener('pagehide',persist);
     document.addEventListener('keydown',e=>{

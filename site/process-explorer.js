@@ -88,6 +88,16 @@ const SimProcessExplorer=(()=>{
     const outlets=graph.edges.filter(e=>e.from===node.id&&material.has(e.to)).map(e=>e.to);
     const hIn=enthalpyFlow(inlets,result.streams),hOut=enthalpyFlow(outlets,result.streams);
     const reactive=Boolean(balance?.reactive||['ConversionReactor','EquilibriumReactor'].includes(node.type));
+    if(reactive){
+      const entries=Object.entries(node.stoichiometry??{}).filter(([,n])=>Number.isFinite(n));
+      const side=sign=>entries.filter(([,n])=>Math.sign(n)===sign).map(([name,n])=>(Math.abs(n)===1?'':Math.abs(n)+' ')+name).join(' + ');
+      if(side(-1)&&side(1)){
+        const reaction=document.createElement('div');
+        reaction.className='explorer-equation';
+        reaction.textContent=side(-1)+(node.type==='EquilibriumReactor'?' ⇌ ':' → ')+side(1);
+        root.querySelector('[data-explorer-section="equations"]').append(reaction);
+      }
+    }
     const shaft=['Pump','Compressor','Expander'].includes(node.type);
     const energyEquation=document.createElement('div');energyEquation.className='explorer-equation';energyEquation.textContent='ΔḢ = Σ(ṁh)ₛ − Σ(ṁh)ₑ';parent.append(energyEquation);paragraph(parent,'Se desprecia la variación de energía cinética y potencial.');
     parent.append(row('ΔḢ · salida − entrada',value(hOut,'kW')+' − '+value(hIn,'kW')+' = '+value(hOut-hIn,'kW')));
@@ -142,6 +152,7 @@ const SimProcessExplorer=(()=>{
   function positionCard(){
     if(!visible)return;
     const canvas=$('canvas-wrap'),panel=$('process-explorer-panel'),svg=$('diagram');
+    if(document.body.dataset.workspaceView==='simple'){leader.hidden=true;return;}
     const target=[...svg.querySelectorAll('[data-node]')].find(el=>el.dataset.node===steps[position]?.id);
     if(!target||!canvas.clientWidth||!canvas.clientHeight){leader.hidden=true;return;}
     const pref=currentLayout();
@@ -252,6 +263,9 @@ const SimProcessExplorer=(()=>{
     else{const b=result.balances?.find(b=>b.id===step.id);summary.append(row('Entrada',value(b?.mass_in,'kg/s')),row('Salida',value(b?.mass_out,'kg/s')),row('Residuo',value(b?.mass_residual,'kg/s')));}
     const formula=document.createElement('div');formula.className='explorer-equation';formula.textContent=dynamic?'dM/dt = ṁₑ − ṁₛ':step.stream?(node.type==='MaterialStream'?'Ḣ = ṁ · h':''):(operations[node.type]?.[0]||'Σṁₑ = Σṁₛ');if(formula.textContent)summary.append(formula);
     panel.querySelector('.explorer-inline-summary')?.remove();panel.querySelector('.explorer-heading').after(summary);
+    const prediction=$('explorer-prediction');
+    if(panel.classList.contains('simple-revealed'))prediction.querySelector('button').click();
+    prediction.querySelector('.prediction-question').textContent=dynamic?'¿Cómo pensás que cambia el nivel con el tiempo?':step.stream?'¿Qué propiedades esperás en esta corriente?':node.type==='Mixer'?'¿Qué caudal debería salir si sumás las entradas?':['ConversionReactor','EquilibriumReactor'].includes(node.type)?'¿Qué componentes se consumen y cuáles se generan?':'¿Qué cambia entre la entrada y la salida de este equipo?';
     globalThis.SimCalloutMath?.render(panel);setView(view);emphasize();positionCard();
   }
   function open(){
@@ -273,6 +287,16 @@ const SimProcessExplorer=(()=>{
     const tip=document.createElementNS(ns,'circle');tip.setAttribute('class','callout-tip');tip.setAttribute('r','3');leader.append(line,tip);canvas.append(leader);
     Object.defineProperty(leader,'hidden',{get(){return this.hasAttribute('hidden');},set(value){this.toggleAttribute('hidden',Boolean(value));}});
     controls=document.createElement('div');controls.className='explorer-inline-controls';controls.hidden=true;controls.append(panel.querySelector('.explorer-actions'),$('process-explorer-progress'));document.querySelector('.diagram-toolbar').append(controls);
+    const prediction=document.createElement('div');
+    prediction.id='explorer-prediction';prediction.className='simple-only';
+    prediction.innerHTML='<p class="prediction-question"></p><button type="button" aria-pressed="false">Ver resultado</button>';
+    const reveal=prediction.querySelector('button');
+    reveal.onclick=()=>{const open=panel.classList.toggle('simple-revealed');reveal.setAttribute('aria-pressed',String(open));reveal.textContent=open?'Ocultar resultado':'Ver resultado';};
+    document.addEventListener('simprox-view',()=>{
+      const simple=document.body.dataset.workspaceView==='simple';
+      (simple?panel:document.querySelector('.diagram-toolbar')).append(controls);
+    });
+    panel.querySelector('.explorer-heading').before(prediction);
     const header=panel.querySelector('.explorer-top'),resize=document.createElement('button');
     resize.type='button';resize.className='callout-resize';resize.setAttribute('aria-label','Cambiar tamaño de viñeta');resize.title='Arrastrar para cambiar tamaño';resize.textContent='◢';panel.append(resize);
     const reset=document.createElement('button');reset.type='button';reset.textContent='↺';reset.title='Restablecer posición y tamaño';reset.setAttribute('aria-label',reset.title);header.insertBefore(reset,$('process-explorer-expand'));
@@ -293,6 +317,7 @@ const SimProcessExplorer=(()=>{
     $('process-explorer-expand').addEventListener('click',()=>{expanded=!expanded;panel.classList.toggle('explorer-detail',expanded);$('process-explorer-expand').textContent=expanded?'−':'+';$('process-explorer-expand').setAttribute('aria-pressed',String(expanded));if(!expanded)setView('summary');else setView('all');positionCard();});
     document.querySelectorAll('[data-explorer-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.explorerView)));
     render();
+    if(document.body.dataset.workspaceView==='simple')document.dispatchEvent(new Event('simprox-view'));
   }
   return {bind,open,close,invalidate,emphasize,createSteps};
 })();
