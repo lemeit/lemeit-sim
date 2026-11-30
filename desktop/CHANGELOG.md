@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.10-alpha.1 — 2026-11-30
+
+- Los botones principales del editor compartido conservan el contraste en los cuadros de diálogo.
+
 ## 0.54.9-alpha.1 — 2026-11-30
 
 - Ventana de inicio compacta y botón de vista simplificado.
