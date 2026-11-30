@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.7-alpha.1 — 2026-11-30
+
+- Los controles de Vista Simple quedan alineados debajo de la barra de título en Desktop.
+
 ## 0.54.6-alpha.1 — 2026-11-30
 
 - Alineación del tema oscuro con Design Lemeit.

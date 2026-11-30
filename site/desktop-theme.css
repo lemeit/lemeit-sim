@@ -7,7 +7,7 @@
 .sim-desktop .menu-section-label{letter-spacing:.06em;font-size:10px}
 
 /* Desktop engineering workstation: flat surfaces, tighter menus and a neutral canvas. */
-.sim-desktop .sim-shell .app-header{height:33px;min-height:33px;padding:0 9px;gap:14px}
+.sim-desktop .sim-shell:not([data-workspace-view="simple"]) .app-header{height:33px;min-height:33px;padding:0 9px;gap:14px}
 .sim-desktop .app-header .app-menu > summary{padding:5px 9px;font-size:12px}
 .sim-desktop .sim-brand img{width:70px;height:auto}
 .sim-desktop .app-header .skin-select{height:25px}
@@ -31,7 +31,7 @@
 .desktop-window-controls button:hover{background:#363b42}
 .desktop-window-controls button.desktop-window-close:hover{background:#b91d32;color:white}
 .desktop-custom-frame .app-header .sim-brand{display:none}
-.desktop-custom-frame .sim-shell .app-header{height:29px;min-height:29px;gap:6px;background:var(--spx-surface);color:var(--spx-text);border-bottom:1px solid var(--spx-border)}
+.desktop-custom-frame .sim-shell:not([data-workspace-view="simple"]) .app-header{height:29px;min-height:29px;gap:6px;background:var(--spx-surface);color:var(--spx-text);border-bottom:1px solid var(--spx-border)}
 .desktop-custom-frame .app-header .app-menu > summary,.desktop-custom-frame .app-header .app-menu-trigger,.desktop-custom-frame .app-header #theme-toggle{color:var(--spx-text)}
 .desktop-custom-frame .app-header .app-menu[open] > summary,.desktop-custom-frame .app-header .app-menu > summary:hover{background:var(--spx-surface-2)}
 .desktop-custom-frame .app-header .app-menu > summary{padding:4px 10px}
@@ -133,7 +133,7 @@
 }
 
 /* Consistent Desktop combobox typography and focus. */
-.sim-desktop .sim-shell .app-header :is(.app-menu > summary,.app-menu-trigger),
+.sim-desktop .sim-shell:not([data-workspace-view="simple"]) .app-header :is(.app-menu > summary,.app-menu-trigger),
 .sim-desktop .sim-shell .command-bar select,
 .sim-desktop .sim-shell .command-bar select option{
   font-family:var(--spx-font-sans);
