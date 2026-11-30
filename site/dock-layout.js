@@ -270,7 +270,7 @@ globalThis.SimDockLayout=(()=>{
         p.box=fit({...p.box,x:e.clientX-g.dx,y:e.clientY-g.dy},innerWidth,innerHeight);
         if(p.id==='explorer')p.box=workspaceBox(p.box);
         p.el.style.left=p.box.x+'px';p.el.style.top=p.box.y+'px';
-        g.edge=e.altKey||mobile()?null:targetEdge(e.clientX,e.clientY,workspace.getBoundingClientRect());
+        g.edge=e.altKey||mobile()||simple()?null:targetEdge(e.clientX,e.clientY,workspace.getBoundingClientRect());
         preview(g.edge);
       }else{
         p.box=fit({...g.before.box,
@@ -283,7 +283,7 @@ globalThis.SimDockLayout=(()=>{
     function onGestureUp(e){if(gesture&&e.pointerId===gesture.pointer)stopGesture();}
     function onGestureCancel(e){if(gesture&&e.pointerId===gesture.pointer)stopGesture(true);}
     function begin(e,p,mode){
-      if(simple())return;
+      if(simple()&&p.id!=='charts')return;
       if(e.button!==0||mobile()||gesture)return;
       e.preventDefault();e.stopPropagation();
       if(p.id==='explorer'&&p.el.classList.contains('explorer-expanded')){p.el.classList.remove('explorer-expanded');apply(p,false);}
@@ -365,7 +365,7 @@ globalThis.SimDockLayout=(()=>{
       select.addEventListener('change',()=>place(p,select.value));
       button.addEventListener('click',()=>place(p,activeMode(p)==='float'?p.lastDock:'float'));
       heading.addEventListener('dblclick',e=>{
-        if(!e.target.closest('button,select,a,input'))place(p,activeMode(p)==='float'?p.lastDock:'float');
+        if(!simple()&&!e.target.closest('button,select,a,input'))place(p,activeMode(p)==='float'?p.lastDock:'float');
       });
       heading.addEventListener('pointerdown',e=>{
         if(e.target.closest('button,select,a,input,textarea'))return;

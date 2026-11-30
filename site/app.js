@@ -1245,6 +1245,17 @@ function toolIcon(name){
 function bindDiagramWindow(){
   const focus=$('diagram-focus');
   for(const [id,icon,label] of [['diagram-focus','focus','Solo diagrama'],['diagram-library','library','Biblioteca'],['diagram-popout','popout','Abrir diagrama en otra ventana'],['fit-button','fit','Encuadrar todo el proceso'],['diagram-grid','grid','Mostrar cuadrícula'],['diagram-note-insert','text','Insertar texto en el diagrama'],['report-label-tool','label','Datos del rótulo'],['exercise-open','edit','Editar ficha y actividad'],['zoom-in','zoomIn','Acercar'],['zoom-out','zoomOut','Alejar'],['diagram-fullscreen','fullscreen','Pantalla completa'],['new-project-toolbar','new','Nuevo proyecto'],['open-project-toolbar','open','Abrir proyecto']]){const button=$(id);button.innerHTML=toolIcon(icon);button.setAttribute('aria-label',label);button.title=label;}
+  for(const [id,icon] of [['file-menu','open'],['examples-menu','examples'],['help-menu','help']]){
+    const summary=$(id).querySelector('summary');
+    const symbol=document.createElement('span');
+    symbol.className='simple-only simple-menu-icon';
+    symbol.innerHTML=toolIcon(icon);
+    summary.prepend(symbol);
+  }
+  const balanceIcon=document.createElement('span');
+  balanceIcon.setAttribute('aria-hidden','true');
+  balanceIcon.innerHTML=toolIcon('grid');
+  $('simple-balances').prepend(balanceIcon);
   for(const control of document.querySelectorAll('[data-tool-icon]'))control.innerHTML=toolIcon(control.dataset.toolIcon);
   $('toolbar-streams').querySelector('summary').innerHTML=toolIcon('materialFlow');
   const exportButton=document.querySelector('.command-bar .diagram-export-tool');

@@ -3,6 +3,10 @@
   const selector = document.getElementById('workspace-view');
   const add = document.getElementById('simple-add');
   const body = document.body;
+  const toolbar = document.querySelector('.command-bar');
+  const toolbarHome = document.createComment('command-bar');
+  toolbar.before(toolbarHome);
+  const headerActions = document.querySelector('.header-actions');
   const query = new URLSearchParams(location.search);
   let saved;
   try { saved = localStorage.getItem('simprox-workspace-view'); } catch {}
@@ -10,6 +14,8 @@
   function apply(view) {
     body.dataset.workspaceView = view;
     selector.value = view;
+    if (view === 'simple') headerActions.before(toolbar);
+    else toolbarHome.after(toolbar);
     document.querySelectorAll('.app-menu[open]').forEach(menu => { menu.open = false; });
     announceView();
   }

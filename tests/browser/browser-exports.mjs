@@ -1363,6 +1363,9 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const page=await browserPage(t,result,undefined,'simple');
   const picker=page.locator('#workspace-view');
   assert.equal(await picker.inputValue(),'simple');
+  assert.equal(await page.locator('.app-header .command-bar').count(),1);
+  assert.match(await page.locator('#simple-add').evaluate(el=>getComputedStyle(el).fontFamily),/BlinkMacSystemFont/);
+  assert.equal(await page.locator('#examples-menu summary svg').count(),1);
   assert(await page.getByRole('button',{name:'Abrir un ejemplo',exact:true}).isVisible());
   assert(!await page.locator('#tools-menu').isVisible());
   const admin=page.locator('#admin-nav-link');
@@ -1394,6 +1397,7 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const stage=await page.locator('#process-explorer-counter').innerText();
   const diagram=await page.locator('#diagram').getAttribute('viewBox');
   await picker.selectOption('complete');
+  assert.equal(await page.locator('main > .command-bar').count(),1);
   assert(await page.locator('#tools-menu').isVisible());
   await picker.selectOption('simple');
   assert.equal(await page.locator('#process-explorer-counter').innerText(),stage);
@@ -1416,4 +1420,32 @@ test('Gráficas se abre sobre el editor Simple en celular y tableta',async t=>{
     await page.locator('#charts-close').click();
     assert(!await panel.isVisible());
   }
+});
+
+test('La ventana de Gráficas se mueve y redimensiona en Vista Simple',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await openProject(page,example);
+  await page.locator('#calculate-button').click();
+  await page.locator('#charts-open').click();
+  await page.locator('#charts-content').waitFor();
+  assert(await page.getByRole('button',{name:'Descargar PNG'}).isVisible());
+  assert(!await page.locator('#charts-format').isVisible());
+  assert(!await page.locator('#charts-dataset').isVisible());
+  const panel=page.locator('#charts-dialog');
+  async function drag(handle,dx,dy){
+    const box=await handle.boundingBox();
+    assert(box);
+    const x=box.x+box.width/2,y=box.y+box.height/2;
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+dx,y+dy,{steps:5});
+    await page.mouse.up();
+  }
+  const initial=await panel.boundingBox();
+  await drag(panel.locator('.panel-heading h2'),-50,30);
+  const moved=await panel.boundingBox();
+  assert(moved.x<initial.x&&moved.y>initial.y);
+  await drag(panel.locator('.sim-cad-size-grip'),50,30);
+  const resized=await panel.boundingBox();
+  assert(resized.width>moved.width&&resized.height>moved.height);
 });
