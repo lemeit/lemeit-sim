@@ -9,8 +9,6 @@
   toolbar.before(toolbarHome);
   const headerActions = document.querySelector('.header-actions');
   const query = new URLSearchParams(location.search);
-  let saved;
-  try { saved = localStorage.getItem('simprox-workspace-view'); } catch {}
   const announceView = () => document.dispatchEvent(new Event('simprox-view'));
   function apply(view) {
     body.dataset.workspaceView = view;
@@ -23,13 +21,9 @@
     document.querySelectorAll('.app-menu[open]').forEach(menu => { menu.open = false; });
     announceView();
   }
-  apply(query.has('diagram') || query.has('results') ? 'complete' : saved === 'complete' ? 'complete' : 'simple');
-  function select(view) {
-    apply(view);
-    try { localStorage.setItem('simprox-workspace-view', view); } catch {}
-  }
-  const toggle = () => select(body.dataset.workspaceView === 'simple' ? 'complete' : 'simple');
   selector.hidden = query.has('diagram') || query.has('results');
+  apply(selector.hidden ? 'complete' : 'simple');
+  const toggle = () => apply(body.dataset.workspaceView === 'simple' ? 'complete' : 'simple');
   if (!selector.hidden) {
     selector.addEventListener('click', toggle);
     document.addEventListener('keydown', event => {
