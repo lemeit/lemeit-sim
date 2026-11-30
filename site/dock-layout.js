@@ -214,8 +214,9 @@ globalThis.SimDockLayout=(()=>{
       if(p.id==='explorer'&&!simple()){p.box=workspaceBox(p.box);updateExplorerBounds(p);}
       for(const key of ['left','top','width','height','zIndex'])p.el.style.removeProperty(key);
       if(mode==='float'){
-        Object.assign(p.el.style,{left:p.box.x+'px',top:p.box.y+'px',
-          width:p.box.w+'px',height:p.box.h+'px',zIndex:String(++z)});
+        const box=fit(p.box,innerWidth,innerHeight);
+        Object.assign(p.el.style,{left:box.x+'px',top:box.y+'px',
+          width:box.w+'px',height:box.h+'px',zIndex:String(++z)});
       }
       p.select.value=mode;
       p.select.querySelectorAll('option').forEach(o=>{

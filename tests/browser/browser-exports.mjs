@@ -1404,14 +1404,16 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   assert.match(await page.locator('#about-dialog').innerText(),new RegExp(portalVersion.replaceAll('.', '\\.')));
 });
 
-test('Gráficas se abre sobre el editor Simple y se puede cerrar en un celular',async t=>{
+test('Gráficas se abre sobre el editor Simple en celular y tableta',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
-  await page.setViewportSize({width:390,height:844});
-  await page.locator('#charts-open').click();
-  const panel=page.locator('#charts-dialog');
-  assert.equal(await panel.getAttribute('data-sim-cad-mode'),'float');
-  const box=await panel.boundingBox();
-  assert.ok(box.x>=0&&box.y>=0&&box.width+box.x<=390&&box.height+box.y<=844);
-  await page.locator('#charts-close').click();
-  assert(!await panel.isVisible());
+  for(const [width,height] of [[390,844],[820,1180]]){
+    await page.setViewportSize({width,height});
+    await page.locator('#charts-open').click();
+    const panel=page.locator('#charts-dialog');
+    assert.equal(await panel.getAttribute('data-sim-cad-mode'),'float');
+    const box=await panel.boundingBox();
+    assert.ok(box.x>=0&&box.y>=0&&box.width+box.x<=width&&box.height+box.y<=height);
+    await page.locator('#charts-close').click();
+    assert(!await panel.isVisible());
+  }
 });
