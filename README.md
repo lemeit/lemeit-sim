@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![Portal 0.54.0](https://img.shields.io/badge/portal-0.54.0-CF263B?style=flat-square&labelColor=101215&color=CF263B)](https://sim.lemeit.ar)
+[![Portal 0.54.1](https://img.shields.io/badge/portal-0.54.1-CF263B?style=flat-square&labelColor=101215&color=CF263B)](https://sim.lemeit.ar)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=101215)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=101215)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-CF263B?style=flat-square&labelColor=101215)](LICENSE)
@@ -14,7 +14,7 @@ Sitio: https://sim.lemeit.ar · Identidad propia SimProX, inspirada en tecnolog�
 Es un piloto, no una réplica completa del editor de DWSIM.
 [Catálogo de objetos](https://sim.lemeit.ar/catalogo.html) · [Hoja de ruta](docs/roadmap.md).
 
-**SimProX Online** muestra la bienvenida en la pantalla de acceso, antes de ingresar el código de clase. Comparte el logotipo y el diagrama animado de flujo abierto con **SimProX Desktop**, que muestra el progreso del arranque local.
+**SimProX Online** abre una pantalla compacta de ingreso por código de clase o contraseña de administración. **SimProX Desktop** muestra una bienvenida con el progreso del arranque local.
 
 **Ver → Apariencia** ofrece Claro original, Oscuro original, Papel cálido y Petróleo en ambos editores. El botón de sol y luna alterna entre los dos modos originales. El acceso Online también permite elegir la apariencia y el portal conserva la elección al entrar al editor.
 
@@ -29,7 +29,7 @@ Es un piloto, no una réplica completa del editor de DWSIM.
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | Portal 0.54.0 | Prototipo funcional en Debian; 0.54.0-alpha.1 en desarrollo |
+| Estado | Portal 0.54.1 | Prototipo funcional en Debian; 0.54.1-alpha.1 en desarrollo |
 
 En Desktop, **Archivo → Guardar…** abre el selector del sistema. La ruta del archivo aparece al terminar. En Online, **Guardar en nube** conserva el proyecto por alumno y **Descargar copia JSON** crea un archivo portable. [Guía Desktop](desktop/README.md) · [Guía de trabajo](docs/workflow.md).
 

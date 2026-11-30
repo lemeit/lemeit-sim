@@ -91,3 +91,12 @@ body[data-workspace-view="simple"] #process-explorer-panel .explorer-inline-summ
   body[data-workspace-view="simple"] .command-bar .simulation-tools { flex: 1 1 100%; }
   body[data-workspace-view="simple"] .command-bar { padding-inline: 8px; }
 }
+
+body[data-workspace-view="simple"] .app-header #admin-nav-link {
+  color: var(--spx-accent);
+  border-color: var(--spx-accent);
+  background: var(--spx-surface);
+}
+body[data-workspace-view="simple"] .app-header #admin-nav-link:hover {
+  background: var(--spx-accent-dim);
+}
