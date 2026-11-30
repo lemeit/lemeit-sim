@@ -1,6 +1,6 @@
 [package]
 name = "simprox"
-version = "0.54.7-alpha.1"
+version = "0.54.8-alpha.1"
 edition = "2021"
 license = "GPL-3.0-or-later"
 

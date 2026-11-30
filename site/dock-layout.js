@@ -184,7 +184,7 @@ globalThis.SimDockLayout=(()=>{
         const el=slots[edge];
         const showingExplorer=simple()&&elements.explorer.parentNode===el&&!elements.explorer.hidden;
         el.hidden=!showingExplorer&&!IDS.some(id=>panels[id].el.parentNode===el&&visible(panels[id]));
-        setSize(edge,sizes[edge]);
+        if(!mobile())setSize(edge,sizes[edge]);
         if(el.hidden)workspace.style.setProperty('--sim-cad-'+edge,'0px');
       }
       refreshStackSeparators();
