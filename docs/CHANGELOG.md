@@ -9,7 +9,7 @@ La versión del portal es independiente de la versión del motor DWSIM.
 ## 0.54.4 — 2026-11-30
 
 - Barra unificada en Vista Simple, tipografía Design Lemeit, botones con iconos y texto más grande.
-- La ventana flotante de Gráficas se puede mover y redimensionar en Vista Simple.
+- La ventana flotante de Gráficas se puede mover y redimensionar en Vista Simple, donde se muestran la gráfica y la descarga PNG.
 
 ## 0.54.3 — 2026-11-29
 

@@ -198,3 +198,12 @@ body[data-workspace-view="simple"] .simple-start button[data-start="examples"] {
   color:var(--spx-accent-fg,#fff);background:var(--spx-accent);border-color:var(--spx-accent);
 }
 body[data-workspace-view="simple"] .simple-start button:hover { border-color:var(--spx-accent); }
+body[data-workspace-view="simple"] #charts-dialog :is(
+  .charts-source-picker,.charts-controls,.charts-navigation,.charts-import,
+  #charts-format,#charts-data-details,#charts-reading,#charts-note,#charts-play,
+  #charts-scrub,#charts-export-svg,#charts-export-jpg,#charts-export-csv
+) { display:none!important; }
+body[data-workspace-view="simple"] #charts-dialog #charts-content > .mini { display:none; }
+body[data-workspace-view="simple"] #charts-dialog #charts-export-png {
+  min-height:40px;padding-inline:12px;font-size:14px;font-weight:600;
+}

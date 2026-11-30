@@ -1424,7 +1424,13 @@ test('Gráficas se abre sobre el editor Simple en celular y tableta',async t=>{
 
 test('La ventana de Gráficas se mueve y redimensiona en Vista Simple',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
+  await openProject(page,example);
+  await page.locator('#calculate-button').click();
   await page.locator('#charts-open').click();
+  await page.locator('#charts-content').waitFor();
+  assert(await page.getByRole('button',{name:'Descargar PNG'}).isVisible());
+  assert(!await page.locator('#charts-format').isVisible());
+  assert(!await page.locator('#charts-dataset').isVisible());
   const panel=page.locator('#charts-dialog');
   async function drag(handle,dx,dy){
     const box=await handle.boundingBox();
