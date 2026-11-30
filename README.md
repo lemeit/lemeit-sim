@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![Portal 0.53.12](https://img.shields.io/badge/portal-0.53.12-CF263B?style=flat-square&labelColor=101215&color=CF263B)](https://sim.lemeit.ar)
+[![Portal 0.54.0](https://img.shields.io/badge/portal-0.54.0-CF263B?style=flat-square&labelColor=101215&color=CF263B)](https://sim.lemeit.ar)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=101215)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=101215)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-CF263B?style=flat-square&labelColor=101215)](LICENSE)
@@ -18,6 +18,10 @@ Es un piloto, no una réplica completa del editor de DWSIM.
 
 **Ver → Apariencia** ofrece Claro original, Oscuro original, Papel cálido y Petróleo en ambos editores. El botón de sol y luna alterna entre los dos modos originales. El acceso Online también permite elegir la apariencia y el portal conserva la elección al entrar al editor.
 
+## Vistas del editor
+
+**Vista Simple** prioriza ejemplos, edición del diagrama, cálculo y exploración guiada. **Vista Completa** abre los menús y herramientas del editor. El selector conserva el proyecto, el zoom y la corrida vigente al cambiar de vista.
+
 ## Modalidades de SimProX
 
 | | SimProX Online | SimProX Desktop |
@@ -25,7 +29,7 @@ Es un piloto, no una réplica completa del editor de DWSIM.
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | Portal 0.53.12 | Prototipo funcional en Debian; 0.53.12-alpha.1 en desarrollo |
+| Estado | Portal 0.54.0 | Prototipo funcional en Debian; 0.54.0-alpha.1 en desarrollo |
 
 En Desktop, **Archivo → Guardar…** abre el selector del sistema. La ruta del archivo aparece al terminar. En Online, **Guardar en nube** conserva el proyecto por alumno y **Descargar copia JSON** crea un archivo portable. [Guía Desktop](desktop/README.md) · [Guía de trabajo](docs/workflow.md).
 

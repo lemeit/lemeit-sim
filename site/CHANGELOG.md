@@ -6,6 +6,10 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.54.0 — 2026-11-29
+
+- Vista Simple para el aula con paleta Lemeit, inicio para abrir ejemplos y recorrido de predicción y comprobación. El selector permite cambiar a Vista Completa dentro del mismo proyecto.
+
 ## 0.53.12 — 2026-11-28
 
 - Bienvenida Online integrada en el acceso de alumnos y administración, con el mismo diagrama de flujo abierto animado de Desktop.

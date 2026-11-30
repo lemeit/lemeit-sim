@@ -103,7 +103,7 @@ function updateResultValidity(){
   const descriptions={none:'Todavía no se calculó este proyecto.',valid:'DWSIM terminó correctamente. Los resultados corresponden a las condiciones actuales.',stale:'Las condiciones físicas cambiaron desde el último cálculo correcto.',calculating:'El motor seleccionado está resolviendo el proceso.',failed:lastCalculation?.message||'No se pudo resolver el proceso.'};
   element.dataset.state=state;element.textContent=labels[state];element.title=descriptions[state];
   const button=$('calculate-button');if(button){button.dataset.state=state;button.title='Resolver con DWSIM · '+descriptions[state];
-    const label=button.querySelector('.calculate-label');if(label)label.textContent=busy?'Calculando…':'Calcular';
+    const label=button.querySelector('.calculate-label');if(label)label.textContent=busy?'Calculando…':state==='stale'?'Volver a calcular':'Calcular';
     button.setAttribute('aria-busy',String(busy));}
 }
 function rememberRun(regime,data){
@@ -155,6 +155,8 @@ function updateControls(){
   $('project-title').disabled=!hasProject;$('exercise-open').disabled=!hasProject;$('project-editor-menu').disabled=!hasProject;$('project-report-menu').disabled=!hasProject||!graph.nodes.length;$('local-projects-save').disabled=!hasProject;$('cloud-save-menu').disabled=!hasProject;$('cloud-save-toolbar').disabled=!hasProject;$('save-button').disabled=!hasProject;$('report-pdf-menu').disabled=!hasProject||!graph.nodes.length;
   $('compound-button').disabled=!hasProject||!catalog;$('model-select').disabled=!hasProject||!catalog;
   $('diagram-add').disabled=!hasProject||busy;
+  $('simple-add').disabled=!hasProject||busy;
+  $('simple-balances').disabled=resultValidity!=='valid'||busy;
   document.querySelectorAll('[data-insert-type]').forEach(button=>button.disabled=!hasProject||busy);
   $('report-label-tool').disabled=!hasProject;
   $('diagram-note-insert').disabled=!hasProject||busy;
@@ -173,6 +175,7 @@ function updateControls(){
   try{$('recent-button').disabled=!localStorage.getItem('lemeit-process-v1');}catch{$('recent-button').disabled=true;}
   const panel=$('start-panel');panel.hidden=graph.nodes.length>0;
   panel.innerHTML=hasProject?'<div class="blank-diagram-icon">⌁</div><h2>Diagrama vacío</h2><p>Agregá corrientes y equipos desde la biblioteca.<br>Después conectá sus puertos y definí las condiciones.</p>':'<div class="blank-diagram-icon">▱</div><h2>Ningún proyecto abierto</h2><p>Creá un proyecto, elegí componentes y modelo,<br>y empezá a construir el proceso.</p><p class="start-shortcut">Archivo → Nuevo proyecto · '+(globalThis.SimDesktop?'Abrir proyecto local':'Abrir biblioteca en la nube')+'</p>';
+  if(!hasProject)panel.insertAdjacentHTML('afterbegin','<div class="simple-only simple-start"><h2>Simulá simple</h2><button data-start="examples">Abrir un ejemplo</button><button data-start="new">Nuevo proyecto</button><button data-start="open">Abrir proyecto</button></div>');
   document.body.classList.toggle('no-project',!hasProject);
 }
 function nodeById(id){return graph.nodes.find(n=>n.id===id);}
@@ -485,6 +488,8 @@ function renderStreamInspector(n,r){
 }
 
 function renderInspector(){
+  const selected=Boolean(selection);
+  if(document.body.classList.contains('simple-selection')!==selected){document.body.classList.toggle('simple-selection',selected);document.dispatchEvent(new Event('simprox-view'));}
   const container=$('inspector');
   if(selection?.nodes){const nodes=graph.nodes.filter(n=>selection.nodes.includes(n.id));container.innerHTML=`<p class="inspector-type">SELECCIÓN MÚLTIPLE</p><h3 class="inspector-title">${nodes.length} objetos seleccionados</h3><p class="mini">${nodes.filter(n=>!isStream(n)).length} equipo(s) · ${nodes.filter(isStream).length} corriente(s)</p><p class="mini">Arrastrá un objeto seleccionado para mover el conjunto. Esc o un clic en el fondo quita la selección. Las conexiones se conservan.</p><button type="button" class="delete-button" id="delete-selected">Eliminar selección</button>`;return;}
   if(selection?.edge!==undefined){
@@ -1191,7 +1196,7 @@ function bindProjectEvents(){
   $('new-component-search').oninput=()=>{newComponentDisplayLimit=35;renderNewProject();};$('new-project-model').onchange=renderNewProject;
   $('new-project-dialog').addEventListener('click',e=>{if(e.target.closest('#new-compounds-more')){newComponentDisplayLimit+=35;renderNewProject();return;}const add=e.target.closest('[data-new-add]'),remove=e.target.closest('[data-new-remove]');if(add&&draftCompounds.length<8&&!draftCompounds.includes(add.dataset.newAdd))draftCompounds.push(add.dataset.newAdd);if(remove)draftCompounds=draftCompounds.filter(c=>c!==remove.dataset.newRemove);renderNewProject();});
   $('new-project-form').onsubmit=e=>{e.preventDefault();const model=$('new-project-model').value;if(!draftCompounds.length||!model)return;if(model==='Steam Tables (IAPWS-IF97)'&&(draftCompounds.length!==1||draftCompounds[0]!=='Water')){$('new-project-error').textContent='IAPWS-IF97 es para agua pura. Elegí otro modelo para esta mezcla.';return;}loadGraph({...emptyProject(),title:$('new-project-name').value.trim()||'Proceso sin título',compounds:[...draftCompounds],model});$('new-project-dialog').close();notice('');$('calculation-state').textContent='Proyecto nuevo · diagrama vacío';};
-  $('start-panel').onclick=e=>{const action=e.target.closest('[data-start]')?.dataset.start;if(action==='new')newProject();if(action==='open')$('open-button').click();};
+  $('start-panel').onclick=e=>{const action=e.target.closest('[data-start]')?.dataset.start;if(action==='examples')$('examples-browser-button').click();if(action==='new')newProject();if(action==='open')$('open-button').click();};
   $('recent-button').onclick=()=>{try{const saved=localStorage.getItem('lemeit-process-v1');if(saved)loadGraph(JSON.parse(saved));closeMenus();}catch(error){notice(error.message,true);}};
   $('confirm-example').onclick=()=>{resetExample();closeMenus();};
   document.querySelectorAll('.menu-panel>button').forEach(b=>b.addEventListener('click',()=>{if(b.id!=='example-button')closeMenus();}));

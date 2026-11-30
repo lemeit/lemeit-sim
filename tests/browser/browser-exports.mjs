@@ -14,7 +14,7 @@ const catalog=await load('../../site/catalog-cache.json');
 const csp="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'self'; base-uri 'none'";
 const types={html:'text/html',css:'text/css',js:'text/javascript',svg:'image/svg+xml',json:'application/json',ttf:'font/ttf',png:'image/png'};
 
-async function browserPage(t, simulationResult=result,setup){
+async function browserPage(t, simulationResult=result,setup,view='complete'){
   const server=createServer(async (request,response)=>{
     const path=new URL(request.url,'http://localhost').pathname;
     response.setHeader('Content-Security-Policy',csp);
@@ -37,6 +37,7 @@ async function browserPage(t, simulationResult=result,setup){
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   t.after(()=>assert.deepEqual(errors,[]));
+  if(view==='complete')await page.addInitScript(()=>{if(!localStorage.getItem('simprox-workspace-view'))localStorage.setItem('simprox-workspace-view','complete');});
   await setup?.(page);
   await page.goto(`http://127.0.0.1:${server.address().port}/index.html`,{waitUntil:'networkidle'});
   return page;
@@ -1343,4 +1344,41 @@ test('Desktop: Abrir usa el selector nativo y Exportar PDF confirma el archivo e
  assert.match(await page.locator('#notice').textContent(),/PDF guardado en \/home\/alumno\//,
    await page.locator('#diagram-export-status').textContent());
  assert.equal(await page.evaluate(()=>globalThis.pdfSignature),'%PDF-');
+});
+
+test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  const picker=page.locator('#workspace-view');
+  assert.equal(await picker.inputValue(),'simple');
+  assert(await page.getByRole('button',{name:'Abrir un ejemplo',exact:true}).isVisible());
+  assert(!await page.locator('#tools-menu').isVisible());
+  await openProject(page,example);
+  await page.locator('#simple-add').click();
+  assert(await page.locator('.equipment-panel').isVisible());
+  await page.locator('#simple-add').click();
+  assert(!await page.locator('.equipment-panel').isVisible());
+  await page.locator('#calculate-button').click();
+  await page.locator('#process-explorer-open').click();
+  const explorer=page.locator('#process-explorer-panel');
+  assert(await explorer.isVisible());
+  assert.equal(await explorer.evaluate(el=>el.parentElement.dataset.edge),'right');
+  const values=explorer.locator('.explorer-inline-summary');
+  assert(!await values.isVisible());
+  await explorer.getByRole('button',{name:'Ver resultado',exact:true}).click();
+  assert(await values.isVisible());
+  const equations=explorer.getByRole('button',{name:'Ecuaciones',exact:true});
+  await equations.click();
+  assert(await explorer.locator('[data-explorer-section="equations"]').isVisible());
+  await page.locator('#process-explorer-next').click();
+  const stage=await page.locator('#process-explorer-counter').innerText();
+  const diagram=await page.locator('#diagram').getAttribute('viewBox');
+  await picker.selectOption('complete');
+  assert(await page.locator('#tools-menu').isVisible());
+  await picker.selectOption('simple');
+  assert.equal(await page.locator('#process-explorer-counter').innerText(),stage);
+  assert.equal(await page.locator('#diagram').getAttribute('viewBox'),diagram);
+  assert.equal(await page.evaluate(()=>resultValidity),'valid');
+  await page.locator('#help-menu summary').click();
+  await page.locator('#about-button').click();
+  assert.match(await page.locator('#about-dialog').innerText(),new RegExp(portalVersion.replaceAll('.', '\\.')));
 });
