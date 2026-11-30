@@ -10,9 +10,10 @@
       {
         "label": "main",
         "title": "SimProX Desktop",
-        "width": 650,
-        "height": 460,
+        "width": 610,
+        "height": 370,
         "center": true,
+        "decorations": false,
         "resizable": false,
         "maximizable": false
       }

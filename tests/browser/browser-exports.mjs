@@ -1522,8 +1522,15 @@ test('Desktop Simple reserva espacio para los menús debajo del título de venta
     document.documentElement.classList.add('sim-desktop','desktop-custom-frame');
     const title=document.createElement('div');
     title.className='desktop-titlebar';
+    title.innerHTML='<div class="desktop-window-controls"><button aria-label="Minimizar">−</button></div>';
     document.querySelector('.app-header').before(title);
   });
+  const minimize=page.getByRole('button',{name:'Minimizar'});
+  for(const view of ['simple','complete']){
+    if(await page.locator('body').getAttribute('data-workspace-view')!==view)await page.locator('#workspace-view').click();
+    assert.equal(await minimize.evaluate(button=>getComputedStyle(button).color),'rgb(42, 33, 26)');
+  }
+  await page.locator('#workspace-view').click();
   for(const width of [1280,900]){
     await page.setViewportSize({width,height:800});
     const title=await page.locator('.desktop-titlebar').boundingBox();

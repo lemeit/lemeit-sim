@@ -93,6 +93,7 @@ globalThis.SimDesktopShell=(()=>{
       setInterval(syncTitle,500);
     }catch(error){
       bar.remove();edges.forEach(e=>e.remove());fail(error);
+      await win.setDecorations(true).catch(fail);
     }
   }
   function installHelp(){

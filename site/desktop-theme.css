@@ -158,28 +158,31 @@
   box-shadow:none;
 }
 
-/* Fixed dark chrome must not inherit light-theme icon or hover colors. */
-.sim-desktop .desktop-titlebar .desktop-window-controls button,
+/* Floating tools use dark chrome. The title bar follows the active appearance. */
 .sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button,
 .sim-desktop .sim-shell dialog .dialog-heading button{
   color:#ebedf0!important;
 }
 .sim-desktop .desktop-titlebar .desktop-window-controls button{
-  background:transparent!important;border:0!important;border-radius:0!important;
-  box-shadow:none!important;
+  background:transparent;border:0;border-radius:0;
+  box-shadow:none;color:inherit;
 }
-.sim-desktop .desktop-titlebar .desktop-window-controls button:hover,
 .sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button:hover,
 .sim-desktop .sim-shell dialog .dialog-heading button:hover{
   background:#363b42!important;color:#fff!important;
 }
-.sim-desktop .desktop-titlebar .desktop-window-controls .desktop-window-close:hover,
 .sim-desktop .sim-shell .sim-cad-heading :is(#results-close,#charts-close):hover,
 .sim-desktop .sim-shell dialog .dialog-heading :is(.dialog-close,[data-close-dialog]:not(.guide-back)):hover{
   background:#b91d32!important;color:white!important;
 }
+.sim-desktop .desktop-titlebar .desktop-window-controls button:hover{
+  background:var(--spx-surface-2);color:var(--spx-text);
+}
+.sim-desktop .desktop-titlebar .desktop-window-controls .desktop-window-close:hover{
+  background:var(--spx-close-hover);color:var(--spx-close-fg)!important;
+}
 .sim-desktop .desktop-titlebar .desktop-window-controls button:focus-visible{
-  outline:1px solid #aeb7c2!important;outline-offset:-3px!important;
+  outline:2px solid currentColor;outline-offset:-3px;
 }
 .sim-desktop .desktop-titlebar button svg,
 .sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button svg,

@@ -11,19 +11,12 @@
 body {
   min-height: 100vh;
   margin: 0;
-  display: grid;
-  place-items: center;
-  padding: 14px;
   color: var(--text);
-  background: radial-gradient(ellipse at 50% 36%, #23403b, var(--background) 69%);
+  background: radial-gradient(ellipse at 50% 40%, #223f3b, var(--background) 74%);
 }
 .welcome {
-  width: min(100%, 610px);
-  overflow: hidden;
+  min-height: 100vh;
   border: 1px solid #426660;
-  border-radius: 18px;
-  background: radial-gradient(ellipse at 50% 40%,#223f3b,#142825 74%);
-  box-shadow: 0 8px 22px #0005;
 }
 header {
   display: flex;
