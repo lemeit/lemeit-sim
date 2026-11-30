@@ -6,6 +6,10 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.54.11 — 2026-11-30
+
+- Ingreso único por usuario y clave, usuarios cortos editables para las clases y bienvenida animada con ayuda, licencias y autoría públicas.
+
 ## 0.54.10 — 2026-11-30
 
 - La confirmación de cierre de sesión queda centrada, con botones legibles y un mensaje específico en administración.

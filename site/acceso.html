@@ -1,17 +1,24 @@
 <!doctype html>
-<html lang="es-AR" class="simprox-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ingreso · SimProx</title><link rel="icon" href="assets/favicon.svg?v=0.54.10" type="image/svg+xml"><link rel="stylesheet" href="simprox-theme.css?v=0.54.10"><link rel="stylesheet" href="style.css?v=0.54.10"><script src="theme-toggle.js?v=0.54.10" defer></script><script src="acceso.js?v=0.54.10" defer></script></head>
-<body class="access-page"><header class="portal-header access-portal-header"><a href="/" class="portal-brand"><img src="assets/sim-wordmark-lemeit.svg?v=0.54.10" alt="SimProx" width="100" height="30"><span>Simulación de procesos</span></a><button id="theme-toggle" class="tex-theme-toggle" type="button" accesskey="t" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema claro u oscuro"><svg class="moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42m0-15.56-1.42 1.42M5.64 18.36l-1.42 1.42"/></svg></button></header><main class="access-layout">
-<section class="access-card" aria-labelledby="access-title">
+<html lang="es-AR" class="simprox-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ingreso · SimProx</title><link rel="icon" href="assets/favicon.svg?v=0.54.11" type="image/svg+xml"><link rel="stylesheet" href="simprox-theme.css?v=0.54.11"><link rel="stylesheet" href="style.css?v=0.54.11"><script src="theme-toggle.js?v=0.54.11" defer></script><script src="acceso.js?v=0.54.11" defer></script></head>
+<body class="access-page">
+<main class="access-layout">
+<section class="access-card" aria-label="Ingreso a SimProX">
 <div class="access-intro">
-<h1 id="access-title">Ingresá a ΣimProX</h1>
-<img src="assets/welcome-flow.svg" alt="" width="500" height="190">
+<h1 class="access-wordmark"><img src="assets/welcome-brand.svg?v=0.54.11" alt="SimProX" width="656" height="122"></h1>
+<p>Simulación de procesos</p>
+<img class="access-flow" src="assets/welcome-flow.svg" alt="" width="500" height="190">
 </div>
-<div class="access-body"><p id="access-description" class="access-description">Ingresá el nombre o ID de tu clase y el código que te compartieron.</p>
+<div class="access-body">
 <p id="access-notice" class="access-current portal-message" role="status" hidden></p>
-<div id="access-current" class="access-current" hidden><p id="access-current-label"></p><a id="access-continue" class="portal-button primary" href="/">Continuar</a><button id="access-switch" type="button" class="portal-button">Cerrar sesión y cambiar acceso</button></div>
-<form id="access-form"><fieldset class="access-roles"><legend>Tipo de acceso</legend><label><input type="radio" name="role" value="student" checked><span>Alumno</span></label><label><input type="radio" name="role" value="admin"><span>Administrador</span></label></fieldset>
-<label class="portal-field"> <span id="access-identity-caption">Nombre o ID de la clase</span><input id="access-identity" autocomplete="off" maxlength="80" required></label>
-<label class="portal-field" id="access-code-label">Código de clase<input id="access-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" required placeholder="Ingresá el código de 12 caracteres"></label>
-<label class="portal-field" id="access-password-label" hidden>Contraseña de administrador<input id="access-password" type="password" autocomplete="current-password" disabled></label>
-<button id="access-submit" type="submit" class="portal-button primary">Ingresar al simulador <span aria-hidden="true">→</span></button><p id="access-message" class="portal-message" role="status" aria-live="polite"></p></form>
-<p class="access-footnote" id="access-footnote">Acceso por código · Sin cuenta de correo</p></div></section></main></body></html>
+<div id="access-current" class="access-current" hidden><p id="access-current-label"></p><a id="access-continue" class="portal-button primary" href="/">Continuar</a><button id="access-switch" type="button" class="portal-button">Cambiar de usuario</button></div>
+<form id="access-form">
+<label class="portal-field">Usuario<input id="access-identity" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" required></label>
+<label class="portal-field">Clave<input id="access-password" name="password" type="password" autocomplete="current-password" required></label>
+<button id="access-submit" type="submit" class="portal-button primary">Ingresar</button>
+<p id="access-message" class="portal-message" role="status"></p>
+</form>
+</div>
+</section>
+<footer class="access-footer"><span>Versión 0.54.11</span><a href="https://wiki.lemeit.ar/sim/manual-de-uso/">Ayuda</a><a href="/creditos.html#licencias">Licencias</a><a href="/creditos.html#autoria">Autoría</a></footer>
+</main>
+</body></html>

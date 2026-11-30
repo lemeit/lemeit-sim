@@ -1357,13 +1357,8 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
 .access-card{display:block;padding:32px;background:var(--spx-surface);border:1px solid var(--spx-border);border-top:3px solid var(--spx-accent);border-radius:8px;box-shadow:0 8px 30px #00000006}
 .access-eyebrow{position:static;margin:0 0 10px;color:var(--spx-accent);font:600 10px/1.4 var(--spx-font-mono);letter-spacing:.1em}
 .access-card h1{margin:0;font-size:25px;line-height:1.25;letter-spacing:-.7px}.access-description{font-size:13px;line-height:1.6;color:var(--spx-text-dim);margin:12px 0 24px}
-.access-roles{display:grid;grid-template-columns:1fr 1fr;gap:4px;border:1px solid var(--spx-border);border-radius:6px;padding:4px;margin:0 0 24px;background:var(--spx-surface-2)}
-.access-roles legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.access-roles label{position:relative;display:block;margin:0;text-align:center;cursor:pointer}.access-roles input{position:absolute;opacity:0;width:1px;height:1px}
-.access-roles span{display:block;padding:10px 6px;font-size:12px;font-weight:600;border:1px solid transparent;border-radius:4px;color:var(--spx-text-dim)}
-.access-roles input:checked+span{background:var(--spx-surface);border-color:var(--spx-border);color:var(--spx-text);box-shadow:0 1px 3px #00000008}.access-roles input:focus-visible+span{outline:2px solid var(--spx-accent);outline-offset:1px}
-#access-form .portal-field{margin:0 0 20px}#access-submit{width:100%;justify-content:space-between;min-height:44px}#access-code{font-family:var(--spx-font-mono);font-size:14px}#access-code::placeholder{font-family:var(--spx-font-sans);font-size:12px}
-.access-footnote{font-size:11px;line-height:1.5;color:var(--spx-text-dim);text-align:center;margin:22px 0 0}.access-caption{margin:22px 0;font-size:10px;color:var(--spx-text-dim);text-align:center}
+#access-form .portal-field{margin:0 0 16px}
+#access-submit{justify-content:center;min-height:44px}
 .access-current{padding:14px;border:1px solid var(--spx-border);background:var(--spx-surface-2);border-radius:5px;margin-bottom:22px;display:grid;gap:9px}.access-current p{font-size:12px;overflow-wrap:anywhere;margin:0 0 4px}
 /* Session identity remains compact even with a long class name. */
 .session-banner{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 18px;padding:7px 18px;font-size:11px;max-width:100%;width:100%;margin:0;box-sizing:border-box}
@@ -2148,21 +2143,10 @@ body.results-window .results-card h3{font-size:13px;margin-bottom:9px}
 
 /* Acceso Online. */
 .access-page{padding:0}
-:root[data-theme="dark"] .access-page .portal-brand img{content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.10")}
-.access-page .access-portal-header{
- min-height:56px;padding:8px max(20px,calc((100vw - 1120px)/2));
- background:var(--spx-bg);color:var(--spx-text);border-bottom:1px solid var(--spx-border);
-}
 .access-page .access-layout{
- width:calc(100% - 32px);max-width:440px;margin:clamp(24px,8vh,84px) auto;padding-bottom:24px;
+ width:calc(100% - 32px);margin:clamp(24px,6vh,68px) auto;padding-bottom:24px;
 }
-.access-page .access-portal-header #theme-toggle{width:auto;flex-shrink:0}
 .access-page .access-card{border-top-width:1px;box-shadow:0 8px 30px var(--spx-shadow)}
-@media(max-width:600px){
- .access-page .access-portal-header{padding:8px 16px;gap:8px}
- .access-page .access-card{padding:24px}
-}
-
 
 /* Indicadores de expansión claros sin flechas repetidas. */
 .app-menu>summary::marker,.toolbar-object-picker>summary::marker,
@@ -2633,10 +2617,10 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
  background:var(--spx-surface-2);
 }
 :root:is([data-skin="light"],[data-skin="dark"]) :is(.sim-brand img,.portal-brand img,.desktop-title-brand img) {
- content:url("assets/sim-wordmark-lemeit.svg?v=0.54.10");
+ content:url("assets/sim-wordmark-lemeit.svg?v=0.54.11");
 }
 :root[data-skin="dark"] :is(.sim-brand img,.portal-brand img,.desktop-title-brand img) {
- content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.10");
+ content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.11");
 }
 :root:is([data-skin="light"],[data-skin="dark"]) .portal-button.primary {
  color:var(--spx-accent-fg,#fff);
@@ -2645,17 +2629,23 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
  color:var(--spx-titlebar-text);border-color:var(--spx-border);
 }
 
-.access-page .access-layout { max-width:485px; }
-.access-page .access-card { padding:0;overflow:hidden; }
-.access-intro {
- display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,44%);align-items:center;gap:12px;
- background:radial-gradient(ellipse at 75% 45%,#23403b,#102322);color:#f4f3ee;
- padding:18px 24px;
+/* Bienvenida y acceso */
+.access-page .access-layout{max-width:470px}
+.access-page .access-card{padding:0;overflow:hidden}
+.access-intro{
+  display:grid;justify-items:center;gap:5px;padding:27px 20px 12px;
+  background:radial-gradient(ellipse at 50% 45%,#23403b,#102322);color:#faf7f2;
 }
-.access-intro img { width:100%;height:auto; }
-.access-body { padding:0 26px 24px; }
-.access-body .access-description { margin-top:18px; }
-@media(max-width:600px){
- .access-page .access-card { padding:0; }
- .access-intro,.access-body { padding-inline:17px; }
-}
+.access-intro .access-wordmark{width:min(72%,252px);margin:0}
+.access-wordmark img,.access-flow{display:block;width:100%;height:auto}
+.access-intro p{margin:0;color:#d0ded9;font-size:.88rem}
+.access-flow{max-width:340px}
+.access-body{padding:20px 25px 24px}
+#access-submit{width:100%;margin-top:6px}
+#access-message:empty{display:none}
+.access-footer{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin:17px 0 0;color:var(--spx-text-dim);font-size:.8rem}
+.access-footer a{color:var(--spx-accent)}
+.class-create-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 135px auto}
+#class-edit-dialog{width:min(430px,calc(100% - 28px));padding:20px}
+@media(max-width:780px){.class-create-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.class-create-grid{grid-template-columns:1fr}.access-body{padding-inline:18px}}
