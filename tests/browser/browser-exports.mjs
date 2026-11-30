@@ -1366,6 +1366,9 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   assert(!await values.isVisible());
   await explorer.getByRole('button',{name:'Ver resultado',exact:true}).click();
   assert(await values.isVisible());
+  const equations=explorer.getByRole('button',{name:'Ecuaciones',exact:true});
+  await equations.click();
+  assert(await explorer.locator('[data-explorer-section="equations"]').isVisible());
   await page.locator('#process-explorer-next').click();
   const stage=await page.locator('#process-explorer-counter').innerText();
   const diagram=await page.locator('#diagram').getAttribute('viewBox');

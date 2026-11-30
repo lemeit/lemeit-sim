@@ -294,6 +294,7 @@ const SimProcessExplorer=(()=>{
     reveal.onclick=()=>{const open=panel.classList.toggle('simple-revealed');reveal.setAttribute('aria-pressed',String(open));reveal.textContent=open?'Ocultar resultado':'Ver resultado';};
     document.addEventListener('simprox-view',()=>{
       const simple=document.body.dataset.workspaceView==='simple';
+      panel.classList.toggle('explorer-inline',!simple);
       (simple?panel:document.querySelector('.diagram-toolbar')).append(controls);
     });
     panel.querySelector('.explorer-heading').before(prediction);
