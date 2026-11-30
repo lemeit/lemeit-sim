@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![Portal 0.54.8](https://img.shields.io/badge/portal-0.54.8-CF263B?style=flat-square&labelColor=101215&color=CF263B)](https://sim.lemeit.ar)
+[![Portal 0.54.9](https://img.shields.io/badge/portal-0.54.9-CF263B?style=flat-square&labelColor=101215&color=CF263B)](https://sim.lemeit.ar)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=101215)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=101215)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-CF263B?style=flat-square&labelColor=101215)](LICENSE)
@@ -14,7 +14,7 @@ Sitio: https://sim.lemeit.ar · Identidad propia SimProX, inspirada en tecnolog�
 Es un piloto, no una réplica completa del editor de DWSIM.
 [Catálogo de objetos](https://sim.lemeit.ar/catalogo.html) · [Hoja de ruta](docs/roadmap.md).
 
-**SimProX Online** abre una pantalla compacta de ingreso por código de clase o contraseña de administración. **SimProX Desktop** muestra una bienvenida con el progreso del arranque local.
+**SimProX Online** reúne el ingreso de alumnos y administradores en una portada. Los alumnos ingresan nombre o ID de clase y código. Administración usa el usuario `admin` por defecto y la contraseña existente. El usuario se puede configurar con `SIM_ADMIN_USERNAME`. **SimProX Desktop** muestra una ventana compacta con el progreso del arranque local.
 
 El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro usa los colores de Design Lemeit y su superficie secundaria en el diagrama. En **Vista Completa → Ver → Apariencia** también están Papel cálido, Petróleo y Rojo y negro original.
 
@@ -29,7 +29,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | Portal 0.54.8 | Prototipo funcional en Debian; 0.54.8-alpha.1 en desarrollo |
+| Estado | Portal 0.54.9 | Prototipo funcional en Debian; 0.54.9-alpha.1 en desarrollo |
 
 En Desktop, **Archivo → Guardar…** abre el selector del sistema. La ruta del archivo aparece al terminar. En Online, **Guardar en nube** conserva el proyecto por alumno y **Descargar copia JSON** crea un archivo portable. [Guía Desktop](desktop/README.md) · [Guía de trabajo](docs/workflow.md).
 
@@ -561,7 +561,7 @@ El tanque identifica Equipos y la flecha de materia identifica Corrientes. Los s
 
 Administración → Operación y recuperación contiene comandos de Windows/Debian y una copia HTML para consulta local. Gateway Windows online 5911; Debian 5910. Consultar `/api/status` y `/api/dynamics/capabilities`. Ver [manual completo](docs/operacion-local.md). No detener durante cálculos ni borrar `.local/runtime`.
 
-Componentes de la interfaz: **Alt + Mayús + V** alterna las vistas; **Ejemplos → Por número** muestra el listado completo en orden. En Gráficas, **Editar gráfica** abre títulos, ejes, colores y segunda serie.
+Componentes de la interfaz: **Alt + Mayús + V** y el botón Simple/Completa alternan las vistas; **Ejemplos → Por número** muestra el listado completo en orden. En Gráficas, **Editar gráfica** abre títulos, ejes, colores y segunda serie.
 
 En Vista Simple, arrastrá el borde izquierdo de **Explorar proceso** para ajustar el ancho del panel. En celular aparece debajo del diagrama.
 

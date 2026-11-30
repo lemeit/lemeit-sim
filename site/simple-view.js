@@ -1,6 +1,7 @@
 'use strict';
 (() => {
   const selector = document.getElementById('workspace-view');
+  const viewLabel = document.getElementById('workspace-view-label');
   const add = document.getElementById('simple-add');
   const body = document.body;
   const toolbar = document.querySelector('.command-bar');
@@ -13,7 +14,10 @@
   const announceView = () => document.dispatchEvent(new Event('simprox-view'));
   function apply(view) {
     body.dataset.workspaceView = view;
-    selector.value = view;
+    const complete = view === 'complete';
+    viewLabel.textContent = complete ? 'Completa' : 'Simple';
+    selector.setAttribute('aria-pressed', String(complete));
+    selector.title = complete ? 'Cambiar a Vista Simple (Alt + Mayús + V)' : 'Cambiar a Vista Completa (Alt + Mayús + V)';
     if (view === 'simple') headerActions.before(toolbar);
     else toolbarHome.after(toolbar);
     document.querySelectorAll('.app-menu[open]').forEach(menu => { menu.open = false; });
@@ -24,14 +28,15 @@
     apply(view);
     try { localStorage.setItem('simprox-workspace-view', view); } catch {}
   }
-  selector.addEventListener('change', () => select(selector.value));
-  if (!query.has('diagram') && !query.has('results')) {
-    selector.title = 'Cambiar vista (Alt + Mayús + V)';
+  const toggle = () => select(body.dataset.workspaceView === 'simple' ? 'complete' : 'simple');
+  selector.hidden = query.has('diagram') || query.has('results');
+  if (!selector.hidden) {
+    selector.addEventListener('click', toggle);
     document.addEventListener('keydown', event => {
       if (event.repeat || !event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey ||
           event.code !== 'KeyV' || document.querySelector('dialog[open]')) return;
       event.preventDefault();
-      select(selector.value === 'simple' ? 'complete' : 'simple');
+      toggle();
     });
   }
   const balances = document.getElementById('simple-balances');
