@@ -1440,10 +1440,10 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const expanded=(await explorer.boundingBox()).width;
   assert(expanded>initial.width+50);
   await page.setViewportSize({width:390,height:844});
-  assert.equal(await explorer.evaluate(el=>el.parentElement.dataset.edge),'bottom');
+  await page.waitForFunction(edge=>document.querySelector('#process-explorer-panel').parentElement.dataset.edge===edge,'bottom');
   assert(!await grip.isVisible());
   await page.setViewportSize({width:1280,height:800});
-  assert.equal(await explorer.evaluate(el=>el.parentElement.dataset.edge),'right');
+  await page.waitForFunction(edge=>document.querySelector('#process-explorer-panel').parentElement.dataset.edge===edge,'right');
   assert.equal((await explorer.boundingBox()).width,expanded);
   const values=explorer.locator('.explorer-inline-summary');
   assert(!await values.isVisible());
