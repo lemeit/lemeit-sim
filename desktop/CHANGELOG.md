@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.6-alpha.1 — 2026-11-30
+
+- Alineación del tema oscuro con Design Lemeit.
+
 ## 0.54.5-alpha.1 — 2026-11-30
 
 - Barra compacta, ejemplos ordenados y edición de gráficas en Vista Simple.
