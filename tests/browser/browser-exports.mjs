@@ -1363,6 +1363,23 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const page=await browserPage(t,result,undefined,'simple');
   const picker=page.locator('#workspace-view');
   assert.equal(await picker.inputValue(),'simple');
+  for (const width of [1280,1422]){
+    await page.setViewportSize({width,height:800});
+    const toolbar=await page.locator('#calculate-button').boundingBox();
+    const mode=await picker.boundingBox();
+    assert(Math.abs(toolbar.y-mode.y)<8);
+    assert(mode.x+mode.width<=width);
+  }
+  await page.keyboard.press('Alt+Shift+KeyV');
+  assert.equal(await picker.inputValue(),'complete');
+  await page.keyboard.press('Alt+Shift+KeyV');
+  assert.equal(await picker.inputValue(),'simple');
+  await page.locator('#examples-menu > summary').click();
+  const numeric=page.getByText('Por número',{exact:true});
+  await numeric.click();
+  const numbers=await numeric.locator('..').locator('button').allTextContents();
+  assert.deepEqual(numbers.map(label=>Number(label.split(' · ')[0])),Array.from({length:20},(_,i)=>i+1));
+  await page.locator('#examples-menu > summary').click();
   assert.equal(await page.locator('.app-header .command-bar').count(),1);
   assert.match(await page.locator('#simple-add').evaluate(el=>getComputedStyle(el).fontFamily),/BlinkMacSystemFont/);
   assert.equal(await page.locator('#examples-menu summary svg').count(),1);
@@ -1431,6 +1448,11 @@ test('La ventana de Gráficas se mueve y redimensiona en Vista Simple',async t=>
   assert(await page.getByRole('button',{name:'Descargar PNG'}).isVisible());
   assert(!await page.locator('#charts-format').isVisible());
   assert(!await page.locator('#charts-dataset').isVisible());
+  await page.getByRole('button',{name:'Editar gráfica'}).click();
+  assert(await page.locator('#charts-x').isVisible());
+  assert(await page.locator('#charts-y2').isVisible());
+  assert(await page.locator('#charts-title').isVisible());
+  await page.getByRole('button',{name:'Editar gráfica'}).click();
   const panel=page.locator('#charts-dialog');
   async function drag(handle,dx,dy){
     const box=await handle.boundingBox();

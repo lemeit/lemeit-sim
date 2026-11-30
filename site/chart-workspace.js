@@ -112,6 +112,13 @@ globalThis.SimChartWorkspace=(()=>{
  function modelFields(){const d=SimChartModels.definitions[$('charts-model').value],host=$('charts-model-params'),ctx=availableModels.find(m=>m.id===$('charts-model').value);host.replaceChildren();if(!d||!ctx)return;for(const [key,name,value] of d.params){const l=document.createElement('label'),input=document.createElement('input');l.textContent=name;input.type='number';input.step='any';input.value=String(ctx.params[key]??value);input.dataset.key=key;l.append(input);host.append(l);}}
  function bind(options={}){
   bindNavigation();
+  const simpleEdit=$('charts-simple-edit');
+  const panel=$('charts-dialog');
+  simpleEdit.addEventListener('click',()=>{
+    const editing=panel.classList.toggle('simple-chart-editing');
+    simpleEdit.setAttribute('aria-expanded',String(editing));
+    if(editing)$('charts-format').open=true;
+  });
   defaults=Object.fromEntries(fields.map(name=>[name,value(field(name))]));
   if(typeof options.onFormatChange==='function')onFormatChange=options.onFormatChange;
   document.querySelectorAll('[data-palette]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.palette;$(id).value=button.dataset.color;document.querySelectorAll('[data-palette="'+id+'"]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));saveFormat();}));
