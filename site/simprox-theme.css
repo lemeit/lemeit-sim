@@ -1,18 +1,25 @@
-/* SimProx UI v0.1 — sistema visual independiente en desarrollo.
-   Dirección: retro tecnológica, inspiración Robotech, negro/blanco/rojo.
-   Sin dependencia de lemeit-design. Tipografías locales del sistema. */
+/* Paleta Lemeit para claro y oscuro. Estilos adicionales del editor completo. */
 :root {
- --spx-bg:#f3f3f2; --spx-surface:#fff; --spx-surface-2:#ededed;
- --spx-text:#202124; --spx-text-dim:#62666c; --spx-border:#d6d7d9;
- --spx-accent:#CF263B; --spx-accent-dim:#fbe8eb;
+ --spx-bg:#faf7f2; --spx-surface:#fff; --spx-surface-2:#f0ebe2;
+ --spx-text:#2a211a; --spx-text-dim:#6b5c4e; --spx-border:#e0d9cc;
+ --spx-accent:#9b3d00; --spx-accent-dim:#f0ddcc;
  --spx-good:#397137; --spx-moderate:#936100; --spx-bad:#b52236;
  --spx-shadow:#0000001a; --spx-radius:3px; --spx-radius-sm:2px;
  --spx-font-sans:"Segoe UI",Arial,Helvetica,sans-serif;
  --spx-font-mono:Consolas,"Liberation Mono",ui-monospace,monospace;
- --spx-titlebar:#101215; --spx-titlebar-text:#F4F3EE;
+ --spx-titlebar:var(--spx-bg); --spx-titlebar-text:var(--spx-text);
  --spx-close-bg:#CF263B; --spx-close-hover:#a21023; --spx-close-fg:#fff;
 }
 :root[data-theme="dark"] {
+ --spx-bg:#1a1612; --spx-surface:#221e18; --spx-surface-2:#302820;
+ --spx-text:#faf7f2; --spx-text-dim:#d9c6b4; --spx-border:#4a3d30;
+ --spx-accent:#ffb773; --spx-accent-dim:#54341d; --spx-accent-fg:#1a1612;
+ --spx-good:#91bd7c; --spx-moderate:#dbb45c; --spx-bad:#ff7a89;
+ --spx-shadow:#00000066;
+}
+:root[data-skin="retro"] {
+ --spx-titlebar:#101215; --spx-titlebar-text:#f4f3ee;
+ --spx-accent-fg:#101215;
  --spx-bg:#101215; --spx-surface:#1b1e21; --spx-surface-2:#25292d;
  --spx-text:#F4F3EE; --spx-text-dim:#a6abb2; --spx-border:#363b42;
  --spx-accent:#ff4a60; --spx-accent-dim:#392027;
