@@ -6,6 +6,10 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.54.14 — 2026-11-30
+
+- Confirmaciones compactas con superficies y botones de la paleta Lemeit.
+
 ## 0.54.13 — 2026-11-30
 
 - Se unifica la marca de SimProX en óxido y crema con el monograma Σ/X en el portal, la bienvenida y la documentación.
