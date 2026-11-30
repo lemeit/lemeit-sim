@@ -6,6 +6,10 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.54.5 — 2026-11-30
+
+- Barra compacta y atajo Alt + Mayús + V. Ejemplos con acceso numérico y filtros temáticos. Gráficas en Vista Simple con edición desplegable para títulos, ejes, colores y segunda serie.
+
 ## 0.54.4 — 2026-11-30
 
 - Barra unificada en Vista Simple, tipografía Design Lemeit, botones con iconos y texto más grande.

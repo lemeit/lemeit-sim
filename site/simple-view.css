@@ -199,11 +199,30 @@ body[data-workspace-view="simple"] .simple-start button[data-start="examples"] {
 }
 body[data-workspace-view="simple"] .simple-start button:hover { border-color:var(--spx-accent); }
 body[data-workspace-view="simple"] #charts-dialog :is(
-  .charts-source-picker,.charts-controls,.charts-navigation,.charts-import,
-  #charts-format,#charts-data-details,#charts-reading,#charts-note,#charts-play,
+  .charts-source-picker,.charts-navigation,.charts-import,
+  #charts-data-details,#charts-reading,#charts-note,#charts-play,
   #charts-scrub,#charts-export-svg,#charts-export-jpg,#charts-export-csv
 ) { display:none!important; }
 body[data-workspace-view="simple"] #charts-dialog #charts-content > .mini { display:none; }
 body[data-workspace-view="simple"] #charts-dialog #charts-export-png {
   min-height:40px;padding-inline:12px;font-size:14px;font-weight:600;
+}
+
+@media (min-width:1025px) {
+  body[data-workspace-view="simple"] .app-header { flex-wrap:nowrap; }
+  body[data-workspace-view="simple"] .app-header .command-bar { flex-wrap:nowrap; }
+  body[data-workspace-view="simple"] .command-bar .project-tools { flex:1 1 0; }
+  body[data-workspace-view="simple"] .command-bar #project-title { min-width:0;text-overflow:ellipsis; }
+  body[data-workspace-view="simple"] .app-header .header-actions { flex:0 0 auto; }
+}
+@media (min-width:1025px) and (max-width:1450px) {
+  body[data-workspace-view="simple"] .app-header .brand-description { display:none; }
+  body[data-workspace-view="simple"] .app-header { gap:6px; }
+  body[data-workspace-view="simple"] .app-header :is(#simple-add,#simple-balances,#process-explorer-open,#charts-open,#workspace-view) { padding-inline:6px; }
+}
+
+body[data-workspace-view="simple"] #charts-dialog:not(.simple-chart-editing) :is(#charts-content > .charts-controls,#charts-format) { display:none!important; }
+body[data-workspace-view="simple"] #charts-simple-edit {
+  margin:0 0 8px;min-height:36px;padding-inline:10px;color:var(--spx-text);
+  background:var(--spx-surface);border:1px solid var(--spx-border);border-radius:6px;
 }

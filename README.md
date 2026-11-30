@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![Portal 0.54.4](https://img.shields.io/badge/portal-0.54.4-CF263B?style=flat-square&labelColor=101215&color=CF263B)](https://sim.lemeit.ar)
+[![Portal 0.54.5](https://img.shields.io/badge/portal-0.54.5-CF263B?style=flat-square&labelColor=101215&color=CF263B)](https://sim.lemeit.ar)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=101215)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=101215)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-CF263B?style=flat-square&labelColor=101215)](LICENSE)
@@ -29,7 +29,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. En **Vista Compl
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | Portal 0.54.4 | Prototipo funcional en Debian; 0.54.4-alpha.1 en desarrollo |
+| Estado | Portal 0.54.5 | Prototipo funcional en Debian; 0.54.5-alpha.1 en desarrollo |
 
 En Desktop, **Archivo → Guardar…** abre el selector del sistema. La ruta del archivo aparece al terminar. En Online, **Guardar en nube** conserva el proyecto por alumno y **Descargar copia JSON** crea un archivo portable. [Guía Desktop](desktop/README.md) · [Guía de trabajo](docs/workflow.md).
 
@@ -560,5 +560,7 @@ El tanque identifica Equipos y la flecha de materia identifica Corrientes. Los s
 ## Recuperación rápida
 
 Administración → Operación y recuperación contiene comandos de Windows/Debian y una copia HTML para consulta local. Gateway Windows online 5911; Debian 5910. Consultar `/api/status` y `/api/dynamics/capabilities`. Ver [manual completo](docs/operacion-local.md). No detener durante cálculos ni borrar `.local/runtime`.
+
+Componentes de la interfaz: **Alt + Mayús + V** alterna las vistas; **Ejemplos → Por número** muestra el listado completo en orden. En Gráficas, **Editar gráfica** abre títulos, ejes, colores y segunda serie.
 
 En Vista Simple, una barra reúne navegación y acciones con tipografía Design Lemeit y botones con iconos. Gráficas abre en una ventana flotante y Agregar muestra una cuadrícula de símbolos. La dinámica y los diagramas de estados de compresión o expansión abren su gráfica al terminar el cálculo.

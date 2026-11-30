@@ -20,10 +20,20 @@
     announceView();
   }
   apply(query.has('diagram') || query.has('results') ? 'complete' : saved === 'complete' ? 'complete' : 'simple');
-  selector.addEventListener('change', () => {
-    apply(selector.value);
-    try { localStorage.setItem('simprox-workspace-view', selector.value); } catch {}
-  });
+  function select(view) {
+    apply(view);
+    try { localStorage.setItem('simprox-workspace-view', view); } catch {}
+  }
+  selector.addEventListener('change', () => select(selector.value));
+  if (!query.has('diagram') && !query.has('results')) {
+    selector.title = 'Cambiar vista (Alt + Mayús + V)';
+    document.addEventListener('keydown', event => {
+      if (event.repeat || !event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey ||
+          event.code !== 'KeyV' || document.querySelector('dialog[open]')) return;
+      event.preventDefault();
+      select(selector.value === 'simple' ? 'complete' : 'simple');
+    });
+  }
   const balances = document.getElementById('simple-balances');
   function showBalances(open) {
     body.classList.toggle('simple-balances', open);
