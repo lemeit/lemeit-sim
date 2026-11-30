@@ -1363,6 +1363,9 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const page=await browserPage(t,result,undefined,'simple');
   const picker=page.locator('#workspace-view');
   assert.equal(await picker.inputValue(),'simple');
+  assert.equal(await page.locator('.app-header .command-bar').count(),1);
+  assert.match(await page.locator('#simple-add').evaluate(el=>getComputedStyle(el).fontFamily),/BlinkMacSystemFont/);
+  assert.equal(await page.locator('#examples-menu summary svg').count(),1);
   assert(await page.getByRole('button',{name:'Abrir un ejemplo',exact:true}).isVisible());
   assert(!await page.locator('#tools-menu').isVisible());
   const admin=page.locator('#admin-nav-link');
@@ -1394,6 +1397,7 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const stage=await page.locator('#process-explorer-counter').innerText();
   const diagram=await page.locator('#diagram').getAttribute('viewBox');
   await picker.selectOption('complete');
+  assert.equal(await page.locator('main > .command-bar').count(),1);
   assert(await page.locator('#tools-menu').isVisible());
   await picker.selectOption('simple');
   assert.equal(await page.locator('#process-explorer-counter').innerText(),stage);

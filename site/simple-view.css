@@ -8,9 +8,6 @@ body[data-workspace-view="simple"] :is(.app-header,.desktop-titlebar) {
 body[data-workspace-view="simple"] .app-header :is(summary, #theme-toggle, .brand-description) { color: var(--spx-text) !important; }
 body[data-workspace-view="simple"] .desktop-titlebar :is(.desktop-title-brand,.desktop-title-project,button) { color: var(--spx-text) !important; }
 
-
-
-
 body[data-workspace-view="simple"] .app-menus > :not(#file-menu, #examples-menu, #help-menu),
 body[data-workspace-view="simple"] .command-bar > :not(.project-tools, .simulation-tools, #simple-add),
 body[data-workspace-view="simple"] .project-tools > :not(#project-title),
@@ -125,4 +122,62 @@ body[data-workspace-view="simple"] .equipment-panel :is(.hint,.palette-help,.cat
   #charts-dialog :is(.sim-cad-tools,.sim-cad-size-grip) { display:none!important; }
   #charts-dialog :is(#charts-close,.charts-navigation button,.charts-source-picker select) { min-height:44px; }
   #charts-dialog #charts-close { min-width:44px; }
+}
+
+/* Pila de interfaz de Design Lemeit, disponible también sin conexión. */
+body[data-workspace-view="simple"] {
+  --spx-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-size: 16px;
+}
+body[data-workspace-view="simple"] .app-header {
+  height:auto;min-height:58px;flex-wrap:wrap;gap:8px;
+  padding:7px 10px;
+}
+body[data-workspace-view="simple"] .app-header .app-menus {
+  order:0;flex:0 0 auto;height:auto;gap:5px;
+}
+body[data-workspace-view="simple"] .app-header .header-actions { margin:0 0 0 auto; }
+body[data-workspace-view="simple"] .app-header .command-bar {
+  flex:1 1 auto;width:auto;min-width:0;min-height:0;gap:5px;
+  padding:0;background:transparent;border:0;overflow:visible;
+}
+body[data-workspace-view="simple"] .command-bar :is(.project-tools,.simulation-tools) {
+  height:auto;max-height:none;border:0;min-width:0;gap:5px;
+}
+body[data-workspace-view="simple"] .command-bar .project-tools { flex:1 1 145px;max-width:260px; }
+body[data-workspace-view="simple"] .app-header .app-menu > summary,
+body[data-workspace-view="simple"] .app-header :is(#simple-add,#simple-balances,#process-explorer-open,#charts-open,#workspace-view) {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;padding:5px 8px;font:600 14px var(--spx-font-sans);
+  color:var(--spx-text);background:var(--spx-surface);border:1px solid var(--spx-border);border-radius:6px;
+}
+body[data-workspace-view="simple"] .app-header .app-menu > summary::after { display:none; }
+body[data-workspace-view="simple"] .app-header .simple-menu-icon,
+body[data-workspace-view="simple"] #simple-balances span { display:inline-flex;align-items:center; }
+body[data-workspace-view="simple"] .app-header :is(.app-menu > summary,button)[aria-pressed="true"],
+body[data-workspace-view="simple"] .app-header .app-menu[open] > summary {
+  background:var(--spx-accent-dim);border-color:var(--spx-accent);
+}
+body[data-workspace-view="simple"] .app-header :is(.app-menu > summary,button):hover:not(:disabled) {
+  border-color:var(--spx-accent);
+}
+body[data-workspace-view="simple"] .app-header .menu-panel :is(button,a) { font-size:14px;min-height:36px; }
+body[data-workspace-view="simple"] :is(.simple-start button,#inspector input,#inspector select,#inspector button) {
+  font-family:var(--spx-font-sans);font-size:15px;
+}
+body[data-workspace-view="simple"] .diagram-toolbar { font-size:13px; }
+body[data-workspace-view="simple"] .simple-start h2 { font-size:25px; }
+
+@media (max-width:1024px) {
+  body[data-workspace-view="simple"] .app-header .command-bar { order:1;flex:1 1 100%; }
+  body[data-workspace-view="simple"] .app-header .command-bar > .simulation-tools { flex:0 1 auto; }
+  body[data-workspace-view="simple"] .app-header :is(.app-menu > summary,#simple-add,#simple-balances,#process-explorer-open,#charts-open,#workspace-view) {
+    min-height:44px;
+  }
+}
+@media (max-width:600px) {
+  body[data-workspace-view="simple"] .app-header .app-menus { order:1; }
+  body[data-workspace-view="simple"] .app-header .command-bar { order:2; }
+  body[data-workspace-view="simple"] .app-header .command-bar > .simulation-tools { flex:1 1 100%; }
 }
