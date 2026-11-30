@@ -3,7 +3,7 @@
  document.querySelectorAll('[data-close-dialog]').forEach(button=>button.addEventListener('click',()=>button.closest('dialog')?.close()));
  document.querySelectorAll('dialog').forEach(dialog=>{
   const heading=dialog.querySelector('.dialog-heading');
-  if(heading){
+  if(heading&&!dialog.hasAttribute('data-fixed-dialog')){
    const clamp=(n,min,max)=>Math.max(min,Math.min(n,Math.max(min,max)));
    const bounds=()=>({w:window.innerWidth,h:window.innerHeight});
    const grip=document.createElement('button');grip.type='button';grip.className='sim-dialog-size';grip.textContent='◢';grip.title='Redimensionar ventana';grip.setAttribute('aria-label','Redimensionar ventana');dialog.append(grip);
