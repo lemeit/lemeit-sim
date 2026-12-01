@@ -32,6 +32,17 @@ test('la raíz redirige a la portada si no existe sesión',async()=>{
  assert.equal(r.headers.get('Location'),'https://sim.lemeit.ar/portada.html');
 });
 
+test('el logo de Debian se sirve sin iniciar sesión',async()=>{
+  const path='/assets/debian-openlogo.svg';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg"/>';
+  const response=await workerHandle(new Request('https://sim.lemeit.ar'+path),{},{
+    [path]:{type:'image/svg+xml',data:btoa(svg)}
+  });
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('Content-Type'),'image/svg+xml');
+  assert.equal(await response.text(),svg);
+});
+
 test('interfaz disponible sin motor',async()=>{
   const r=await handle(new Request('https://sim.lemeit.ar/'),{}, {'/index.html':{type:'text/html',data:btoa('Editor')}});
   assert.equal(r.status,200);assert.equal(await r.text(),'Editor');

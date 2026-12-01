@@ -1,6 +1,6 @@
 {
   "name": "lemeit-sim",
-  "version": "0.54.37",
+  "version": "0.54.38",
   "private": true,
   "engines": {
     "node": ">=22"

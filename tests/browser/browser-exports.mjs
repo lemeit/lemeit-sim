@@ -43,6 +43,20 @@ async function browserPage(t, simulationResult=result,setup,view='complete'){
   return page;
 }
 
+test('Portada: se pueden copiar ambos bloques de instalación',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  const url=new URL('/portada.html',page.url());
+  await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:url.origin});
+  await page.goto(url.href);
+  await page.getByText('Instalación y requisitos',{exact:true}).click();
+  for(const id of ['install-deb','install-offline']){
+    const button=page.locator(`[data-copy-command="${id}"]`);
+    await button.click();
+    await button.locator('..').getByRole('status').getByText('Copiado',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await page.locator('#'+id).textContent());
+  }
+});
+
 test('Portada: el contenido y la navegación aprovechan el ancho disponible',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   await page.setViewportSize({width:1600,height:900});
