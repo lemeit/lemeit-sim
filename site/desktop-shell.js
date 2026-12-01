@@ -135,7 +135,9 @@ globalThis.SimDesktopShell=(()=>{
       if(url.origin===location.origin&&url.pathname==='/catalogo.html'){event.preventDefault();event.stopPropagation();void catalog();return;}
       if(url.origin===location.origin)return;
       event.preventDefault();event.stopPropagation();closeMenus();
-      const opener=globalThis.__TAURI__?.opener?.openUrl;
+      const invoke=globalThis.__TAURI__?.core?.invoke;
+      const opener=globalThis.__TAURI__?.opener?.openUrl
+        ?? (invoke ? target=>invoke('plugin:opener|open_url',{url:target}) : null);
       if(url.protocol!=='https:'||!opener){alert('Enlace externo no disponible: '+url.href);return;}
       void opener(url.href).catch(error=>{console.error(error);alert('No se pudo abrir el navegador. Enlace: '+url.href);});
     },true);

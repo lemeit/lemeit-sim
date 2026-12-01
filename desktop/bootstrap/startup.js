@@ -13,6 +13,14 @@ const message = document.getElementById('message');
 const progress = document.getElementById('progress');
 const versionLabel = document.getElementById('version');
 const retry = document.getElementById('retry');
+const projects = document.getElementById('lemeit-projects');
+projects.addEventListener('click', event => {
+  if (!invoke) return;
+  event.preventDefault();
+  void invoke('plugin:opener|open_url', {url: projects.href}).catch(() => {
+    message.textContent = 'No se pudo abrir el navegador. Proyectos Lemeit: ' + projects.href;
+  });
+});
 const minimumSplashMs = 4100;
 const pollIntervalMs = 180;
 let visibleSince = performance.now();
