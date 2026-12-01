@@ -55,3 +55,7 @@ footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2
   .releases li { grid-template-columns: 1fr; }
   .releases p { grid-column: 1; }
 }
+
+.project-section details { margin-block: .75rem; padding: .75rem 1rem; border: 1px solid var(--rule); }
+.project-section summary { cursor: pointer; font-weight: 650; }
+.project-section pre { overflow-x: auto; padding: .75rem; background: #f8f5f1; }
