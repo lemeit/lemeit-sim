@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.27-alpha.1 — 2026-12-01
+
+- Paquete Debian con motor DWSIM MCP integrado por stdio y kit de instalación sin red.
+
 ## 0.54.24-alpha.1 — 2026-12-01
 
 - Óxido más oscuro en las variantes de marca sobre fondo oscuro y la bienvenida.

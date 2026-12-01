@@ -14,6 +14,17 @@ version=$(sed -n 's/^version = "\([^"]*\)"/\1/p' "$manifest")
 version=${version/-alpha./~alpha.}
 target=$(mktemp -d)
 trap 'rm -rf -- "$target"' EXIT
+engine_version=10.2.15
+engine_url="https://github.com/DanWBR/dwsim10/releases/download/v$engine_version/dwsim-mcp_${engine_version}_amd64.deb"
+engine_sha256=4cf39e00e479a24f6af1352618eb8aab63b1825c9d10b06d033c6028fc114c3f
+if [[ -n "${SIMPROX_DWSIM_DEB:-}" ]]; then
+    cp -- "$SIMPROX_DWSIM_DEB" "$target/dwsim.deb"
+else
+    curl --fail --location --retry 3 --max-time 240 "$engine_url" -o "$target/dwsim.deb"
+fi
+printf '%s  %s\n' "$engine_sha256" "$target/dwsim.deb" | sha256sum --check -
+dpkg-deb --extract "$target/dwsim.deb" "$target/engine"
+
 cargo build --manifest-path "$manifest" --release --target-dir "$target/build"
 
 stage=$target/stage
@@ -24,6 +35,12 @@ install -Dm644 desktop/debian/ar.lemeit.sim.desktop "$stage/usr/share/applicatio
 install -Dm644 desktop/debian/ar.lemeit.sim.desktop.xml "$stage/usr/share/mime/packages/ar.lemeit.sim.desktop.xml"
 install -Dm644 desktop/src-tauri/icons/icon.png "$stage/usr/share/icons/hicolor/256x256/apps/ar.lemeit.sim.desktop.png"
 install -m644 server.py dynamic_tank_mcp.py recycle.py package.json "$stage/usr/share/simprox/"
+install -Dm644 desktop/dwsim-child.py "$stage/usr/share/simprox/desktop/dwsim-child.py"
+cp -a "$target/engine/opt/dwsim-mcp" "$stage/usr/lib/simprox/dwsim"
+test -x "$stage/usr/lib/simprox/dwsim/dwsim-mcp"
+install -m644 site/licenses/DWSIM-GPL-3.txt "$stage/usr/share/doc/simprox/"
+printf 'DWSIM MCP %s\nBinario: %s\nSHA-256: %s\nCódigo fuente: https://github.com/DanWBR/dwsim10/tree/v%s\n' \
+    "$engine_version" "$engine_url" "$engine_sha256" "$engine_version" > "$stage/usr/share/doc/simprox/DWSIM-MCP"
 cp -R site "$stage/usr/share/simprox/"
 install -m644 desktop/README.md desktop/DISTRIBUTION.md "$stage/usr/share/doc/simprox/"
 install -m644 LICENSE "$stage/usr/share/doc/simprox/copyright"
@@ -36,11 +53,10 @@ Section: science
 Priority: optional
 Architecture: amd64
 Maintainer: Lemeit <contacto@lemeit.ar>
-Depends: python3 (>= 3.11), libwebkit2gtk-4.1-0, libgtk-3-0, libglib2.0-0, libc6, libgcc-s1, shared-mime-info
+Depends: python3 (>= 3.11), libwebkit2gtk-4.1-0, libgtk-3-0, libglib2.0-0, libc6, libgcc-s1, libfontconfig1, shared-mime-info
 Homepage: https://github.com/lemeit/lemeit-sim
-Description: Simulador educativo de procesos (paquete piloto Desktop)
- Incluye el editor y gateway local. Requiere un motor DWSIM MCP
- previamente configurado en el mismo equipo.
+Description: Simulador educativo de procesos (Desktop con motor incluido)
+ Incluye el editor, el gateway local y el motor DWSIM MCP 10.2.15.
 CONTROL
 out=${1:-desktop/dist}
 mkdir -p "$out"
