@@ -55,10 +55,11 @@ export async function handle(request, env, assets=ASSETS) {
     }catch(cause){console.warn(JSON.stringify({event:'engine_connection_failed',reason:String(cause)}));return error(503,`El motor ${engineId==='debian'?'alternativo':'principal'} no está disponible. Comprobá su conexión; no se intentará calcular en otro motor.`);}
   }
   if(!['GET','HEAD'].includes(request.method))return error(405,'Método no disponible.');
+  if(url.pathname==='/identidad.html')return Response.redirect(url.origin+'/portada.html',302);
   const path=url.pathname==='/'?'/index.html':url.pathname;
   // La portada de acceso es pública; el resto, incluido el editor y el panel,
   // requiere una sesión vigente. No confiar en ocultar botones con JavaScript.
-  const publicPaths=new Set(['/portada.html','/portada.css','/acceso.html','/identidad.html','/assets/sim-wordmark-pro-claro.svg','/assets/sim-wordmark-pro-oscuro.svg','/assets/icon-192.png','/assets/icon-512.png','/assets/icon-maskable-512.png','/acceso.js','/simprox-theme.css','/style.css','/theme-toggle.js','/favicon.ico','/assets/favicon.svg','/assets/sim-wordmark.svg','/assets/sim-wordmark-lemeit.svg','/assets/sim-wordmark-lemeit-dark.svg','/assets/sim-logo.svg','/assets/welcome-flow.svg','/assets/welcome-brand.svg','/licenses/NOTICE.md','/creditos.html','/licenses/Asap-OFL.txt','/licenses/DWSIM-GPL-3.txt','/licenses/jsPDF-MIT.txt','/licenses/svg2pdf-MIT.txt','/manifest.webmanifest','/sw.js','/offline.html']);
+  const publicPaths=new Set(['/portada.html','/portada.css','/acceso.html','/assets/sim-wordmark-pro-claro.svg','/assets/sim-wordmark-pro-oscuro.svg','/assets/icon-192.png','/assets/icon-512.png','/assets/icon-maskable-512.png','/acceso.js','/simprox-theme.css','/style.css','/theme-toggle.js','/favicon.ico','/assets/favicon.svg','/assets/sim-wordmark.svg','/assets/sim-wordmark-lemeit.svg','/assets/sim-wordmark-lemeit-dark.svg','/assets/sim-logo.svg','/assets/welcome-flow.svg','/assets/welcome-brand.svg','/licenses/NOTICE.md','/creditos.html','/licenses/Asap-OFL.txt','/licenses/DWSIM-GPL-3.txt','/licenses/jsPDF-MIT.txt','/licenses/svg2pdf-MIT.txt','/manifest.webmanifest','/sw.js','/offline.html']);
   if(!publicPaths.has(path)){
     const gate=await authorize(request,env,['/admin.html','/admin-monitor.js','/admin-classes.js'].includes(path)?'admin':'student');
     if(!gate.ok){
