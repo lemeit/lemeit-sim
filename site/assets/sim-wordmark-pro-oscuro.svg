@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="73 52 656 122" role="img" aria-labelledby="title">
-<title id="title">SimProX</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="73 52 656 168" role="img" aria-labelledby="title">
+<title id="title">SimProX · Simulación de procesos</title>
 <g transform="translate(100 68) skewX(-9)" stroke="#fff" stroke-width="22" stroke-linecap="square" stroke-linejoin="round" fill="none">
 <path d="M81 9H6L42 49L6 89H81" stroke="#ffb773"/>
 <path d="M115 46V89M115 7V8 M150 89V38H179Q196 38 196 56V89M196 38H225Q242 38 242 56V89"/><path stroke="#ffb773" d="M282 89V9H333Q355 9 355 30T333 51H282 M391 89V38H416Q429 38 435 46 M466 64Q466 38 496 38T526 64Q526 89 496 89T466 64Z"/>
 <path d="M548 0H570L584 27L600 0H621L595 48L622 98H599L583 69L566 98H544L573 48Z" fill="#fff" stroke="none"/>
 </g>
 
+<text x="81" y="207" fill="#faf7f2" font-family="sans-serif" font-size="38" font-weight="600" letter-spacing="2" textLength="640" lengthAdjust="spacingAndGlyphs">SIMULACIÓN DE PROCESOS</text>
 </svg>

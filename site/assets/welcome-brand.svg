@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="73 52 656 122" role="img" aria-labelledby="title">
-<title id="title">SimProX</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="73 52 656 168" role="img" aria-labelledby="title">
+<title id="title">SimProX · Simulación de procesos</title>
 <style>
  @media (prefers-reduced-motion:no-preference){
   .sigma,.x{animation:assemble 1.75s cubic-bezier(.2,.75,.35,1) both}
@@ -23,4 +23,5 @@
 <path class="x" d="M548 0H570L584 27L600 0H621L595 48L622 98H599L583 69L566 98H544L573 48Z" fill="#fff" stroke="none"/>
 </g>
 
+<text class="letters" x="81" y="207" fill="#faf7f2" font-family="sans-serif" font-size="38" font-weight="600" letter-spacing="2" textLength="640" lengthAdjust="spacingAndGlyphs">SIMULACIÓN DE PROCESOS</text>
 </svg>
