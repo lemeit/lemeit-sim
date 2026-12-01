@@ -8,6 +8,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.54.36 — 2026-12-01
+
+- Descargas priorizadas en la portada, distintivo de Debian, referencia a GNU GPL y contacto a través de Lemeit.
+
 ## 0.54.35 — 2026-12-01
 
 - Historia del nombre SimProX y de la X como símbolo de las preguntas que se exploran al simular.
