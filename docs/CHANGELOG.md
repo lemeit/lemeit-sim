@@ -6,9 +6,13 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
-## 0.54.18 — 2026-11-30
+## 0.54.19 — 2026-11-30
 
 - Firma de SimProX con el nombre y la bajada. El monograma Σ/X se presenta por separado.
+
+## 0.54.18 — 2026-11-30
+
+- Vista Simple oculta los controles de distribución y de ventana separada de los paneles.
 
 ## 0.54.17 — 2026-11-30
 
