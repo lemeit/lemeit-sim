@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SimProX · Simulación de procesos</title>
   <meta name="description" content="Simulador educativo de procesos. Accedé a tu clase en línea o descargá SimProX Desktop.">
-  <link rel="icon" href="/assets/favicon.svg?v=0.54.37" type="image/svg+xml">
-  <link rel="stylesheet" href="/portada.css?v=0.54.37">
-<link rel="stylesheet" href="/lemeit-signature.css?v=0.54.37">
+  <link rel="icon" href="/assets/favicon.svg?v=0.54.38" type="image/svg+xml">
+  <link rel="stylesheet" href="/portada.css?v=0.54.38">
+<link rel="stylesheet" href="/lemeit-signature.css?v=0.54.38">
 </head>
 <body>
   <div class="page">
@@ -21,8 +21,8 @@
     </nav>
     <main>
       <div class="welcome">
-        <img class="welcome-brand" src="/assets/welcome-brand.svg?v=0.54.37" alt="SimProX · Simulación de procesos" width="656" height="168">
-        <img class="welcome-flow" src="/assets/welcome-flow.svg?v=0.54.37" alt="" width="760" height="232">
+        <img class="welcome-brand" src="/assets/welcome-brand.svg?v=0.54.38" alt="SimProX · Simulación de procesos" width="656" height="168">
+        <img class="welcome-flow" src="/assets/welcome-flow.svg?v=0.54.38" alt="" width="760" height="232">
       </div>
       <p class="intro"><strong>SimProX</strong> es un simulador educativo para armar diagramas, conectar equipos y explorar balances de materia y energía.</p>
       <div class="sections">
@@ -34,23 +34,23 @@
         </section>
         <section class="edition" id="descargas" aria-labelledby="desktop-title">
           <h2 id="desktop-title">SimProX Desktop</h2>
-          <p><a class="download-platform" href="https://www.debian.org/"><img src="/assets/debian-openlogo.svg" width="18" height="22" alt="">Debian 12 · 64 bits</a><br>Versión de prueba 0.54.30 alpha 1 con motor DWSIM MCP 10.2.15 incluido.</p>
-          <a class="action" href="https://packages.lemeit.ar/simprox_0.54.30~alpha.1_amd64.deb">Descargar SimProX (.deb) · 69 MB</a>
-          <p class="secondary"><a href="https://packages.lemeit.ar/simprox_0.54.30~alpha.1_amd64.deb.sha256">SHA-256 del .deb</a>. APT puede obtener las dependencias faltantes si hay Internet.</p>
-          <a class="action" href="https://packages.lemeit.ar/simprox_0.54.30-debian12-amd64-offline.tar.gz">Descargar kit sin conexión · 232 MB</a>
-          <p class="secondary"><a href="https://packages.lemeit.ar/simprox_0.54.30-debian12-amd64-offline.tar.gz.sha256">SHA-256 del kit</a>. Incluye el .deb y las dependencias de Debian. Se puede llevar en un pendrive para instalarlo en la computadora.</p>
+          <p><a class="download-platform" href="https://www.debian.org/"><img src="/assets/debian-openlogo.svg" width="18" height="22" alt="">Debian 12 · 64 bits</a><br>Versión de prueba 0.54.30 alpha 2 con motor DWSIM MCP 10.2.15 incluido.</p>
+          <a class="action" href="https://packages.lemeit.ar/simprox_0.54.30~alpha.2_amd64.deb">Descargar SimProX (.deb) · 69 MB</a>
+          <p class="secondary"><a href="https://packages.lemeit.ar/simprox_0.54.30~alpha.2_amd64.deb.sha256">SHA-256 del .deb</a>. APT puede obtener las dependencias faltantes si hay Internet.</p>
+          <a class="action" href="https://packages.lemeit.ar/simprox_0.54.30~alpha.2-debian12-amd64-offline.tar.gz">Descargar kit sin conexión · 232 MB</a>
+          <p class="secondary"><a href="https://packages.lemeit.ar/simprox_0.54.30~alpha.2-debian12-amd64-offline.tar.gz.sha256">SHA-256 del kit</a>. Incluye el .deb y las dependencias de Debian. Se puede llevar en un pendrive para instalarlo en la computadora.</p>
           <details class="download-instructions" id="instalacion-debian">
             <summary>Instalación y requisitos</summary>
             <h3>Instalar el paquete .deb</h3>
             <p>Abrí el archivo con un instalador gráfico de paquetes, si está disponible, o ejecutá este comando en la carpeta de descargas:</p>
-            <pre><code>sudo apt install ./simprox_0.54.30~alpha.1_amd64.deb</code></pre>
+            <pre><code>sudo apt install ./simprox_0.54.30~alpha.2_amd64.deb</code></pre>
             <p>Si faltan dependencias y la computadora está sin Internet, usá el kit sin conexión.</p>
             <p>Dependencias directas de Debian: <code>python3</code> (3.11 o superior), <code>libwebkit2gtk-4.1-0</code>, <code>libgtk-3-0</code>, <code>libglib2.0-0</code>, <code>libc6</code>, <code>libgcc-s1</code>, <code>libfontconfig1</code> y <code>shared-mime-info</code>. El motor incluido requiere <code>libc6</code> y <code>libfontconfig1</code>, ya declaradas por el paquete.</p>
             <h3>Instalar con el kit sin conexión</h3>
             <p>Copiá el archivo del kit a la computadora de destino. Desde la carpeta que contiene el archivo y su SHA-256, ejecutá:</p>
-            <pre><code>sha256sum -c simprox_0.54.30-debian12-amd64-offline.tar.gz.sha256
-  tar -xzf simprox_0.54.30-debian12-amd64-offline.tar.gz
-  sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./dependencias/*.deb ./simprox_0.54.30~alpha.1_amd64.deb</code></pre>
+            <pre><code>sha256sum -c simprox_0.54.30~alpha.2-debian12-amd64-offline.tar.gz.sha256
+  tar -xzf simprox_0.54.30~alpha.2-debian12-amd64-offline.tar.gz
+  sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./dependencias/*.deb ./simprox_0.54.30~alpha.2_amd64.deb</code></pre>
             <p>El pendrive sirve para transportar el instalador. Después de instalar, se puede retirar.</p>
             <p>En ambos casos, abrí <strong>SimProX Desktop</strong> desde el menú de aplicaciones. Los cálculos se ejecutan localmente, sin Internet y sin instalar DWSIM por separado.</p>
             <h3>Actualizar una instalación existente</h3>
@@ -68,7 +68,7 @@
       <section class="project-section" id="novedades" aria-labelledby="news-title">
         <h2 id="news-title">Novedades del proyecto</h2>
         <ul class="releases">
-          <li><time datetime="2026-12-01">1 de diciembre de 2026</time><strong>Desktop 0.54.30 · Instaladores Debian</strong><p>Disponible el paquete con motor integrado y el kit con dependencias para instalar sin conexión.</p></li>
+          <li><time datetime="2026-12-01">1 de diciembre de 2026</time><strong>Desktop 0.54.30 alpha 2 · Instaladores Debian</strong><p>Disponible el paquete con motor integrado y el kit con dependencias para instalar sin conexión.</p></li>
           <li><time datetime="2026-11-30">30 de noviembre de 2026</time><strong>0.54.19 · Paneles flotantes</strong><p>Los paneles se mantienen debajo de la cabecera y las herramientas al moverlos o redimensionarlos.</p></li>
         </ul>
         <p><a href="https://github.com/lemeit/lemeit-sim/blob/main/docs/CHANGELOG.md">Ver historial completo de cambios</a></p>
