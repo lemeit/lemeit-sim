@@ -1446,8 +1446,12 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   await page.waitForFunction(edge=>document.querySelector('#process-explorer-panel').parentElement.dataset.edge===edge,'right');
   assert.equal((await explorer.boundingBox()).width,expanded);
   const values=explorer.locator('.explorer-inline-summary');
+  assert(await values.isVisible());
+  await explorer.getByRole('button',{name:'Ocultar resultado',exact:true}).click();
   assert(!await values.isVisible());
-  await explorer.getByRole('button',{name:'Ver resultado',exact:true}).click();
+  await explorer.getByRole('button',{name:'Variables',exact:true}).click();
+  assert(await explorer.locator('#process-explorer-readings .explorer-reading').first().isVisible());
+  await explorer.getByRole('button',{name:'Resumen',exact:true}).click();
   assert(await values.isVisible());
   const equations=explorer.getByRole('button',{name:'Ecuaciones',exact:true});
   await equations.click();

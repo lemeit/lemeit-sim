@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.16-alpha.1 — 2026-11-30
+
+- Explorar proceso muestra el resumen y las variables calculadas. Las operaciones adiabáticas distinguen el residuo de entalpía del calor externo.
+
 ## 0.54.15-alpha.1 — 2026-11-30
 
 - Bienvenida compartida con seis bocetos animados alrededor del PFD y el logotipo Σ/Pro en óxido.

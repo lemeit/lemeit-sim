@@ -657,9 +657,11 @@ function renderResults(){
     </details>`;
   }).join('');
   const balances=result.balances.map(b=>{
-    const isHX=nodeById(b.id)?.type==='HeatExchanger';
+    const type=nodeById(b.id)?.type;
+    const isHX=type==='HeatExchanger';
+    const adiabatic=['Mixer','Splitter','Valve'].includes(type);
     const hx=isHX?SimproxFiles.thermalExchange(graph,result,b.id):null;
-    const powerLabel=isHX?'Cambio neto de entalpía · no potencia intercambiada':b.reactive?'Calor del reactor (DWSIM)':b.energy_kind==='shaft'?'Trabajo de eje al fluido':'Calor neto al fluido';
+    const powerLabel=adiabatic?'Residuo de entalpía · Q̇ = 0 en el modelo':isHX?'Cambio neto de entalpía · no potencia intercambiada':b.reactive?'Calor del reactor (DWSIM)':b.energy_kind==='shaft'?'Trabajo de eje al fluido':'Calor neto al fluido';
     const compounds=Object.entries(b.components||{}).map(([name,v])=>`<div class="component-result">
       <h4>${esc(name)}</h4><dl>
       ${reading('Entrada',mass(v.in_kg_s))}
@@ -672,7 +674,7 @@ function renderResults(){
       <dl>${reading('Entrada másica',mass(b.mass_in))}
       ${reading('Salida másica',mass(b.mass_out))}
       ${reading('Residuo másico',residual(b.mass_residual))}
-      ${reading(powerLabel,isHX?precisePower(b.heat_to_fluid_kW):shown('power_kW',b.heat_to_fluid_kW))}
+      ${reading(powerLabel,isHX||adiabatic?precisePower(b.heat_to_fluid_kW):shown('power_kW',b.heat_to_fluid_kW))}
       ${isHX?hx?reading('Potencia cedida por lado caliente',shown('power_kW',hx.ceded_kW))+reading('Potencia recibida por lado frío',shown('power_kW',hx.received_kW))+reading('Potencia intercambiada (aprox.)',shown('power_kW',hx.exchanged_kW),'thermal-transfer')+reading('Residuo de energía entre los dos lados',precisePower(hx.residual_kW),'energy-residual'):reading('Potencia entre los lados','Sin datos completos de las cuatro corrientes'):''}</dl>
       ${compounds?`<details class="component-balances"><summary>Por componente</summary>${compounds}</details>`:''}
     </article>`;
@@ -1570,7 +1572,7 @@ function renderConnectionTrace(){
   const consoleView=$('connection-console');if(!consoleView)return;
   const atBottom=consoleView.scrollHeight-consoleView.scrollTop-consoleView.clientHeight<35;
   // Banner inicial dentro del historial: se desplaza junto con los eventos, no es una cabecera fija.
-  const banner=`<div class="console-boot" aria-label="SimProX · Simulación de procesos"><img src="assets/sim-logo.svg?v=0.54.15" alt="" width="210" height="60"><div>El Ing. Luciano Lamaita desarrolla SimProX.</div><div>Motor de cálculo: DWSIM 10.2.15 · Daniel Wagner Oliveira de Medeiros y colaboradores</div><div>GNU GPL v3 · Créditos y licencias en «Acerca de»</div><div class="boot-ready">----------------------------------------------------</div></div>`;
+  const banner=`<div class="console-boot" aria-label="SimProX · Simulación de procesos"><img src="assets/sim-logo.svg?v=0.54.16" alt="" width="210" height="60"><div>El Ing. Luciano Lamaita desarrolla SimProX.</div><div>Motor de cálculo: DWSIM 10.2.15 · Daniel Wagner Oliveira de Medeiros y colaboradores</div><div>GNU GPL v3 · Créditos y licencias en «Acerca de»</div><div class="boot-ready">----------------------------------------------------</div></div>`;
   const events=connectionTrace.map(v=>{const calculation=v.kind==='calculation';const status=v.http?' · HTTP '+v.http:calculation?(v.state==='running'?' · En curso':' · Sin respuesta HTTP'):' · Sin respuesta HTTP';const duration=Number.isFinite(v.ms)?(calculation?' · Duración '+fmt(v.ms/1000,2)+' s':' · '+v.ms+' ms'):'';return `<div class="trace-${v.state}"><time>${esc(new Date(v.time).toLocaleTimeString('es-AR'))}</time> ${calculation?'CÁLCULO':'CONEXIÓN'} · ${esc(v.engine==='debian'?'Motor alternativo':'Motor principal')} · ${esc(v.operation)}${esc(status+duration)}<br><span>${esc(v.message)}</span></div>`;}).join('');
   consoleView.innerHTML=banner+events;
   if(atBottom&&connectionTrace.length>2)consoleView.scrollTop=consoleView.scrollHeight;

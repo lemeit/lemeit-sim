@@ -2571,7 +2571,7 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 #canvas-wrap>#process-explorer-panel.explorer-inline:not([hidden]){position:absolute;display:flex;flex-direction:column;z-index:7;width:min(260px,calc(100% - 16px));max-height:min(280px,calc(100% - 16px));margin:0!important;padding:5px!important;gap:3px;border:1px solid var(--spx-border);border-left:3px solid var(--spx-accent);border-radius:5px;background:var(--spx-surface);box-shadow:0 3px 12px var(--spx-shadow);overflow:hidden;pointer-events:auto;font-size:11px}
 #canvas-wrap>#process-explorer-panel.explorer-inline.explorer-detail:not([hidden]){width:min(350px,calc(100% - 16px));max-height:min(380px,calc(100% - 16px))}
 #process-explorer-panel.explorer-inline .explorer-top{background:var(--spx-surface-2)!important;color:var(--spx-text)!important;min-height:24px;padding:3px!important;gap:3px;cursor:default}#process-explorer-panel.explorer-inline .explorer-top .mini{display:none}#process-explorer-panel.explorer-inline .explorer-top button{width:23px;height:23px;flex:0 0 23px;color:var(--spx-text)!important;background:var(--spx-surface)!important;border-color:var(--spx-border)!important;font-size:15px!important}#process-explorer-panel.explorer-inline .explorer-scroll{padding:3px;overflow:auto}#process-explorer-panel.explorer-inline .explorer-heading{flex-wrap:wrap;gap:3px}#process-explorer-panel.explorer-inline .explorer-inline-summary .explorer-reading{font-size:11px;padding:2px 0}#process-explorer-panel.explorer-inline .explorer-inline-summary .explorer-equation{font-size:14px;padding:4px 6px;margin:4px 0}
-#process-explorer-panel.explorer-inline:not(.explorer-detail) :is(.explorer-tabs,.explorer-content,#process-explorer-interpretation,#process-explorer-cycles){display:none!important}#process-explorer-panel.explorer-inline.explorer-detail .explorer-inline-summary{display:none}.explorer-leader{position:absolute;height:1px;transform-origin:0 50%;background:var(--spx-accent);pointer-events:none;z-index:6}
+#process-explorer-panel.explorer-inline:not(.explorer-detail) :is(.explorer-tabs,.explorer-content,#process-explorer-interpretation,#process-explorer-cycles){display:none!important}#process-explorer-panel:not([data-view=summary]):not([data-view=all]) .explorer-inline-summary,#process-explorer-panel.explorer-inline.explorer-detail[data-view=all] .explorer-inline-summary{display:none!important}.explorer-leader{position:absolute;height:1px;transform-origin:0 50%;background:var(--spx-accent);pointer-events:none;z-index:6}
 #diagram .node.explorer-muted{opacity:.65}
 
 /* 0.53: engineering annotations, not docking windows. */
@@ -2647,7 +2647,7 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
  background:var(--spx-surface-2);
 }
 :root[data-theme="dark"] :is(.sim-brand img,.portal-brand img,.desktop-title-brand img) {
- content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.15");
+ content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.16");
 }
 :root:is([data-skin="light"],[data-skin="dark"]) .portal-button.primary {
  color:var(--spx-accent-fg,#fff);

@@ -101,7 +101,9 @@ const SimProcessExplorer=(()=>{
     const shaft=['Pump','Compressor','Expander'].includes(node.type);
     const energyEquation=document.createElement('div');energyEquation.className='explorer-equation';energyEquation.textContent='ΔḢ = Σ(ṁh)ₛ − Σ(ṁh)ₑ';parent.append(energyEquation);paragraph(parent,'Se desprecia la variación de energía cinética y potencial.');
     parent.append(row('ΔḢ · salida − entrada',value(hOut,'kW')+' − '+value(hIn,'kW')+' = '+value(hOut-hIn,'kW')));
-    parent.append(row(node.type==='HeatExchanger'?'Cambio neto de entalpía · no calor transferido entre lados':shaft?'Trabajo de eje hacia el fluido deducido por entalpía':reactive?'Calor del reactor informado por DWSIM':'Potencia térmica deducida por diferencia de entalpía',value(balance?.heat_to_fluid_kW,'kW')));
+    const adiabatic=['Mixer','Splitter','Valve'].includes(node.type);
+    if(adiabatic)paragraph(parent,'Q̇ = 0 en el modelo adiabático. La diferencia de flujo de entalpía sirve para comprobar el cierre numérico. Los valores de h dependen del estado de referencia.');
+    else parent.append(row(node.type==='HeatExchanger'?'Cambio neto de entalpía · no calor transferido entre lados':shaft?'Trabajo de eje hacia el fluido deducido por entalpía':reactive?'Calor del reactor informado por DWSIM':'Potencia térmica deducida por diferencia de entalpía',value(balance?.heat_to_fluid_kW,'kW')));
     if(node.type==='HeatExchanger'){
       const hx=SimproxFiles.thermalExchange(graph,result,node.id);
       if(hx){
@@ -126,7 +128,7 @@ const SimProcessExplorer=(()=>{
       }
     }
     if(reactive)paragraph(parent,'El calor informado incluye el efecto de la reacción; ΔḢ se muestra por separado.');
-    if(['Mixer','HeatExchanger','Valve'].includes(node.type)){
+    if(adiabatic||node.type==='HeatExchanger'){
       appendClosure(parent,'Residuo energético bajo el supuesto adiabático',hIn,hOut,hOut-hIn,'kW',1e-4);
     }
     parent=group('mass');const massTitle=document.createElement('h3');massTitle.textContent='Balance global de masa';parent.append(massTitle);const massEquation=document.createElement('div');massEquation.className='explorer-equation';massEquation.textContent='Σṁₑ − Σṁₛ';parent.append(massEquation);
@@ -194,7 +196,7 @@ const SimProcessExplorer=(()=>{
   }
   function pause(){clearInterval(timer);timer=null;const b=$('process-explorer-play');b.textContent='▶';b.setAttribute('aria-label','Reproducir');b.setAttribute('aria-pressed','false');}
   function play(){if(timer!==null){pause();return;}if(!visible)return;if(position===steps.length-1)position=0;render();if(steps.length<2)return;const b=$('process-explorer-play');b.textContent='Ⅱ';b.setAttribute('aria-label','Pausar');b.setAttribute('aria-pressed','true');timer=setInterval(()=>{next();if(position===steps.length-1)pause();},Number($('process-explorer-speed').value)||4000);}
-  function setView(nextView){view=nextView;const panel=$('process-explorer-panel');panel.dataset.view=view;panel.querySelectorAll('[data-explorer-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.explorerView===view)));if(['mass','energy','equations','all'].includes(view))$('process-explorer-interpretation').open=true;}
+  function setView(nextView){view=nextView;const panel=$('process-explorer-panel');panel.dataset.view=view;panel.querySelectorAll('[data-explorer-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.explorerView===view)));if(view!=='summary'&&!panel.classList.contains('simple-revealed'))$('explorer-prediction').querySelector('button').click();if(['mass','energy','equations','all'].includes(view))$('process-explorer-interpretation').open=true;}
   function render(){
     const panel=$('process-explorer-panel'),active=visible&&steps.length>0;
     panel.hidden=!active;if(controls)controls.hidden=!active;if(!active&&leader)leader.hidden=true;
@@ -234,7 +236,7 @@ const SimProcessExplorer=(()=>{
       const eq=(parent,text)=>{const el=document.createElement('div');el.className='explorer-equation';el.textContent=text;parent.append(el);};
       const mass=group('mass'),energy=group('energy'),equations=group('equations');
       if(node.type==='MaterialStream'){eq(mass,'ṁₖ = ṁ · wₖ');paragraph(mass,'Caudal de cada componente = caudal total por fracción másica.');mass.append(row('Caudal total',value(state?.mass_flow_kg_s,'kg/s')));eq(energy,'Ḣ = ṁ · h');const h=mixture(state)?.enthalpy_kJ_kg;energy.append(row('Flujo de entalpía',value(state?.mass_flow_kg_s*h,'kW')));eq(equations,'ṁ = ṅ · M');eq(equations,'ṁₖ = ṁ · wₖ');eq(equations,'Ḣ = ṁ · h');paragraph(equations,'M: masa molar media; wₖ: fracción másica; h: entalpía específica. Una corriente no es una operación unitaria.');}else{paragraph(mass,'Una corriente de energía no transporta materia.');paragraph(energy,'Transferencia de energía: potencia térmica o mecánica según las conexiones.');paragraph(equations,'No corresponde un balance de materia para una corriente de energía.');}
-      if(state){
+      if(state&&node.type==='MaterialStream'){
         body.append(row('Caudal másico',value(state.mass_flow_kg_s,'kg/s')),
           row('Temperatura',value(Number.isFinite(state.temperature_K)?state.temperature_K-273.15:NaN,'°C')),
           row('Presión absoluta',value(Number.isFinite(state.pressure_Pa)?state.pressure_Pa/1000:NaN,'kPa')),
@@ -244,11 +246,30 @@ const SimProcessExplorer=(()=>{
     }else{
       const bal=result.balances?.find(b=>b.id===step.id),equipment=result.equipment?.[step.id];
       explain(analysis,node,graph,result,bal);
+      for(const [label,key,unit] of [['Caudal de entrada','mass_in','kg/s'],['Caudal de salida','mass_out','kg/s']]){
+        if(Number.isFinite(bal?.[key]))body.append(row(label,value(bal[key],unit)));
+      }
       if(equipment&&typeof equipment==='object'){
         const preferred=[['residence_time_s','Tiempo de residencia','s'],['shaft_power_generated_kW','Potencia generada','kW'],['outlet_temperature_C','Temperatura de descarga','°C'],['pressure_drop_kPa','Pérdida de presión','kPa']];
         for(const [key,label,unit] of preferred)if(Number.isFinite(equipment[key]))body.append(row(label,toNumber(equipment[key],unit)));
       }
     }
+    if(!dynamic&&!step.stream){
+      for(const [direction,key,peer] of [['Entrada','to','from'],['Salida','from','to']]){
+        for(const edge of graph.edges.filter(edge=>edge[key]===node.id)){
+          const stream=result.streams?.[edge[peer]];
+          if(!Number.isFinite(stream?.mass_flow_kg_s))continue;
+          const name=graph.nodes.find(item=>item.id===edge[peer])?.name||edge[peer];
+          const readings=[
+            value(stream.mass_flow_kg_s,'kg/s'),
+            Number.isFinite(stream.temperature_K)?value(stream.temperature_K-273.15,'°C'):null,
+            Number.isFinite(stream.pressure_Pa)?value(stream.pressure_Pa/1000,'kPa'):null
+          ].filter(Boolean);
+          body.append(row(direction+' · '+name,readings.join(' · ')));
+        }
+      }
+    }
+    if(!body.childElementCount)paragraph(body,'No hay variables numéricas registradas para esta etapa.');
     for(const [kind,edgeKey] of [['Entradas','to'],['Salidas','from']]){
       const linked=graph.edges.filter(e=>e[edgeKey]===node.id)
         .map(e=>graph.nodes.find(n=>n.id===e[edgeKey==='to'?'from':'to'])?.name).filter(Boolean);
@@ -264,7 +285,6 @@ const SimProcessExplorer=(()=>{
     const formula=document.createElement('div');formula.className='explorer-equation';formula.textContent=dynamic?'dM/dt = ṁₑ − ṁₛ':step.stream?(node.type==='MaterialStream'?'Ḣ = ṁ · h':''):(operations[node.type]?.[0]||'Σṁₑ = Σṁₛ');if(formula.textContent)summary.append(formula);
     panel.querySelector('.explorer-inline-summary')?.remove();panel.querySelector('.explorer-heading').after(summary);
     const prediction=$('explorer-prediction');
-    if(panel.classList.contains('simple-revealed'))prediction.querySelector('button').click();
     prediction.querySelector('.prediction-question').textContent=dynamic?'¿Cómo pensás que cambia el nivel con el tiempo?':step.stream?'¿Qué propiedades esperás en esta corriente?':node.type==='Mixer'?'¿Qué caudal debería salir si sumás las entradas?':['ConversionReactor','EquilibriumReactor'].includes(node.type)?'¿Qué componentes se consumen y cuáles se generan?':'¿Qué cambia entre la entrada y la salida de este equipo?';
     globalThis.SimCalloutMath?.render(panel);setView(view);emphasize();positionCard();
   }
@@ -272,6 +292,8 @@ const SimProcessExplorer=(()=>{
     if(!context?.isValid?.())return;
     const data=context.getData();restoreLayout(data.graph);hadRecycle=false;const tank=data.graph.nodes.find(n=>n.type==='Tank');steps=data.dynamicResult?.points?.length&&tank?data.dynamicResult.points.map((_,sample)=>({id:tank.id,dynamic:true,sample})):data.result?createSteps(data.graph,data.result):[];
     if(!steps.length)return;
+    const panel=$('process-explorer-panel'),reveal=$('explorer-prediction').querySelector('button');
+    if(!panel.classList.contains('simple-revealed'))reveal.click();
     visible=true;position=0;expanded=false;view='summary';$('process-explorer-panel').classList.remove('explorer-detail');$('process-explorer-expand').textContent='+';$('process-explorer-expand').setAttribute('aria-pressed','false');render();cancelAnimationFrame(frame);frame=requestAnimationFrame(follow);
   }
   function close(){pause();cancelAnimationFrame(frame);$('process-explorer-panel').classList.remove('explorer-expanded');visible=false;steps=[];position=0;render();}
