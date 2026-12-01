@@ -234,3 +234,6 @@
 .sim-desktop body[data-workspace-view="complete"] .app-header #workspace-view:hover{
   background:var(--spx-surface-2);
 }
+
+.desktop-title-brand { gap: .2rem; }
+.desktop-title-brand sup { transform: translateY(-.65em); font-weight: 650; }

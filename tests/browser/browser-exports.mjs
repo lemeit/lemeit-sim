@@ -118,6 +118,7 @@ function pdfStreams(bytes){
 test('Editor: Ejemplo 6 calculado, archivos de resultados y Acerca de tras recargar',async t=>{
   const page=await browserPage(t);
   await reloadCompleteEditor(page);
+  assert.equal(await page.locator('.sim-brand sup:visible').innerText(),'Online');
   await page.getByText('Ayuda',{exact:true}).click();
   await page.locator('#about-button').click();
   assert.ok((await page.locator('#about-dialog').innerText()).includes('Versión de SimProX · '+simproxVersion));
@@ -1579,6 +1580,7 @@ test('Desktop Simple reserva espacio para los menús debajo del título de venta
   const page=await browserPage(t,result,async page=>{
     await page.route('**/desktop-mode.js',route=>route.fulfill({contentType:'text/javascript',body:"globalThis.SimDesktop=true;globalThis.SimDesktopEngine='debian';"}));
   },'simple');
+  assert.equal(await page.locator('.sim-brand sup:visible').innerText(),'Desktop');
   await page.evaluate(()=>{
     document.documentElement.classList.add('sim-desktop','desktop-custom-frame');
     const title=document.createElement('div');

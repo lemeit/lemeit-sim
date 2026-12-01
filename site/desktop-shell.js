@@ -52,7 +52,7 @@ globalThis.SimDesktopShell=(()=>{
     const header=document.querySelector('.app-header');
     if(!win||!header||location.origin!=='http://127.0.0.1:5920'||location.pathname!=='/'||location.search)return;
     const bar=document.createElement('div');bar.className='desktop-titlebar';
-    bar.innerHTML='<div class="desktop-title-brand"><img src="assets/sim-wordmark.svg?v=0.54.24" alt="SimProX · Simulación de procesos"><span>Desktop</span></div><div class="desktop-title-project" aria-label="Proyecto actual"></div><div class="desktop-window-controls"></div>';
+    bar.innerHTML='<div class="desktop-title-brand"><img src="assets/sim-wordmark.svg?v=0.54.24" alt="SimProX · Simulación de procesos"><sup>Desktop</sup></div><div class="desktop-title-project" aria-label="Proyecto actual"></div><div class="desktop-window-controls"></div>';
     const title=bar.querySelector('.desktop-title-project');
     const controls=bar.querySelector('.desktop-window-controls');
     const fail=error=>console.error('Control de ventana Desktop:',error);

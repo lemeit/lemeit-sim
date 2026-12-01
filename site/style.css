@@ -2676,3 +2676,18 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 @media(max-width:520px){.class-create-grid{grid-template-columns:1fr}.access-body{padding-inline:18px}}
 
 .access-body:has(> .credits-section:target) > .credits-section:not(:target){display:none}
+
+/* La edición se alinea con la parte superior de la X del logotipo. */
+.access-intro .access-wordmark { display: flex; align-items: flex-start; gap: .25rem; }
+.access-wordmark img { flex: 1; min-width: 0; }
+.access-wordmark sup { font-size: clamp(.65rem, 2vw, .85rem); line-height: 1.2; }
+.sim-shell .sim-brand { gap: .2rem; }
+.sim-brand sup {
+  align-self: center;
+  transform: translateY(-.65em);
+  font: 650 .625rem/1 var(--spx-font-sans);
+  letter-spacing: normal;
+  color: var(--spx-text);
+}
+.sim-brand .brand-desktop, .sim-desktop .sim-brand .brand-online { display: none; }
+.sim-desktop .sim-brand .brand-desktop { display: inline; }
