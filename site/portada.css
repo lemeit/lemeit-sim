@@ -71,3 +71,10 @@ footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2
 
 .project-signature .lemeit-signature { color: #453a32; font-size: .875rem; }
 .project-signature .lemeit-signature .footer-wordmark { font-size: 1rem; }
+
+.command-example { background: #fff; }
+.command-copy { display: flex; align-items: baseline; gap: .5rem; padding: .35rem .75rem 0; }
+.command-copy button { margin-inline-start: auto; color: var(--accent); background: #fff; border: 1px solid var(--rule); padding: .25em .6em; font: inherit; font-size: .85rem; cursor: pointer; }
+.command-copy [role="status"] { color: #655c55; font-size: .85rem; }
+.command-copy [role="status"]:empty { display: none; }
+.command-example pre { margin-top: 0; }

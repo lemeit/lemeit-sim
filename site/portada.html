@@ -8,6 +8,7 @@
   <link rel="icon" href="/assets/favicon.svg?v=0.54.38" type="image/svg+xml">
   <link rel="stylesheet" href="/portada.css?v=0.54.38">
 <link rel="stylesheet" href="/lemeit-signature.css?v=0.54.38">
+  <script src="/portada.js" defer></script>
 </head>
 <body>
   <div class="page">
@@ -43,14 +44,20 @@
             <summary>Instalación y requisitos</summary>
             <h3>Instalar el paquete .deb</h3>
             <p>Abrí el archivo con un instalador gráfico de paquetes, si está disponible, o ejecutá este comando en la carpeta de descargas:</p>
-            <pre><code>sudo apt install ./simprox_0.54.30~alpha.2_amd64.deb</code></pre>
+            <div class="command-example">
+              <div class="command-copy"><button type="button" data-copy-command="install-deb" aria-label="Copiar el comando del paquete Debian">Copiar</button><span role="status"></span></div>
+              <pre><code id="install-deb">sudo apt install ./simprox_0.54.30~alpha.2_amd64.deb</code></pre>
+            </div>
             <p>Si faltan dependencias y la computadora está sin Internet, usá el kit sin conexión.</p>
             <p>Dependencias directas de Debian: <code>python3</code> (3.11 o superior), <code>libwebkit2gtk-4.1-0</code>, <code>libgtk-3-0</code>, <code>libglib2.0-0</code>, <code>libc6</code>, <code>libgcc-s1</code>, <code>libfontconfig1</code> y <code>shared-mime-info</code>. El motor incluido requiere <code>libc6</code> y <code>libfontconfig1</code>, ya declaradas por el paquete.</p>
             <h3>Instalar con el kit sin conexión</h3>
             <p>Copiá el archivo del kit a la computadora de destino. Desde la carpeta que contiene el archivo y su SHA-256, ejecutá:</p>
-            <pre><code>sha256sum -c simprox_0.54.30~alpha.2-debian12-amd64-offline.tar.gz.sha256
+            <div class="command-example">
+              <div class="command-copy"><button type="button" data-copy-command="install-offline" aria-label="Copiar los comandos del kit sin conexión">Copiar</button><span role="status"></span></div>
+              <pre><code id="install-offline">sha256sum -c simprox_0.54.30~alpha.2-debian12-amd64-offline.tar.gz.sha256
   tar -xzf simprox_0.54.30~alpha.2-debian12-amd64-offline.tar.gz
   sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./dependencias/*.deb ./simprox_0.54.30~alpha.2_amd64.deb</code></pre>
+            </div>
             <p>El pendrive sirve para transportar el instalador. Después de instalar, se puede retirar.</p>
             <p>En ambos casos, abrí <strong>SimProX Desktop</strong> desde el menú de aplicaciones. Los cálculos se ejecutan localmente, sin Internet y sin instalar DWSIM por separado.</p>
             <h3>Actualizar una instalación existente</h3>
