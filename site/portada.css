@@ -66,6 +66,5 @@ footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2
 .download-instructions p { max-width: none; }
 .download-instructions pre { overflow-x: auto; padding: .75rem; background: #fff; }
 
-.project-signature { flex: 0 0 100%; padding-top: .15rem; }
 .project-signature .lemeit-signature { color: #453a32; font-size: .875rem; }
 .project-signature .lemeit-signature .footer-wordmark { font-size: 1rem; }
