@@ -28,12 +28,14 @@ globalThis.SimDockLayout=(()=>{
     return null;
   }
   function recover(stored,vw,vh){
+    const chartHeight=Math.min(600,Math.max(180,vh-235));
+    const chartWidth=Math.min(660,Math.round(chartHeight*1.2));
     const fallback={
       equipment:{x:60,y:130,w:310,h:500},
       inspector:{x:Math.max(8,vw-390),y:130,w:355,h:500},
       results:{x:Math.max(8,(vw-760)/2),y:Math.max(8,vh-410),w:760,h:350},
       explorer:{x:Math.max(8,vw-580),y:90,w:550,h:Math.min(620,vh-110)},
-      charts:{x:(vw-660)/2,y:Math.max(65,(vh-640)/2),w:660,h:Math.min(600,Math.max(180,vh-235))}
+      charts:{x:(vw-chartWidth)/2,y:Math.max(65,(vh-640)/2),w:chartWidth,h:chartHeight}
     };
     return Object.fromEntries(IDS.map(id=>{
       const p=stored?.[id];
