@@ -6,6 +6,10 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.54.28 — 2026-12-01
+
+- Descargas Debian del paquete con motor integrado y del kit sin conexión, con instrucciones y SHA-256.
+
 ## 0.54.27 — 2026-12-01
 
 - Contacto, wiki y licencias alineados en el pie de portada.
