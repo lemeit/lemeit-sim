@@ -8,6 +8,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.54.33 — 2026-12-01
+
+- Portada de ancho fluido, con navegación distribuida y texto de «Cómo funciona» a todo el ancho del contenido.
+
 ## 0.54.32 — 2026-12-01
 
 - Proyectos Lemeit y Contacto alineados en el pie de la portada. Pasos de actualización en Descargas.
