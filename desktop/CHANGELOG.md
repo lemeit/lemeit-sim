@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.21-alpha.1 — 2026-12-01
+
+- Animación continua de la Σ y la X. La portada pública usa una sola firma.
+
 ## 0.54.20-alpha.1 — 2026-11-30
 
 - Firma y monograma transparentes, compartidos con SimProX Online.

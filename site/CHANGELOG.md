@@ -6,6 +6,10 @@ Cada entrega incrementa la versión: correcciones 0.1.x, nuevas capacidades 0.x.
 Actualizar este historial y la sección de versión en Ayuda → Acerca de en cada entrega.
 La versión del portal es independiente de la versión del motor DWSIM.
 
+## 0.54.21 — 2026-12-01
+
+- Animación continua de la Σ y la X. La portada pública usa una sola firma.
+
 ## 0.54.20 — 2026-11-30
 
 - Portada pública para acceso por clase y descarga Desktop. Firma transparente y monograma Σ/X con las letras del nombre.

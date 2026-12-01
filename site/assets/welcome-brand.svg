@@ -2,27 +2,18 @@
 <title id="title">SimProX · Simulación de procesos</title>
 <style>
  @media (prefers-reduced-motion:no-preference){
-  .sigma,.x{animation:assemble 1.75s cubic-bezier(.2,.75,.35,1) both}
-  .sigma{--start:translateX(268px)}
-  .x{--start:translateX(-215px)}
-  .letters{animation:reveal 1.75s ease-out both}
-  .monogram{animation:opening 1.75s ease-out both}
+  .sigma{animation:spread-sigma 2s cubic-bezier(.25,.7,.3,1) both}
+  .x{animation:spread-x 2s cubic-bezier(.25,.7,.3,1) both}
+  .letters{animation:reveal 2s ease-out both}
  }
- @keyframes assemble{0%,22%{opacity:0;transform:var(--start)}42%,100%{opacity:1}100%{transform:translateX(0)}}
- @keyframes opening{0%,18%{opacity:1}39%,100%{opacity:0}}
- .monogram{opacity:0}
- @keyframes reveal{0%,52%{opacity:0}100%{opacity:1}}
+ @keyframes spread-sigma{0%,20%{transform:translateX(260px)}100%{transform:translateX(0)}}
+ @keyframes spread-x{0%,20%{transform:translate(35px,25px) scale(.49)}100%{transform:translate(0,0) scale(1)}}
+ @keyframes reveal{0%,44%{opacity:0}100%{opacity:1}}
 </style>
-<g class="monogram" transform="translate(360 68)">
-<g transform="skewX(-9)">
-  <path d="M81 9H6L42 49L6 89H81" fill="none" stroke="#ffb773" stroke-width="22" stroke-linecap="square" stroke-linejoin="round"/>
-  <path d="M548 0H570L584 27L600 0H621L595 48L622 98H599L583 69L566 98H544L573 48Z" transform="translate(-259 25) scale(.55)" fill="#faf7f2"/>
-</g>
-</g>
 <g transform="translate(100 68) skewX(-9)" stroke="#fff" stroke-width="22" stroke-linecap="square" stroke-linejoin="round" fill="none">
 <path class="sigma" d="M81 9H6L42 49L6 89H81" stroke="#ffb773"/>
 <path class="letters" d="M115 46V89M115 7V8 M150 89V38H179Q196 38 196 56V89M196 38H225Q242 38 242 56V89"/><path class="letters" stroke="#ffb773" d="M282 89V9H333Q355 9 355 30T333 51H282 M391 89V38H416Q429 38 435 46 M466 64Q466 38 496 38T526 64Q526 89 496 89T466 64Z"/>
-<path class="x" d="M548 0H570L584 27L600 0H621L595 48L622 98H599L583 69L566 98H544L573 48Z" fill="#fff" stroke="none"/>
+<path class="x" d="M548 0H570L584 27L600 0H621L595 48L622 98H599L583 69L566 98H544L573 48Z" fill="#faf7f2" stroke="none"/>
 </g>
 
 <text class="letters" x="81" y="207" fill="#faf7f2" font-family="sans-serif" font-size="38" font-weight="600" letter-spacing="2" textLength="640" lengthAdjust="spacingAndGlyphs">SIMULACIÓN DE PROCESOS</text>
