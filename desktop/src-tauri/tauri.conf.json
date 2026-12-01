@@ -1,6 +1,6 @@
 {
   "productName": "SimProX Desktop",
-  "version": "0.54.18-alpha.1",
+  "version": "0.54.19-alpha.1",
   "identifier": "ar.lemeit.sim.desktop",
   "build": {
     "frontendDist": "../bootstrap"
