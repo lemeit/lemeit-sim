@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.18-alpha.1 — 2026-11-30
+
+- Vista Simple oculta los controles de distribución y de ventana separada de los paneles.
+
 ## 0.54.17-alpha.1 — 2026-11-30
 
 - Bajada de SimProX alineada con el nombre en la bienvenida y en el editor.
