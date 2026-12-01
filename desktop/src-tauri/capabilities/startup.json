@@ -2,5 +2,10 @@
   "identifier": "desktop-startup",
   "description": "Arranque en la bienvenida incorporada en SimProx Desktop",
   "windows": ["main"],
-  "permissions": ["allow-startup-status", "allow-retry-startup", "allow-open-editor"]
+  "permissions": [
+    "allow-startup-status",
+    "allow-retry-startup",
+    "allow-open-editor",
+    { "identifier": "opener:allow-open-url", "allow": [{ "url": "https://lemeit.ar/" }] }
+  ]
 }

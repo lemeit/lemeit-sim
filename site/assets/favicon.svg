@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -15 135 135" role="img" aria-label="SimProX">
 <g transform="skewX(-9)">
   <path d="M81 9H6L42 49L6 89H81" fill="none" stroke="#9b3d00" stroke-width="22" stroke-linecap="square" stroke-linejoin="round"/>
-  <path d="M31 20H47L59 38L71 20H81L67 49L81 78H71L59 60L47 78H31L57 49Z" fill="#fff"/>
+  <path d="M54 30L80 68M80 30L54 68" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="square" stroke-linejoin="round"/>
 </g>
 </svg>
