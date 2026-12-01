@@ -28,7 +28,7 @@ header {
 .brand { position: relative; width: min(100%, 242px); min-width: 0; margin: 0; }
 .brand img { display: block; width: 100%; height: auto; }
 .welcome-meta { display: grid; justify-items: end; gap: .35rem; padding-top: 8px; }
-.welcome-meta a { color: var(--text); font-size: .75rem; white-space: nowrap; }
+.welcome-meta { --spx-text: var(--text); --spx-text-dim: var(--muted); }
 .version { color: var(--muted); font: .78rem monospace; white-space: nowrap; }
 .schematic {
   max-width: 574px;
