@@ -50,7 +50,7 @@ test('Portada: el contenido y la navegación aprovechan el ancho disponible',asy
   const main=await page.locator('main').boundingBox();
   const nav=await page.getByRole('navigation',{name:'Navegación principal'}).boundingBox();
   const lastLink=await page.getByRole('navigation').getByRole('link',{name:'Contacto'}).boundingBox();
-  const description=await page.locator('section[aria-labelledby="motor-title"] > p').boundingBox();
+  const description=await page.locator('section[aria-labelledby="motor-title"] > p').filter({hasText:'Los cálculos los realiza'}).boundingBox();
   assert.ok(main.width>1500);
   assert.equal(description.width,main.width);
   assert.ok(Math.abs(nav.x+nav.width-lastLink.x-lastLink.width)<1);
