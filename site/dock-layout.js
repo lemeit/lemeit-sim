@@ -12,11 +12,12 @@ globalThis.SimDockLayout=(()=>{
   let revealPanel=()=>{};
   const clamp=(n,a,b)=>Math.min(Math.max(n,a),b);
   const safe=(n,fallback)=>Number.isFinite(Number(n))?Number(n):fallback;
-  function fit(b,vw,vh){
+  function fit(b,vw,vh,top=8){
     const w=clamp(safe(b?.w,330),240,Math.max(240,vw-16));
-    const h=clamp(safe(b?.h,370),180,Math.max(180,vh-16));
+    const space=Math.max(1,vh-top-8);
+    const h=clamp(safe(b?.h,370),Math.min(180,space),space);
     return {x:clamp(safe(b?.x,80),8,Math.max(8,vw-w-8)),
-      y:clamp(safe(b?.y,90),8,Math.max(8,vh-h-8)),w,h};
+      y:clamp(safe(b?.y,90),top,Math.max(top,vh-h-8)),w,h};
   }
   function targetEdge(x,y,rect){
     if(x<rect.left||x>rect.right||y<rect.top||y>rect.bottom)return null;
@@ -27,12 +28,14 @@ globalThis.SimDockLayout=(()=>{
     return null;
   }
   function recover(stored,vw,vh){
+    const chartHeight=Math.min(600,Math.max(180,vh-235));
+    const chartWidth=Math.min(660,Math.round(chartHeight*1.2));
     const fallback={
       equipment:{x:60,y:130,w:310,h:500},
       inspector:{x:Math.max(8,vw-390),y:130,w:355,h:500},
       results:{x:Math.max(8,(vw-760)/2),y:Math.max(8,vh-410),w:760,h:350},
       explorer:{x:Math.max(8,vw-580),y:90,w:550,h:Math.min(620,vh-110)},
-      charts:{x:(vw-660)/2,y:Math.max(65,(vh-640)/2),w:660,h:Math.min(640,vh-90)}
+      charts:{x:(vw-chartWidth)/2,y:Math.max(65,(vh-640)/2),w:chartWidth,h:chartHeight}
     };
     return Object.fromEntries(IDS.map(id=>{
       const p=stored?.[id];
@@ -80,7 +83,27 @@ globalThis.SimDockLayout=(()=>{
     const indicator=document.createElement('div');
     indicator.className='sim-cad-target';indicator.hidden=true;
     indicator.setAttribute('aria-hidden','true');document.body.append(indicator);
-    let z=900,gesture=null,saveTimer=null;
+    let gesture=null,saveTimer=null;
+    const floatingOrder=[];
+    function raise(p){
+      const index=floatingOrder.indexOf(p);
+      if(index!==-1)floatingOrder.splice(index,1);
+      floatingOrder.push(p);
+      floatingOrder.forEach((panel,i)=>{
+        if(panel.el.dataset.simCadMode==='float')panel.el.style.zIndex=String(900+i);
+      });
+    }
+    function floatTop(){
+      const bars=[...document.querySelectorAll('.desktop-titlebar,.app-header,.command-bar')];
+      const bottom=Math.max(0,...bars.filter(bar=>bar.getClientRects().length).map(bar=>bar.getBoundingClientRect().bottom));
+      return clamp(Math.ceil(bottom)+8,8,Math.max(8,innerHeight-9));
+    }
+    const fitFloating=box=>fit(box,innerWidth,innerHeight,floatTop());
+    function renderFloat(p){
+      const top=floatTop(),box=fit(p.box,innerWidth,innerHeight,top);
+      p.el.style.setProperty('--sim-float-top',top+'px');
+      Object.assign(p.el.style,{left:box.x+'px',top:box.y+'px',width:box.w+'px',height:box.h+'px'});
+    }
     const mobile=()=>innerWidth<=760;
     const simple=()=>document.body.dataset.workspaceView==='simple';
     const canMove=p=>!simple()||(p.id==='charts'&&!mobile());
@@ -215,9 +238,8 @@ globalThis.SimDockLayout=(()=>{
       if(p.id==='explorer'&&!simple()){p.box=workspaceBox(p.box);updateExplorerBounds(p);}
       for(const key of ['left','top','width','height','zIndex'])p.el.style.removeProperty(key);
       if(mode==='float'){
-        const box=fit(p.box,innerWidth,innerHeight);
-        Object.assign(p.el.style,{left:box.x+'px',top:box.y+'px',
-          width:box.w+'px',height:box.h+'px',zIndex:String(++z)});
+        renderFloat(p);
+        raise(p);
       }
       const move=canMove(p);
       p.heading.tabIndex=move?0:-1;
@@ -271,15 +293,15 @@ globalThis.SimDockLayout=(()=>{
       if(!gesture||e.pointerId!==gesture.pointer)return;
       const g=gesture,p=g.panel;
       if(g.mode==='move'){
-        p.box=fit({...p.box,x:e.clientX-g.dx,y:e.clientY-g.dy},innerWidth,innerHeight);
+        p.box=fitFloating({...p.box,x:e.clientX-g.dx,y:e.clientY-g.dy});
         if(p.id==='explorer')p.box=workspaceBox(p.box);
         p.el.style.left=p.box.x+'px';p.el.style.top=p.box.y+'px';
         g.edge=e.altKey||mobile()||simple()?null:targetEdge(e.clientX,e.clientY,workspace.getBoundingClientRect());
         preview(g.edge);
       }else{
-        p.box=fit({...g.before.box,
-          w:g.before.box.w+e.clientX-g.x,
-          h:g.before.box.h+e.clientY-g.y},innerWidth,innerHeight);
+        p.box=fitFloating({...g.start,
+          w:g.start.w+e.clientX-g.x,
+          h:g.start.h+e.clientY-g.y});
         if(p.id==='explorer')p.box=workspaceBox(p.box);
         Object.assign(p.el.style,{left:p.box.x+'px',top:p.box.y+'px',width:p.box.w+'px',height:p.box.h+'px'});
       }
@@ -293,16 +315,17 @@ globalThis.SimDockLayout=(()=>{
       if(p.id==='explorer'&&p.el.classList.contains('explorer-expanded')){p.el.classList.remove('explorer-expanded');apply(p,false);}
       const r=p.el.getBoundingClientRect();
       const before={mode:p.mode,box:{...p.box}};
+      const start={x:r.left,y:r.top,w:r.width,h:r.height};
       let dx=clamp(e.clientX-r.left,0,Math.max(30,r.width-30));
       let dy=clamp(e.clientY-r.top,0,35);
       if(mode==='move'){
         if(activeMode(p)!=='float'){p.lastDock=p.mode;p.mode='float';}
-        p.box=fit({x:e.clientX-dx,y:e.clientY-dy,w:r.width,h:r.height},innerWidth,innerHeight);
+        p.box=fitFloating({x:e.clientX-dx,y:e.clientY-dy,w:r.width,h:r.height});
         apply(p,false);
-      }else{p.box=fit({x:r.left,y:r.top,w:r.width,h:r.height},innerWidth,innerHeight);}
-      gesture={panel:p,pointer:e.pointerId,mode,x:e.clientX,y:e.clientY,dx,dy,edge:null,before};
+      }else{p.box=fitFloating({x:r.left,y:r.top,w:r.width,h:r.height});}
+      gesture={panel:p,pointer:e.pointerId,mode,x:e.clientX,y:e.clientY,dx,dy,edge:null,before,start};
       document.body.classList.add('sim-cad-dragging');
-      p.el.style.zIndex=String(++z);
+      raise(p);
       // Global listeners: el movimiento continúa al cruzar el SVG y otros paneles.
       window.addEventListener('pointermove',onGestureMove,true);
       window.addEventListener('pointerup',onGestureUp,true);
@@ -380,18 +403,20 @@ globalThis.SimDockLayout=(()=>{
       sizeGrip.addEventListener('keydown',e=>{
         if(!canMove(p)||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
         e.preventDefault();
-        p.box=fit({...p.box,w:p.box.w+(e.key==='ArrowLeft'?-10:e.key==='ArrowRight'?10:0),
-          h:p.box.h+(e.key==='ArrowUp'?-10:e.key==='ArrowDown'?10:0)},innerWidth,innerHeight);
+        const box=fitFloating(p.box);
+        p.box=fitFloating({...box,w:box.w+(e.key==='ArrowLeft'?-10:e.key==='ArrowRight'?10:0),
+          h:box.h+(e.key==='ArrowUp'?-10:e.key==='ArrowDown'?10:0)});
         apply(p);
       });
       heading.addEventListener('keydown',e=>{
         if(!canMove(p)||e.target!==heading||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
         e.preventDefault();if(!simple()&&activeMode(p)!=='float')place(p,'float');
-        p.box=fit({...p.box,x:p.box.x+(e.key==='ArrowLeft'?-10:e.key==='ArrowRight'?10:0),
-          y:p.box.y+(e.key==='ArrowUp'?-10:e.key==='ArrowDown'?10:0)},innerWidth,innerHeight);
+        const box=fitFloating(p.box);
+        p.box=fitFloating({...box,x:box.x+(e.key==='ArrowLeft'?-10:e.key==='ArrowRight'?10:0),
+          y:box.y+(e.key==='ArrowUp'?-10:e.key==='ArrowDown'?10:0)});
         apply(p);
       });
-      el.addEventListener('pointerdown',()=>{if(activeMode(p)==='float')el.style.zIndex=String(++z);});
+      el.addEventListener('pointerdown',()=>{if(activeMode(p)==='float')raise(p);});
       new MutationObserver(updateSlots).observe(el,{attributes:true,attributeFilter:['hidden']});
       apply(p,false);
     }
@@ -420,6 +445,12 @@ globalThis.SimDockLayout=(()=>{
       if(gesture)stopGesture(true);
       applyWorkspaceView();
     });
+    const chromeObserver=new ResizeObserver(()=>{
+      for(const p of Object.values(panels)){
+        if(activeMode(p)==='float')renderFloat(p);
+      }
+    });
+    for(const el of document.querySelectorAll('.app-header,.command-bar,.workspace'))chromeObserver.observe(el);
     window.addEventListener('pagehide',persist);
     document.addEventListener('keydown',e=>{
       if(e.key==='Escape'&&gesture){e.preventDefault();stopGesture(true);}

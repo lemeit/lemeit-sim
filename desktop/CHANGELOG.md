@@ -2,9 +2,13 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.20-alpha.1 — 2026-11-30
+
+- Firma y monograma transparentes, compartidos con SimProX Online.
+
 ## 0.54.19-alpha.1 — 2026-11-30
 
-- Firma de Acerca de y de la consola con SimProX y su bajada.
+- Los paneles flotantes se mantienen debajo del menú y las herramientas al abrir, mover, redimensionar o recuperar su posición.
 
 ## 0.54.18-alpha.1 — 2026-11-30
 
