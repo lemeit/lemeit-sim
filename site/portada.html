@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SimProX · Simulación de procesos</title>
   <meta name="description" content="Simulador educativo de procesos. Accedé a tu clase en línea o descargá SimProX Desktop.">
-  <link rel="icon" href="/assets/favicon.svg?v=0.54.32" type="image/svg+xml">
-  <link rel="stylesheet" href="/portada.css?v=0.54.32">
-<link rel="stylesheet" href="/lemeit-signature.css?v=0.54.32">
+  <link rel="icon" href="/assets/favicon.svg?v=0.54.33" type="image/svg+xml">
+  <link rel="stylesheet" href="/portada.css?v=0.54.33">
+<link rel="stylesheet" href="/lemeit-signature.css?v=0.54.33">
 </head>
 <body>
   <div class="page">
@@ -21,8 +21,8 @@
     </nav>
     <main>
       <div class="welcome">
-        <img class="welcome-brand" src="/assets/welcome-brand.svg?v=0.54.32" alt="SimProX · Simulación de procesos" width="656" height="168">
-        <img class="welcome-flow" src="/assets/welcome-flow.svg?v=0.54.32" alt="" width="760" height="232">
+        <img class="welcome-brand" src="/assets/welcome-brand.svg?v=0.54.33" alt="SimProX · Simulación de procesos" width="656" height="168">
+        <img class="welcome-flow" src="/assets/welcome-flow.svg?v=0.54.33" alt="" width="760" height="232">
       </div>
       <p class="intro"><strong>SimProX</strong> es un simulador educativo para armar diagramas, conectar equipos y explorar balances de materia y energía.</p>
       <div class="sections">
@@ -41,7 +41,6 @@
           <p class="secondary"><a href="https://packages.lemeit.ar/simprox_0.54.30-debian12-amd64-offline.tar.gz.sha256">SHA-256 del kit</a>. Incluye el .deb y las dependencias de Debian. Se puede llevar en un pendrive para instalarlo en la computadora.</p>
           <details class="download-instructions" id="instalacion-debian">
             <summary>Instalación y requisitos</summary>
-            <p><strong>Si ya tenés SimProX Desktop instalado:</strong> guardá tu proyecto y cerrá la aplicación. Descargá la versión nueva y repetí los pasos de abajo con los archivos de esa versión. APT actualiza SimProX sobre la instalación existente. Si estás sin conexión y faltan dependencias, usá el kit de la nueva versión.</p>
             <h3>Instalar el paquete .deb</h3>
             <p>Abrí el archivo con un instalador gráfico de paquetes, si está disponible, o ejecutá este comando en la carpeta de descargas:</p>
             <pre><code>sudo apt install ./simprox_0.54.30~alpha.1_amd64.deb</code></pre>
@@ -54,6 +53,8 @@
   sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./dependencias/*.deb ./simprox_0.54.30~alpha.1_amd64.deb</code></pre>
             <p>El pendrive sirve para transportar el instalador. Después de instalar, se puede retirar.</p>
             <p>En ambos casos, abrí <strong>SimProX Desktop</strong> desde el menú de aplicaciones. Los cálculos se ejecutan localmente, sin Internet y sin instalar DWSIM por separado.</p>
+            <h3>Actualizar una instalación existente</h3>
+            <p>Guardá tu proyecto y cerrá SimProX. Descargá la nueva versión y seguí los mismos pasos con los archivos nuevos. APT actualizará la instalación existente.</p>
           </details>
           <p class="muted">Instalador para Windows en preparación.</p>
         </section>

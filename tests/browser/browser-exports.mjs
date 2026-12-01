@@ -43,6 +43,22 @@ async function browserPage(t, simulationResult=result,setup,view='complete'){
   return page;
 }
 
+test('Portada: el contenido y la navegación aprovechan el ancho disponible',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await page.setViewportSize({width:1600,height:900});
+  await page.goto(new URL('/portada.html',page.url()).href);
+  const main=await page.locator('main').boundingBox();
+  const nav=await page.getByRole('navigation',{name:'Navegación principal'}).boundingBox();
+  const lastLink=await page.getByRole('navigation').getByRole('link',{name:'Contacto'}).boundingBox();
+  const description=await page.locator('section[aria-labelledby="motor-title"] > p').boundingBox();
+  assert.ok(main.width>1500);
+  assert.equal(description.width,main.width);
+  assert.ok(Math.abs(nav.x+nav.width-lastLink.x-lastLink.width)<1);
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+  assert.equal(await page.getByRole('navigation').getByRole('link').count(),6);
+});
+
 test('Portada: Proyectos Lemeit y Contacto están en la misma fila en escritorio',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   await page.goto(new URL('/portada.html',page.url()).href);
