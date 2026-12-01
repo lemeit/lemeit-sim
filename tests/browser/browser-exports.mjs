@@ -7,7 +7,7 @@ import {inflateSync} from 'node:zlib';
 import {chromium} from 'playwright';
 
 const load=(path)=>readFile(new URL(path,import.meta.url));
-const portalVersion=JSON.parse(await load('../../package.json')).version;
+const simproxVersion=(await load('../../desktop/src-tauri/Cargo.toml')).toString().match(/^version = "(\d+\.\d+\.\d+)/m)[1];
 const example=await load('../../site/examples/MulticomponentBalance.json');
 const result=await load('../fixtures/example6-results.json');
 const catalog=await load('../../site/catalog-cache.json');
@@ -42,6 +42,16 @@ async function browserPage(t, simulationResult=result,setup,view='complete'){
   if(view==='complete')await page.locator('#workspace-view').click();
   return page;
 }
+
+test('Portada: Proyectos Lemeit y Contacto están en la misma fila en escritorio',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await page.goto(new URL('/portada.html',page.url()).href);
+  const signature=await page.locator('footer .project-signature').boundingBox();
+  const contact=await page.locator('footer .contact').boundingBox();
+  assert.ok(signature && contact);
+  assert.ok(signature.x + signature.width < contact.x);
+  assert.ok(Math.abs(signature.y-contact.y)<5);
+});
 
 async function reloadCompleteEditor(page){
   await page.reload({waitUntil:'networkidle'});
@@ -94,7 +104,7 @@ test('Editor: Ejemplo 6 calculado, archivos de resultados y Acerca de tras recar
   await reloadCompleteEditor(page);
   await page.getByText('Ayuda',{exact:true}).click();
   await page.locator('#about-button').click();
-  assert.ok((await page.locator('#about-dialog').innerText()).includes('Versión del portal · '+portalVersion));
+  assert.ok((await page.locator('#about-dialog').innerText()).includes('Versión de SimProX · '+simproxVersion));
   await page.keyboard.press('Escape');
 
   await openProject(page,example);
@@ -549,7 +559,7 @@ test('Desplazar el lienzo con la rueda presionada o manteniendo Espacio',async t
  await reloadCompleteEditor(page);
  await page.getByText('Ayuda',{exact:true}).click();
  await page.locator('#about-button').click();
- assert.match(await page.locator('#about-dialog').innerText(),new RegExp('Versión del portal · '+portalVersion));
+ assert.match(await page.locator('#about-dialog').innerText(),new RegExp('Versión de SimProX · '+simproxVersion));
  await page.keyboard.press('Escape');
  await openProject(page,example);
  const diagram=page.locator('#diagram');
@@ -595,7 +605,7 @@ test('Puertos visibles sin selección en todos los equipos y rotulados en el fla
  await reloadCompleteEditor(page);
  await page.getByText('Ayuda',{exact:true}).click();
  await page.locator('#about-button').click();
- assert.ok((await page.locator('#about-dialog').innerText()).includes('Versión del portal · '+portalVersion));
+ assert.ok((await page.locator('#about-dialog').innerText()).includes('Versión de SimProX · '+simproxVersion));
  await page.keyboard.press('Escape');
  const project=JSON.parse(await load('../../site/examples/FlashDrum.json'));
  project.edges=project.edges.filter(e=>e.to!=='vapor');
@@ -1471,7 +1481,7 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   assert.equal(await page.evaluate(()=>resultValidity),'valid');
   await page.locator('#help-menu summary').click();
   await page.locator('#about-button').click();
-  assert.match(await page.locator('#about-dialog').innerText(),new RegExp(portalVersion.replaceAll('.', '\\.')));
+  assert.match(await page.locator('#about-dialog').innerText(),new RegExp(simproxVersion.replaceAll('.', '\\.')));
 });
 
 test('Gráficas sanea la posición guardada y deja accesibles menú y cabecera',async t=>{
