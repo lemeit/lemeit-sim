@@ -38,6 +38,7 @@ h2 { margin: 0; line-height: 1.2; font-size: clamp(1.3rem, 2.6vw, 1.75rem); }
 }
 .edition p { max-width: 65ch; margin: .75rem auto; }
 .edition > p:first-of-type { min-height: 3.1em; }
+.download-platform { display: inline-flex; align-items: center; gap: .45rem; font-weight: 650; }
 .action { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 650; padding: .65em 1em; }
 .action:hover { background: #723000; }
 .action:focus-visible { outline-color: var(--accent); }
