@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.15-alpha.1 — 2026-11-30
+
+- Bienvenida compartida con seis bocetos animados alrededor del PFD y el logotipo Σ/Pro en óxido.
+
 ## 0.54.14-alpha.1 — 2026-11-30
 
 - Confirmaciones compactas con superficies y botones de la paleta Lemeit.

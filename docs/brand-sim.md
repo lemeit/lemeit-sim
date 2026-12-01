@@ -8,3 +8,16 @@ SimProX es la marca del simulador educativo de procesos. Las dos modalidades se 
 - [Marca animada](../site/assets/welcome-brand.svg) compartida por las bienvenidas de Online y Desktop.
 
 El portal sigue en [sim.lemeit.ar](https://sim.lemeit.ar) y el repositorio conserva el nombre `lemeit-sim`. Debian instala el paquete `simprox`. Los proyectos usan la extensión `.sim`.
+
+
+## Variantes y bienvenida
+
+| Variante | Uso |
+| --- | --- |
+| Lemeit claro | Cabeceras sobre crema y Papel. Σ y X en óxido. |
+| Lemeit oscuro | Cabeceras sobre fondos oscuros, incluido Petróleo. Σ y X en óxido claro. |
+| [Σ/Pro claro](../site/assets/sim-wordmark-pro-claro.svg) | Firma alternativa sobre fondo claro, con im y X en tinta. |
+| [Σ/Pro oscuro](../site/assets/sim-wordmark-pro-oscuro.svg) | Firma de la bienvenida sobre petróleo, con im y X en blanco. |
+| Original en rojo | Referencia histórica de la marca. |
+
+La [galería de identidad visual](https://sim.lemeit.ar/identidad.html) reúne nueve muestras. Online y Desktop comparten los SVG animados de la marca y el PFD. Los seis bocetos que rodean el diagrama ilustran cinética, balance de materia, intercambio térmico, equilibrio líquido-vapor, separación flash y recirculación. Son ilustraciones de bienvenida, no resultados de una simulación. Con movimiento reducido se muestran estáticos.

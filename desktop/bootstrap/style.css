@@ -29,7 +29,7 @@ header {
 .brand img { display: block; width: 100%; height: auto; }
 .version { padding-top: 12px; color: var(--muted); font: .78rem monospace; white-space: nowrap; }
 .schematic {
-  max-width: 460px;
+  max-width: 574px;
   margin: 0 auto 4px;
   padding: 0 12px;
 }
