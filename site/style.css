@@ -2647,7 +2647,7 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
  background:var(--spx-surface-2);
 }
 :root[data-theme="dark"] :is(.sim-brand img,.portal-brand img,.desktop-title-brand img) {
- content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.14");
+ content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.15");
 }
 :root:is([data-skin="light"],[data-skin="dark"]) .portal-button.primary {
  color:var(--spx-accent-fg,#fff);
@@ -2657,7 +2657,7 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 }
 
 /* Bienvenida y acceso */
-.access-page .access-layout{max-width:470px}
+.access-page .access-layout{max-width:570px}
 .access-page .access-card{padding:0;overflow:hidden}
 .access-intro{
   display:grid;justify-items:center;gap:5px;padding:27px 20px 12px;
@@ -2666,7 +2666,7 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 .access-intro .access-wordmark{width:min(72%,252px);margin:0}
 .access-wordmark img,.access-flow{display:block;width:100%;height:auto}
 .access-intro p{margin:0;color:#d0ded9;font-size:.88rem}
-.access-flow{max-width:340px}
+.access-flow{max-width:525px}
 .access-body{padding:20px 25px 24px}
 #access-submit{width:100%;margin-top:6px}
 #access-message:empty{display:none}

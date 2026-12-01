@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![Portal 0.54.14](https://img.shields.io/badge/portal-0.54.14-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar)
+[![Portal 0.54.15](https://img.shields.io/badge/portal-0.54.15-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -29,7 +29,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | Portal 0.54.14 | Prototipo funcional en Debian; 0.54.14-alpha.1 en desarrollo |
+| Estado | Portal 0.54.15 | Prototipo funcional en Debian; 0.54.15-alpha.1 en desarrollo |
 
 El portal usa un único ingreso por usuario y clave. Cada clase tiene un usuario corto editable que se comparte con su clave. El panel de administración permite cambiar el nombre visible sin cambiar ese usuario. Antes de publicar 0.54.11, aplicar `migrations/0005_class_usernames.sql` a la base D1 de acceso.
 
@@ -227,6 +227,8 @@ reactor se lee de DeltaQ del motor e incluye el calor de reacción.
 - Proyectos anteriores compatibles: TP, kg/s y base másica por defecto.
 
 ### Identidad visual
+
+La [galería](https://sim.lemeit.ar/identidad.html) y la [guía de marca](docs/brand-sim.md) registran las variantes y su uso. Online y Desktop comparten la bienvenida con el PFD al centro y seis bocetos animados.
 
 La marca reúne el monograma Σ/X y el nombre SimProX. Usa óxido sobre crema y una variante más clara sobre fondos oscuros.
 
