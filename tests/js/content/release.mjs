@@ -3,7 +3,14 @@ import assert from 'node:assert/strict';
 import {validateRelease,checkRelease} from '../../../deploy/check-release.mjs';
 import {readFileSync} from 'node:fs';
 test('la entrega tiene versión y cambios coherentes en Acerca de e historial',async()=>{assert.match(await checkRelease(),/^\d+\.\d+\.\d+$/);});
-test('se rechaza una versión visible atrasada o un historial diferente',()=>{const html='<dialog id="about-dialog">Versión del portal · 0.1.1<ul><li>Cambio</li></ul></dialog>';assert.throws(()=>validateRelease(html,'## 0.2.0 — fecha','## 0.2.0 — fecha'),/Acerca de/);assert.throws(()=>validateRelease(html,'## 0.1.1 — fecha','otra copia'),/historial/);});
+test('se comprueban por separado la versión de SimProX y la revisión web',()=>{
+  const html='<html data-portal-version="0.2.0"><dialog id="about-dialog">Versión de SimProX · 0.1.1<ul><li>Cambio</li></ul></dialog>';
+  const history='## 0.2.0 — fecha';
+  assert.equal(validateRelease(html,history,history,'0.1.1'),'0.1.1');
+  assert.throws(()=>validateRelease(html,history,history,'0.1.2'),/Acerca de/);
+  assert.throws(()=>validateRelease(html,'## 0.2.1 — fecha',history,'0.1.1'),/revisión web/);
+  assert.throws(()=>validateRelease(html,history,'otra copia','0.1.1'),/historial/);
+});
 
 test('el selector de motores se ubica solo en el footer, sin ocupar la barra de cálculo',()=>{
   const html=readFileSync(new URL('../../../site/index.html',import.meta.url),'utf8');
