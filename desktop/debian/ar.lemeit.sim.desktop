@@ -2,7 +2,10 @@
 Type=Application
 Name=SimProX Desktop
 Comment=Simulación educativa de procesos
-Exec=simprox %f
+Exec=/usr/bin/simprox %f
+TryExec=/usr/bin/simprox
+Path=/usr/share/simprox
+StartupWMClass=ar.lemeit.sim.desktop
 Icon=ar.lemeit.sim.desktop
 Terminal=false
 MimeType=application/x-lemeit-sim;

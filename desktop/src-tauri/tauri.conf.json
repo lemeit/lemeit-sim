@@ -1,11 +1,12 @@
 {
   "productName": "SimProX Desktop",
-  "version": "0.54.27-alpha.1",
+  "version": "0.54.29-alpha.1",
   "identifier": "ar.lemeit.sim.desktop",
   "build": {
     "frontendDist": "../bootstrap"
   },
   "app": {
+    "enableGTKAppId": true,
     "windows": [
       {
         "label": "main",
@@ -24,6 +25,7 @@
     "withGlobalTauri": true
   },
   "bundle": {
-    "active": false
+    "active": false,
+    "icon": ["icons/icon.png"]
   }
 }

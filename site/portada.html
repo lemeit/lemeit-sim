@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SimProX · Simulación de procesos</title>
   <meta name="description" content="Simulador educativo de procesos. Accedé a tu clase en línea o descargá SimProX Desktop.">
-  <link rel="icon" href="/assets/favicon.svg?v=0.54.28" type="image/svg+xml">
-  <link rel="stylesheet" href="/portada.css?v=0.54.28">
+  <link rel="icon" href="/assets/favicon.svg?v=0.54.29" type="image/svg+xml">
+  <link rel="stylesheet" href="/portada.css?v=0.54.29">
 </head>
 <body>
   <div class="page">
@@ -20,8 +20,8 @@
     </nav>
     <main>
       <div class="welcome">
-        <img class="welcome-brand" src="/assets/welcome-brand.svg?v=0.54.28" alt="SimProX · Simulación de procesos" width="656" height="168">
-        <img class="welcome-flow" src="/assets/welcome-flow.svg?v=0.54.28" alt="" width="760" height="232">
+        <img class="welcome-brand" src="/assets/welcome-brand.svg?v=0.54.29" alt="SimProX · Simulación de procesos" width="656" height="168">
+        <img class="welcome-flow" src="/assets/welcome-flow.svg?v=0.54.29" alt="" width="760" height="232">
       </div>
       <p class="intro"><strong>SimProX</strong> es un simulador educativo para armar diagramas, conectar equipos y explorar balances de materia y energía.</p>
       <div class="sections">
@@ -41,8 +41,7 @@
           <p><a href="#instalacion-debian">Instalación y requisitos</a></p>
           <p class="muted">Instalador para Windows en preparación.</p>
         </section>
-      </div>
-      <section class="project-section" id="instalacion-debian" aria-labelledby="install-title">
+      <section class="project-section download-instructions" id="instalacion-debian" aria-labelledby="install-title">
         <h2 id="install-title">Instalación en Debian 12 de 64 bits</h2>
         <details>
           <summary>Instalar el paquete .deb</summary>
@@ -61,6 +60,7 @@ sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- instal
         </details>
         <p>En ambos casos, abrí <strong>SimProX Desktop</strong> desde el menú de aplicaciones. Los cálculos se ejecutan localmente, sin Internet y sin instalar DWSIM por separado.</p>
       </section>
+      </div>
       <section class="project-section" aria-labelledby="motor-title">
         <h2 id="motor-title">Cómo funciona</h2>
         <p>Los cálculos los realiza <a href="https://dwsim.org/">DWSIM</a>, un simulador de procesos químicos de código abierto. A partir de los datos del diagrama, calcula las propiedades de las corrientes y resuelve los balances. SimProX presenta los resultados junto al diagrama para explorar el efecto de distintas condiciones de operación.</p>
