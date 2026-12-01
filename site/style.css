@@ -1096,9 +1096,8 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
 /* Marca SimProx · Retro técnico. */
 .sim-shell .app-header{background:#101215;color:#F4F3EE}
 .sim-shell .sim-brand{width:auto;flex:0 0 auto;height:40px;display:flex;align-items:center;gap:10px}
-.sim-brand>img{display:block;width:86px;height:24px;object-fit:contain;flex:none}
-.sim-shell .sim-brand .brand-description{display:block;max-width:94px;font:10px/1.35 var(--spx-font-sans);letter-spacing:.15px;color:#c1c2bf}
-@media(max-width:760px){.sim-shell .sim-brand{width:auto;flex-basis:auto;height:34px}.sim-brand>img{width:76px;height:21px}}
+.sim-brand>img{display:block;width:112px;height:auto;object-fit:contain;flex:none}
+@media(max-width:760px){.sim-shell .sim-brand{width:auto;flex-basis:auto;height:34px}.sim-brand>img{width:100px;height:auto}}
 
 #install-app-button[hidden]{display:none!important}
 
@@ -1367,7 +1366,7 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
 #session-status{max-width:400px;overflow-wrap:anywhere;white-space:normal}
 /* Admin dashboard prioritizes classes; services are a separate section. */
 .admin-page{min-height:100dvh;margin:0}.portal-header{display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,calc((100vw - 1120px)/2));gap:24px;background:#101215;color:#f4f3ee;border-bottom:2px solid var(--spx-accent)}
-.portal-brand{display:flex;align-items:center;gap:20px;text-decoration:none;color:inherit}.portal-brand span{border-left:1px solid #52565a;padding-left:20px;font-size:12px}.portal-header-link{font-size:12px;color:#f4f3ee;text-decoration:none}
+.portal-brand{display:flex;align-items:center;gap:20px;text-decoration:none;color:inherit}.portal-header-link{font-size:12px;color:#f4f3ee;text-decoration:none}
 .admin-page .session-banner{padding-inline:max(20px,calc((100vw - 1120px)/2));background:var(--spx-surface)}
 .admin-layout{display:block;width:min(1120px,calc(100% - 40px));max-width:none;margin:36px auto;padding:0}.admin-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:26px}.admin-heading h1{font-size:30px;letter-spacing:-1px;margin:0 0 8px}.admin-heading p:not(.access-eyebrow){color:var(--spx-text-dim);font-size:13px;margin:0}
 .admin-panel{display:block;margin:0 0 22px;padding:24px;background:var(--spx-surface);border:1px solid var(--spx-border);border-radius:7px;scroll-margin-top:20px}
@@ -2646,8 +2645,8 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 :root:is([data-skin="light"],[data-skin="dark"]) :is(.app-header .app-menu > summary:hover,.app-header .app-menu[open] > summary,#admin-nav-link:hover,.portal-header-link:hover) {
  background:var(--spx-surface-2);
 }
-:root[data-theme="dark"] :is(.sim-brand img,.portal-brand img,.desktop-title-brand img) {
- content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.16");
+:root[data-theme="dark"] :is(.sim-brand img,.portal-brand img,.app-header .brand img,.desktop-title-brand img) {
+ content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.17");
 }
 :root:is([data-skin="light"],[data-skin="dark"]) .portal-button.primary {
  color:var(--spx-accent-fg,#fff);
@@ -2665,7 +2664,6 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 }
 .access-intro .access-wordmark{width:min(72%,252px);margin:0}
 .access-wordmark img,.access-flow{display:block;width:100%;height:auto}
-.access-intro p{margin:0;color:#d0ded9;font-size:.88rem}
 .access-flow{max-width:525px}
 .access-body{padding:20px 25px 24px}
 #access-submit{width:100%;margin-top:6px}

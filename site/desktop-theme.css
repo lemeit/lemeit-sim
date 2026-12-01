@@ -9,7 +9,7 @@
 /* Desktop engineering workstation: flat surfaces, tighter menus and a neutral canvas. */
 .sim-desktop .sim-shell:not([data-workspace-view="simple"]) .app-header{height:33px;min-height:33px;padding:0 9px;gap:14px}
 .sim-desktop .app-header .app-menu > summary{padding:5px 9px;font-size:12px}
-.sim-desktop .sim-brand img{width:70px;height:auto}
+.sim-desktop .sim-brand img{width:104px;height:auto}
 .sim-desktop .app-header .skin-select{height:25px}
 .sim-desktop .command-bar{padding:5px 8px;gap:7px}
 .sim-desktop .command-bar button:not(:disabled):hover{border-color:var(--spx-border)}
@@ -24,7 +24,7 @@
 .desktop-titlebar{display:none}
 .desktop-custom-frame .desktop-titlebar{display:flex;align-items:center;flex:0 0 30px;min-height:30px;background:#15181c;color:#ebedf0;user-select:none;position:relative;z-index:21;gap:10px;padding-left:10px;box-sizing:border-box}
 .desktop-title-brand{display:flex;align-items:center;gap:9px;font-size:10px;flex:none;color:#bfc3c9}
-.desktop-title-brand img{width:69px;height:auto;pointer-events:none}
+.desktop-title-brand img{width:104px;height:auto;pointer-events:none}
 .desktop-title-project{flex:1;min-width:0;text-align:center;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .desktop-window-controls{display:flex;align-self:stretch;flex:none}
 .desktop-window-controls button{width:40px;border:0;border-radius:0;background:transparent;color:inherit;display:grid;place-items:center;padding:0;cursor:default}

@@ -12,6 +12,8 @@ El portal sigue en [sim.lemeit.ar](https://sim.lemeit.ar) y el repositorio conse
 
 ## Variantes y bienvenida
 
+En los SVG, «Simulación de procesos» ocupa el ancho de las letras de SimProX. La firma completa alinea la bajada con el nombre, a la derecha del monograma.
+
 | Variante | Uso |
 | --- | --- |
 | Lemeit claro | Cabeceras sobre crema y Papel. Σ y X en óxido. |

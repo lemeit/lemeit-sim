@@ -12,7 +12,7 @@ body[data-workspace-view="simple"] :is(.app-header,.desktop-titlebar) {
   color: var(--spx-text);
   border-bottom: 1px solid var(--spx-border);
 }
-body[data-workspace-view="simple"] .app-header :is(summary, #theme-toggle, .brand-description) { color: var(--spx-text) !important; }
+body[data-workspace-view="simple"] .app-header :is(summary, #theme-toggle) { color: var(--spx-text) !important; }
 body[data-workspace-view="simple"] .desktop-titlebar :is(.desktop-title-brand,.desktop-title-project,button) { color: var(--spx-text) !important; }
 
 body[data-workspace-view="simple"] .app-menus > :not(#file-menu, #examples-menu, #help-menu),
@@ -223,7 +223,6 @@ body[data-workspace-view="simple"] #charts-dialog #charts-export-png {
   body[data-workspace-view="simple"] .app-header .header-actions { flex:0 0 auto; }
 }
 @media (min-width:1025px) and (max-width:1450px) {
-  body[data-workspace-view="simple"] .app-header .brand-description { display:none; }
   body[data-workspace-view="simple"] .app-header { gap:6px; }
   body[data-workspace-view="simple"] .app-header :is(#simple-add,#simple-balances,#process-explorer-open,#charts-open,#workspace-view) { padding-inline:6px; }
 }
