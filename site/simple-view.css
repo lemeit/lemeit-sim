@@ -19,12 +19,18 @@ body[data-workspace-view="simple"] .app-menus > :not(#file-menu, #examples-menu,
 body[data-workspace-view="simple"] .command-bar > :not(.project-tools, .simulation-tools, #simple-add),
 body[data-workspace-view="simple"] .project-tools > :not(#project-title),
 body[data-workspace-view="simple"] .simulation-tools > :not(#calculate-button, #process-explorer-open, #simple-balances, #charts-open),
-body[data-workspace-view="simple"] :is(.sim-cad-resizer,.sim-cad-size-grip,.sim-cad-stack-splitter,.sim-cad-tools,.explorer-leader,.callout-resize,#process-explorer-expand),
+body[data-workspace-view="simple"] :is(.sim-cad-resizer,.sim-cad-size-grip,.sim-cad-stack-splitter,.sim-cad-tools,.sim-cad-controls,.sim-cad-index,#results-popout,.explorer-leader,.callout-resize,#process-explorer-expand),
 body[data-workspace-view="simple"]:not(.simple-palette) .equipment-panel,
 body[data-workspace-view="simple"]:not(.simple-selection) .inspector-panel,
 body[data-workspace-view="simple"]:has(#process-explorer-panel:not([hidden])) .inspector-panel,
 body[data-workspace-view="simple"]:not(.simple-balances) #results-panel,
 body[data-workspace-view="simple"] .simple-start ~ * { display: none !important; }
+body[data-workspace-view="simple"] .sim-cad-panel:not(#charts-dialog) .sim-cad-move { display: none !important; }
+body[data-workspace-view="simple"] .sim-cad-panel:not(#charts-dialog) .sim-cad-heading { cursor: default; touch-action: auto; }
+@media (max-width:760px) {
+  body[data-workspace-view="simple"] #charts-dialog .sim-cad-move { display: none !important; }
+  body[data-workspace-view="simple"] #charts-dialog .sim-cad-heading { cursor: default; touch-action: auto; }
+}
 body[data-workspace-view="simple"] .command-bar { min-height: 54px; height: auto; flex-basis: auto; flex-wrap: wrap; padding-block: 5px; gap: 8px; }
 body[data-workspace-view="simple"] .command-bar :is(button,#project-title) { min-height: 38px; font-size: 14px; }
 body[data-workspace-view="simple"] .equipment-panel .palette-item { min-height: 42px; font-size: 13px; }
@@ -194,7 +200,6 @@ body[data-workspace-view="simple"] .simple-start h2 { font-size:25px; }
     display:grid!important;
   }
   body[data-workspace-view="simple"] #charts-dialog .panel-heading { cursor:move; }
-  body[data-workspace-view="simple"] #charts-dialog .sim-cad-controls { display:none; }
 }
 body[data-workspace-view="simple"] #charts-dialog[data-sim-cad-mode="float"] { z-index:2000!important; }
 body[data-workspace-view="simple"] .simple-start button {
