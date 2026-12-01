@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![Portal 0.54.15](https://img.shields.io/badge/portal-0.54.15-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar)
+[![Portal 0.54.16](https://img.shields.io/badge/portal-0.54.16-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -29,7 +29,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | Portal 0.54.15 | Prototipo funcional en Debian; 0.54.15-alpha.1 en desarrollo |
+| Estado | Portal 0.54.16 | Prototipo funcional en Debian; 0.54.16-alpha.1 en desarrollo |
 
 El portal usa un único ingreso por usuario y clave. Cada clase tiene un usuario corto editable que se comparte con su clave. El panel de administración permite cambiar el nombre visible sin cambiar ese usuario. Antes de publicar 0.54.11, aplicar `migrations/0005_class_usernames.sql` a la base D1 de acceso.
 
@@ -83,6 +83,8 @@ Archivo, Proyecto, Simulación, Diagrama, Vista y Herramientas tienen el mismo o
 Como alumno, usá **Guardar en nube** en la barra y retomá el trabajo desde **Mis proyectos en la nube**. Después del primer guardado, los cambios se guardan automáticamente. El proyecto conserva el diagrama, el formato de Gráficas y la última corrida válida. Podés abrir sus resultados directamente y exportar datos, tablas e imágenes para un informe. Desde Administración podés consultar la biblioteca por clase y descargar una copia JSON del proyecto abierto.
 
 [Manual de uso](https://wiki.lemeit.ar/sim/manual-de-uso/) · [Guía de gráficas](docs/graficas-cientificas.md) · [Ejemplo 20](docs/ejemplo-20-tanque-dinamico-dwsim.md) · [Manual de recuperación](docs/operacion-local.md) · [Organización y mantenimiento](docs/mantenimiento.md).
+
+[Revisión de los 20 ejemplos](docs/auditoria-ejemplos.md).
 
 ## Versión y estado (historial anterior)
 
