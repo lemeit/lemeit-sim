@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.30-alpha.2 — 2026-12-01
+
+- Superíndice Desktop en la bienvenida y el encabezado del editor.
+
 ## 0.54.30-alpha.1 — 2026-12-01
 
 - Firma de Proyectos Lemeit con la tipografía del editor en portada y bienvenidas.
