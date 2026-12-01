@@ -2646,7 +2646,7 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
  background:var(--spx-surface-2);
 }
 :root[data-theme="dark"] :is(.sim-brand img,.portal-brand img,.app-header .brand img,.desktop-title-brand img) {
- content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.22");
+ content:url("assets/sim-wordmark-lemeit-dark.svg?v=0.54.23");
 }
 :root:is([data-skin="light"],[data-skin="dark"]) .portal-button.primary {
  color:var(--spx-accent-fg,#fff);

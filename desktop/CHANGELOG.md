@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.23-alpha.1 — 2026-12-01
+
+- Portada pública con el cuadro de bienvenida y el logo animado de SimProX.
+
 ## 0.54.22-alpha.1 — 2026-12-01
 
 - Favicon con la X blanca ajustada al hueco de la Σ color ladrillo.
