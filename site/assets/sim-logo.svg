@@ -1,16 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="51 35 700 200" role="img" aria-labelledby="title">
 <title id="title">SimProX · Simulación de procesos</title>
-<rect width="840" height="240" rx="16" fill="#faf7f2"/>
-<g transform="translate(22 18) scale(.72)">
-<path fill="#9b3d00" d="M49 48H207V78H87L131 128L87 178H207V208H49V180L95 128L49 76Z"/>
-<path fill="#2a211a" d="M123 91H146L164 114L182 91H205L175 127L207 165H183L164 141L145 165H121L153 127Z"/>
-</g>
-<g transform="translate(149 -7) scale(.91)">
+<rect x="51" y="35" width="700" height="200" rx="16" fill="#faf7f2"/>
 <g transform="translate(100 68) skewX(-9)" stroke="#2a211a" stroke-width="22" stroke-linecap="square" stroke-linejoin="round" fill="none">
 <path d="M81 9H6L42 49L6 89H81" stroke="#9b3d00"/>
 <path d="M115 46V89M115 7V8 M150 89V38H179Q196 38 196 56V89M196 38H225Q242 38 242 56V89 M282 89V9H333Q355 9 355 30T333 51H282 M391 89V38H416Q429 38 435 46 M466 64Q466 38 496 38T526 64Q526 89 496 89T466 64Z"/>
 <path d="M548 0H570L584 27L600 0H621L595 48L622 98H599L583 69L566 98H544L573 48Z" fill="#9b3d00" stroke="none"/>
 </g>
-</g>
-<text x="222.7" y="188" fill="#2a211a" font-family="sans-serif" font-size="34" font-weight="600" letter-spacing="2" textLength="582.4" lengthAdjust="spacingAndGlyphs">SIMULACIÓN DE PROCESOS</text>
+
+<text x="81" y="207" fill="#2a211a" font-family="sans-serif" font-size="38" font-weight="600" letter-spacing="2" textLength="640" lengthAdjust="spacingAndGlyphs">SIMULACIÓN DE PROCESOS</text>
 </svg>
