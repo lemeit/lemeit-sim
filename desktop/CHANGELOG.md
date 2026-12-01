@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.22-alpha.1 — 2026-12-01
+
+- Favicon con la X blanca ajustada al hueco de la Σ color ladrillo.
+
 ## 0.54.21-alpha.1 — 2026-12-01
 
 - Animación continua de la Σ y la X. La portada pública usa una sola firma.
