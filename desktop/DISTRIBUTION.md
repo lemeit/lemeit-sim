@@ -1,6 +1,6 @@
 # Formato de proyectos y distribución oficial de SimProx Desktop
 
-Estado al 28/11/2026: intercambio .sim con selector nativo de guardado en el prototipo. CI prepara un .deb piloto para Debian 12 amd64 con DWSIM MCP externo. El paquete autónomo y la publicación de APT siguen pendientes.
+Desktop 0.54.27-alpha.1 prepara un .deb con motor integrado para Debian 12 amd64 y un kit de instalación sin red con sus dependencias. El motor se extrae del paquete oficial DWSIM MCP 10.2.15, verificado por SHA-256. El kit se prueba con la red deshabilitada antes de ofrecerse como artefacto.
 
 ## Formato .sim (versión 1)
 
@@ -22,7 +22,7 @@ Paquete simprox amd64 .deb construido para Debian 12. Publicar primero el .deb e
 
 ## Servicios de distribución
 
-- **GitHub Actions** verifica Desktop con Cargo. La ejecución manual del flujo Debian compila el paquete en Debian 12, verifica su instalación y prepara un índice firmado con una clave efímera. **GitHub Releases** alojará paquetes aprobados y sumas SHA-256.
+- **GitHub Actions** verifica Desktop con Cargo. El flujo Debian compila el paquete, verifica actualización con un índice firmado de prueba y comprueba instalación y cálculo en un contenedor Debian 12 sin red externa. **GitHub Releases** alojará paquetes aprobados y sumas SHA-256.
 - **Cloudflare R2** alojará el archivo estático APT con el dominio `packages.lemeit.ar`. Guardará `pool/` y `dists/`. Cloudflare DNS vinculará el dominio. No hace falta un Worker para servir los archivos.
 - **GPG** firma `InRelease` con una clave dedicada. Guardar la clave privada fuera del repositorio y distribuir la clave pública por un canal autenticado.
 

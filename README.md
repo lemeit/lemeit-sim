@@ -29,7 +29,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | Portal 0.54.27 | Prototipo funcional en Debian; 0.54.24-alpha.1 en desarrollo |
+| Estado | Portal 0.54.27 | Prototipo funcional en Debian; 0.54.27-alpha.1 en pruebas |
 
 El portal usa un único ingreso por usuario y clave. Cada clase tiene un usuario corto editable que se comparte con su clave. El panel de administración permite cambiar el nombre visible sin cambiar ese usuario. Antes de publicar 0.54.11, aplicar `migrations/0005_class_usernames.sql` a la base D1 de acceso.
 
@@ -38,9 +38,9 @@ En Desktop, **Archivo → Guardar…** abre el selector del sistema. La ruta del
 
 El panel inicial de resultados muestra los balances generales de materia por componente y energía con fracciones, subíndices y términos que se ajustan al ancho disponible.
 
-El [paquete piloto Debian](desktop/README.md#paquete-piloto-debian-12-amd64) instala el editor y el gateway para probarlos con un motor MCP local ya configurado.
+El [paquete Debian](desktop/README.md#instalación-en-debian-12-amd64) incluye el editor, el gateway y el motor DWSIM MCP. El kit de instalación sin conexión reúne también las dependencias del sistema.
 
-Desktop y Online comparten el editor, el código científico y el formato de proyectos. Desktop añade el marco de ventana y los diálogos de archivo del sistema. No hay todavía instaladores autónomos publicados. El prototipo requiere Python y un servicio DWSIM MCP existente; la independencia completa y las pruebas sin Internet siguen pendientes.
+Desktop y Online comparten el editor, el código científico y el formato de proyectos. Desktop añade el marco de ventana y los diálogos de archivo del sistema. Los artefactos del paquete autónomo se preparan y se verifican en el flujo Debian antes de publicarlos.
 
 [Desarrollo de Desktop](desktop/README.md) · [Historial de Desktop](desktop/CHANGELOG.md) · [PR #167](https://github.com/lemeit/lemeit-sim/pull/167).
 

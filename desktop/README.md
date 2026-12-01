@@ -1,29 +1,35 @@
-# SimProX Desktop — prototipo de desarrollo
+# SimProX Desktop
 
-Base científica y frontend compartido: SimProX 0.54.24. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
+Base científica y frontend compartido: SimProX 0.54.27. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
 
-**Estado al 28/11/2026:** prototipo 0.54.24-alpha.1 en desarrollo. El editor se probó en Debian x86_64 con el motor local. En el trabajo diario se usa Cargo. El flujo de empaquetado Debian se ejecuta manualmente al preparar una entrega. La distribución autónoma sigue pendiente.
+**Debian 12 amd64:** compilación 0.54.27-alpha.1 con motor incluido. El flujo de distribución prepara un paquete Debian y un kit con las dependencias del sistema.
 
 Al iniciar, la bienvenida muestra el estado del servicio local, DWSIM y el catálogo termodinámico. El monograma Σ con X blanca se abre en 2,2 segundos. Un pulso recorre el PFD de flujo abierto e ilumina la bomba, el mezclador, el intercambiador de placas y el filtro y las etapas se actualizan durante el arranque y el editor se abre automáticamente al completar la carga. Si el arranque es rápido, la bienvenida permanece visible durante al menos 4,1 segundos. Si el arranque se detiene, corregí la configuración indicada y elegí **Reintentar**.
 
-## Paquete piloto Debian 12 amd64
+## Instalación en Debian 12 amd64
 
-Al iniciar manualmente el flujo **Paquete piloto Desktop para Debian**, GitHub Actions construye `simprox` y deja el `.deb` y su SHA-256 como artefactos de prueba. El paquete instala la ventana, el editor y el gateway. APT instala Python y las bibliotecas del sistema. El motor DWSIM MCP se instala y configura por separado en la computadora de destino. En Debian 12 amd64, con el MCP local operativo y su token configurado, el editor y los cálculos pueden funcionar sin conexión a SimProX Online.
-
-Para construirlo en Debian 12 con las dependencias de desarrollo ya instaladas:
+El paquete `simprox_0.54.27~alpha.1_amd64.deb` incluye el editor, el gateway Python y DWSIM MCP 10.2.15. Si el Debian ya tiene las bibliotecas requeridas, se puede instalar el paquete directamente:
 
 ```bash
-bash desktop/scripts/build-debian.sh
-sudo apt install ./desktop/dist/simprox_0.54.24~alpha.1_amd64.deb
+sudo apt-get --no-download install ./simprox_0.54.27~alpha.1_amd64.deb
 ```
 
-Si ya tenés el paquete piloto `sim-desktop`, instalá el nuevo `.deb` con APT. El paquete `simprox` reemplaza al anterior y admite la ruta anterior del token.
+Para una instalación sin conexión con dependencias faltantes, copiar el kit `simprox_0.54.27-debian12-amd64-offline.tar.gz` y su SHA-256. El kit está preparado para Debian 12 amd64. Si existen bibliotecas instaladas más recientes, APT verifica su compatibilidad antes de aplicar cambios.
 
-Para iniciarlo desde la terminal, exportá `SIM_DESKTOP_MCP_TOKEN_FILE` como en las instrucciones de desarrollo y ejecutá `simprox`. Para usar el menú de aplicaciones, configurá un enlace en `~/.config/simprox/mcp-token` que apunte al archivo autorizado del motor local. El paquete no copia tokens ni modifica servicios.
+```bash
+sha256sum -c simprox_0.54.27-debian12-amd64-offline.tar.gz.sha256
+tar -xzf simprox_0.54.27-debian12-amd64-offline.tar.gz
+sha256sum -c simprox_0.54.27~alpha.1_amd64.deb.sha256
+sudo apt-get --no-download install ./dependencias/*.deb ./simprox_0.54.27~alpha.1_amd64.deb
+```
+
+Abrí **SimProX Desktop** desde el menú de aplicaciones. El paquete reemplaza al anterior `sim-desktop`. Los archivos de proyecto se guardan localmente en formato `.sim`.
 
 ## Arquitectura actual
 
-Tauri 2 / Rust abre la interfaz compartida desde el gateway Python propio en 127.0.0.1:5920. En esta etapa de desarrollo el gateway utiliza el DWSIM MCP existente de Debian (127.0.0.1:5901), compartido con el servicio Online; no arranca ni detiene ese MCP. El gateway Online permanece en 5910. El modo explícito `--desktop` evita las consultas de sesión, biblioteca cloud y registro del service worker. La capa visual Desktop se encuentra en `site/desktop-shell.js` y `site/desktop-theme.css`. No se modifica la lógica científica por duplicado.
+En Debian, Tauri abre el editor desde el gateway local en `127.0.0.1:5920`. El gateway ejecuta DWSIM por entrada y salida estándar para cargar el catálogo y para cada cálculo. El motor integrado vive bajo `/usr/lib/simprox/dwsim` y no necesita un servicio systemd, un puerto MCP ni credenciales. El flujo de desarrollo puede seguir usando el motor existente configurado por token.
+
+El modo Desktop evita las consultas de sesión, biblioteca cloud y registro del service worker. El kit incluye Python y las bibliotecas Debian necesarias como paquetes del sistema.
 
 ## Estado funcional y evidencia
 
@@ -40,7 +46,7 @@ Tauri 2 / Rust abre la interfaz compartida desde el gateway Python propio en 127
 | Identificación del motor | Corrección Debian y ausencia de conmutación remota implementadas; diagnóstico inicial aún registraba windows erróneamente |
 | Cierre del gateway | Código de limpieza implementado; verificación de procesos pendientes |
 | Exploración paso a paso dinámica | Pendiente común Online/Desktop, postergada |
-| Instalación autónoma y prueba offline | Pendiente |
+| Instalación autónoma y prueba offline | Verificación en el flujo Debian |
 
 El registro de diagnóstico del 26/11 contiene también un cálculo estacionario con IAPWS-IF97 (1,270 s) y otro con Peng-Robinson (1,678 s). Son tiempos observados, no benchmarks. El adaptador dinámico solo admite el circuito de agua con tanque y dos válvulas. La recirculación solo admite el lazo simple sin reacción.
 

@@ -26,9 +26,9 @@ type StartupState = Arc<Mutex<Startup>>;
 
 fn gateway_command() -> Result<Command, &'static str> {
     let binary = std::env::current_exe().map_err(|_| "No se pudo ubicar SimProx Desktop.")?;
-    let root = if cfg!(target_os = "linux")
-        && binary.parent() == Some(Path::new("/usr/lib/simprox"))
-    {
+    let installed = cfg!(target_os = "linux")
+        && binary.parent() == Some(Path::new("/usr/lib/simprox"));
+    let root = if installed {
         PathBuf::from("/usr/share/simprox")
     } else {
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -49,6 +49,12 @@ fn gateway_command() -> Result<Command, &'static str> {
             .ok_or("Configurá SIM_DESKTOP_ENGINE_ROOT con la carpeta del motor DWSIM.")?;
         if !runtime.join("local-token.txt").is_file() || !runtime.join("server/dwsim-mcp.exe").is_file() {
             return Err("Revisá que la carpeta del motor incluya local-token.txt y server/dwsim-mcp.exe.");
+        }
+        command.arg("--engine-root").arg(runtime);
+    } else if installed {
+        let runtime = Path::new("/usr/lib/simprox/dwsim");
+        if !runtime.join("dwsim-mcp").is_file() {
+            return Err("Falta el motor DWSIM integrado. Revisá la instalación de SimProX.");
         }
         command.arg("--engine-root").arg(runtime);
     } else {
@@ -109,7 +115,7 @@ fn prepare_gateway(startup: &StartupState) -> Result<(), &'static str> {
                 } else if cfg!(windows) {
                     "DWSIM no pudo cargar su catálogo. Revisá los archivos del motor y volvé a intentar."
                 } else {
-                    "DWSIM no pudo cargar su catálogo. Verificá que el servicio MCP local esté activo y que el token coincida."
+                    "DWSIM no pudo cargar su catálogo. Revisá la instalación o la configuración del motor local."
                 });
             }
         }

@@ -4,8 +4,10 @@ from dynamic_tank_mcp import capabilities as dynamic_capabilities, run_tank as r
 import hmac
 import json
 import math
+import os
 import re
 import subprocess
+import sys
 import threading
 import time
 from collections import deque
@@ -104,12 +106,21 @@ class RemoteMcpEngine(Engine):
         return payload['result']
 
 
+def local_engine_executable(root):
+    root = Path(root)
+    return root / 'dwsim-mcp' if sys.platform == 'linux' else root / 'server' / 'dwsim-mcp.exe'
+
+
 class IsolatedEngine(Engine):
     """Un proceso de DWSIM por trabajo, sin puerto HTTP y con límite total real."""
     def __enter__(self):
-        executable = self.root / 'server' / 'dwsim-mcp.exe'
+        executable = local_engine_executable(self.root)
         if not executable.is_file(): raise RuntimeError('Falta el ejecutable local del motor DWSIM.')
-        self.process = subprocess.Popen([str(executable), '--stdio'], cwd=executable.parent,
+        command = [str(executable), '--stdio']
+        if sys.platform == 'linux':
+            launcher = ROOT / 'desktop' / 'dwsim-child.py'
+            command = [sys.executable, '-B', str(launcher), str(os.getpid()), *command]
+        self.process = subprocess.Popen(command, cwd=executable.parent,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         self.timer = threading.Timer(45, self.process.kill)
@@ -536,7 +547,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if not self.valid_host(): return self.json_response(403, {'error': 'Acceso local únicamente.'})
         if self.path == '/desktop-mode.js' and getattr(self.server, 'desktop_mode', False):
-            body = ('globalThis.SimDesktop = true;\nglobalThis.SimDesktopEngine = ' + json.dumps('debian' if self.server.shared_mcp else 'windows') + ';\n').encode('utf-8')
+            body = ('globalThis.SimDesktop = true;\nglobalThis.SimDesktopEngine = ' + json.dumps('debian' if sys.platform == 'linux' or self.server.shared_mcp else 'windows') + ';\n').encode('utf-8')
             self.send_response(200)
             self.send_header('Content-Type', 'application/javascript')
             self.send_header('Content-Length', str(len(body)))
@@ -553,7 +564,7 @@ class Handler(SimpleHTTPRequestHandler):
             except Exception as exc: self.json_response(503, {'error': str(exc)})
             finally: LOCK.release()
         elif self.path == '/api/dynamics/capabilities':
-            # En Windows la consulta usa su propio proceso de DWSIM.
+            # Desktop con motor integrado usa un proceso de DWSIM por consulta.
             lock = DESKTOP_CAPABILITIES_LOCK if self.server.desktop_mode and not self.server.shared_mcp else LOCK
             if not lock.acquire(blocking=False):
                 return self.json_response(409, {'error': 'Motor ocupado.'})
@@ -625,6 +636,8 @@ if __name__ == '__main__':
         parser.error('Desktop no admite publicación ni clave de origen.')
     if bool(args.engine_root) == bool(args.mcp_token_file):
         parser.error('Indicá --engine-root (Windows) o --mcp-token-file (Debian), pero no ambos.')
+    if args.desktop and args.engine_root and not local_engine_executable(args.engine_root).is_file():
+        parser.error('Falta el motor DWSIM local.')
     if args.mcp_token_file and args.mcp_url != 'http://127.0.0.1:5901/mcp':
         parser.error('En esta etapa Debian solo admite MCP en 127.0.0.1:5901.')
     if args.public_origin and not re.fullmatch(r'https://[a-z0-9.-]+', args.public_origin):
