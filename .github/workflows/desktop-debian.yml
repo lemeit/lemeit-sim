@@ -101,10 +101,10 @@ jobs:
       - name: Empaquetar las dependencias para transferir por USB
         run: |
           cd desktop/dist
-          tar -czf simprox_0.54.29-debian12-amd64-offline.tar.gz simprox_*_amd64.deb* dependencias
-          sha256sum simprox_0.54.29-debian12-amd64-offline.tar.gz > simprox_0.54.29-debian12-amd64-offline.tar.gz.sha256
+          tar -czf simprox_0.54.30-debian12-amd64-offline.tar.gz simprox_*_amd64.deb* dependencias
+          sha256sum simprox_0.54.30-debian12-amd64-offline.tar.gz > simprox_0.54.30-debian12-amd64-offline.tar.gz.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: simprox-debian12-amd64-offline
-          path: desktop/dist/simprox_0.54.29-debian12-amd64-offline.tar.gz*
+          path: desktop/dist/simprox_0.54.30-debian12-amd64-offline.tar.gz*
           if-no-files-found: error

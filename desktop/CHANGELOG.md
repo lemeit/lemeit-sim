@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.30-alpha.1 — 2026-12-01
+
+- Firma de Proyectos Lemeit con la tipografía del editor en portada y bienvenidas.
+
 ## 0.54.29-alpha.1 — 2026-12-01
 
 - Lanzador e ícono de SimProX Desktop asociados al identificador GTK en GNOME.

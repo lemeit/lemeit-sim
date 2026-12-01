@@ -2,8 +2,8 @@ fn write_if_changed(path:&str,data:&[u8]){
     if std::fs::read(path).ok().as_deref()!=Some(data){std::fs::write(path,data).expect("write generated icon");}
 }
 fn main(){
-    for asset in ["welcome-brand.svg", "welcome-flow.svg"] {
-        let source = format!("../../site/assets/{asset}");
+    for (folder, asset) in [("assets/", "welcome-brand.svg"), ("assets/", "welcome-flow.svg"), ("", "lemeit-signature.css")] {
+        let source = format!("../../site/{folder}{asset}");
         println!("cargo:rerun-if-changed={source}");
         write_if_changed(&format!("../bootstrap/{asset}"), &std::fs::read(source).expect("read welcome asset"));
     }

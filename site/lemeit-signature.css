@@ -1,0 +1,13 @@
+.lemeit-signature {
+  color: var(--spx-text-dim, #655c55);
+  font: 11px var(--spx-font-sans, "Segoe UI", Arial, Helvetica, sans-serif);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.lemeit-signature:hover { text-decoration: underline; }
+.lemeit-signature .footer-wordmark {
+  color: var(--spx-text, #2a211a);
+  font: 700 12px var(--spx-font-mono, Consolas, "Liberation Mono", ui-monospace, monospace);
+  letter-spacing: -.7px;
+}
+.lemeit-signature .footer-wordmark span { color: #9b3d00; }
