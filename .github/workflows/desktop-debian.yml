@@ -93,7 +93,7 @@ jobs:
           docker run --rm --network none -v "$PWD/desktop/dist:/bundle:ro" -v "$PWD/desktop/scripts/check-offline-debian.sh:/check.sh:ro" debian:12-slim bash -ec '
             cd /bundle
             sha256sum -c simprox_*_amd64.deb.sha256
-            apt-get -y --no-download --no-install-recommends install /bundle/dependencias/*.deb /bundle/simprox_*_amd64.deb
+            apt-get -y -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- --no-install-recommends install /bundle/dependencias/*.deb /bundle/simprox_*_amd64.deb
             bash /check.sh
           '
       - name: Empaquetar las dependencias para transferir por USB

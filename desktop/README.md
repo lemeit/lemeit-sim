@@ -11,7 +11,7 @@ Al iniciar, la bienvenida muestra el estado del servicio local, DWSIM y el catá
 El paquete `simprox_0.54.27~alpha.1_amd64.deb` incluye el editor, el gateway Python y DWSIM MCP 10.2.15. Si el Debian ya tiene las bibliotecas requeridas, se puede instalar el paquete directamente:
 
 ```bash
-sudo apt-get --no-download install ./simprox_0.54.27~alpha.1_amd64.deb
+sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./simprox_0.54.27~alpha.1_amd64.deb
 ```
 
 Para una instalación sin conexión con dependencias faltantes, copiar el kit `simprox_0.54.27-debian12-amd64-offline.tar.gz` y su SHA-256. El kit está preparado para Debian 12 amd64. Si existen bibliotecas instaladas más recientes, APT verifica su compatibilidad antes de aplicar cambios.
@@ -20,7 +20,7 @@ Para una instalación sin conexión con dependencias faltantes, copiar el kit `s
 sha256sum -c simprox_0.54.27-debian12-amd64-offline.tar.gz.sha256
 tar -xzf simprox_0.54.27-debian12-amd64-offline.tar.gz
 sha256sum -c simprox_0.54.27~alpha.1_amd64.deb.sha256
-sudo apt-get --no-download install ./dependencias/*.deb ./simprox_0.54.27~alpha.1_amd64.deb
+sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./dependencias/*.deb ./simprox_0.54.27~alpha.1_amd64.deb
 ```
 
 Abrí **SimProX Desktop** desde el menú de aplicaciones. El paquete reemplaza al anterior `sim-desktop`. Los archivos de proyecto se guardan localmente en formato `.sim`.
