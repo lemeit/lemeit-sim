@@ -2,8 +2,8 @@
 
 SimProX es la marca del simulador educativo de procesos. Las dos modalidades se denominan SimProX Online y SimProX Desktop.
 
-- [Monograma Σ/X](../site/assets/favicon.svg) para el ícono del proyecto, el favicon y los lanzadores. Combina óxido `#9B3D00`, crema `#FAF7F2` y tinta cálida `#2A211A`.
-- [Logotipo con monograma, nombre y bajada](../site/assets/sim-logo.svg) para Acerca de y la documentación.
+- [Monograma Σ/X](../site/assets/favicon.svg) para el ícono del proyecto, el favicon y los lanzadores. Reutiliza los trazados de la Σ y la X del nombre, en óxido `#9B3D00` y ladrillo `#C85D32`, sobre fondo transparente. La bienvenida usa óxido claro `#FFB773` y crema `#FAF7F2` por contraste sobre petróleo.
+- [Logotipo con nombre y bajada](../site/assets/sim-logo.svg) para Acerca de y la documentación.
 - [Marca de cabecera](../site/assets/sim-wordmark.svg) y [variante oscura](../site/assets/sim-wordmark-lemeit-dark.svg) con el mismo dibujo y un óxido más claro sobre fondos oscuros.
 - [Marca animada](../site/assets/welcome-brand.svg) compartida por las bienvenidas de Online y Desktop.
 
@@ -12,7 +12,7 @@ El portal sigue en [sim.lemeit.ar](https://sim.lemeit.ar) y el repositorio conse
 
 ## Variantes y bienvenida
 
-En los SVG, «Simulación de procesos» ocupa el ancho de las letras de SimProX. La firma completa alinea la bajada con el nombre, a la derecha del monograma.
+En los SVG, «Simulación de procesos» ocupa el ancho de las letras de SimProX. La firma presenta el nombre con su bajada. El monograma Σ/X se usa por separado en espacios compactos.
 
 | Variante | Uso |
 | --- | --- |

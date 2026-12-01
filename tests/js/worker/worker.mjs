@@ -26,10 +26,10 @@ test('deniega cálculos sin configuración de acceso',async()=>{
  const r=await workerHandle(new Request('https://sim.lemeit.ar/api/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}),{});
  assert.equal(r.status,503);
 });
-test('el editor redirige a acceso si no existe sesión',async()=>{
+test('la raíz redirige a la portada si no existe sesión',async()=>{
  const r=await workerHandle(new Request('https://sim.lemeit.ar/'),{});
  assert.equal(r.status,302);
- assert.equal(r.headers.get('Location'),'https://sim.lemeit.ar/acceso.html');
+ assert.equal(r.headers.get('Location'),'https://sim.lemeit.ar/portada.html');
 });
 
 test('interfaz disponible sin motor',async()=>{
