@@ -9,7 +9,7 @@
 
 Simulador de procesos con interfaz web en español y motor DWSIM. El Ing. Luciano Lamaita lo desarrolla con fines pedagógicos y sin finalidad comercial.
 Marca: SimProX · Simulación de procesos. El repositorio conserva el nombre lemeit-sim.
-Sitio: https://sim.lemeit.ar · Identidad SimProX en óxido, crema y tinta cálida.
+Sitio y descargas: https://sim.lemeit.ar/portada.html · Identidad SimProX en óxido, crema y tinta cálida.
 
 Es un piloto, no una réplica completa del editor de DWSIM.
 [Catálogo de objetos](https://sim.lemeit.ar/catalogo.html) · [Hoja de ruta](docs/roadmap.md).

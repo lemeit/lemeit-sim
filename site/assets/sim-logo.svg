@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="51 35 700 200" role="img" aria-labelledby="title">
 <title id="title">SimProX · Simulación de procesos</title>
-<rect x="51" y="35" width="700" height="200" rx="16" fill="#faf7f2"/>
 <g transform="translate(100 68) skewX(-9)" stroke="#2a211a" stroke-width="22" stroke-linecap="square" stroke-linejoin="round" fill="none">
 <path d="M81 9H6L42 49L6 89H81" stroke="#9b3d00"/>
 <path d="M115 46V89M115 7V8 M150 89V38H179Q196 38 196 56V89M196 38H225Q242 38 242 56V89 M282 89V9H333Q355 9 355 30T333 51H282 M391 89V38H416Q429 38 435 46 M466 64Q466 38 496 38T526 64Q526 89 496 89T466 64Z"/>

@@ -8,7 +8,7 @@ La versión del portal es independiente de la versión del motor DWSIM.
 
 ## 0.54.19 — 2026-11-30
 
-- Firma de SimProX con el nombre y la bajada. El monograma Σ/X se presenta por separado.
+- Portada pública con acceso por clase y descarga Desktop. Firma transparente y monograma Σ/X trazado con las letras del nombre.
 
 ## 0.54.18 — 2026-11-30
 
