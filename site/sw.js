@@ -1,7 +1,7 @@
 'use strict';
 // La interfaz se obtiene de la red: no guardar versiones viejas ni respuestas del motor.
 const OFFLINE_CACHE='sim-offline-0.4.1';
-const OFFLINE_ASSETS=['/offline.css','/assets/sim-wordmark-lemeit-dark.svg?v=0.54.18'];
+const OFFLINE_ASSETS=['/offline.css','/assets/sim-wordmark-lemeit-dark.svg?v=0.54.19'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(OFFLINE_CACHE).then(cache=>cache.addAll(['/offline.html',...OFFLINE_ASSETS])));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('sim-offline-')&&key!==OFFLINE_CACHE).map(key=>caches.delete(key)))));});
 self.addEventListener('fetch',event=>{

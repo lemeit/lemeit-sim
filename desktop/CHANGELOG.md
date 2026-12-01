@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.19-alpha.1 — 2026-11-30
+
+- Los paneles flotantes se mantienen debajo del menú y las herramientas al abrir, mover, redimensionar o recuperar su posición.
+
 ## 0.54.18-alpha.1 — 2026-11-30
 
 - Vista Simple oculta los controles de distribución y de ventana separada de los paneles.

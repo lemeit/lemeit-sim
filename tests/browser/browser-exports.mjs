@@ -1474,6 +1474,34 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   assert.match(await page.locator('#about-dialog').innerText(),new RegExp(portalVersion.replaceAll('.', '\\.')));
 });
 
+test('Gráficas sanea la posición guardada y deja accesibles menú y cabecera',async t=>{
+  const page=await browserPage(t,result,async page=>{
+    await page.addInitScript(()=>localStorage.setItem('sim-dock-layout-cad-v3',JSON.stringify({
+      chartsFloatingV1:true,charts:{mode:'float',box:{x:250,y:8,w:680,h:850}}
+    })));
+  });
+  const panel=page.locator('#charts-dialog');
+  const check=()=>page.waitForFunction(()=>{
+    const rect=document.querySelector('#charts-dialog').getBoundingClientRect();
+    const bottom=Math.max(...[...document.querySelectorAll('.app-header,.command-bar')].map(el=>el.getBoundingClientRect().bottom));
+    return rect.top>=bottom+7&&rect.bottom<=innerHeight-7;
+  });
+  await page.locator('#charts-open').click();
+  await check();
+  const title=await panel.locator('.panel-heading h2').boundingBox();
+  await page.mouse.move(title.x+15,title.y+title.height/2);
+  await page.mouse.down();
+  await page.mouse.move(title.x+15,2,{steps:5});
+  await page.mouse.up();
+  await check();
+  await page.locator('#workspace-view').click();
+  await check();
+  await page.setViewportSize({width:390,height:760});
+  await check();
+  await page.locator('#charts-close').click();
+  assert(!await panel.isVisible());
+});
+
 test('Gráficas se abre sobre el editor Simple en celular y tableta',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   for(const [width,height] of [[390,844],[820,1180]]){
