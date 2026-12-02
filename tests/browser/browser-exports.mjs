@@ -1014,6 +1014,25 @@ test('Tanque: el módulo didáctico genera curva propia sin llamar al gateway de
  assert.equal(await dialog.isVisible(),false);
 });
 
+test('Ejemplo 20: Outlet y tanque muestran la corrida dinámica en Vista Completa',async t=>{
+  const page=await browserPage(t);
+  await page.route('**/api/dynamics/capabilities',route=>route.fulfill({json:{supported:true}}));
+  await page.route('**/api/dynamics/tank',route=>route.fulfill({json:{
+    source:'dwsim-mcp-dynamics',
+    points:[{time_s:0,level_m:0,outlet_kg_s:0},{time_s:600,level_m:.333,outlet_kg_s:8.4}]
+  }}));
+  await openProject(page,await load('../../site/examples/TankFillingDynamic.json'));
+  await page.locator('#calculate-button').click();
+  await page.waitForFunction(()=>document.querySelector('#calculation-state').textContent==='Resultados dinámicos vigentes');
+  await page.evaluate(()=>document.querySelector('#diagram [data-node="out"]').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})));
+  const inspector=page.locator('#inspector');
+  assert.match(await inspector.innerText(),/Caudal másico calculado/);
+  assert.match(await inspector.innerText(),/8[,.]4/);
+  assert.doesNotMatch(await inspector.innerText(),/Sin resultados vigentes/);
+  await page.evaluate(()=>document.querySelector('#diagram [data-node="tank"]').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})));
+  assert.match(await inspector.innerText(),/Nivel calculado/);
+});
+
 test('Dinámica DWSIM MCP: curva real identificada y CSV diferente del didáctico',async t=>{
  const page=await browserPage(t);
  await page.route('**/api/dynamics/capabilities',async route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({supported:true,missing_tools:[]})}));
