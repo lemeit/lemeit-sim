@@ -7,7 +7,7 @@ function setup(next,role='student'){
  const nodes=new Map(),events={},destinations=[];
  const el=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,value:'fixture',textContent:'',elements:{role:{value:role}},addEventListener:(name,fn)=>events[id+':'+name]=fn});return nodes.get(id)};
  const location={search:'?next='+encodeURIComponent(next),assign:p=>destinations.push(p),replace:p=>destinations.push(p)};
- vm.runInNewContext(source,{document:{getElementById:el},location,URLSearchParams,Map,encodeURIComponent,fetch:async url=>({ok:true,json:async()=>url.endsWith('/me')?{authenticated:true,role}:{role}})});
+ vm.runInNewContext(source,{document:{getElementById:el,querySelector:()=>({querySelector:()=>({complete:true}),classList:{add(){}}})},location,URLSearchParams,Map,encodeURIComponent,fetch:async url=>({ok:true,json:async()=>url.endsWith('/me')?{authenticated:true,role}:{role}})});
  return {el,events,destinations};
 }
 const settle=()=>new Promise(r=>setImmediate(r));
