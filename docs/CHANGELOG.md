@@ -8,6 +8,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.56.2 — 2026-12-02
+
+- Descarga del instalador de SimProX Desktop para Windows x64 y su SHA-256.
+
 ## 0.56.1 — 2026-12-02
 
 - Versiones separadas en Acerca de y en la portada.
