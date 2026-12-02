@@ -72,6 +72,22 @@ test('administración provisiona cuentas y cada rol queda limitado a sus clases'
   assert.equal((await post('renew-class',{id:other.id,hours:4},teacherCookie)).status,404);
   assert.equal((await post('disable-class',{id:other.id},teacherCookie)).status,404);
   assert.equal((await post('update-class',{id:other.id,label:'Otro nombre',username:'otra-clase'},teacherCookie)).status,409);
+  const groups=async()=> (await (await post('groups/list',{class_id:lab.id},teacherCookie)).json());
+  const createGroup=(label,student_ids)=>post('groups/create',{class_id:lab.id,label,student_ids},teacherCookie);
+  const initial=await groups();
+  const first=initial.students[0].id;
+  assert.equal((await createGroup('Grupo vacío',[])).status,422);
+  assert.equal((await createGroup('Trabajo individual',[first])).status,201);
+  assert.equal((await createGroup('TRABAJO INDIVIDUAL',[first])).status,409);
+  assert.equal((await provision('student','Segundo alumno','segundo-alumno')).status,201);
+  const second=(await groups()).students.find(entry=>entry.id!==first).id;
+  assert.equal((await createGroup('Trabajo compartido',[first,second])).status,201);
+  assert.equal((await post('accounts/create',{role:'student',name:'Alumno ajeno',username:'alumno-ajeno',class_id:other.id},admin)).status,201);
+  const outside=(await (await post('groups/list',{class_id:other.id},admin)).json()).students[0].id;
+  assert.equal((await createGroup('Fuera de clase',[outside])).status,409);
+  assert.equal((await post('groups/list',{class_id:other.id},teacherCookie)).status,404);
+  assert.equal((await post('groups/list',{class_id:lab.id},studentCookie)).status,403);
+  assert.deepEqual((await groups()).groups.map(group=>group.members.length),[2,1]);
   const newClass=await post('create-class',{label:'Clase docente',username:'clase-docente',hours:4},teacherCookie);
   assert.equal(newClass.status,201);
   assert.ok((await roster(teacherCookie)).some(c=>c.username==='clase-docente'));
@@ -95,7 +111,7 @@ test('administración provisiona cuentas y cada rol queda limitado a sus clases'
   assert.equal((await (await send('/api/auth/me',teacherCookie)).json()).authenticated,false);
   assert.equal((await login(teacher)).status,401);
   const all=await (await post('accounts/list',{},admin)).json();
-  assert.equal(all.accounts.length,2);
+  assert.equal(all.accounts.length,4);
   for(const account of all.accounts)assert.equal(account.secret_digest,undefined);
  }finally{db.close();}
 });
