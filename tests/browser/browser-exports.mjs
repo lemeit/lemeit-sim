@@ -955,6 +955,7 @@ test('SimProx 0.47.9: iconografía coherente y detalles informativos sin flechas
  const controls=page.locator('.app-menu>summary');
  assert.equal(await controls.first().evaluate(el=>getComputedStyle(el).listStyleType),'none');
  await page.goto(new URL('/admin.html',page.url()).href,{waitUntil:'networkidle'});
+ await page.locator('#admin-services > summary').click();
  const history=page.locator('.services-history').first();
  assert.equal(await history.locator('summary').evaluate(el=>getComputedStyle(el,'::before').backgroundSize),'7px 1px, 1px 7px, auto');
  await history.locator('summary').click();
