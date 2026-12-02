@@ -1,0 +1,28 @@
+name: Prueba del runtime Desktop en Windows
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'desktop/**'
+      - 'server.py'
+      - 'recycle.py'
+      - 'dynamic_tank_mcp.py'
+      - '.github/workflows/desktop-windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Probar el runtime desde PowerShell
+        shell: pwsh
+        run: ./desktop/scripts/build-windows.ps1

@@ -1,0 +1,54 @@
+param([switch]$BuildInstaller)
+
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+$root = Resolve-Path (Join-Path $PSScriptRoot '../..')
+$build = Join-Path $root '.build'
+$runtime = Join-Path $build 'windows-runtime'
+$engineSource = Join-Path $build 'dwsim10'
+$pythonZip = Join-Path $build 'python-3.13.11-embed-amd64.zip'
+$pythonUrl = 'https://www.python.org/ftp/python/3.13.11/python-3.13.11-embed-amd64.zip'
+$pythonHash = '1ec066fb61ba5e8c73e29e048cd07c26850f74585e3a116005135b31b8004890'
+$engineVersion = '10.2.15'
+$engineCommit = 'fb800c41f1cfbcc9abdb3751fb8474fb81a451d5'
+
+New-Item -ItemType Directory -Force $build | Out-Null
+if (Test-Path $runtime) { Remove-Item -LiteralPath $runtime -Recurse -Force }
+New-Item -ItemType Directory -Path $runtime | Out-Null
+if (!(Test-Path $pythonZip)) { Invoke-WebRequest $pythonUrl -OutFile $pythonZip }
+if ((Get-FileHash -LiteralPath $pythonZip -Algorithm SHA256).Hash -ne $pythonHash) {
+    throw 'El ZIP de Python no coincide con el SHA-256 esperado.'
+}
+Expand-Archive -LiteralPath $pythonZip -DestinationPath (Join-Path $runtime 'python')
+# Python embebido usa solo las rutas de este archivo. Agregamos los módulos del gateway.
+Add-Content -LiteralPath (Join-Path $runtime 'python/python313._pth') -Value '..' -Encoding ascii
+
+if (!(Test-Path $engineSource)) {
+    git clone --depth 1 --branch "v$engineVersion" https://github.com/DanWBR/dwsim10.git $engineSource
+}
+if ((git -C $engineSource rev-parse HEAD) -ne $engineCommit) {
+    throw 'La revisión del código de DWSIM no coincide con la esperada.'
+}
+git -C $engineSource submodule update --init --recursive --depth 1
+$engine = Join-Path $runtime 'dwsim/server'
+dotnet publish (Join-Path $engineSource 'tools/DWSIM.MCPServer/DWSIM.MCPServer.csproj') -c Release -r win-x64 --self-contained true "-p:Version=$engineVersion" -p:CoolPropRid=win-x64 -o $engine
+if (!(Test-Path (Join-Path $engine 'dwsim-mcp.exe'))) { throw 'Falta el binario DWSIM MCP.' }
+Copy-Item (Join-Path $engineSource 'LICENSE') (Join-Path $runtime 'dwsim/LICENSE.txt')
+Copy-Item (Join-Path $root 'LICENSE') $runtime
+Copy-Item (Join-Path $root 'desktop/DISTRIBUTION.md') $runtime
+Copy-Item (Join-Path $root 'server.py'), (Join-Path $root 'recycle.py'), (Join-Path $root 'dynamic_tank_mcp.py'), (Join-Path $root 'package.json') $runtime
+Copy-Item (Join-Path $root 'site') $runtime -Recurse
+
+$python = Join-Path $runtime 'python/python.exe'
+& $python (Join-Path $PSScriptRoot 'check-windows-runtime.py') $runtime
+if (!$BuildInstaller) { return }
+
+$tauri = Join-Path $root 'desktop/src-tauri'
+New-Item -ItemType Directory -Force (Join-Path $tauri 'icons') | Out-Null
+Copy-Item (Join-Path $root 'site/favicon.ico') (Join-Path $tauri 'icons/icon.ico') -Force
+Push-Location (Join-Path $root 'desktop')
+try {
+    npm exec --yes --package=@tauri-apps/cli@2.13.0 -- tauri build --target x86_64-pc-windows-msvc --config src-tauri/installer-windows.json
+} finally {
+    Pop-Location
+}

@@ -89,6 +89,21 @@ test -n "$SIM_DESKTOP_MCP_TOKEN_FILE" && test -r "$SIM_DESKTOP_MCP_TOKEN_FILE" &
 ```
 Solo se necesita la ruta del token, nunca publicar su contenido. Si no se encuentra, revisar la configuración del servicio. El puerto 5920 debe estar libre. Evitar simulaciones simultáneas Online/Desktop mientras compartan MCP. No requiere Node.js en este prototipo.
 
+## Probar el runtime instalable en Windows x64
+
+Desde PowerShell 7, en la raíz del repositorio, con Git y el SDK .NET 10:
+
+```powershell
+pwsh -NoProfile -File .\desktop\scripts\build-windows.ps1
+```
+
+Prepara Python embebido y compila DWSIM MCP 10.2.15 desde el código fuente.
+Después comprueba el arranque del servicio local, el catálogo, el editor y el
+balance del ejemplo de mezcla. Los archivos de prueba quedan en
+`.build/windows-runtime`. El flujo de GitHub Actions ejecuta esta misma prueba.
+Para generar el NSIS después de validar, agregá `-BuildInstaller` al comando.
+Ese paso también requiere Node.js, Rust MSVC, los C++ Build Tools y el Windows SDK.
+
 ## Ejecutar el prototipo en Windows x64
 
 Requiere Python, Rust MSVC x64, Visual Studio C++ Build Tools, Windows SDK y WebView2. Con el worktree Desktop actualizado:
