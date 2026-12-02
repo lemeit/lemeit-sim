@@ -48,7 +48,7 @@ test('Portada: se pueden copiar ambos bloques de instalación',async t=>{
   const url=new URL('/portada.html',page.url());
   await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:url.origin});
   await page.goto(url.href);
-  await page.getByText('Instalación y requisitos',{exact:true}).click();
+  await page.getByText('Instalación y requisitos de Debian',{exact:true}).click();
   for(const id of ['install-deb','install-offline']){
     const button=page.locator(`[data-copy-command="${id}"]`);
     await button.click();
