@@ -76,10 +76,11 @@ test('administración provisiona cuentas y cada rol queda limitado a sus clases'
   const createGroup=(label,student_ids)=>post('groups/create',{class_id:lab.id,label,student_ids},teacherCookie);
   const initial=await groups();
   const first=initial.students[0].id;
-  assert.equal((await createGroup('Grupo vacío',[])).status,422);
+  assert.equal((await createGroup('Grupo vacío',[])).status,201);
   assert.equal((await createGroup('Trabajo individual',[first])).status,201);
   assert.equal((await createGroup('TRABAJO INDIVIDUAL',[first])).status,409);
-  assert.equal((await provision('student','Segundo alumno','segundo-alumno')).status,201);
+  assert.equal((await post('students/create',{role:'teacher',class_id:lab.id,name:'Segundo alumno',username:'segundo-alumno'},teacherCookie)).status,201);
+  assert.equal((await post('students/create',{class_id:other.id,name:'No permitido',username:'no-permitido'},teacherCookie)).status,404);
   const second=(await groups()).students.find(entry=>entry.id!==first).id;
   assert.equal((await createGroup('Trabajo compartido',[first,second])).status,201);
   assert.equal((await post('accounts/create',{role:'student',name:'Alumno ajeno',username:'alumno-ajeno',class_id:other.id},admin)).status,201);
@@ -87,7 +88,11 @@ test('administración provisiona cuentas y cada rol queda limitado a sus clases'
   assert.equal((await createGroup('Fuera de clase',[outside])).status,409);
   assert.equal((await post('groups/list',{class_id:other.id},teacherCookie)).status,404);
   assert.equal((await post('groups/list',{class_id:lab.id},studentCookie)).status,403);
-  assert.deepEqual((await groups()).groups.map(group=>group.members.length),[2,1]);
+  assert.deepEqual((await groups()).groups.map(group=>group.members.length),[0,2,1]);
+  const empty=(await groups()).groups[0];
+  assert.equal((await post('groups/update',{id:empty.id,class_id:lab.id,label:empty.label,student_ids:[second]},teacherCookie)).status,200);
+  assert.equal((await post('groups/update',{id:empty.id,class_id:lab.id,label:empty.label,student_ids:[outside]},teacherCookie)).status,409);
+  assert.deepEqual((await groups()).groups[0].student_ids,[second]);
   const newClass=await post('create-class',{label:'Clase docente',username:'clase-docente',hours:4},teacherCookie);
   assert.equal(newClass.status,201);
   assert.ok((await roster(teacherCookie)).some(c=>c.username==='clase-docente'));

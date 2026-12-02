@@ -1,12 +1,17 @@
 # Historial de versiones de SimProX
 
 La numeración del portal comienza en 0.1.0; las entregas anteriores no tenían versión explícita.
-El historial registra las revisiones web. Online y Desktop muestran la misma versión de SimProX.
+Online sigue la versión del portal. Desktop sigue la versión del paquete instalado.
 Los cambios de portada y descargas incrementan la revisión web.
 Para SimProX, las correcciones incrementan el tercer número y las nuevas capacidades el segundo;
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.56.1 — 2026-12-02
+
+- Versiones separadas en Acerca de y en la portada.
+- Alta individual de alumnos desde el curso y edición de integrantes de grupos.
 
 ## 0.56.0 — 2026-12-02
 

@@ -174,10 +174,10 @@ globalThis.SimDesktopShell=(()=>{
     const about=$('about-dialog');
     if(about){
       about.querySelector('h2').textContent='Acerca de SimProX Desktop';
-      const edition=about.querySelector('p:not(.about-product) .about-desktop');
+      const edition=about.querySelector('#about-desktop-platform');
       if(edition){
         const platform={win32:'Windows',linux:'GNU/Linux'}[globalThis.SimDesktopPlatform];
-        edition.textContent=platform?'· Desktop para '+platform:'· Desktop';
+        edition.textContent=platform?'· '+platform:'';
       }
     }
     installCloseDialog();

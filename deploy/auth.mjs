@@ -115,7 +115,7 @@ const classUsernameTaken=async(env,username,id)=>!!(await env.SIM_AUTH_DB.prepar
 const staffClassFilter = 'EXISTS (SELECT 1 FROM teacher_classes tc WHERE tc.class_id=classes.id AND tc.teacher_id=?)';
 const classScope = session=>session.role==='teacher'?{sql:' AND '+staffClassFilter,params:[session.teacher_id]}:{sql:'',params:[]};
 
-async function managedAccountRoute(action,body,env){
+async function managedAccountRoute(action,body,env,scope={sql:'',params:[]}){
  const db=env.SIM_AUTH_DB;
  const id=typeof body.id==='string'?body.id:'';
  const classId=typeof body.class_id==='string'?body.class_id:'';
@@ -144,7 +144,7 @@ async function managedAccountRoute(action,body,env){
   return json({error:'Elegí un rol e ingresá un nombre y un usuario de 3 a 32 caracteres.'},422);
  if(role==='student'&&(!/^[\p{L}\p{N} ._-]{2,40}$/u.test(name)||!classId))
   return json({error:'Elegí una clase e ingresá un alias de 2 a 40 caracteres.'},422);
- const cls=classId?await db.prepare('SELECT id,active,expires_at FROM classes WHERE id=?').bind(classId).first():null;
+ const cls=classId?await db.prepare('SELECT id,active,expires_at FROM classes WHERE id=?'+scope.sql).bind(classId,...scope.params).first():null;
  if(classId&&!cls)return json({error:'Clase no encontrada.'},404);
  if(role==='student'&&(!cls.active||cls.expires_at<=now()))return json({error:'El alumno necesita una clase vigente.'},422);
  if(await classUsernameTaken(env,username,''))return json({error:'Ese usuario ya está en uso.'},409);
@@ -155,8 +155,8 @@ async function managedAccountRoute(action,body,env){
  const teacher=role==='teacher';
  const person=teacher
   ?db.prepare('INSERT INTO teachers (id,display_name) VALUES (?,?)').bind(personId,name)
-  :db.prepare('INSERT INTO students (id,class_id,alias,alias_key,secret_digest,created_at) VALUES (?,?,?,?,?,?)')
-   .bind(personId,classId,name,name.toLocaleLowerCase('es-AR'),await digest(env.SIM_SESSION_SECRET,'student-secret:'+personId+':'+randomSession()),now());
+  :db.prepare('INSERT INTO students (id,class_id,alias,alias_key,secret_digest,created_at) SELECT ?,classes.id,?,?,?,? FROM classes WHERE id=? AND active=1 AND expires_at>?'+scope.sql)
+   .bind(personId,name,name.toLocaleLowerCase('es-AR'),await digest(env.SIM_SESSION_SECRET,'student-secret:'+personId+':'+randomSession()),now(),classId,now(),...scope.params);
  const account=db.prepare('INSERT INTO managed_accounts (id,username,secret_digest,teacher_id,student_id) VALUES (?,?,?,?,?)')
   .bind(accountId,username,secret,teacher?personId:null,teacher?null:personId);
  const statements=[person,account];
@@ -164,6 +164,7 @@ async function managedAccountRoute(action,body,env){
  try{
   await db.batch(statements);
  }catch(error){
+  if(/foreign key constraint/i.test(String(error)))return json({error:'El curso ya no está disponible para dar de alta al alumno.'},409);
   if(/unique constraint|username already in use/i.test(String(error)))return json({error:'El usuario o el alias ya está en uso.'},409);
   throw error;
  }
@@ -186,7 +187,7 @@ export async function authRoute(request,env){
   return json({ok:true},200,{'Set-Cookie':clearCookie()});
  }
  if(!['POST'].includes(request.method))return json({error:'Operación no disponible.'},404);
- let body;try{body=await bodyJson(request,path==='/api/auth/groups/create'?32000:2048);if(!body||typeof body!=='object'||Array.isArray(body))throw Error();}catch{return json({error:'Solicitud JSON inválida.'},400);}
+ let body;try{body=await bodyJson(request,['/api/auth/groups/create','/api/auth/groups/update'].includes(path)?32000:2048);if(!body||typeof body!=='object'||Array.isArray(body))throw Error();}catch{return json({error:'Solicitud JSON inválida.'},400);}
  if(path==='/api/auth/login'){
   const unified=body.role===undefined;
   const username=normalizeUsername(body.username);
@@ -275,28 +276,46 @@ export async function authRoute(request,env){
   return managedAccountRoute(path.slice('/api/auth/accounts/'.length),body,env);
  }
  const scope=classScope(s);
- if(path==='/api/auth/groups/list'||path==='/api/auth/groups/create'){
+ if(path==='/api/auth/students/create')return managedAccountRoute('create',{...body,role:'student'},env,scope);
+ if(path==='/api/auth/groups/list'||path==='/api/auth/groups/create'||path==='/api/auth/groups/update'){
   const classId=typeof body.class_id==='string'?body.class_id:'';
   const cls=await db.prepare('SELECT id FROM classes WHERE id=?'+scope.sql).bind(classId,...scope.params).first();
   if(!cls)return json({error:'Clase no encontrada.'},404);
   if(path.endsWith('/list')){
    const [students,groups]=await db.batch([
     db.prepare('SELECT st.id,st.alias FROM students st JOIN classes ON classes.id=st.class_id WHERE classes.id=?'+scope.sql+' ORDER BY st.alias COLLATE NOCASE,st.id').bind(classId,...scope.params),
-    db.prepare('SELECT t.id,t.label,st.alias FROM teams t JOIN classes ON classes.id=t.class_id LEFT JOIN team_members tm ON tm.class_id=t.class_id AND tm.team_id=t.id LEFT JOIN students st ON st.class_id=tm.class_id AND st.id=tm.student_id WHERE classes.id=?'+scope.sql+' ORDER BY t.label COLLATE NOCASE,st.alias COLLATE NOCASE').bind(classId,...scope.params),
+    db.prepare('SELECT t.id,t.label,st.alias,st.id AS student_id FROM teams t JOIN classes ON classes.id=t.class_id LEFT JOIN team_members tm ON tm.class_id=t.class_id AND tm.team_id=t.id LEFT JOIN students st ON st.class_id=tm.class_id AND st.id=tm.student_id WHERE classes.id=?'+scope.sql+' ORDER BY t.label COLLATE NOCASE,st.alias COLLATE NOCASE').bind(classId,...scope.params),
    ]);
    const byId=new Map();
    for(const row of groups.results){
-    if(!byId.has(row.id))byId.set(row.id,{id:row.id,label:row.label,members:[]});
-    if(row.alias!==null)byId.get(row.id).members.push(row.alias);
+    if(!byId.has(row.id))byId.set(row.id,{id:row.id,label:row.label,members:[],student_ids:[]});
+    if(row.student_id!==null){
+     byId.get(row.id).members.push(row.alias);
+     byId.get(row.id).student_ids.push(row.student_id);
+    }
    }
    return json({students:students.results,groups:[...byId.values()]});
   }
   const label=typeof body.label==='string'?body.label.trim():'';
   const members=body.student_ids;
-  if(!label||label.length>80||!Array.isArray(members)||!members.length||
+  if(!label||label.length>80||!Array.isArray(members)||
      members.some(id=>typeof id!=='string'||!id||id.length>100)||new Set(members).size!==members.length)
-   return json({error:'Ingresá un nombre y elegí al menos un alumno distinto de esta clase.'},422);
-  const ids=JSON.stringify(members),id=crypto.randomUUID();
+   return json({error:'Ingresá un nombre y seleccioná integrantes distintos de este curso.'},422);
+  const ids=JSON.stringify(members);
+  if(path.endsWith('/update')){
+   const groupId=typeof body.id==='string'?body.id:'';
+   const eligible='SELECT t.id FROM teams t JOIN classes ON classes.id=t.class_id WHERE t.id=? AND classes.id=?'+scope.sql+
+    ' AND (SELECT count(*) FROM students WHERE class_id=classes.id AND id IN (SELECT value FROM json_each(?)))=?';
+   const args=[groupId,classId,...scope.params,ids,members.length];
+   const [matched]=await db.batch([
+    db.prepare(eligible).bind(...args),
+    db.prepare('DELETE FROM team_members WHERE team_id IN ('+eligible+')').bind(...args),
+    db.prepare('INSERT INTO team_members (class_id,team_id,student_id) SELECT ?,valid.id,j.value FROM ('+eligible+') valid CROSS JOIN json_each(?) j').bind(classId,...args,ids),
+   ]);
+   if(!matched.results?.length)return json({error:'El grupo o sus integrantes no pertenecen al curso seleccionado.'},409);
+   return json({id:groupId});
+  }
+  const id=crypto.randomUUID();
   const [group]=await db.batch([
    db.prepare('INSERT OR IGNORE INTO teams (id,class_id,label) SELECT ?,classes.id,? FROM classes WHERE classes.id=?'+scope.sql+
     ' AND (SELECT count(*) FROM students WHERE class_id=classes.id AND id IN (SELECT value FROM json_each(?)))=? RETURNING id').bind(id,label,classId,...scope.params,ids,members.length),
@@ -350,7 +369,7 @@ export async function authRoute(request,env){
   return json({ok:true});
  }
  if(path==='/api/auth/list-classes'){
-  const rows=await env.SIM_AUTH_DB.prepare('SELECT id,label,username,active,created_at,expires_at,code_encrypted FROM classes WHERE 1=1'+scope.sql+' ORDER BY created_at DESC LIMIT 100').bind(...scope.params).all();
+  const rows=await env.SIM_AUTH_DB.prepare('SELECT id,label,username,active,created_at,expires_at,code_encrypted,(SELECT label FROM subjects WHERE id=classes.subject_id) AS subject FROM classes WHERE 1=1'+scope.sql+' ORDER BY created_at DESC LIMIT 100').bind(...scope.params).all();
   const classes=await Promise.all((rows.results||[]).map(async row=>{
    const {code_encrypted,...entry}=row;
    const code=row.active===1&&row.expires_at>now()?await decryptClassCode(env,row.id,code_encrypted):null;
