@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.54.30-alpha.3 — 2026-12-01
+
+- Resultados dinámicos del Ejemplo 20 en el inspector de Vista Completa.
+
 ## 0.54.30-alpha.2 — 2026-12-01
 
 - Superíndice Desktop en la bienvenida y el encabezado del editor.
