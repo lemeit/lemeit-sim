@@ -7,7 +7,7 @@ export function validateRelease(html,history,servedHistory,desktopVersion,online
   if(!visible||visible!==desktopVersion)throw new Error('Actualizar Acerca de: la versión de SimProX debe coincidir con Desktop.');
   if(!revision||revision!==latest)throw new Error('La revisión web debe coincidir con la última entrada del historial.');
   if([about,...onlinePages].some(page=>page.match(/data-online-version="([^"]+)"/)?.[1]!==revision))throw new Error('Actualizar la versión Online en Acerca de, ingreso y portada.');
-  if(onlinePages.length&&!onlinePages[0].includes('Revisión del portal · '+revision+'</small>'))throw new Error('Actualizar la revisión visible en el pie de la portada.');
+  if(onlinePages.length&&!/Revisión de portada · [1-9]\d*<\/small>/.test(onlinePages[0]))throw new Error('Indicar una revisión de portada en el pie.');
   if(history!==servedHistory)throw new Error('El historial servido no coincide con docs/CHANGELOG.md.');
   if(!/<ul>[\s\S]*?<li>/.test(about))throw new Error('Acerca de debe incluir los cambios de la versión.');
   return visible;

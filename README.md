@@ -33,7 +33,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.56.4 · Desktop 0.54.30 | Revisión web 0.56.4. Paquete Debian 0.54.30-alpha.3 publicado. |
+| Estado | SimProX Online 0.56.4 · Desktop 0.54.30 | Portada r1. Paquete Debian 0.54.30-alpha.3 publicado. |
 
 El portal usa un único ingreso por usuario y clave. Cada clase tiene un usuario corto editable que se comparte con su clave. El panel de administración permite cambiar el nombre visible sin cambiar ese usuario. Antes de publicar 0.54.11, aplicar `migrations/0005_class_usernames.sql` a la base D1 de acceso.
 

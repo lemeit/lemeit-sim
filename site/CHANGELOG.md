@@ -2,7 +2,7 @@
 
 La numeración del portal comienza en 0.1.0; las entregas anteriores no tenían versión explícita.
 Online sigue la versión del portal. Desktop sigue la versión del paquete instalado.
-Los cambios de portada y descargas incrementan la revisión web.
+La portada tiene un contador propio. Incrementarlo al cambiar su contenido o sus descargas.
 Para SimProX, las correcciones incrementan el tercer número y las nuevas capacidades el segundo;
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
@@ -10,7 +10,7 @@ El motor DWSIM conserva su propio número de versión.
 
 ## 0.56.4 — 2026-12-02
 
-- Requisitos del sistema y pasos de instalación y actualización de Desktop en Windows y Debian. Revisión del portal visible en el pie de la portada.
+- Requisitos del sistema y pasos de instalación y actualización de Desktop en Windows y Debian. La portada muestra su revisión independiente en el pie.
 
 ## 0.56.3 — 2026-12-02
 
