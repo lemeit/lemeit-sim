@@ -45,7 +45,20 @@ async function sessionFor(request,env){
   if(!configured(env))return null;
   const raw=cookie(request);if(!raw)return null;
   const key=await digest(env.SIM_SESSION_SECRET,'session:'+raw);
-  const result=await env.SIM_AUTH_DB.prepare('SELECT s.role,s.class_id,s.student_id,s.expires_at,c.active,c.label AS class_name,c.expires_at AS class_expires,st.alias AS student_name,s.account_id,a.active AS account_active,a.teacher_id,t.display_name AS teacher_name FROM sessions s LEFT JOIN classes c ON c.id=s.class_id LEFT JOIN students st ON st.id=s.student_id AND st.class_id=s.class_id LEFT JOIN managed_accounts a ON a.id=s.account_id LEFT JOIN teachers t ON t.id=a.teacher_id WHERE s.session_digest=?').bind(key).first();
+  const managed=raw.startsWith('m');
+  const sql=managed
+   ?`SELECT CASE WHEN a.teacher_id IS NOT NULL THEN 'teacher' ELSE 'student' END AS role,
+     st.class_id, st.id AS student_id, st.alias AS student_name, s.expires_at,
+     c.active, c.label AS class_name, c.expires_at AS class_expires,
+     s.account_id, a.active AS account_active, a.teacher_id, t.display_name AS teacher_name
+     FROM managed_sessions s JOIN managed_accounts a ON a.id=s.account_id
+     LEFT JOIN students st ON st.id=a.student_id LEFT JOIN classes c ON c.id=st.class_id
+     LEFT JOIN teachers t ON t.id=a.teacher_id WHERE s.session_digest=?`
+   :`SELECT s.role,s.class_id,s.student_id,s.expires_at,c.active,c.label AS class_name,
+     c.expires_at AS class_expires,st.alias AS student_name FROM sessions s
+     LEFT JOIN classes c ON c.id=s.class_id
+     LEFT JOIN students st ON st.id=s.student_id AND st.class_id=s.class_id WHERE s.session_digest=?`;
+  const result=await env.SIM_AUTH_DB.prepare(sql).bind(key).first();
   if(!result||result.expires_at<=now()||(result.account_id&&!result.account_active))return null;
   if(result.role==='student'&&(!result.active||result.class_expires<=now()))return null;
   return {role:result.role,class_id:result.class_id,class_name:result.role==='student'?result.class_name:null,class_expires_at:result.role==='student'?result.class_expires:null,student_id:result.role==='student'?result.student_id:null,student_name:result.role==='student'?result.student_name:null,expires_at:result.role==='student'?Math.min(result.expires_at,result.class_expires):result.expires_at,session_digest:key,account_id:result.account_id,teacher_id:result.teacher_id,teacher_name:result.teacher_name};
@@ -66,7 +79,13 @@ async function ok(db,key){await db.prepare('DELETE FROM login_attempts WHERE act
 async function issue(env,role,classId,account=null){
  // Una versión anterior del Worker solo reconoce cookies sin prefijo.
  const raw=(account?'m':'')+randomSession(),issued=now(),lifetime=role==='student'?4*3600:8*3600;
- await env.SIM_AUTH_DB.prepare('INSERT INTO sessions(session_digest,role,class_id,issued_at,expires_at,student_id,account_id) VALUES(?,?,?,?,?,?,?)').bind(await digest(env.SIM_SESSION_SECRET,'session:'+raw),role,classId,issued,issued+lifetime,account?.student_id||null,account?.id||null).run();
+ const key=await digest(env.SIM_SESSION_SECRET,'session:'+raw);
+ const db=env.SIM_AUTH_DB;
+ if(account){
+  await db.prepare('INSERT INTO managed_sessions (session_digest,account_id,issued_at,expires_at) VALUES (?,?,?,?)').bind(key,account.id,issued,issued+lifetime).run();
+ }else{
+  await db.prepare('INSERT INTO sessions (session_digest,role,class_id,issued_at,expires_at) VALUES (?,?,?,?,?)').bind(key,role,classId,issued,issued+lifetime).run();
+ }
  return {raw,lifetime};
 }
 function sameOrigin(request){
@@ -160,7 +179,10 @@ export async function authRoute(request,env){
  if(!sameOrigin(request))return json({error:'Origen o formato de solicitud no autorizado.'},403);
  if(path==='/api/auth/logout'&&request.method==='POST'){
   const raw=cookie(request);
-  if(raw)await env.SIM_AUTH_DB.prepare('DELETE FROM sessions WHERE session_digest=?').bind(await digest(env.SIM_SESSION_SECRET,'session:'+raw)).run();
+  if(raw){
+   const sql=raw.startsWith('m')?'DELETE FROM managed_sessions WHERE session_digest=?':'DELETE FROM sessions WHERE session_digest=?';
+   await env.SIM_AUTH_DB.prepare(sql).bind(await digest(env.SIM_SESSION_SECRET,'session:'+raw)).run();
+  }
   return json({ok:true},200,{'Set-Cookie':clearCookie()});
  }
  if(!['POST'].includes(request.method))return json({error:'Operación no disponible.'},404);

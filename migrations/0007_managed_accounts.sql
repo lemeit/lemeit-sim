@@ -8,22 +8,14 @@ CREATE TABLE managed_accounts (
   CHECK ((teacher_id IS NULL) <> (student_id IS NULL))
 );
 
-CREATE TABLE sessions_with_accounts (
-  session_digest TEXT PRIMARY KEY,
-  role TEXT NOT NULL CHECK (role IN ('student', 'teacher', 'admin')),
-  class_id TEXT REFERENCES classes(id) ON DELETE CASCADE,
+CREATE TABLE managed_sessions (
+  session_digest TEXT PRIMARY KEY NOT NULL,
+  account_id TEXT NOT NULL REFERENCES managed_accounts(id) ON DELETE CASCADE,
   issued_at INTEGER NOT NULL,
-  expires_at INTEGER NOT NULL,
-  student_id TEXT REFERENCES students(id),
-  account_id TEXT REFERENCES managed_accounts(id),
-  CHECK (role <> 'teacher' OR account_id IS NOT NULL)
+  expires_at INTEGER NOT NULL
 );
-INSERT INTO sessions_with_accounts (session_digest, role, class_id, issued_at, expires_at, student_id)
-  SELECT session_digest, role, class_id, issued_at, expires_at, student_id FROM sessions;
-DROP TABLE sessions;
-ALTER TABLE sessions_with_accounts RENAME TO sessions;
-CREATE INDEX idx_sessions_expire ON sessions(expires_at);
-CREATE INDEX idx_sessions_account ON sessions(account_id);
+CREATE INDEX idx_managed_sessions_expire ON managed_sessions(expires_at);
+CREATE INDEX idx_managed_sessions_account ON managed_sessions(account_id);
 
 CREATE TRIGGER managed_account_username_available BEFORE INSERT ON managed_accounts
 WHEN EXISTS (SELECT 1 FROM classes WHERE username = NEW.username)
