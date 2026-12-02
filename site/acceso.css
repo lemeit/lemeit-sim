@@ -1,27 +1,35 @@
-.access-page .access-intro { padding-bottom: 20px; }
-.access-class-intro { max-width: 29rem; margin: 7px auto 0; text-align: center; }
-.access-class-intro h2 { margin: 0 0 6px; font-size: clamp(1.05rem, 3vw, 1.3rem); }
-.access-class-intro p { margin: 0; font-size: .875rem; line-height: 1.5; text-wrap: pretty; }
+.access-wordmark { position: relative; margin: 0; }
+.access-wordmark sup { position: absolute; inset: -.85rem 0 auto auto; color: #9ae5b1; font-size: .95rem; }
+.access-sections { margin-top: 1.25rem; }
 
-.access-page .access-body { padding-block: 13px; }
-.access-page .access-body > #access-form {
-  width: min(100%, 425px);
+#access-form {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
   align-items: end;
-  gap: 8px 10px;
+  gap: .65rem;
+  max-width: 33rem;
+  margin: 1rem auto 0;
+  text-align: start;
 }
-.access-page #access-form .portal-field { margin: 0; gap: 3px; }
-.access-page #access-form .portal-field input,
-.access-page #access-form #access-submit { min-height: 36px; }
-#access-message { grid-column: 1 / -1; margin-block: 0; }
+#access-form label { display: grid; gap: .25rem; font-size: .875rem; font-weight: 600; }
+#access-form input {
+  width: 100%;
+  padding: .5rem .6rem;
+  border: 1px solid #a29a92;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.access-login button { border: 0; font: inherit; cursor: pointer; }
+.access-login #access-submit { padding: .5em .85em; font-size: .875rem; font-weight: 650; }
+.access-login button:focus-visible, #access-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.access-login button:disabled { cursor: wait; }
+.access-secondary { padding: .65em 1em; background: transparent; color: var(--accent); text-decoration: underline; }
+#access-message { grid-column: 1 / -1; margin: 0; }
+#access-message:empty { display: none; }
+.access-footer .lemeit-signature, .access-footer .footer-wordmark { font-size: inherit; }
 
-.access-page .access-footer { display: grid; justify-items: center; gap: 7px; text-align: center; }
-.access-page .access-footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 16px; }
-.access-page .access-footer .lemeit-signature,
-.access-page .access-footer .footer-wordmark { font-size: inherit; }
-
-@media (max-width: 470px) {
-  .access-page .access-body > #access-form { max-width: 290px; grid-template-columns: 1fr; }
-  .access-page #access-form #access-submit { justify-self: start; }
+@media (max-width: 30rem) {
+  #access-form { grid-template-columns: 1fr; max-width: 18rem; }
+  #access-submit { justify-self: start; }
 }

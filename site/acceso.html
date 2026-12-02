@@ -1,29 +1,47 @@
 <!doctype html>
-<html lang="es-AR" class="simprox-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ingreso · SimProx</title><link rel="icon" href="assets/favicon.svg?v=0.56.5" type="image/svg+xml"><link rel="stylesheet" href="simprox-theme.css?v=0.54.24"><link rel="stylesheet" href="style.css?v=0.56.5"><script src="theme-toggle.js?v=0.54.24" defer></script><script src="acceso.js?v=0.56.5" defer></script><link rel="stylesheet" href="/lemeit-signature.css?v=0.56.5">
-<link rel="stylesheet" href="/acceso.css?v=0.56.5">
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingreso · SimProX Online</title>
+  <link rel="icon" href="/assets/favicon.svg?v=0.56.6" type="image/svg+xml">
+  <link rel="stylesheet" href="/portada.css?v=0.56.6">
+  <link rel="stylesheet" href="/lemeit-signature.css?v=0.56.6">
+  <link rel="stylesheet" href="/acceso.css?v=0.56.6">
+  <script src="/acceso.js?v=0.56.6" defer></script>
 </head>
 <body class="access-page">
-<main class="access-layout">
-<section class="access-card" aria-label="Ingreso a SimProX">
-<div class="access-intro">
-<h1 class="access-wordmark"><img src="assets/welcome-brand.svg?v=0.54.24" alt="SimProX · Simulación de procesos" width="656" height="168"><sup>Online</sup></h1>
-<img class="access-flow" src="assets/welcome-flow.svg?v=0.54.24" alt="" width="760" height="232">
-<div class="access-class-intro">
-<h2>Simulación de procesos en el aula</h2>
-<p>Modelá operaciones unitarias, analizá balances de materia y energía y compará condiciones de operación. Docentes y estudiantes pueden revisar las simulaciones y fundamentar los resultados con criterios de ingeniería.</p>
-</div>
-</div>
-<div class="access-body">
-<p id="access-notice" class="access-current portal-message" role="status" hidden></p>
-<div id="access-current" class="access-current" hidden><p id="access-current-label"></p><a id="access-continue" class="portal-button primary" href="/">Continuar</a><button id="access-switch" type="button" class="portal-button">Cambiar de usuario</button></div>
-<form id="access-form">
-<label class="portal-field">Usuario<input id="access-identity" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" required></label>
-<label class="portal-field">Clave<input id="access-password" name="password" type="password" autocomplete="current-password" required></label>
-<button id="access-submit" type="submit" class="portal-button primary">Ingresar</button>
-<p id="access-message" class="portal-message" role="status"></p>
-</form>
-</div>
-</section>
-<footer class="access-footer"><nav aria-label="Enlaces de SimProX"><a href="/portada.html">Portada de SimProX</a><a href="https://wiki.lemeit.ar/sim/manual-de-uso/">Ayuda</a><a href="/creditos.html#licencias">Licencias</a><a href="/creditos.html#autoria">Autoría</a><a class="lemeit-signature" href="https://lemeit.ar/" target="_blank" rel="noopener noreferrer">Proyectos <b class="footer-wordmark">lem<span>e</span>it</b> ↗</a></nav><small>Versión de SimProX Online <span data-online-version="0.56.5">0.56.5</span></small></footer>
-</main>
-</body></html>
+  <div class="page">
+    <nav aria-label="Navegación principal">
+      <a href="/portada.html">Portada de SimProX</a>
+      <a href="/portada.html#descargas">Descargas</a>
+      <a href="https://wiki.lemeit.ar/sim/">Wiki del proyecto</a>
+      <a href="https://wiki.lemeit.ar/sim/manual-de-uso/">Ayuda</a>
+    </nav>
+    <main>
+      <div class="welcome">
+        <h1 class="access-wordmark welcome-brand"><img src="/assets/welcome-brand.svg?v=0.56.6" alt="SimProX · Simulación de procesos" width="656" height="168"><sup>Online</sup></h1>
+        <img class="welcome-flow" src="/assets/welcome-flow.svg?v=0.56.6" alt="" width="760" height="232">
+      </div>
+      <div class="sections access-sections">
+        <section class="edition" aria-labelledby="access-presentation">
+          <h2 id="access-presentation">Simulación de procesos en el aula</h2>
+          <p>Modelá operaciones unitarias, analizá balances de materia y energía y compará condiciones de operación. En clase, usá las simulaciones para interpretar resultados y fundamentar decisiones de diseño.</p>
+        </section>
+        <section class="edition access-login" aria-labelledby="access-heading">
+          <h2 id="access-heading">Ingresar a SimProX Online</h2>
+          <p id="access-notice" class="access-current portal-message" role="status" hidden></p>
+          <div id="access-current" class="access-current" hidden><p id="access-current-label"></p><a id="access-continue" class="action" href="/">Continuar</a><button id="access-switch" type="button" class="access-secondary">Cambiar de usuario</button></div>
+          <form id="access-form">
+          <label class="portal-field">Usuario<input id="access-identity" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" required></label>
+          <label class="portal-field">Clave<input id="access-password" name="password" type="password" autocomplete="current-password" required></label>
+          <button id="access-submit" type="submit" class="action">Ingresar</button>
+          <p id="access-message" class="portal-message" role="status"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+    <footer class="access-footer"><a href="/creditos.html#licencias">Licencias</a><a href="/creditos.html#autoria">Autoría</a><a class="lemeit-signature" href="https://lemeit.ar/" target="_blank" rel="noopener noreferrer">Proyectos <b class="footer-wordmark">lem<span>e</span>it</b> ↗</a><small class="portal-revision muted">Versión de SimProX Online <span data-online-version="0.56.6">0.56.6</span></small></footer>
+  </div>
+</body>
+</html>

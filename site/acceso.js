@@ -1,15 +1,5 @@
 (()=>{
  'use strict';
- if(typeof window!=='undefined')window.SimproxTheme?.init();
- const wordmark=document.querySelector('.access-wordmark');
- const logo=wordmark.querySelector('img');
- const showOnline=()=>wordmark.classList.add('access-wordmark-ready');
- if(logo.complete)showOnline();
- else {
-  logo.addEventListener('load',showOnline,{once:true});
-  logo.addEventListener('error',showOnline,{once:true});
- }
-
  const el=id=>document.getElementById(id),form=el('access-form'),identity=el('access-identity'),password=el('access-password'),message=el('access-message'),submit=el('access-submit');
  const params=new URLSearchParams(location.search);
  const pages=new Map([['/','abrir el simulador'],['/index.html','abrir el simulador'],['/ejemplos.html','ver los ejemplos'],['/ayuda.html','ver la guía de uso'],['/catalogo.html','consultar el catálogo'],['/adaptacion.html','consultar la guía de adaptación']]);
