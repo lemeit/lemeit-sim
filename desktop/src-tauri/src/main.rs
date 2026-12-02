@@ -26,10 +26,14 @@ type StartupState = Arc<Mutex<Startup>>;
 
 fn gateway_command() -> Result<Command, &'static str> {
     let binary = std::env::current_exe().map_err(|_| "No se pudo ubicar SimProx Desktop.")?;
+    let windows_runtime = binary.with_file_name("simprox-runtime");
+    let windows_installed = cfg!(windows) && windows_runtime.is_dir();
     let installed = cfg!(target_os = "linux")
         && binary.parent() == Some(Path::new("/usr/lib/simprox"));
     let root = if installed {
         PathBuf::from("/usr/share/simprox")
+    } else if windows_installed {
+        windows_runtime
     } else {
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
     };
@@ -38,12 +42,23 @@ fn gateway_command() -> Result<Command, &'static str> {
         return Err("Faltan archivos de SimProx Desktop. Revisá la instalación.");
     }
 
-    let python = std::env::var_os("SIM_DESKTOP_PYTHON")
-        .unwrap_or_else(|| if cfg!(windows) { "python".into() } else { "python3".into() });
+    let python = if windows_installed {
+        root.join("python/python.exe").into_os_string()
+    } else {
+        std::env::var_os("SIM_DESKTOP_PYTHON")
+            .unwrap_or_else(|| if cfg!(windows) { "python".into() } else { "python3".into() })
+    };
     let mut command = Command::new(python);
     command.current_dir(&root).arg("-B").arg(server)
         .args(["--desktop", "--port", "5920"]);
-    if cfg!(windows) {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        command.creation_flags(0x08000000); // CREATE_NO_WINDOW
+    }
+    if windows_installed {
+        command.arg("--engine-root").arg(root.join("dwsim"));
+    } else if cfg!(windows) {
         let runtime = std::env::var_os("SIM_DESKTOP_ENGINE_ROOT")
             .map(PathBuf::from)
             .ok_or("Configurá SIM_DESKTOP_ENGINE_ROOT con la carpeta del motor DWSIM.")?;
@@ -298,8 +313,7 @@ fn main() {
             let _ = window.set_resizable(true);
             let _ = window.set_maximizable(true);
             let _ = window.set_min_size(Some(tauri::LogicalSize::new(800.0, 600.0)));
-            let _ = window.set_size(tauri::LogicalSize::new(1200.0, 800.0));
-            let _ = window.center();
+            let _ = window.maximize();
         })
         .plugin(tauri_plugin_dialog::init())
         .manage(StartupProject(Mutex::new(std::env::args_os().nth(1).map(PathBuf::from))))

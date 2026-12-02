@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## En desarrollo
+
+- La bienvenida se ajusta al tamaño de la ventana. El editor usa la maximización del sistema y Acerca de muestra la plataforma.
+
 ## 0.54.30-alpha.3 — 2026-12-01
 
 - Resultados dinámicos del Ejemplo 20 en el inspector de Vista Completa.
