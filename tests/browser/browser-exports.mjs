@@ -870,7 +870,7 @@ test('Calcular propio, tema único y navegación integrada',async t=>{
   assert(await page.getByLabel('Usuario',{exact:true}).isVisible());
   assert(await page.getByLabel('Clave',{exact:true}).isVisible());
   assert.equal(await page.locator('#access-form input').count(),2);
-  assert.equal(await page.getByRole('link',{name:'Inicio y descargas'}).getAttribute('href'),'/portada.html');
+  assert.equal(await page.getByRole('link',{name:'Portada de SimProX'}).getAttribute('href'),'/portada.html');
   await page.route('**/api/auth/login',async route=>{
     assert.deepEqual(route.request().postDataJSON(),{username:'lab-ind',password:'TEST-CLASS-CODE'});
     await route.fulfill({status:401,json:{error:'Credencial incorrecta o código vencido.'}});
