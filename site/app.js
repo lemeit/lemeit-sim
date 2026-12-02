@@ -455,7 +455,7 @@ function streamField(n,key){const unit=SimproxStreams.unit(n,key),value=SimproxS
 function shown(key,value,n=null,digits=resultDigits){const unit=n?SimproxStreams.unit(n,key):SimproxStreams.defaultUnit(key),v=SimproxStreams.fromCanonical(key,value,unit);return `${v===null?'—':fmt(v,digits)} ${esc(unit)}`;}
 function streamReading(n,key,value){const unit=SimproxStreams.unit(n,key),converted=SimproxStreams.fromCanonical(key,value,unit);return `<div class="reading-row"><span>${streamLabels[key]}</span><b>${converted===null?'—':fmt(converted,5)} ${esc(unit)}</b></div>`;}
 function renderStreamInspector(n,r){
-  const tab=streamTabs.get(n.id)||'conditions',feed=isFeed(n);
+  const tab=streamTabs.get(n.id)||(dynamicResult?'results':'conditions'),feed=isFeed(n);
   let html=`<div class="stream-tabs" role="group" aria-label="Propiedades de la corriente">${[['conditions','Condiciones'],['composition','Composición'],['results','Resultados']].map(([key,label])=>`<button type="button" data-stream-tab="${key}" aria-pressed="${tab===key}">${label}</button>`).join('')}</div>`;
   if(tab==='conditions'){
     html+=`<p class="mini">Paquete de propiedades: <strong>${esc(graph.model)}</strong></p>`;
@@ -473,6 +473,11 @@ function renderStreamInspector(n,r){
       const sum=graph.compounds.reduce((total,c)=>total+(n.composition?.[c]||0),0);html+=`<p class="mini" role="status">Suma: ${fmt(sum,6)} / 1${Math.abs(sum-1)>1e-6?' · Completá la composición.':''}</p>`;
     }else html+='<p class="mini">La composición de esta corriente la determina el cálculo. Consultá Resultados para ver las fracciones másicas y molares.</p>';
   }else{
+    if(dynamicResult){
+      const prepared=SimDynamics.prepare(graph);
+      const rows=dynamicObjectReadings(prepared,n);
+      return html+(rows?renderDynamicReadings(rows):'<p class="mini">La integración dinámica no registró propiedades de esta corriente.</p>');
+    }
     if(!r)return html+'<p class="mini">Sin resultados vigentes. Ejecutá Calcular para obtener las propiedades reales de DWSIM.</p>';
     const mixture=r.phases?.find(p=>p.name==='Mixture')||r.phases?.[0];
     html+='<details class="stream-phase"><summary>Unidades de los resultados</summary>'+Object.keys(streamLabels).filter(k=>k!=='vapor_fraction').map(k=>selectField('unit:'+k,streamLabels[k],Object.keys(SimproxStreams.units[k]).map(u=>[u,u]),SimproxStreams.unit(n,k))).join('')+'</details>';
@@ -527,6 +532,10 @@ function renderInspector(){
   }
   if(n.type==='EnergyStream')html+='<p class="inspector-description">Representa calor transferido, sin caudal de materia. En los calentadores y enfriadores actuales se especifica la temperatura de salida: DWSIM calcula la potencia térmica, que se consulta en el balance del equipo. Las corrientes de energía también pueden representar trabajo en otros equipos.</p>';
   if(r&&n.type!=='MaterialStream')html+=`<p class="inspector-section">RESULTADOS DE DWSIM</p><div class="inspector-readings"><div class="reading-row">Temperatura <b>${fmt(r.temperature_K-273.15)} °C</b></div><div class="reading-row">Presión <b>${fmt(r.pressure_Pa/1000)} kPa</b></div><div class="reading-row">Caudal <b>${fmt(r.mass_flow_kg_s)} kg/s</b></div></div>`;
+  if(dynamicResult&&!isStream(n)){
+    const rows=dynamicObjectReadings(SimDynamics.prepare(graph),n);
+    html+=rows?renderDynamicReadings(rows):'<p class="mini">La integración dinámica no registró resultados individuales de este equipo.</p>';
+  }
   if(n.type==='HeatExchanger'&&SimGuidedHx.extract(graph,null))html+='<div class="guided-hx-entry"><p class="inspector-section">PRÁCTICA DEL EJEMPLO 13</p><p class="mini">Explorá el intercambio de calor, anticipá las temperaturas y comparalas con DWSIM.</p><button type="button" id="guided-hx-start" class="outline-button">Iniciar actividad guiada</button></div>';
   html+='<button class="delete-button" id="delete-selected">Eliminar objeto y sus conexiones</button>';container.innerHTML=html;
 }
@@ -607,30 +616,45 @@ function selectResultsView(view){
     section.hidden=section.dataset.resultsContent!==view;
   }
 }
-function renderDynamicResults({payload,streamIds,objectId}){
-  const {points}=dynamicResult,final=points.at(-1);
-  const [feed,intoTank,fromTank,outlet]=streamIds.map(nodeById);
-  const time=fmt(final.time_s);
-  const tank=nodeById(objectId);
-  const row=(label,value)=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>';
-  const card=(node,role,rows)=>'<details class="results-card stream-result" open><summary><span>'+esc(node.name)+'</span><strong>'+role+'</strong></summary><dl>'+rows+'</dl></details>';
-  const feedRows=row('Caudal másico fijado',shown('mass_flow',payload.feed_mass_flow_kg_s,feed))+
-    row('Presión de alimentación fijada',shown('pressure_kPa',payload.feed_pressure_kPa,feed))+
-    row('Temperatura de alimentación fijada',shown('temperature_C',feed.temperature_C,feed));
-  const outletRows=row('Caudal másico calculado',shown('mass_flow',final.outlet_kg_s,outlet))+
-    row('Presión de descarga fijada',shown('pressure_kPa',payload.outlet_pressure_kPa,outlet));
-  const tankRows=[
+function dynamicObjectReadings({payload,streamIds,objectId},node){
+  const [feed,,,outlet]=streamIds;
+  const final=dynamicResult.points.at(-1);
+  if(node.id===feed)return [
+    ['Caudal másico fijado',shown('mass_flow',payload.feed_mass_flow_kg_s,node)],
+    ['Presión de alimentación fijada',shown('pressure_kPa',payload.feed_pressure_kPa,node)],
+    ['Temperatura de alimentación fijada',shown('temperature_C',node.temperature_C,node)]
+  ];
+  if(node.id===outlet)return [
+    ['Caudal másico calculado',shown('mass_flow',final.outlet_kg_s,node)],
+    ['Presión de descarga fijada',shown('pressure_kPa',payload.outlet_pressure_kPa,node)]
+  ];
+  if(node.id===objectId)return [
     ['Nivel calculado',final.level_m,'m'],
     ['Volumen derivado',final.volume_m3,'m³'],
     ['Llenado derivado',final.fill_pct,'%'],
     ['Masa estimada',final.mass_kg,'kg']
-  ].filter(([,value])=>Number.isFinite(value)).map(([label,value,unit])=>row(label,fmt(value)+' '+unit)).join('');
+  ].filter(([,value])=>Number.isFinite(value)).map(([label,value,unit])=>[label,fmt(value)+' '+unit]);
+  return null;
+}
+function renderDynamicReadings(rows){
+  const time=fmt(dynamicResult.points.at(-1).time_s);
+  return '<p class="inspector-section">RESULTADOS DINÁMICOS</p><p class="mini">Última muestra · '+time+' s</p><div class="inspector-readings">'+
+    rows.map(([label,value])=>'<div class="reading-row"><span>'+label+'</span><b>'+value+'</b></div>').join('')+'</div>';
+}
+function renderDynamicResults(prepared){
+  const {streamIds,objectId}=prepared;
+  const {points}=dynamicResult;
+  const [feed,intoTank,fromTank,outlet]=streamIds.map(nodeById);
+  const time=fmt(points.at(-1).time_s);
+  const tank=nodeById(objectId);
+  const rows=node=>dynamicObjectReadings(prepared,node).map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
+  const card=(node,role)=>'<details class="results-card stream-result" open><summary><span>'+esc(node.name)+'</span><strong>'+role+'</strong></summary><dl>'+rows(node)+'</dl></details>';
   $('result-meta').textContent='Dinámica · '+points.length+' muestras';
   $('results').innerHTML=
     '<section class="balance-grid" data-results-content="balances"><p class="results-note">Última muestra · '+time+' s</p>'+
-    '<article class="results-card"><h3>'+esc(tank.name)+'</h3><dl>'+tankRows+'</dl></article></section>'+
+    '<article class="results-card"><h3>'+esc(tank.name)+'</h3><dl>' +rows(tank)+'</dl></article></section>'+
     '<section class="stream-results" data-results-content="streams"><p class="results-note">Última muestra · '+time+' s</p>'+
-    card(feed,'Alimentación',feedRows)+card(outlet,'Descarga',outletRows)+
+    card(feed,'Alimentación')+card(outlet,'Descarga')+
     '<p class="results-note">La integración no registró las propiedades de '+esc(intoTank.name)+' ni de '+esc(fromTank.name)+'.</p></section>';
   selectResultsView(resultsView);
 }
@@ -713,7 +737,7 @@ async function calculateDynamic(){
     $('calculation-state').textContent='Resultados dinámicos vigentes';renderDynamicResults(prepared);
     rememberRun('dynamic',data);recordActivity('Integración dinámica completada');notice('Integración temporal completada con DWSIM.');showDynamicChart(data,prepared);
   }catch(error){resultValidity='none';lastCalculation={time:new Date().toISOString(),engine,state:'failed',ok:false,message:error.message,duration_ms:Math.round(performance.now()-started)};$('calculation-state').textContent='Integración fallida';$('result-meta').textContent='Sin resultados dinámicos';notice(error.message,true);recordActivity('Integración dinámica fallida',error.message);}
-  finally{busy=false;document.body.classList.remove('calculating');updateControls();renderDiagram();renderServerDetails();}
+  finally{busy=false;document.body.classList.remove('calculating');updateControls();renderDiagram();renderInspector();renderServerDetails();}
 }
 let calculationPending=false;
 async function calculate(){

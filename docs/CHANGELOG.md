@@ -8,6 +8,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.54.39 — 2026-12-02
+
+- Resultados dinámicos del Ejemplo 20 en el inspector de Vista Completa.
+
 ## 0.54.38 — 2026-12-01
 
 - Descargas Debian actualizadas a 0.54.30 alpha 2 y logotipo de Debian visible sin iniciar sesión.
