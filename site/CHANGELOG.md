@@ -8,6 +8,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.56.0 — 2026-12-02
+
+- Mis clases permite crear y consultar grupos de trabajo de uno o más alumnos.
+
 ## 0.55.1 — 2026-12-02
 
 - Bienvenida Desktop ajustada a una sola pantalla, editor maximizado por el sistema y plataforma visible en Acerca de.

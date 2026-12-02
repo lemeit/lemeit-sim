@@ -93,8 +93,8 @@ function sameOrigin(request){
  return request.headers.get('Origin')===expected &&
    (request.headers.get('Content-Type')||'').split(';')[0]==='application/json';
 }
-async function bodyJson(request){
- const text=await request.text();if(text.length>2048)throw Error('Datos demasiado extensos.');
+async function bodyJson(request,limit=2048){
+ const text=await request.text();if(text.length>limit)throw Error('Datos demasiado extensos.');
  return JSON.parse(text);
 }
 export async function authorize(request,env,role='student'){
@@ -186,7 +186,7 @@ export async function authRoute(request,env){
   return json({ok:true},200,{'Set-Cookie':clearCookie()});
  }
  if(!['POST'].includes(request.method))return json({error:'Operación no disponible.'},404);
- let body;try{body=await bodyJson(request);if(!body||typeof body!=='object'||Array.isArray(body))throw Error();}catch{return json({error:'Solicitud JSON inválida.'},400);}
+ let body;try{body=await bodyJson(request,path==='/api/auth/groups/create'?32000:2048);if(!body||typeof body!=='object'||Array.isArray(body))throw Error();}catch{return json({error:'Solicitud JSON inválida.'},400);}
  if(path==='/api/auth/login'){
   const unified=body.role===undefined;
   const username=normalizeUsername(body.username);
@@ -275,6 +275,36 @@ export async function authRoute(request,env){
   return managedAccountRoute(path.slice('/api/auth/accounts/'.length),body,env);
  }
  const scope=classScope(s);
+ if(path==='/api/auth/groups/list'||path==='/api/auth/groups/create'){
+  const classId=typeof body.class_id==='string'?body.class_id:'';
+  const cls=await db.prepare('SELECT id FROM classes WHERE id=?'+scope.sql).bind(classId,...scope.params).first();
+  if(!cls)return json({error:'Clase no encontrada.'},404);
+  if(path.endsWith('/list')){
+   const [students,groups]=await db.batch([
+    db.prepare('SELECT st.id,st.alias FROM students st JOIN classes ON classes.id=st.class_id WHERE classes.id=?'+scope.sql+' ORDER BY st.alias COLLATE NOCASE,st.id').bind(classId,...scope.params),
+    db.prepare('SELECT t.id,t.label,st.alias FROM teams t JOIN classes ON classes.id=t.class_id LEFT JOIN team_members tm ON tm.class_id=t.class_id AND tm.team_id=t.id LEFT JOIN students st ON st.class_id=tm.class_id AND st.id=tm.student_id WHERE classes.id=?'+scope.sql+' ORDER BY t.label COLLATE NOCASE,st.alias COLLATE NOCASE').bind(classId,...scope.params),
+   ]);
+   const byId=new Map();
+   for(const row of groups.results){
+    if(!byId.has(row.id))byId.set(row.id,{id:row.id,label:row.label,members:[]});
+    if(row.alias!==null)byId.get(row.id).members.push(row.alias);
+   }
+   return json({students:students.results,groups:[...byId.values()]});
+  }
+  const label=typeof body.label==='string'?body.label.trim():'';
+  const members=body.student_ids;
+  if(!label||label.length>80||!Array.isArray(members)||!members.length||
+     members.some(id=>typeof id!=='string'||!id||id.length>100)||new Set(members).size!==members.length)
+   return json({error:'Ingresá un nombre y elegí al menos un alumno distinto de esta clase.'},422);
+  const ids=JSON.stringify(members),id=crypto.randomUUID();
+  const [group]=await db.batch([
+   db.prepare('INSERT OR IGNORE INTO teams (id,class_id,label) SELECT ?,classes.id,? FROM classes WHERE classes.id=?'+scope.sql+
+    ' AND (SELECT count(*) FROM students WHERE class_id=classes.id AND id IN (SELECT value FROM json_each(?)))=? RETURNING id').bind(id,label,classId,...scope.params,ids,members.length),
+   db.prepare('INSERT INTO team_members (class_id,team_id,student_id) SELECT t.class_id,t.id,j.value FROM teams t CROSS JOIN json_each(?) j WHERE t.id=? AND t.class_id=?').bind(ids,id,classId),
+  ]);
+  if(!group.results?.length)return json({error:'El nombre ya está en uso o cambió la lista de alumnos o el acceso a la clase.'},409);
+  return json({id,label},201);
+ }
  if(path==='/api/auth/create-class'||path==='/api/auth/update-class'){
   const editing=path.endsWith('update-class');
   const label=typeof body.label==='string'?body.label.trim():'';
