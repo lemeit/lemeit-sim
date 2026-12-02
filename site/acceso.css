@@ -1,4 +1,27 @@
-.access-page .access-footer{display:grid;justify-items:center;gap:8px;text-align:center}
-.access-page .access-footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px}
-.access-class-intro{max-width:34rem;margin:0 auto 18px}
-.access-class-intro p{margin:0 0 6px;line-height:1.45}
+.access-page .access-intro { padding-bottom: 20px; }
+.access-class-intro { max-width: 29rem; margin: 7px auto 0; text-align: center; }
+.access-class-intro h2 { margin: 0 0 6px; font-size: clamp(1.05rem, 3vw, 1.3rem); }
+.access-class-intro p { margin: 0; font-size: .875rem; line-height: 1.5; text-wrap: pretty; }
+
+.access-page .access-body { padding-block: 13px; }
+.access-page .access-body > #access-form {
+  width: min(100%, 425px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 10px;
+}
+.access-page #access-form .portal-field { margin: 0; gap: 3px; }
+.access-page #access-form .portal-field input,
+.access-page #access-form #access-submit { min-height: 36px; }
+#access-message { grid-column: 1 / -1; margin-block: 0; }
+
+.access-page .access-footer { display: grid; justify-items: center; gap: 7px; text-align: center; }
+.access-page .access-footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 16px; }
+.access-page .access-footer .lemeit-signature,
+.access-page .access-footer .footer-wordmark { font-size: inherit; }
+
+@media (max-width: 470px) {
+  .access-page .access-body > #access-form { max-width: 290px; grid-template-columns: 1fr; }
+  .access-page #access-form #access-submit { justify-self: start; }
+}
