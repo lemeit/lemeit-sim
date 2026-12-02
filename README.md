@@ -147,7 +147,7 @@ La versión del portal es independiente de **DWSIM 10.2.15**. La versión efecti
 - **Herramientas → Estado de motores** es un monitor de consulta. **Administración de clases** es un acceso privado protegido en servidor. No hay inicio, parada ni reinicio remoto de motores.
 - Para cambiar de rol, cerrar la sesión actual. Elegir una opción en el formulario no concede permisos sin validar su credencial.
 
-[Guía para administrar clases](docs/administracion-clases.md) · [Acceso y seguridad](docs/acceso-clases-admin.md) · [Índice de documentación](docs/README.md).
+[Guía para administrar clases](docs/administracion-clases.md) · [Plan de roles docentes y equipos](docs/roles-docentes.md) · [Acceso y seguridad](docs/acceso-clases-admin.md) · [Índice de documentación](docs/README.md).
 
 ## Biblioteca de ejemplos · referencias iniciales 01–13
 
