@@ -810,6 +810,26 @@ test('Ventana de balances respeta motor Debian fijado en ventana principal',asyn
  await popup.close();
 });
 
+test('Administración se abre desde el pie sin salir del editor',async t=>{
+  const page=await browserPage(t,result,async page=>{
+    await page.route('**/api/auth/me',route=>{
+      const now=Math.floor(Date.now()/1000);
+      return route.fulfill({json:{authenticated:true,role:'admin',server_time:now,expires_at:now+3600}});
+    });
+  },'simple');
+  await page.setViewportSize({width:1034,height:710});
+  const editorUrl=page.url();
+  const mode=await page.locator('#workspace-view').boundingBox();
+  const toolbar=await page.locator('.app-header .command-bar').boundingBox();
+  assert.ok(mode && toolbar && mode.y+mode.height<=toolbar.y);
+  await page.locator('footer #admin-nav-link').click();
+  const dialog=page.locator('#admin-workspace');
+  await dialog.frameLocator('iframe').getByRole('heading',{name:'Clases y accesos'}).waitFor();
+  assert.equal(page.url(),editorUrl);
+  await dialog.getByRole('button',{name:'Cerrar Administración'}).click();
+  assert.equal(await dialog.isVisible(),false);
+});
+
 test('Calcular propio, tema único y navegación integrada',async t=>{
   const page=await browserPage(t);
   assert.equal(await page.locator('#theme-toggle').count(),1);
@@ -935,6 +955,7 @@ test('SimProx 0.47.9: iconografía coherente y detalles informativos sin flechas
  const controls=page.locator('.app-menu>summary');
  assert.equal(await controls.first().evaluate(el=>getComputedStyle(el).listStyleType),'none');
  await page.goto(new URL('/admin.html',page.url()).href,{waitUntil:'networkidle'});
+ await page.locator('#admin-services > summary').click();
  const history=page.locator('.services-history').first();
  assert.equal(await history.locator('summary').evaluate(el=>getComputedStyle(el,'::before').backgroundSize),'7px 1px, 1px 7px, auto');
  await history.locator('summary').click();
@@ -1473,13 +1494,8 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   assert.equal(await dockControls.filter({visible:true}).count(),0);
   assert(!await page.locator('#tools-menu').isVisible());
   const admin=page.locator('#admin-nav-link');
-  const colors=await admin.evaluate(link=>{
-    link.hidden=false;
-    const {color,backgroundColor}=getComputedStyle(link);
-    return {color,backgroundColor};
-  });
-  assert.deepEqual(colors,{color:'rgb(155, 61, 0)',backgroundColor:'rgb(255, 255, 255)'});
-  await admin.evaluate(link=>{link.hidden=true;});
+  assert.equal(await admin.evaluate(link=>link.closest('footer')?.className),'site-footer');
+  assert.equal(await page.locator('.app-header #admin-nav-link').count(),0);
   await openProject(page,example);
   await page.locator('#simple-add').click();
   assert(await page.locator('.equipment-panel').isVisible());
