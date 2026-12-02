@@ -49,6 +49,12 @@ test('teaching structure preserves existing access and enforces team membership 
     assert.throws(() => db.exec("INSERT INTO team_members VALUES ('a', 'team-a', 'student-b')"), /FOREIGN KEY/)
     assert.throws(() => db.exec("INSERT INTO team_members VALUES ('b', 'team-a', 'student-b')"), /FOREIGN KEY/)
     assert.equal(db.prepare('SELECT count(*) AS total FROM team_members').get().total, 1)
+
+    apply(db, '0007_managed_accounts.sql')
+    const previousSession = db.prepare("SELECT role, class_id, student_id, account_id FROM sessions WHERE session_digest = 'session-a'").get()
+    assert.deepEqual({...previousSession}, {role: 'student', class_id: 'a', student_id: 'student-a', account_id: null})
+    assert.equal(db.prepare('SELECT COUNT(*) AS total FROM projects').get().total, 1)
+    assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), [])
   } finally {
     db.close()
   }
