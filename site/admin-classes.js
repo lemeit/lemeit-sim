@@ -50,7 +50,7 @@ async function listClasses(){
   target.replaceChildren();
   for(const entry of classes){
    const tr=document.createElement('tr'),label=document.createElement('td'),codeCell=document.createElement('td'),state=document.createElement('td'),expires=document.createElement('td'),action=document.createElement('td');
-   label.textContent=entry.label;
+   label.textContent=entry.subject?entry.subject+" · "+entry.label:entry.label;
    const userCell=document.createElement('td');
    userCell.textContent=entry.username||'Pendiente';
    const edit=document.createElement('button');edit.type='button';edit.textContent='Editar';
@@ -92,7 +92,7 @@ async function listClasses(){
    }
    tr.append(label,userCell,codeCell,state,expires,action);target.append(tr);
   }
-  document.dispatchEvent(new CustomEvent('sim-class-list-updated',{detail:classes.map(({id,label,username})=>({id,label,username}))}));
+  document.dispatchEvent(new CustomEvent('sim-class-list-updated',{detail:classes.map(({id,label,username,subject})=>({id,label,username,subject}))}));
   message.textContent=classes.length?classes.length+' clases · '+classes.filter(c=>c.active===1&&c.expires_at>Date.now()/1000).length+' activas':'Todavía no hay clases. Creá el primer código arriba.';
  }catch(error){message.textContent=error.message;}
 }

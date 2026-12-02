@@ -4,7 +4,7 @@ import {validateRelease,checkRelease} from '../../../deploy/check-release.mjs';
 import {readFileSync} from 'node:fs';
 test('la entrega tiene versión y cambios coherentes en Acerca de e historial',async()=>{assert.match(await checkRelease(),/^\d+\.\d+\.\d+$/);});
 test('se comprueban por separado la versión de SimProX y la revisión web',()=>{
-  const html='<html data-portal-version="0.2.0"><dialog id="about-dialog">Versión de SimProX · 0.1.1<ul><li>Cambio</li></ul></dialog>';
+  const html='<html data-portal-version="0.2.0"><dialog id="about-dialog"><strong data-desktop-version="0.1.1">0.1.1</strong><strong data-online-version="0.2.0">0.2.0</strong><ul><li>Cambio</li></ul></dialog>';
   const history='## 0.2.0 — fecha';
   assert.equal(validateRelease(html,history,history,'0.1.1'),'0.1.1');
   assert.throws(()=>validateRelease(html,history,history,'0.1.2'),/Acerca de/);

@@ -1,6 +1,6 @@
 # Actividades en SimProX Online
 
-La clase organiza alumnos, grupos y actividades. **Un grupo de trabajo tiene uno o más alumnos.** Un grupo de una persona usa el mismo flujo de trabajo y entrega que uno de varias personas. El docente puede usar grupos ya formados o asignar una actividad a toda la clase con un grupo de una persona por alumno para esa actividad.
+La clase organiza alumnos, grupos y actividades. **Un grupo de trabajo tiene uno o más alumnos cuando se asigna una actividad. Se puede preparar vacío y agregar integrantes después.** Un grupo de una persona usa el mismo flujo de trabajo y entrega que uno de varias personas. El docente puede usar grupos ya formados o asignar una actividad a toda la clase con un grupo de una persona por alumno para esa actividad.
 
 | Etapa | Qué incorpora |
 | --- | --- |
@@ -13,3 +13,12 @@ La clase organiza alumnos, grupos y actividades. **Un grupo de trabajo tiene uno
 La bandeja mostrará avances a partir de guardados y entregas. Al publicar, se registrarán los destinatarios para preservar el historial si cambia la composición de un grupo. El servidor comprobará la clase asignada al docente y la pertenencia del alumno al grupo destinatario.
 
 Ejemplo de piloto en **Laboratorio de Industrias**. El docente publica *Balance de materia en un tanque* con un diagrama inicial. Cada grupo recibe su propia copia, entrega una versión y recibe una devolución en la bandeja.
+
+
+## Organización del curso piloto
+
+- Materia: Laboratorio de Industrias.
+- Curso: 7TQ-G2, correspondiente a 7.º Técnico Químico, grupo 2 de taller.
+- Grupos de trabajo: Grupo A, Grupo B, etc. Si el trabajo es individual, asignar un alumno a cada grupo.
+
+Administración habilita las cuentas docentes y asigna sus cursos. El docente elige su curso en **Grupos de trabajo**, da de alta a cada alumno con un nombre o alias, entrega a cada uno su usuario y clave, y asigna integrantes con **Editar integrantes**. Pertenecer a un grupo no cambia la credencial individual. La asignación de actividades forma parte de la siguiente etapa.
