@@ -8,6 +8,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.54.51 — 2026-12-02
+
+- Ícono redondeado para la instalación de SimProX Online como PWA.
+
 ## 0.54.50 — 2026-12-02
 
 - Favicon con esquinas redondeadas, taza de Tecito de 17 px y enlace de Contacto por correo.
