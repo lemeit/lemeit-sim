@@ -11,6 +11,7 @@ El motor DWSIM conserva su propio número de versión.
 ## 0.55.1 — 2026-12-02
 
 - Bienvenida Desktop ajustada a una sola pantalla, editor maximizado por el sistema y plataforma visible en Acerca de.
+- Botón Siguiente de Explorar proceso con ícono centrado y tamaño uniforme.
 
 ## 0.55.0 — 2026-12-02
 
