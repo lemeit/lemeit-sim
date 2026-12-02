@@ -47,7 +47,8 @@
    el('session-countdown').hidden=admin;
    if(admin)el('session-countdown').textContent='';
    el('session-role').textContent=admin?'Administrador':'Alumno';
-   el('session-name').textContent=admin?'Sesión administrativa':(data.class_name||'Clase');
+   el('session-name').hidden=admin;
+   el('session-name').textContent=admin?'':(data.class_name||'Clase');
    el('session-name').title=el('session-name').textContent;
    el('session-countdown-label').textContent='Acceso restante';
    el('session-note').textContent=!admin&&data.class_expires_at>data.expires_at?'Clase hasta '+new Date(data.class_expires_at*1000).toLocaleString('es-AR')+' · la sesión puede renovarse al ingresar.':'';
