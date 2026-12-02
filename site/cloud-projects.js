@@ -23,7 +23,7 @@ const SimCloudProjects=(()=>{
     $('cloud-project-intro').hidden=me?.role==='admin';
     const label=$('cloud-user-label');
     if(!label)return;
-    label.textContent=me?.role==='admin'?'Administrador':me?.student_name?me.student_name+' · '+(me.class_name||'Clase'):me?.class_name?me.class_name+' · sin identificar':'Sin identificar';
+    label.textContent=me?.role==='admin'?'Administrador':(me?.student_name||'Sin identificar');
     label.title='Identidad de esta sesión';
   };
   function resetActive(){
