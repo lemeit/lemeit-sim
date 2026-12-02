@@ -1424,7 +1424,7 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
   margin:14px 0 0;padding:0;min-height:0;border:0;
 }
 :is(#signout-dialog,#close-project-dialog,#replace-example-dialog) .dialog-actions>.portal-button{border-radius:6px;min-height:34px}
-@media(max-width:680px){.admin-layout{width:calc(100% - 24px);margin:24px auto}.admin-panel{padding:18px}.admin-heading{align-items:flex-start}.admin-heading h1{font-size:25px}.class-create-grid{grid-template-columns:1fr}.panel-title{align-items:flex-start;flex-wrap:wrap}.motors-grid{grid-template-columns:1fr}.portal-header{padding:14px 16px}.portal-brand span{display:none}.portal-tag{font-size:9px}.session-banner{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:7px 12px}.session-timing{grid-column:1/-1;grid-row:2;justify-content:flex-start;width:auto}.session-exit{grid-column:2;grid-row:1}.session-timing:has(#session-countdown[hidden]):has(#session-status:empty){display:none}.sim-shell #services-dialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}.sim-shell #services-dialog>form{max-height:calc(100dvh - 26px)}.sim-shell #services-dialog .dialog-heading{padding:13px 16px}.sim-shell #services-dialog .dialog-body{padding:16px}.dialog-footer>span{max-width:65%}.engine-card dl{font-size:11px}}
+@media(max-width:680px){.admin-layout{width:calc(100% - 24px);margin:24px auto}.admin-panel{padding:18px}.admin-heading{align-items:flex-start}.admin-heading h1{font-size:25px}.class-create-grid{grid-template-columns:1fr}.panel-title{align-items:flex-start;flex-wrap:wrap}.motors-grid{grid-template-columns:1fr}.portal-header{padding:14px 16px}.portal-brand > span:not(.portal-wordmark){display:none}.portal-tag{font-size:9px}.session-banner{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:7px 12px}.session-timing{grid-column:1/-1;grid-row:2;justify-content:flex-start;width:auto}.session-exit{grid-column:2;grid-row:1}.session-timing:has(#session-countdown[hidden]):has(#session-status:empty){display:none}.sim-shell #services-dialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}.sim-shell #services-dialog>form{max-height:calc(100dvh - 26px)}.sim-shell #services-dialog .dialog-heading{padding:13px 16px}.sim-shell #services-dialog .dialog-body{padding:16px}.dialog-footer>span{max-width:65%}.engine-card dl{font-size:11px}}
 @media(max-width:420px){.access-page{padding:24px 14px}.access-card{padding:24px}.access-layout{margin:0 auto}.access-card h1{font-size:23px}.access-brand{margin-bottom:18px}.new-class-code strong{font-size:23px}.session-identity{gap:6px}#session-name{font-size:11px}.engine-card{padding:14px}}
 
 /* Sesión integrada en el pie existente, sin una franja sobre el editor. */
@@ -2695,3 +2695,22 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 .sim-brand .brand-online { color: #137343; }
 .access-wordmark sup,
 :root[data-theme="dark"] .sim-brand .brand-online { color: #86efa9; }
+
+.portal-wordmark { display: inline-flex; align-items: flex-start; gap: .2rem; }
+.portal-wordmark sup { color: #86efa9; font: 650 .625rem/1.2 var(--spx-font-sans); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .access-wordmark sup { opacity: 0; }
+  .access-wordmark-ready sup {
+    /* Match the reveal and the two-second duration of welcome-brand.svg. */
+    animation: access-online-reveal 2s ease-out both, access-online-pulse 2.8s ease-in-out 2s infinite;
+  }
+}
+@keyframes access-online-reveal {
+  0%, 44% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes access-online-pulse {
+  0%, 100% { opacity: 1; text-shadow: 0 0 .45em #86efa984; }
+  50% { opacity: .8; text-shadow: none; }
+}
