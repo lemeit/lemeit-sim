@@ -8,6 +8,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.54.47 — 2026-12-02
+
+- Tecito queda al final del menú Ayuda de Online, con una línea separadora.
+
 ## 0.54.46 — 2026-12-02
 
 - Verde del indicador Online de Administración ajustado al fondo de la cabecera.
