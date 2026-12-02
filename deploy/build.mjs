@@ -12,6 +12,10 @@ async function collect(dir,prefix=''){
   }return out;
 }
 await checkRelease();
+const desktopManifest=await readFile(path.join(root,'desktop/src-tauri/Cargo.toml'),'utf8');
+const desktopDownloadVersion=desktopManifest.match(/^version = ["'](\d+\.\d+\.\d+)-alpha\.(\d+)["']/m);
+if(!desktopDownloadVersion)throw Error('Versión Desktop inválida para las descargas Debian.');
+
 const assets=await collect(path.join(root,'site'));
 // Build sin bundler: incluir el módulo de autenticación dentro del Worker único.
 const auth=(await readFile(path.join(root,'deploy/auth.mjs'),'utf8'))
@@ -21,7 +25,8 @@ const projects=(await readFile(path.join(root,'deploy/projects.mjs'),'utf8')).re
 const source=(await readFile(path.join(root,'deploy/worker.mjs'),'utf8'))
    .replace("import {authorize,authRoute,authorizeCalculation} from './auth.mjs';",auth)
    .replace("import {projectRoute} from './projects.mjs';",projects)
-  .replace('/* ASSETS */ {}',JSON.stringify(assets));
+  .replace('/* ASSETS */ {}',JSON.stringify(assets))
+  .replace('/* DESKTOP_DOWNLOAD_VERSION */ null',JSON.stringify(desktopDownloadVersion[1]+'~alpha.'+desktopDownloadVersion[2]));
 await mkdir(path.join(root,'.build'),{recursive:true});
 await writeFile(path.join(root,'.build/worker.mjs'),source);
 console.log(`Worker preparado: ${Object.keys(assets).length} archivos, ${Buffer.byteLength(source)} bytes. No se publicó.`);

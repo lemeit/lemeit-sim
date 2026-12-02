@@ -8,6 +8,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.54.42 — 2026-12-02
+
+- Descargas Desktop alpha 3 y actualización automática de la portada al completarse la publicación del paquete. Créditos sin enlaces redundantes.
+
 ## 0.54.41 — 2026-12-02
 
 - Enlace de aportes voluntarios por Tecito en la portada y en Ayuda → Acerca de de SimProX Online.
