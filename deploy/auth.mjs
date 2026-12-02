@@ -36,7 +36,7 @@ async function decryptClassCode(env,id,value){
   const code=new TextDecoder().decode(raw);return /^[A-HJ-NP-Z2-9]{12}$/.test(code)?code:null;
  }catch{return null;}
 }
-function cookie(request){const m=(request.headers.get('Cookie')||'').match(/(?:^|;\s*)sim_session=([a-f0-9]{64})(?:;|$)/);return m?.[1]||null;}
+function cookie(request){const m=(request.headers.get('Cookie')||'').match(/(?:^|;\s*)sim_session=(m?[a-f0-9]{64})(?:;|$)/);return m?.[1]||null;}
 function randomSession(){return hex(crypto.getRandomValues(new Uint8Array(32)));}
 function randomClassCode(){const buf=crypto.getRandomValues(new Uint8Array(12));return [...buf].map(b=>chars[b%chars.length]).join('');}
 function sessionCookie(session,maxAge){return 'sim_session='+session+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age='+maxAge;}
@@ -64,7 +64,8 @@ async function failed(db,key){
 }
 async function ok(db,key){await db.prepare('DELETE FROM login_attempts WHERE actor_digest=?').bind(key).run();}
 async function issue(env,role,classId,account=null){
- const raw=randomSession(),issued=now(),lifetime=role==='student'?4*3600:8*3600;
+ // Una versión anterior del Worker solo reconoce cookies sin prefijo.
+ const raw=(account?'m':'')+randomSession(),issued=now(),lifetime=role==='student'?4*3600:8*3600;
  await env.SIM_AUTH_DB.prepare('INSERT INTO sessions(session_digest,role,class_id,issued_at,expires_at,student_id,account_id) VALUES(?,?,?,?,?,?,?)').bind(await digest(env.SIM_SESSION_SECRET,'session:'+raw),role,classId,issued,issued+lifetime,account?.student_id||null,account?.id||null).run();
  return {raw,lifetime};
 }
@@ -163,7 +164,7 @@ export async function authRoute(request,env){
   return json({ok:true},200,{'Set-Cookie':clearCookie()});
  }
  if(!['POST'].includes(request.method))return json({error:'Operación no disponible.'},404);
- let body;try{body=await bodyJson(request);}catch{return json({error:'Solicitud JSON inválida.'},400);}
+ let body;try{body=await bodyJson(request);if(!body||typeof body!=='object'||Array.isArray(body))throw Error();}catch{return json({error:'Solicitud JSON inválida.'},400);}
  if(path==='/api/auth/login'){
   const unified=body.role===undefined;
   const username=normalizeUsername(body.username);
@@ -258,7 +259,7 @@ export async function authRoute(request,env){
   const username=normalizeUsername(body.username);
   if((editing||body.username!==undefined)&&!validClassUsername(username,env))return json({error:'Usá un usuario de 3 a 32 caracteres con letras sin acento, números o guiones. No puede coincidir con el de administración.'},422);
   const id=editing?(typeof body.id==='string'?body.id:''):crypto.randomUUID();
-  if(username&&await classUsernameTaken(env,username,id))return json({error:'Ese usuario ya está asignado a otra clase.'},409);
+  if(username&&await classUsernameTaken(env,username,id))return json({error:'Ese usuario ya está en uso.'},409);
   if(editing){
    if(!label||label.length>80)return json({error:'Ingresá un nombre de clase de hasta 80 caracteres.'},422);
    const updated=await env.SIM_AUTH_DB.prepare('UPDATE OR IGNORE classes SET label=?,username=? WHERE id=?'+scope.sql+' RETURNING id').bind(label,username,id,...scope.params).first();

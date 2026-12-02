@@ -28,6 +28,7 @@ export async function projectRoute(request,env,session){
   const url=new URL(request.url),parts=url.pathname.split('/').filter(Boolean);
   const id=parts[2]||null;
   if(parts.length>3||parts[0]!=='api'||parts[1]!=='projects'||(id&&!/^[a-f0-9-]{36}$/.test(id)))return problem('Proyecto no encontrado.',404);
+  if(!['student','teacher','admin'].includes(session.role))return problem('Acceso no autorizado.',403);
   const student=session.role==='student';
   if(student&&!session.student_id)return problem('Identificate con tu alias y clave personal para utilizar la nube.',403);
   const classId=student?session.class_id:url.searchParams.get('class_id');
@@ -36,18 +37,20 @@ export async function projectRoute(request,env,session){
   if(request.method!=='GET'&&(!student||!originAllowed(request)))return problem('No autorizado para modificar proyectos.',403);
   const db=env.SIM_AUTH_DB,owner=session.student_id;
   try{
-    if(session.role==='teacher'){
+    const teacher=session.role==='teacher';
+    const scope=teacher?' AND EXISTS (SELECT 1 FROM teacher_classes tc WHERE tc.class_id=projects.class_id AND tc.teacher_id=?)':'';
+    if(teacher&&!id){
       const assigned=await db.prepare('SELECT 1 FROM teacher_classes WHERE class_id=? AND teacher_id=?').bind(classId,session.teacher_id).first();
       if(!assigned)return problem('Clase no encontrada o sin permiso.',404);
     }
     if(request.method==='GET'&&!id){
       const sql=student?'SELECT id,title,revision,created_at,updated_at FROM projects WHERE class_id=? AND student_id=? ORDER BY updated_at DESC LIMIT 100':
-        'SELECT p.id,p.title,p.revision,p.created_at,p.updated_at,s.alias AS student_name FROM projects p JOIN students s ON s.id=p.student_id WHERE p.class_id=? ORDER BY p.updated_at DESC LIMIT 300';
-      const rows=await db.prepare(sql).bind(...(student?[classId,owner]:[classId])).all();
+        'SELECT projects.id,projects.title,projects.revision,projects.created_at,projects.updated_at,s.alias AS student_name FROM projects JOIN students s ON s.id=projects.student_id WHERE projects.class_id=?'+scope+' ORDER BY projects.updated_at DESC LIMIT 300';
+      const rows=await db.prepare(sql).bind(...(student?[classId,owner]:teacher?[classId,session.teacher_id]:[classId])).all();
       return responses({projects:rows.results||[]});
     }
     if(request.method==='GET'){
-      const row=await db.prepare('SELECT id,class_id,student_id,title,revision,created_at,updated_at,graph_json FROM projects WHERE id=? AND class_id=?'+(student?' AND student_id=?':'')).bind(...(student?[id,classId,owner]:[id,classId])).first();
+      const row=await db.prepare('SELECT id,class_id,student_id,title,revision,created_at,updated_at,graph_json FROM projects WHERE id=? AND class_id=?'+(student?' AND student_id=?':scope)).bind(...(student?[id,classId,owner]:teacher?[id,classId,session.teacher_id]:[id,classId])).first();
       if(!row)return problem('Proyecto no encontrado o sin permiso.',404);
       return responses({project:{id:row.id,title:row.title,revision:row.revision,created_at:row.created_at,updated_at:row.updated_at,graph:JSON.parse(row.graph_json)}});
     }

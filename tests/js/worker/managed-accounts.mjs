@@ -55,6 +55,9 @@ test('administración provisiona cuentas y cada rol queda limitado a sus clases'
   assert.equal((await teacherLogin.json()).role,'teacher');
   assert.equal((await studentLogin.json()).role,'student');
   const teacherCookie=cookieOf(teacherLogin),studentCookie=cookieOf(studentLogin);
+  assert.match(teacherCookie,/^sim_session=m[a-f0-9]{64}$/);
+  assert.match(studentCookie,/^sim_session=m[a-f0-9]{64}$/);
+  assert.match(admin,/^sim_session=[a-f0-9]{64}$/);
   const me=await (await send('/api/auth/me',studentCookie)).json();
   assert.equal(me.student_name,'Alumno de prueba');
   assert.equal(me.managed_account,true);
