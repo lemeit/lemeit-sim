@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SimProX · Simulación de procesos</title>
   <meta name="description" content="Simulador educativo de procesos. Accedé a tu clase en línea o descargá SimProX Desktop.">
-  <link rel="icon" href="/assets/favicon.svg?v=0.56.3" type="image/svg+xml">
-  <link rel="stylesheet" href="/portada.css?v=0.56.3">
-<link rel="stylesheet" href="/lemeit-signature.css?v=0.56.3">
+  <link rel="icon" href="/assets/favicon.svg?v=0.56.4" type="image/svg+xml">
+  <link rel="stylesheet" href="/portada.css?v=0.56.4">
+<link rel="stylesheet" href="/lemeit-signature.css?v=0.56.4">
   <script src="/portada.js" defer></script>
 </head>
 <body>
@@ -22,8 +22,8 @@
     </nav>
     <main>
       <div class="welcome">
-        <img class="welcome-brand" src="/assets/welcome-brand.svg?v=0.56.3" alt="SimProX · Simulación de procesos" width="656" height="168">
-        <img class="welcome-flow" src="/assets/welcome-flow.svg?v=0.56.3" alt="" width="760" height="232">
+        <img class="welcome-brand" src="/assets/welcome-brand.svg?v=0.56.4" alt="SimProX · Simulación de procesos" width="656" height="168">
+        <img class="welcome-flow" src="/assets/welcome-flow.svg?v=0.56.4" alt="" width="760" height="232">
       </div>
       <p class="intro"><strong>SimProX</strong> es un simulador educativo para armar diagramas, conectar equipos y explorar balances de materia y energía.</p>
       <div class="sections">
@@ -31,7 +31,7 @@
           <h2 id="online-title">SimProX<sup class="edition-online">Online</sup></h2>
           <p>Simulá procesos en el navegador y trabajá en clase con tu docente. Planteá una hipótesis, probala en el simulador y discutí qué explica los resultados.</p>
           <p>Si participás de una clase, pedile el acceso a tu docente.</p>
-          <p>Versión <strong data-online-version="0.56.3">0.56.3</strong></p>
+          <p>Versión <strong data-online-version="0.56.4">0.56.4</strong></p>
           <a class="action" href="/acceso.html">Ingresar a SimProX Online</a>
         </section>
         <section class="edition" id="descargas" aria-labelledby="desktop-title">
@@ -42,14 +42,19 @@
           <a class="action" href="https://packages.lemeit.ar/simprox_0.54.30~alpha.3-debian12-amd64-offline.tar.gz">Descargar kit sin conexión · 232 MB</a>
           <p class="secondary"><a href="https://packages.lemeit.ar/simprox_0.54.30~alpha.3-debian12-amd64-offline.tar.gz.sha256">SHA-256 del kit</a>. Incluye el .deb y las dependencias de Debian. Se puede llevar en un pendrive para instalarlo en la computadora.</p>
           <details class="download-instructions" id="instalacion-debian">
-            <summary>Instalación y requisitos</summary>
+            <summary>Instalación y requisitos de Debian</summary>
+            <h3>Requisitos del sistema</h3>
+            <ul>
+              <li>Debian 12 de 64 bits (amd64), con un entorno gráfico.</li>
+              <li>Se recomiendan 4 GB de RAM y 2 GB libres en disco para descargar, extraer e instalar el kit.</li>
+              <li>Conexión a Internet si APT necesita descargar dependencias. Para instalar sin conexión, usá el kit completo.</li>
+            </ul>
             <h3>Instalar el paquete .deb</h3>
             <p>Abrí el archivo con un instalador gráfico de paquetes, si está disponible, o ejecutá este comando en la carpeta de descargas:</p>
             <div class="command-example">
               <div class="command-copy"><button type="button" data-copy-command="install-deb" aria-label="Copiar el comando del paquete Debian">Copiar</button><span role="status"></span></div>
               <pre><code id="install-deb">sudo apt install ./simprox_0.54.30~alpha.3_amd64.deb</code></pre>
             </div>
-            <p>Si faltan dependencias y la computadora está sin Internet, usá el kit sin conexión.</p>
             <p>Dependencias directas de Debian: <code>python3</code> (3.11 o superior), <code>libwebkit2gtk-4.1-0</code>, <code>libgtk-3-0</code>, <code>libglib2.0-0</code>, <code>libc6</code>, <code>libgcc-s1</code>, <code>libfontconfig1</code> y <code>shared-mime-info</code>. El motor incluido requiere <code>libc6</code> y <code>libfontconfig1</code>, ya declaradas por el paquete.</p>
             <h3>Instalar con el kit sin conexión</h3>
             <p>Copiá el archivo del kit a la computadora de destino. Desde la carpeta que contiene el archivo y su SHA-256, ejecutá:</p>
@@ -62,12 +67,25 @@
             <p>El pendrive sirve para transportar el instalador. Después de instalar, se puede retirar.</p>
             <p>En ambos casos, abrí <strong>SimProX Desktop</strong> desde el menú de aplicaciones. Los cálculos se ejecutan localmente, sin Internet y sin instalar DWSIM por separado.</p>
             <h3>Actualizar una instalación existente</h3>
-            <p>Guardá tu proyecto y cerrá SimProX. Descargá la nueva versión y seguí los mismos pasos con los archivos nuevos. APT actualizará la instalación existente.</p>
+            <p>Guardá tu proyecto y cerrá SimProX. Descargá el paquete de la nueva versión e instalalo con APT como en los pasos anteriores. APT actualiza el paquete existente. Para actualizar sin Internet, usá el kit de la nueva versión.</p>
           </details>
           <h3 class="download-platform"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>Windows · 64 bits</h3>
           <p>Versión Desktop <strong>0.54.30 alpha 3</strong> con motor DWSIM MCP 10.2.15 incluido.</p>
           <a class="action" href="https://packages.lemeit.ar/SimProX%20Desktop_0.54.30-alpha.3_x64-setup.exe">Descargar SimProX (.exe) · 382 MB</a>
-          <p class="secondary"><a href="https://packages.lemeit.ar/SimProX%20Desktop_0.54.30-alpha.3_x64-setup.exe.sha256">SHA-256 del instalador</a>. Ejecutá el instalador y abrí SimProX Desktop desde el menú Inicio.</p>
+          <p class="secondary"><a href="https://packages.lemeit.ar/SimProX%20Desktop_0.54.30-alpha.3_x64-setup.exe.sha256">SHA-256 del instalador</a>.</p>
+          <details class="download-instructions" id="instalacion-windows">
+            <summary>Instalación y requisitos de Windows</summary>
+            <h3>Requisitos del sistema</h3>
+            <ul>
+              <li>Windows 10 de 64 bits (22H2) o Windows 11 de 64 bits, en un equipo Intel o AMD (x64).</li>
+              <li>Se recomiendan 4 GB de RAM y 2 GB libres en disco para la descarga y la instalación.</li>
+              <li>Microsoft Edge WebView2. El instalador incluye su versión sin conexión y la instala si hace falta. Python y DWSIM también vienen incluidos.</li>
+            </ul>
+            <h3>Instalar por primera vez</h3>
+            <p>Descargá y ejecutá el archivo <code>.exe</code>. Seguí los pasos del asistente y abrí <strong>SimProX Desktop</strong> desde el menú Inicio.</p>
+            <h3>Actualizar una instalación existente</h3>
+            <p>Guardá tu proyecto y cerrá SimProX. Descargá y ejecutá el instalador de la nueva versión con el mismo usuario de Windows. Conservá la carpeta de instalación actual para actualizar esa copia.</p>
+          </details>
         </section>
       </div>
       <section class="project-section" aria-labelledby="motor-title">
@@ -90,6 +108,7 @@
       <div class="contact"><a href="mailto:info@lemeit.ar">Contacto</a> · <a href="https://tecito.app/simprox" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="#9b3d00" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h9v4.5a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 2 10.5zM11 7h1.3a1.7 1.7 0 0 1 0 3.4H11M4.5 3v1M7 2.5v1M9.5 3v1"/></svg> Apoyá SimProX con Tecito</a></div>
       <a href="https://wiki.lemeit.ar/sim/">Wiki del proyecto</a>
       <a href="/creditos.html">Créditos y licencias</a>
+      <small class="portal-revision muted">Revisión del portal · 0.56.4</small>
     </footer>
   </div>
 </body>
