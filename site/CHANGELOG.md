@@ -8,6 +8,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.56.8 — 2026-12-02
+
+- Los enlaces del acceso Online se reúnen en el pie y se actualiza la descripción del trabajo en clase.
+
 ## 0.56.7 — 2026-12-02
 
 - El acceso reúne la documentación en Manual de uso y alinea la versión con los enlaces del pie.
