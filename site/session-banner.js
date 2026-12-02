@@ -4,7 +4,19 @@
  const el=id=>document.getElementById(id),banner=el('session-banner');
  if(!banner)return;
  let session=null,clock=null,loading=false,expired=false;
- const adminLink=el('admin-nav-link');
+ const adminLink=el('admin-nav-link'), adminWorkspace=el('admin-workspace');
+ if(adminLink&&adminWorkspace?.querySelector){
+  const frame=adminWorkspace.querySelector('iframe');
+  adminLink.addEventListener('click',event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   frame.src=adminLink.href;
+   adminWorkspace.showModal();
+  });
+  adminWorkspace.addEventListener('close',()=>frame.removeAttribute('src'));
+ }
+ const embeddedAdmin=document.body?.classList.contains('admin-page')&&window.parent!==window;
+ if(embeddedAdmin)document.body.classList.add('admin-embedded');
  function end(){
   expired=true;banner.hidden=false;banner.dataset.state='expired';
   el('session-countdown').textContent='00:00:00';
@@ -51,7 +63,7 @@
  el('session-logout')?.addEventListener('click',()=>el('signout-dialog').showModal());
  el('session-confirm-logout')?.addEventListener('click',async()=>{
   const button=el('session-confirm-logout');button.disabled=true;
-  try{const r=await fetch('/api/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:'{}'});if(!r.ok)throw Error();location.assign('/acceso.html');}
+  try{const r=await fetch('/api/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:'{}'});if(!r.ok)throw Error();(embeddedAdmin?window.parent.location:location).assign('/acceso.html');}
   catch{el('session-logout-message').textContent='No se pudo cerrar la sesión. Intentá nuevamente.';button.disabled=false;}
  });
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();refresh();}});

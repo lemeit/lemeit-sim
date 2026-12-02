@@ -106,6 +106,8 @@ export async function handle(request, env, assets=ASSETS) {
       .replaceAll('0.54.30 alpha 3',version.replace('~alpha.',' alpha '));
     return new Response(html,{headers:headers(asset.type)});
   }
-  return new Response(bytes,{headers:headers(asset.type)});
+  const assetHeaders=headers(asset.type);
+  if(path==='/admin.html')assetHeaders['Content-Security-Policy']=CSP.replace("frame-ancestors 'none'","frame-ancestors 'self'");
+  return new Response(bytes,{headers:assetHeaders});
 }
 export default {fetch(request,env){return handle(request,env);}};

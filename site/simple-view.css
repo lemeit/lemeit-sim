@@ -182,7 +182,7 @@ body[data-workspace-view="simple"] :is(.simple-start button,#inspector input,#in
 body[data-workspace-view="simple"] .diagram-toolbar { font-size:13px; }
 body[data-workspace-view="simple"] .simple-start h2 { font-size:25px; }
 
-@media (max-width:1024px) {
+@media (max-width:1150px) {
   body[data-workspace-view="simple"] .app-header .command-bar { order:1;flex:1 1 100%; }
   body[data-workspace-view="simple"] .app-header .command-bar > .simulation-tools { flex:0 1 auto; }
   body[data-workspace-view="simple"] .app-header :is(.app-menu > summary,#simple-add,#simple-balances,#process-explorer-open,#charts-open,#workspace-view) {
@@ -219,14 +219,14 @@ body[data-workspace-view="simple"] #charts-dialog #charts-export-png {
   min-height:40px;padding-inline:12px;font-size:14px;font-weight:600;
 }
 
-@media (min-width:1025px) {
+@media (min-width:1151px) {
   body[data-workspace-view="simple"] .app-header { flex-wrap:nowrap; }
   body[data-workspace-view="simple"] .app-header .command-bar { flex-wrap:nowrap; }
   body[data-workspace-view="simple"] .command-bar .project-tools { flex:1 1 0; }
   body[data-workspace-view="simple"] .command-bar #project-title { min-width:0;text-overflow:ellipsis; }
   body[data-workspace-view="simple"] .app-header .header-actions { flex:0 0 auto; }
 }
-@media (min-width:1025px) and (max-width:1450px) {
+@media (min-width:1151px) and (max-width:1450px) {
   body[data-workspace-view="simple"] .app-header { gap:6px; }
   body[data-workspace-view="simple"] .app-header :is(#simple-add,#simple-balances,#process-explorer-open,#charts-open,#workspace-view) { padding-inline:6px; }
 }

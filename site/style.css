@@ -2722,3 +2722,13 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 :root[data-theme="dark"] .about-product .about-online { color: #86efa9; }
 #about-dialog .about-desktop, .sim-desktop #about-dialog .about-online { display: none; }
 .sim-desktop #about-dialog .about-desktop { display: inline; }
+
+#admin-workspace { width: min(1050px, calc(100vw - 24px)); max-width: none; padding: 0; }
+#admin-workspace iframe { display: block; width: 100%; height: min(74dvh, 720px); border: 0; background: var(--spx-surface); }
+.admin-embedded .admin-portal-header, .admin-embedded .admin-footer { display: none; }
+.admin-page .admin-layout { width: min(1050px, calc(100% - 24px)); margin: 16px auto; }
+.admin-page h1.admin-heading { font-size: 1.25rem; margin: 0 0 14px; }
+.admin-page .admin-panel { padding: 16px; }
+#admin-services > summary { cursor: pointer; font-weight: 650; }
+#admin-services[open] > summary { margin-bottom: 14px; }
+footer #session-banner #admin-nav-link { white-space: nowrap; text-decoration: underline; }
