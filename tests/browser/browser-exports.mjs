@@ -7,7 +7,7 @@ import {inflateSync} from 'node:zlib';
 import {chromium} from 'playwright';
 
 const load=(path)=>readFile(new URL(path,import.meta.url));
-const simproxVersion=(await load('../../desktop/src-tauri/Cargo.toml')).toString().match(/^version = "(\d+\.\d+\.\d+)/m)[1];
+const onlineVersion=JSON.parse(await load('../../package.json')).version;
 const example=await load('../../site/examples/MulticomponentBalance.json');
 const result=await load('../fixtures/example6-results.json');
 const catalog=await load('../../site/catalog-cache.json');
@@ -135,7 +135,7 @@ test('Editor: Ejemplo 6 calculado, archivos de resultados y Acerca de tras recar
   assert.equal(await page.locator('.sim-brand sup:visible').innerText(),'Online');
   await page.getByText('Ayuda',{exact:true}).click();
   await page.locator('#about-button').click();
-  assert.ok((await page.locator('#about-dialog').innerText()).includes('Versión de SimProX · '+simproxVersion));
+  assert.equal(await page.locator('#about-dialog [data-online-version]').innerText(),'SimProX Online · '+onlineVersion);
   await page.keyboard.press('Escape');
 
   await openProject(page,example);
@@ -590,7 +590,7 @@ test('Desplazar el lienzo con la rueda presionada o manteniendo Espacio',async t
  await reloadCompleteEditor(page);
  await page.getByText('Ayuda',{exact:true}).click();
  await page.locator('#about-button').click();
- assert.match(await page.locator('#about-dialog').innerText(),new RegExp('Versión de SimProX · '+simproxVersion));
+ assert.equal(await page.locator('#about-dialog [data-online-version]').innerText(),'SimProX Online · '+onlineVersion);
  await page.keyboard.press('Escape');
  await openProject(page,example);
  const diagram=page.locator('#diagram');
@@ -636,7 +636,7 @@ test('Puertos visibles sin selección en todos los equipos y rotulados en el fla
  await reloadCompleteEditor(page);
  await page.getByText('Ayuda',{exact:true}).click();
  await page.locator('#about-button').click();
- assert.ok((await page.locator('#about-dialog').innerText()).includes('Versión de SimProX · '+simproxVersion));
+ assert.equal(await page.locator('#about-dialog [data-online-version]').innerText(),'SimProX Online · '+onlineVersion);
  await page.keyboard.press('Escape');
  const project=JSON.parse(await load('../../site/examples/FlashDrum.json'));
  project.edges=project.edges.filter(e=>e.to!=='vapor');
@@ -1548,7 +1548,7 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   assert.equal(await page.evaluate(()=>resultValidity),'valid');
   await page.locator('#help-menu summary').click();
   await page.locator('#about-button').click();
-  assert.match(await page.locator('#about-dialog').innerText(),new RegExp(simproxVersion.replaceAll('.', '\\.')));
+  assert.equal(await page.locator('#about-dialog [data-online-version]').innerText(),'SimProX Online · '+onlineVersion);
 });
 
 test('Gráficas sanea la posición guardada y deja accesibles menú y cabecera',async t=>{
