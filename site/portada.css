@@ -48,6 +48,7 @@ h2 { margin: 0; line-height: 1.2; font-size: clamp(1.3rem, 2.6vw, 1.75rem); }
 .releases li { display: grid; grid-template-columns: 13rem 1fr; gap: .15rem 1rem; padding-block: .65rem; border-bottom: 1px solid var(--rule); }
 .releases p { grid-column: 2; margin: 0; }
 footer { border-top: 1px solid var(--rule); margin-top: 1.75rem; padding-block: 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 1.5rem; }
+footer .portal-revision { flex-basis: 100%; text-align: end; }
 footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; margin-inline-end: auto; }
 @media (max-width: 49rem) {
   nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
