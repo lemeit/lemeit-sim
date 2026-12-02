@@ -2,7 +2,7 @@
 
 SimProX es la marca del simulador educativo de procesos. Las dos modalidades se denominan SimProX Online y SimProX Desktop.
 
-- [Monograma Σ/X](../site/assets/favicon.svg) para el ícono del proyecto, el favicon y los lanzadores. La Σ usa óxido `#9B3D00` y la X blanca sigue el contorno interior de la Σ. El SVG tiene fondo transparente. En la bienvenida, la Σ y la X se separan desde el monograma y conservan su color durante el movimiento. La bienvenida usa óxido ladrillo `#CE7040` y crema `#FAF7F2` por contraste sobre petróleo.
+- [Monograma Σ/X](../site/assets/favicon.svg) para el ícono del proyecto, el favicon y los lanzadores. La X blanca acompaña las diagonales de la Σ naranja sobre fondo verde petróleo. La bienvenida conserva su animación y su marca tipográfica.
 - [Logotipo con nombre y bajada](../site/assets/sim-logo.svg) para Acerca de y la documentación.
 - [Marca de cabecera](../site/assets/sim-wordmark.svg) y [variante oscura](../site/assets/sim-wordmark-lemeit-dark.svg) con el mismo dibujo y óxido ladrillo sobre fondos oscuros.
 - [Marca animada](../site/assets/welcome-brand.svg) compartida por las bienvenidas de Online y Desktop.
