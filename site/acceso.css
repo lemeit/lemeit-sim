@@ -27,6 +27,7 @@
 .access-secondary { padding: .65em 1em; background: transparent; color: var(--accent); text-decoration: underline; }
 #access-message { grid-column: 1 / -1; margin: 0; }
 #access-message:empty { display: none; }
+.access-footer .portal-revision { flex-basis: auto; margin-inline-start: auto; }
 .access-footer .lemeit-signature, .access-footer .footer-wordmark { font-size: inherit; }
 
 @media (max-width: 30rem) {
