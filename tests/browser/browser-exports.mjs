@@ -1023,7 +1023,7 @@ test('Ejemplo 20: Outlet y tanque muestran la corrida dinámica en Vista Complet
   }}));
   await openProject(page,await load('../../site/examples/TankFillingDynamic.json'));
   await page.locator('#calculate-button').click();
-  await page.getByText('Resultados dinámicos vigentes',{exact:true}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('#calculation-state').textContent==='Resultados dinámicos vigentes');
   await page.evaluate(()=>document.querySelector('#diagram [data-node="out"]').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})));
   const inspector=page.locator('#inspector');
   assert.match(await inspector.innerText(),/Caudal másico calculado/);
