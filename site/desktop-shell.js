@@ -174,12 +174,10 @@ globalThis.SimDesktopShell=(()=>{
     const about=$('about-dialog');
     if(about){
       about.querySelector('h2').textContent='Acerca de SimProX Desktop';
-      const version=[...about.querySelectorAll('strong')].find(e=>e.textContent.startsWith('Versión del portal'));
-      if(version){
-        version.prepend('Desktop · 0.54.30-alpha.1 | ');
-        const startupNote=document.createElement('p');
-        startupNote.textContent='Bienvenida interactiva con el estado del servicio local, del motor DWSIM y del catálogo termodinámico.';
-        version.parentElement.after(startupNote);
+      const edition=about.querySelector('p:not(.about-product) .about-desktop');
+      if(edition){
+        const platform={win32:'Windows',linux:'GNU/Linux'}[globalThis.SimDesktopPlatform];
+        edition.textContent=platform?'· Desktop para '+platform:'· Desktop';
       }
     }
     installCloseDialog();

@@ -92,6 +92,7 @@ async function listClasses(){
    }
    tr.append(label,userCell,codeCell,state,expires,action);target.append(tr);
   }
+  document.dispatchEvent(new Event('sim-class-list-updated'));
   message.textContent=classes.length?classes.length+' clases · '+classes.filter(c=>c.active===1&&c.expires_at>Date.now()/1000).length+' activas':'Todavía no hay clases. Creá el primer código arriba.';
  }catch(error){message.textContent=error.message;}
 }

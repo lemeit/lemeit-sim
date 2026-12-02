@@ -4,7 +4,19 @@
  const el=id=>document.getElementById(id),banner=el('session-banner');
  if(!banner)return;
  let session=null,clock=null,loading=false,expired=false;
- const adminLink=el('admin-nav-link');
+ const adminLink=el('admin-nav-link'), adminWorkspace=el('admin-workspace');
+ if(adminLink&&adminWorkspace?.querySelector){
+  const frame=adminWorkspace.querySelector('iframe');
+  adminLink.addEventListener('click',event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   frame.src=adminLink.href;
+   adminWorkspace.showModal();
+  });
+  adminWorkspace.addEventListener('close',()=>frame.removeAttribute('src'));
+ }
+ const embeddedAdmin=document.body?.classList.contains('admin-page')&&window.parent!==window;
+ if(embeddedAdmin)document.body.classList.add('admin-embedded');
  function end(){
   expired=true;banner.hidden=false;banner.dataset.state='expired';
   el('session-countdown').textContent='00:00:00';
@@ -28,19 +40,23 @@
    if(!response.ok)throw Error('No se pudo verificar la sesión.');
    const data=await response.json();
    if(!data.authenticated){end();return;}
-   if(!['student','admin'].includes(data.role)||!Number.isFinite(data.expires_at)||!Number.isFinite(data.server_time))throw Error('Estado de sesión incompleto.');
+   if(!['student','admin','teacher'].includes(data.role)||!Number.isFinite(data.expires_at)||!Number.isFinite(data.server_time))throw Error('Estado de sesión incompleto.');
    session=data;clock={server:data.server_time+(performance.now()-start)/2000,local:performance.now()};expired=false;
-   const admin=data.role==='admin';
+   const admin=data.role==='admin',teacher=data.role==='teacher';
    el('session-countdown-label').hidden=admin;
    el('session-countdown').hidden=admin;
    if(admin)el('session-countdown').textContent='';
-   el('session-role').textContent=admin?'Administrador':'Alumno';
-   el('session-name').textContent=admin?'Sesión administrativa':(data.class_name||'Clase');
+   el('session-role').textContent=admin?'Administrador general':teacher?'Docente':'Alumno';
+   el('session-name').hidden=admin;
+   el('session-name').textContent=admin?'':(data.teacher_name||data.class_name||'Clase');
    el('session-name').title=el('session-name').textContent;
    el('session-countdown-label').textContent='Acceso restante';
    el('session-note').textContent=!admin&&data.class_expires_at>data.expires_at?'Clase hasta '+new Date(data.class_expires_at*1000).toLocaleString('es-AR')+' · la sesión puede renovarse al ingresar.':'';
    el('session-status').textContent='';el('session-login').hidden=true;
-   if(adminLink)adminLink.hidden=!admin;
+   if(adminLink){
+    adminLink.hidden=!admin&&!teacher;
+    adminLink.textContent=teacher?'Mis clases':'Administración';
+   }
    document.dispatchEvent(new CustomEvent('sim-session-role',{detail:{role:data.role}}));
    banner.hidden=false;tick();
   }catch{
@@ -51,7 +67,7 @@
  el('session-logout')?.addEventListener('click',()=>el('signout-dialog').showModal());
  el('session-confirm-logout')?.addEventListener('click',async()=>{
   const button=el('session-confirm-logout');button.disabled=true;
-  try{const r=await fetch('/api/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:'{}'});if(!r.ok)throw Error();location.assign('/acceso.html');}
+  try{const r=await fetch('/api/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:'{}'});if(!r.ok)throw Error();(embeddedAdmin?window.parent.location:location).assign('/acceso.html');}
   catch{el('session-logout-message').textContent='No se pudo cerrar la sesión. Intentá nuevamente.';button.disabled=false;}
  });
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();refresh();}});

@@ -2722,3 +2722,22 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 :root[data-theme="dark"] .about-product .about-online { color: #86efa9; }
 #about-dialog .about-desktop, .sim-desktop #about-dialog .about-online { display: none; }
 .sim-desktop #about-dialog .about-desktop { display: inline; }
+
+#admin-workspace { width: min(1050px, calc(100vw - 24px)); max-width: none; padding: 0; }
+#admin-workspace iframe { display: block; width: 100%; height: min(74dvh, 720px); border: 0; background: var(--spx-surface); }
+.admin-embedded .admin-portal-header, .admin-embedded .admin-footer { display: none; }
+.admin-page .admin-layout { width: min(1050px, calc(100% - 24px)); margin: 16px auto; }
+.admin-page h1.admin-heading { font-size: 1.25rem; margin: 0 0 14px; }
+.admin-page .admin-panel { padding: 16px; }
+#admin-services > summary { cursor: pointer; font-weight: 650; }
+#admin-services[open] > summary { margin-bottom: 14px; }
+footer #session-banner #admin-nav-link { white-space: nowrap; text-decoration: underline; }
+
+.access-page .access-body > :is(#access-form,.access-current) {
+  width: min(100%, 340px);
+  margin-inline: auto;
+}
+#access-form .portal-field { gap: 5px; margin-block-end: 12px; }
+#access-form .portal-field input { min-height: 40px; padding-block: 7px; }
+#access-form #access-submit { width: auto; min-height: 40px; margin-top: 0; }
+body[data-session-role="admin"] footer #cloud-user-label { display: none; }

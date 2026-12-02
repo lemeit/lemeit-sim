@@ -14,16 +14,17 @@ const SimCloudProjects=(()=>{
   };
   const student=()=>me?.role==='student';
   const identified=()=>student()&&!!me.student_name;
-  const available=()=>me?.role==='admin'||identified();
-  const adminReadOnly='Administración solo consulta proyectos de clase. Para guardar este proyecto en esta sesión, descargá una copia JSON.';
+  const staff=()=>['admin','teacher'].includes(me?.role);
+  const available=()=>staff()||identified();
+  const adminReadOnly='En esta sesión podés consultar los proyectos de clase. Para guardar este proyecto en esta sesión, descargá una copia JSON.';
   const status=message=>{$('cloud-project-status').textContent=message;};
   const identity=()=>me?{student_name:me.student_name||'',class_name:me.class_name||'',role:me.role}:{};
   const updateIdentity=()=>{
     $('project-backups').hidden=student();
-    $('cloud-project-intro').hidden=me?.role==='admin';
+    $('cloud-project-intro').hidden=staff();
     const label=$('cloud-user-label');
     if(!label)return;
-    label.textContent=me?.role==='admin'?'Administrador':me?.student_name?me.student_name+' · '+(me.class_name||'Clase'):me?.class_name?me.class_name+' · sin identificar':'Sin identificar';
+    label.textContent=staff()?(me.teacher_name||'Administrador general'):(me?.student_name||'Sin identificar');
     label.title='Identidad de esta sesión';
   };
   function resetActive(){
@@ -35,7 +36,7 @@ const SimCloudProjects=(()=>{
     me=data;updateIdentity();
     if(!me.authenticated)throw Error('Iniciá una sesión de clase antes de usar la biblioteca.');
     $('cloud-identification').hidden=!student()||identified();
-    $('cloud-switch-student').hidden=!identified();
+    $('cloud-switch-student').hidden=!identified()||me.managed_account===true;
     $('cloud-identify-message').textContent='';
     $('cloud-library-body').hidden=!available();
     $('cloud-project-save').hidden=!student();$('cloud-project-copy').hidden=!student();
@@ -44,7 +45,7 @@ const SimCloudProjects=(()=>{
     if(student()){
       $('cloud-space-name').textContent=(me.class_name||'Clase')+(identified()?' · '+me.student_name:'');
     }else{
-      $('cloud-space-name').textContent='Administración · consultar proyectos de una clase';
+      $('cloud-space-name').textContent='Consultar proyectos de una clase';
       const {classes}=await api('/api/auth/list-classes','POST');
       const select=$('cloud-class-select');select.replaceChildren();
       for(const c of classes){
@@ -61,7 +62,7 @@ const SimCloudProjects=(()=>{
     catch(error){status(error.message);}
   }
   async function switchStudent(){
-    if(!identified())return;
+    if(!identified()||me.managed_account)return;
     if(working){status('Todavía se está guardando un proyecto. Intentá nuevamente cuando termine.');return;}
     if(!window.confirm('¿Cambiar de alumno? Guardá primero los cambios pendientes. Se cerrará el proyecto abierto y se limpiará el borrador de este navegador para no mezclar trabajos.'))return;
     const button=$('cloud-switch-student');button.disabled=true;
@@ -80,7 +81,7 @@ const SimCloudProjects=(()=>{
   }
   function requestClass(){
     const id=$('cloud-class-select').value;
-    return me?.role==='admin'?('?class_id='+encodeURIComponent(id)):'';
+    return staff()?('?class_id='+encodeURIComponent(id)):'';
   }
   async function list(){
     if(!available())return;
@@ -106,7 +107,7 @@ const SimCloudProjects=(()=>{
             resetActive();loadGraph(project.graph);
             if(identified()){active=project.id;revision=project.revision;}
             $('cloud-project-dialog').close();
-            notice(me.role==='admin'?'Proyecto consultado como administrador; la edición no se guardará en la nube.':'Proyecto recuperado de la nube. Los cambios posteriores se guardarán automáticamente.');
+            notice(staff()?'Proyecto consultado en modo lectura; la edición no se guardará en la nube.':'Proyecto recuperado de la nube. Los cambios posteriores se guardarán automáticamente.');
           }catch(error){status(error.message);}
         }));
         if(identified())controls.append(button('Eliminar',async()=>{
@@ -170,7 +171,7 @@ const SimCloudProjects=(()=>{
         pendingSave=true;
         await open();
         if(identified()){pendingSave=false;await save();}
-        else{pendingSave=student();status(me?.role==='admin'?adminReadOnly:'Identificate para guardar tu proyecto.');}
+        else{pendingSave=student();status(staff()?adminReadOnly:'Identificate para guardar tu proyecto.');}
         return;
       }
       await save();

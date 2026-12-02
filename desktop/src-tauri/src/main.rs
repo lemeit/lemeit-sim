@@ -313,8 +313,7 @@ fn main() {
             let _ = window.set_resizable(true);
             let _ = window.set_maximizable(true);
             let _ = window.set_min_size(Some(tauri::LogicalSize::new(800.0, 600.0)));
-            let _ = window.set_size(tauri::LogicalSize::new(1200.0, 800.0));
-            let _ = window.center();
+            let _ = window.maximize();
         })
         .plugin(tauri_plugin_dialog::init())
         .manage(StartupProject(Mutex::new(std::env::args_os().nth(1).map(PathBuf::from))))
