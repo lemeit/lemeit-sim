@@ -11,6 +11,9 @@ body { margin: 0; border-top: .25rem solid var(--accent); }
 a { color: var(--accent); text-underline-offset: .17em; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem 1.25rem; padding-block: .8rem; }
+.nav-wiki { font-weight: 700; }
+.nav-support { display: inline-flex; align-items: center; gap: .35rem; }
+.nav-support svg { flex: none; }
 .welcome {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);

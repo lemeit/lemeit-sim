@@ -10,7 +10,7 @@ El motor DWSIM conserva su propio número de versión.
 
 ## 0.56.4 — 2026-12-02
 
-- Requisitos del sistema y pasos de instalación y actualización de Desktop en Windows y Debian. La portada muestra su revisión independiente en el pie.
+- Requisitos del sistema y pasos de instalación y actualización de Desktop en Windows y Debian. La portada muestra su revisión independiente en el pie. Wiki y Tecito se ubican en la navegación principal, y Contacto queda en el pie.
 
 ## 0.56.3 — 2026-12-02
 
