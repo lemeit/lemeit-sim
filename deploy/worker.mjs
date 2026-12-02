@@ -85,7 +85,7 @@ export async function handle(request, env, assets=ASSETS) {
   // requiere una sesión vigente. No confiar en ocultar botones con JavaScript.
   const publicPaths=new Set(['/portada.html','/portada.css','/portada.js','/lemeit-signature.css','/acceso.html','/assets/sim-wordmark-pro-claro.svg','/assets/sim-wordmark-pro-oscuro.svg','/assets/icon-192.png','/assets/pwa-icon-192.png','/assets/pwa-icon-512.png','/assets/icon-512.png','/assets/icon-maskable-512.png','/acceso.js','/simprox-theme.css','/style.css','/theme-toggle.js','/favicon.ico','/assets/favicon.svg','/assets/sim-wordmark.svg','/assets/sim-wordmark-lemeit.svg','/assets/sim-wordmark-lemeit-dark.svg','/assets/sim-logo.svg','/assets/welcome-flow.svg','/assets/welcome-brand.svg','/assets/debian-openlogo.svg','/licenses/NOTICE.md','/creditos.html','/licenses/Asap-OFL.txt','/licenses/DWSIM-GPL-3.txt','/licenses/jsPDF-MIT.txt','/licenses/svg2pdf-MIT.txt','/manifest.webmanifest','/sw.js','/offline.html']);
   if(!publicPaths.has(path)){
-    const gate=await authorize(request,env,['/admin.html','/admin-monitor.js','/admin-classes.js'].includes(path)?'admin':'student');
+    const gate=await authorize(request,env,['/admin.html','/admin-classes.js','/admin-accounts.js'].includes(path)?'staff':path==='/admin-monitor.js'?'admin':'student');
     if(!gate.ok){
       if(path==='/index.html')return Response.redirect(url.origin+(url.pathname==='/'?'/portada.html':'/acceso.html'),302);
       if(path==='/admin.html'&&[401,403].includes(gate.response.status))return Response.redirect(url.origin+'/acceso.html?role=admin',302);

@@ -45,10 +45,10 @@ async function sessionFor(request,env){
   if(!configured(env))return null;
   const raw=cookie(request);if(!raw)return null;
   const key=await digest(env.SIM_SESSION_SECRET,'session:'+raw);
-  const result=await env.SIM_AUTH_DB.prepare('SELECT s.role,s.class_id,s.student_id,s.expires_at,c.active,c.label AS class_name,c.expires_at AS class_expires,st.alias AS student_name FROM sessions s LEFT JOIN classes c ON c.id=s.class_id LEFT JOIN students st ON st.id=s.student_id AND st.class_id=s.class_id WHERE s.session_digest=?').bind(key).first();
-  if(!result||result.expires_at<=now())return null;
+  const result=await env.SIM_AUTH_DB.prepare('SELECT s.role,s.class_id,s.student_id,s.expires_at,c.active,c.label AS class_name,c.expires_at AS class_expires,st.alias AS student_name,s.account_id,a.active AS account_active,a.teacher_id,t.display_name AS teacher_name FROM sessions s LEFT JOIN classes c ON c.id=s.class_id LEFT JOIN students st ON st.id=s.student_id AND st.class_id=s.class_id LEFT JOIN managed_accounts a ON a.id=s.account_id LEFT JOIN teachers t ON t.id=a.teacher_id WHERE s.session_digest=?').bind(key).first();
+  if(!result||result.expires_at<=now()||(result.account_id&&!result.account_active))return null;
   if(result.role==='student'&&(!result.active||result.class_expires<=now()))return null;
-  return {role:result.role,class_id:result.class_id,class_name:result.role==='student'?result.class_name:null,class_expires_at:result.role==='student'?result.class_expires:null,student_id:result.role==='student'?result.student_id:null,student_name:result.role==='student'?result.student_name:null,expires_at:result.role==='student'?Math.min(result.expires_at,result.class_expires):result.expires_at,session_digest:key};
+  return {role:result.role,class_id:result.class_id,class_name:result.role==='student'?result.class_name:null,class_expires_at:result.role==='student'?result.class_expires:null,student_id:result.role==='student'?result.student_id:null,student_name:result.role==='student'?result.student_name:null,expires_at:result.role==='student'?Math.min(result.expires_at,result.class_expires):result.expires_at,session_digest:key,account_id:result.account_id,teacher_id:result.teacher_id,teacher_name:result.teacher_name};
 }
 async function actorKey(request,env,kind){
  const ip=request.headers.get('CF-Connecting-IP')||'unknown';
@@ -63,9 +63,9 @@ async function failed(db,key){
  await db.prepare('INSERT INTO login_attempts(actor_digest,failures,window_start) VALUES(?,1,?) ON CONFLICT(actor_digest) DO UPDATE SET failures=CASE WHEN ?>=window_start+900 THEN 1 ELSE failures+1 END,window_start=CASE WHEN ?>=window_start+900 THEN ? ELSE window_start END').bind(key,time,time,time,time).run();
 }
 async function ok(db,key){await db.prepare('DELETE FROM login_attempts WHERE actor_digest=?').bind(key).run();}
-async function issue(env,role,classId){
- const raw=randomSession(),issued=now(),lifetime=role==='admin'?8*3600:4*3600;
- await env.SIM_AUTH_DB.prepare('INSERT INTO sessions(session_digest,role,class_id,issued_at,expires_at) VALUES(?,?,?,?,?)').bind(await digest(env.SIM_SESSION_SECRET,'session:'+raw),role,classId,issued,issued+lifetime).run();
+async function issue(env,role,classId,account=null){
+ const raw=randomSession(),issued=now(),lifetime=role==='student'?4*3600:8*3600;
+ await env.SIM_AUTH_DB.prepare('INSERT INTO sessions(session_digest,role,class_id,issued_at,expires_at,student_id,account_id) VALUES(?,?,?,?,?,?,?)').bind(await digest(env.SIM_SESSION_SECRET,'session:'+raw),role,classId,issued,issued+lifetime,account?.student_id||null,account?.id||null).run();
  return {raw,lifetime};
 }
 function sameOrigin(request){
@@ -82,20 +82,79 @@ export async function authorize(request,env,role='student'){
  try{
   const s=await sessionFor(request,env);
   if(!s)return {ok:false,response:json({error:'Acceso requerido. Ingresá un código de clase o credencial administrativa.'},401)};
-  if(role==='admin'&&s.role!=='admin')return {ok:false,response:json({error:'Se requiere acceso de administrador.'},403)};
+  if((role==='admin'&&s.role!=='admin')||(role==='staff'&&!['admin','teacher'].includes(s.role)))return {ok:false,response:json({error:'Se requiere acceso de administrador.'},403)};
   return {ok:true,session:s};
  }catch{return {ok:false,response:json({error:'No se pudo verificar el acceso; no se enviará el cálculo.'},503)};}
 }
 const normalizeUsername=value=>typeof value==='string'?value.trim().toLowerCase():'';
 const adminUsername=env=>normalizeUsername(env.SIM_ADMIN_USERNAME||'admin');
 const validClassUsername=(username,env)=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(username)&&username.length>=3&&username.length<=32&&username!=='admin'&&username!==adminUsername(env);
-const classUsernameTaken=async(env,username,id)=>!!(await env.SIM_AUTH_DB.prepare('SELECT id FROM classes WHERE username=? AND id<>?').bind(username,id).first());
+const classUsernameTaken=async(env,username,id)=>!!(await env.SIM_AUTH_DB.prepare(
+ 'SELECT id FROM classes WHERE username=? AND id<>? UNION ALL SELECT id FROM managed_accounts WHERE username=?'
+).bind(username,id,username).first());
+const staffClassFilter = 'EXISTS (SELECT 1 FROM teacher_classes tc WHERE tc.class_id=classes.id AND tc.teacher_id=?)';
+const classScope = session=>session.role==='teacher'?{sql:' AND '+staffClassFilter,params:[session.teacher_id]}:{sql:'',params:[]};
+
+async function managedAccountRoute(action,body,env){
+ const db=env.SIM_AUTH_DB;
+ const id=typeof body.id==='string'?body.id:'';
+ const classId=typeof body.class_id==='string'?body.class_id:'';
+ if(action==='list'){
+  const [accounts,assignments]=await Promise.all([
+   db.prepare('SELECT a.id,a.username,a.active,a.teacher_id,COALESCE(t.display_name,s.alias) AS name,s.class_id FROM managed_accounts a LEFT JOIN teachers t ON t.id=a.teacher_id LEFT JOIN students s ON s.id=a.student_id ORDER BY a.username').all(),
+   db.prepare('SELECT teacher_id,class_id FROM teacher_classes').all(),
+  ]);
+  return json({accounts:accounts.results,assignments:assignments.results});
+ }
+ if(action==='disable'){
+  const account=await db.prepare('UPDATE managed_accounts SET active=0 WHERE id=? RETURNING id').bind(id).first();
+  return account?json({ok:true}):json({error:'Cuenta no encontrada.'},404);
+ }
+ if(action==='assign'||action==='unassign'){
+  const teacher=await db.prepare('SELECT teacher_id FROM managed_accounts WHERE id=? AND active=1 AND teacher_id IS NOT NULL').bind(id).first();
+  if(!teacher||!(await db.prepare('SELECT id FROM classes WHERE id=?').bind(classId).first()))return json({error:'Elegí un docente y una clase.'},422);
+  const sql=action==='assign'?'INSERT OR IGNORE INTO teacher_classes (teacher_id,class_id) VALUES (?,?)':'DELETE FROM teacher_classes WHERE teacher_id=? AND class_id=?';
+  await db.prepare(sql).bind(teacher.teacher_id,classId).run();
+  return json({ok:true});
+ }
+ if(action!=='create')return json({error:'Operación no disponible.'},404);
+ const role=body.role,username=normalizeUsername(body.username);
+ const name=typeof body.name==='string'?body.name.trim().replace(/\s+/g,' '):'';
+ if(!['teacher','student'].includes(role)||!validClassUsername(username,env)||!name||name.length>80)
+  return json({error:'Elegí un rol e ingresá un nombre y un usuario de 3 a 32 caracteres.'},422);
+ if(role==='student'&&(!/^[\p{L}\p{N} ._-]{2,40}$/u.test(name)||!classId))
+  return json({error:'Elegí una clase e ingresá un alias de 2 a 40 caracteres.'},422);
+ const cls=classId?await db.prepare('SELECT id,active,expires_at FROM classes WHERE id=?').bind(classId).first():null;
+ if(classId&&!cls)return json({error:'Clase no encontrada.'},404);
+ if(role==='student'&&(!cls.active||cls.expires_at<=now()))return json({error:'El alumno necesita una clase vigente.'},422);
+ if(await classUsernameTaken(env,username,''))return json({error:'Ese usuario ya está en uso.'},409);
+
+ const accountId=crypto.randomUUID(),personId=crypto.randomUUID();
+ const password=randomSession();
+ const secret=await digest(env.SIM_SESSION_SECRET,'managed-secret:'+accountId+':'+password);
+ const teacher=role==='teacher';
+ const person=teacher
+  ?db.prepare('INSERT INTO teachers (id,display_name) VALUES (?,?)').bind(personId,name)
+  :db.prepare('INSERT INTO students (id,class_id,alias,alias_key,secret_digest,created_at) VALUES (?,?,?,?,?,?)')
+   .bind(personId,classId,name,name.toLocaleLowerCase('es-AR'),await digest(env.SIM_SESSION_SECRET,'student-secret:'+personId+':'+randomSession()),now());
+ const account=db.prepare('INSERT INTO managed_accounts (id,username,secret_digest,teacher_id,student_id) VALUES (?,?,?,?,?)')
+  .bind(accountId,username,secret,teacher?personId:null,teacher?null:personId);
+ const statements=[person,account];
+ if(teacher&&classId)statements.push(db.prepare('INSERT INTO teacher_classes (teacher_id,class_id) VALUES (?,?)').bind(personId,classId));
+ try{
+  await db.batch(statements);
+ }catch(error){
+  if(/unique constraint|username already in use/i.test(String(error)))return json({error:'El usuario o el alias ya está en uso.'},409);
+  throw error;
+ }
+ return json({id:accountId,username,password},201);
+}
 
 export async function authRoute(request,env){
  if(!configured(env))return json({error:'Acceso sin configurar. Contactá al administrador.'},503);
  const u=new URL(request.url),path=u.pathname;
  if(path==='/api/auth/me'&&request.method==='GET'){
-  const s=await sessionFor(request,env);return json({authenticated:!!s,role:s?.role||null,class_name:s?.class_name||null,class_expires_at:s?.class_expires_at||null,expires_at:s?.expires_at||null,server_time:now(),...(s?.student_id?{student_name:s.student_name}:{} )});
+  const s=await sessionFor(request,env);return json({authenticated:!!s,role:s?.role||null,class_name:s?.class_name||null,class_expires_at:s?.class_expires_at||null,expires_at:s?.expires_at||null,server_time:now(),...(s?.student_id?{student_name:s.student_name}:{}),...(s?.account_id?{managed_account:true}:{}),...(s?.teacher_id?{teacher_name:s.teacher_name}:{})});
  }
  if(!sameOrigin(request))return json({error:'Origen o formato de solicitud no autorizado.'},403);
  if(path==='/api/auth/logout'&&request.method==='POST'){
@@ -111,7 +170,7 @@ export async function authRoute(request,env){
   const kind=(unified?username===adminUsername(env):body.role==='admin')?'admin':'student';
   const actor=await actorKey(request,env,kind);
   if(await limited(env.SIM_AUTH_DB,actor))return json({error:'Demasiados intentos. Probá nuevamente en 15 minutos.'},429);
-  let role,classId=null,success=false;
+  let role,classId=null,success=false,account=null;
   if(kind==='admin'){
    const provided=typeof body.password==='string'?body.password:'';
    // Comparación de digests de longitud idéntica; credencial larga solo en secreto Worker.
@@ -121,7 +180,18 @@ export async function authRoute(request,env){
   }else{
    const secret=unified?body.password:body.code;
    const code=typeof secret==='string'?secret.toUpperCase().replace(/[-\s]/g,''):'';
-   if(/^[A-HJ-NP-Z2-9]{12}$/.test(code)){
+   role='student';
+   if(unified&&validClassUsername(username,env)){
+    const row=await env.SIM_AUTH_DB.prepare('SELECT a.id,a.active,a.secret_digest,a.teacher_id,a.student_id,s.class_id,c.active AS class_active,c.expires_at FROM managed_accounts a LEFT JOIN students s ON s.id=a.student_id LEFT JOIN classes c ON c.id=s.class_id WHERE a.username=?').bind(username).first();
+    if(row){
+     const supplied=typeof secret==='string'?secret:'';
+     const candidate=await digest(env.SIM_SESSION_SECRET,'managed-secret:'+row.id+':'+supplied);
+     if(row.active&&candidate===row.secret_digest&&(row.teacher_id||(row.class_active&&row.expires_at>now()))){
+      account=row;role=row.teacher_id?'teacher':'student';classId=row.class_id;success=true;
+     }
+    }
+   }
+   if(!success&&/^[A-HJ-NP-Z2-9]{12}$/.test(code)){
     const row=await env.SIM_AUTH_DB.prepare('SELECT id,label,username FROM classes WHERE code_digest=? AND active=1 AND expires_at>?').bind(await digest(env.SIM_SESSION_SECRET,'code:'+code),now()).first();
     const input=unified?body.username:body.class;
     const identity=typeof input==='string'?input.trim().normalize('NFC').toLocaleLowerCase('es-AR'):'';
@@ -130,21 +200,20 @@ export async function authRoute(request,env){
      success=true;classId=row.id;
     }
    }
-   role='student';
   }
   if(!success){await failed(env.SIM_AUTH_DB,actor);return json({error:'Credencial incorrecta o código vencido.'},401);}
   await ok(env.SIM_AUTH_DB,actor);
-  const s=await issue(env,role,classId);return json({ok:true,role,expires_at:now()+s.lifetime},200,{'Set-Cookie':sessionCookie(s.raw,s.lifetime)});
+  const s=await issue(env,role,classId,account);return json({ok:true,role,expires_at:now()+s.lifetime},200,{'Set-Cookie':sessionCookie(s.raw,s.lifetime)});
  }
  if(path==='/api/auth/release-student'){
    const s=await sessionFor(request,env);
-   if(!s||s.role!=='student'||!s.class_id)return json({error:'Se requiere acceso vigente a una clase.'},403);
+   if(!s||s.role!=='student'||!s.class_id||s.account_id)return json({error:'Se requiere acceso vigente a una clase.'},403);
    await env.SIM_AUTH_DB.prepare('UPDATE sessions SET student_id=NULL WHERE session_digest=? AND class_id=? AND role=?').bind(s.session_digest,s.class_id,'student').run();
    return json({ok:true});
  }
  if(path==='/api/auth/student-identity'){
    const s=await sessionFor(request,env);
-   if(!s||s.role!=='student'||!s.class_id)return json({error:'Se requiere acceso vigente a una clase.'},403);
+   if(!s||s.role!=='student'||!s.class_id||s.account_id)return json({error:'Se requiere acceso vigente a una clase.'},403);
    const alias=typeof body.alias==='string'?body.alias.trim().replace(/\s+/g,' '):'';
    const password=typeof body.password==='string'?body.password:'';
    const action=body.action;
@@ -176,7 +245,13 @@ export async function authRoute(request,env){
    return json({ok:true,student_name:row?.alias||alias});
  }
  const s=await sessionFor(request,env);
- if(s?.role!=='admin')return json({error:'Se requiere acceso de administrador.'},403);
+ if(!s||!['admin','teacher'].includes(s.role))return json({error:'Se requiere acceso docente o administrativo.'},403);
+ const db=env.SIM_AUTH_DB;
+ if(path.startsWith('/api/auth/accounts/')){
+  if(s.role!=='admin')return json({error:'Se requiere acceso de administrador.'},403);
+  return managedAccountRoute(path.slice('/api/auth/accounts/'.length),body,env);
+ }
+ const scope=classScope(s);
  if(path==='/api/auth/create-class'||path==='/api/auth/update-class'){
   const editing=path.endsWith('update-class');
   const label=typeof body.label==='string'?body.label.trim():'';
@@ -186,7 +261,7 @@ export async function authRoute(request,env){
   if(username&&await classUsernameTaken(env,username,id))return json({error:'Ese usuario ya está asignado a otra clase.'},409);
   if(editing){
    if(!label||label.length>80)return json({error:'Ingresá un nombre de clase de hasta 80 caracteres.'},422);
-   const updated=await env.SIM_AUTH_DB.prepare('UPDATE OR IGNORE classes SET label=?,username=? WHERE id=? RETURNING id').bind(label,username,id).first();
+   const updated=await env.SIM_AUTH_DB.prepare('UPDATE OR IGNORE classes SET label=?,username=? WHERE id=?'+scope.sql+' RETURNING id').bind(label,username,id,...scope.params).first();
    if(!updated)return json({error:'La clase no existe o el usuario ya está en uso.'},409);
    return json({id,label,username});
   }
@@ -194,7 +269,12 @@ export async function authRoute(request,env){
   if(!label||label.length>80||!Number.isInteger(hours)||hours<1||hours>720)return json({error:'Ingresá nombre de clase y duración de 1 a 720 horas.'},422);
   const code=randomClassCode(),created=now(),expires=created+hours*3600;
   const encrypted=await encryptClassCode(env,id,code);
-  const inserted=await env.SIM_AUTH_DB.prepare('INSERT OR IGNORE INTO classes(id,label,code_digest,active,created_at,expires_at,code_encrypted,username) VALUES(?,?,?,1,?,?,?,?) RETURNING id').bind(id,label,await digest(env.SIM_SESSION_SECRET,'code:'+code),created,expires,encrypted,username||null).first();
+  const create=db.prepare('INSERT OR IGNORE INTO classes(id,label,code_digest,active,created_at,expires_at,code_encrypted,username) VALUES(?,?,?,1,?,?,?,?) RETURNING id').bind(id,label,await digest(env.SIM_SESSION_SECRET,'code:'+code),created,expires,encrypted,username||null);
+  let inserted;
+  if(s.role==='teacher'){
+   const [createdClass]=await db.batch([create,db.prepare('INSERT INTO teacher_classes (teacher_id,class_id) SELECT ?,id FROM classes WHERE id=?').bind(s.teacher_id,id)]);
+   inserted=createdClass.results?.[0];
+  }else inserted=await create.first();
   if(!inserted)return json({error:'No se pudo reservar el usuario de acceso.'},409);
   return json({id,label,username,code,expires_at:expires},201);
  }
@@ -202,20 +282,22 @@ export async function authRoute(request,env){
    const id=typeof body.id==='string'?body.id:'';
    const hours=Number(body.hours);
    if(!/^[a-f0-9-]{36}$/.test(id)||!Number.isInteger(hours)||hours<1||hours>720)return json({error:'Clase o duración inválida.'},422);
-   const existing=await env.SIM_AUTH_DB.prepare('SELECT id,label FROM classes WHERE id=?').bind(id).first();
+   const existing=await env.SIM_AUTH_DB.prepare('SELECT id,label FROM classes WHERE id=?'+scope.sql).bind(id,...scope.params).first();
    if(!existing)return json({error:'Clase no encontrada.'},404);
    const code=randomClassCode(),expires=now()+hours*3600,encrypted=await encryptClassCode(env,id,code);
-   await env.SIM_AUTH_DB.prepare('UPDATE classes SET active=1,expires_at=?,code_digest=?,code_encrypted=? WHERE id=?').bind(expires,await digest(env.SIM_SESSION_SECRET,'code:'+code),encrypted,id).run();
+   const renewed=await env.SIM_AUTH_DB.prepare('UPDATE classes SET active=1,expires_at=?,code_digest=?,code_encrypted=? WHERE id=?'+scope.sql+' RETURNING id').bind(expires,await digest(env.SIM_SESSION_SECRET,'code:'+code),encrypted,id,...scope.params).first();
+   if(!renewed)return json({error:'Clase no encontrada.'},404);
    // No cambia el ID de clase: mantiene alumnos y proyectos asociados.
    return json({id,label:existing.label,code,expires_at:expires});
  }
  if(path==='/api/auth/disable-class'){
   if(typeof body.id!=='string')return json({error:'ID inválido.'},422);
-  await env.SIM_AUTH_DB.prepare('UPDATE classes SET active=0 WHERE id=?').bind(body.id).run();
+  const changed=await db.prepare('UPDATE classes SET active=0 WHERE id=?'+scope.sql+' RETURNING id').bind(body.id,...scope.params).first();
+  if(!changed)return json({error:'Clase no encontrada.'},404);
   return json({ok:true});
  }
  if(path==='/api/auth/list-classes'){
-  const rows=await env.SIM_AUTH_DB.prepare('SELECT id,label,username,active,created_at,expires_at,code_encrypted FROM classes ORDER BY created_at DESC LIMIT 100').all();
+  const rows=await env.SIM_AUTH_DB.prepare('SELECT id,label,username,active,created_at,expires_at,code_encrypted FROM classes WHERE 1=1'+scope.sql+' ORDER BY created_at DESC LIMIT 100').bind(...scope.params).all();
   const classes=await Promise.all((rows.results||[]).map(async row=>{
    const {code_encrypted,...entry}=row;
    const code=row.active===1&&row.expires_at>now()?await decryptClassCode(env,row.id,code_encrypted):null;

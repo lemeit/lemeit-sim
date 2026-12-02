@@ -8,6 +8,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.55.0 — 2026-12-02
+
+- SimProX Online incorpora cuentas individuales para alumnos y docentes. Administración general puede crearlas y asignar clases a los docentes.
+
 ## 0.54.54 — 2026-12-02
 
 - El pie del editor muestra la clase una sola vez y conserva el alias del alumno.

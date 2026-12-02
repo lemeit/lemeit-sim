@@ -104,7 +104,7 @@ async function check(engine){
   }
 }
 let running=false;
-async function refresh(){if(running)return;running=true;byId('refresh').disabled=true;
+async function refresh(){if(running||byId('admin-services')?.hidden)return;running=true;byId('refresh').disabled=true;
   try{await Promise.all([check('windows'),check('debian')]);}
   finally{renderCompatibility();running=false;byId('refresh').disabled=false;}
 }
@@ -117,5 +117,7 @@ if(dialog){
     document.querySelectorAll('.app-menu[open]').forEach(menu=>menu.removeAttribute('open'));
     dialog.showModal();refresh();
   });
+}else if(byId('admin-services')?.hidden){
+  document.addEventListener('sim-admin-services-ready',refresh,{once:true});
 }else refresh();
 })();

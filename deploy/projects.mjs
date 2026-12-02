@@ -36,6 +36,10 @@ export async function projectRoute(request,env,session){
   if(request.method!=='GET'&&(!student||!originAllowed(request)))return problem('No autorizado para modificar proyectos.',403);
   const db=env.SIM_AUTH_DB,owner=session.student_id;
   try{
+    if(session.role==='teacher'){
+      const assigned=await db.prepare('SELECT 1 FROM teacher_classes WHERE class_id=? AND teacher_id=?').bind(classId,session.teacher_id).first();
+      if(!assigned)return problem('Clase no encontrada o sin permiso.',404);
+    }
     if(request.method==='GET'&&!id){
       const sql=student?'SELECT id,title,revision,created_at,updated_at FROM projects WHERE class_id=? AND student_id=? ORDER BY updated_at DESC LIMIT 100':
         'SELECT p.id,p.title,p.revision,p.created_at,p.updated_at,s.alias AS student_name FROM projects p JOIN students s ON s.id=p.student_id WHERE p.class_id=? ORDER BY p.updated_at DESC LIMIT 300';

@@ -6,7 +6,7 @@ import {handle} from '../../../deploy/worker.mjs';
 
 function fixture(){
   const db=new DatabaseSync(':memory:');
-  for(const name of ['0001_class_access.sql','0002_calculation_quotas.sql','0003_recoverable_class_codes.sql','0004_student_projects.sql','0005_class_usernames.sql'])
+  for(const name of ['0001_class_access.sql','0002_calculation_quotas.sql','0003_recoverable_class_codes.sql','0004_student_projects.sql','0005_class_usernames.sql','0006_teaching_structure.sql','0007_managed_accounts.sql'])
     db.exec(readFileSync(new URL('../../../migrations/'+name,import.meta.url),'utf8'));
   const d1={prepare(sql){return {bind(...params){return {
     async first(){return db.prepare(sql).get(...params)||null},

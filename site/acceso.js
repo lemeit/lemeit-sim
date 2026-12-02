@@ -14,7 +14,7 @@
  const params=new URLSearchParams(location.search);
  const pages=new Map([['/','abrir el simulador'],['/index.html','abrir el simulador'],['/ejemplos.html','ver los ejemplos'],['/ayuda.html','ver la guía de uso'],['/catalogo.html','consultar el catálogo'],['/adaptacion.html','consultar la guía de adaptación']]);
  const requested=params.get('next'),next=pages.has(requested)?requested:null;
- const destination=role=>next||(role==='admin'?'/admin.html':'/');
+ const destination=role=>next||(['admin','teacher'].includes(role)?'/admin.html':'/');
  if(next){el('access-notice').textContent='Iniciá sesión para '+pages.get(next)+'. Después de ingresar, volverás a esa página.';el('access-notice').hidden=false;}
 
  form.addEventListener('submit',async event=>{
@@ -32,7 +32,7 @@
  });
  fetch('/api/auth/me',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
   if(!data?.authenticated)return;
-  el('access-current-label').textContent=data.role==='admin'?'Sesión abierta: Administrador':'Sesión abierta: '+(data.class_name||'Alumno');
+  el('access-current-label').textContent=data.role==='admin'?'Sesión abierta: Administrador':'Sesión abierta: '+(data.teacher_name||data.student_name||data.class_name||'Alumno');
   el('access-continue').href=destination(data.role);el('access-current').hidden=false;
  }).catch(()=>{});
 })();

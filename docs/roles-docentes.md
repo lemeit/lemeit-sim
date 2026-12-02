@@ -32,4 +32,6 @@ En las etapas operativas, el servidor obtiene la identidad de la sesión y verif
 
 ## Estado actual
 
-La primera entrega prepara la migración y su prueba de compatibilidad. El portal sigue usando los roles Alumno y Administrador. Quedan por implementar y probar el alta y el ingreso de docentes, el código de equipo y la biblioteca compartida. La migración se valida localmente antes de aplicarla a D1 de producción.
+La migración conserva el acceso por clase y las identidades anteriores. Desde **Administración → Cuentas de alumno y docente**, el administrador general puede crear un usuario individual y copiar la clave generada, que solo aparece al crear la cuenta. Para un piloto, creá primero una clase llamada «Prueba de roles» y asignala a un alumno y un docente de prueba. Los alumnos con cuenta individual ingresan directamente al editor. Los docentes llegan a **Mis clases** y pueden abrir el simulador desde allí.
+
+El administrador general puede asignar y quitar clases, y desactivar una cuenta para finalizar su acceso. Los docentes gestionan las clases que tienen asignadas. Los proyectos individuales se consultan desde la biblioteca de esas clases y conservan el propietario original. Quedan pendientes el código de equipo y los proyectos compartidos.
