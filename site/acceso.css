@@ -1,0 +1,4 @@
+.access-page .access-footer{display:grid;justify-items:center;gap:8px;text-align:center}
+.access-page .access-footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px}
+.access-class-intro{max-width:34rem;margin:0 auto 18px}
+.access-class-intro p{margin:0 0 6px;line-height:1.45}
