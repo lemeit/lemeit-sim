@@ -78,3 +78,6 @@ footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2
 .command-copy [role="status"] { color: #655c55; font-size: .85rem; }
 .command-copy [role="status"]:empty { display: none; }
 .command-example pre { margin-top: 0; }
+
+.edition h2 sup { margin-inline-start: .2em; font-size: .48em; }
+.edition-online { color: #137343; }

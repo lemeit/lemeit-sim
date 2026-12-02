@@ -2,6 +2,30 @@ import {authorize,authRoute,authorizeCalculation} from './auth.mjs';
 import {projectRoute} from './projects.mjs';
 // Los archivos estáticos se incorporan al publicar. Ninguna credencial va en ASSETS.
 const ASSETS = /* ASSETS */ {};
+const DESKTOP_DOWNLOAD_VERSION = /* DESKTOP_DOWNLOAD_VERSION */ null;
+const FALLBACK_DOWNLOAD_VERSION = '0.54.30~alpha.3';
+const downloadOrigin = 'https://packages.lemeit.ar/';
+let verifiedDownloadVersion = FALLBACK_DOWNLOAD_VERSION;
+let downloadCheckUntil = 0;
+
+async function availableDesktopVersion(version) {
+  if (!version || version === FALLBACK_DOWNLOAD_VERSION) return FALLBACK_DOWNLOAD_VERSION;
+  if (Date.now() >= downloadCheckUntil) {
+    const deb = 'simprox_'+version+'_amd64.deb';
+    const kit = 'simprox_'+version+'-debian12-amd64-offline.tar.gz';
+    const files = await Promise.all([deb, deb+'.sha256', kit, kit+'.sha256'].map(async (name) => {
+      try {
+        const response = await fetch(downloadOrigin+name, {method:'HEAD',redirect:'error',signal:AbortSignal.timeout(2500)});
+        return response.status === 200 && Number(response.headers.get('Content-Length')) > 0;
+      } catch {
+        return false;
+      }
+    }));
+    verifiedDownloadVersion = files.every(Boolean) ? version : FALLBACK_DOWNLOAD_VERSION;
+    downloadCheckUntil = Date.now() + 60_000;
+  }
+  return verifiedDownloadVersion;
+}
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'";
 
 function headers(type) {
@@ -75,6 +99,13 @@ export async function handle(request, env, assets=ASSETS) {
   const asset=assets[path];
   if(!asset)return new Response('Página no encontrada',{status:404,headers:headers('text/plain; charset=utf-8')});
   const bytes=request.method==='HEAD'?null:Uint8Array.from(atob(asset.data),c=>c.charCodeAt(0));
+  if (path === '/portada.html' && bytes) {
+    const version = await availableDesktopVersion(DESKTOP_DOWNLOAD_VERSION);
+    const html = new TextDecoder().decode(bytes)
+      .replaceAll(FALLBACK_DOWNLOAD_VERSION, version)
+      .replaceAll('0.54.30 alpha 3',version.replace('~alpha.',' alpha '));
+    return new Response(html,{headers:headers(asset.type)});
+  }
   return new Response(bytes,{headers:headers(asset.type)});
 }
 export default {fetch(request,env){return handle(request,env);}};
