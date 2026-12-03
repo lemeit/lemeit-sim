@@ -1,0 +1,15 @@
+.admin-home-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: .6rem 1.25rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--spx-border);
+}
+.admin-home-nav [aria-pressed="true"] {
+  background: var(--spx-accent);
+  color: var(--spx-on-accent, #fff);
+}
+#admin-courses > .admin-panel + .admin-panel { margin-top: 1rem; }
+#admin-course > h3 { margin-top: 1.5rem; }
+#admin-course ul { padding-inline-start: 1.4rem; }

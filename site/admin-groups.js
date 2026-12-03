@@ -3,6 +3,7 @@
  const el=id=>document.getElementById(id);
  const form=el('group-create'),select=el('group-class'),label=el('group-label');
  const members=el('group-members'),list=el('group-list'),status=el('group-status');
+ const roster=el('course-students');
  const submit=form.querySelector('button[type=submit]');
  const cancel=el('group-cancel'),studentForm=el('group-student-create');
  const studentSubmit=studentForm.querySelector('button[type=submit]');
@@ -34,6 +35,7 @@
   const generation=++request,id=select.value;
   submit.disabled=true;studentSubmit.disabled=!id||!studentOutput.hidden;
   finishEdit();
+  roster.replaceChildren();
   members.replaceChildren();
   list.replaceChildren();
   status.textContent=id?'Cargando grupos…':'Elegí una clase.';
@@ -42,12 +44,14 @@
    const data=await classApi('groups/list',{class_id:id});
    if(generation!==request)return;
    for(const student of data.students){
+    const item=document.createElement('li');item.textContent=student.alias;roster.append(item);
     const field=document.createElement('label'),checkbox=document.createElement('input');
     field.style.display='block';
     checkbox.type='checkbox';checkbox.value=student.id;
     field.append(checkbox,' '+student.alias);
     members.append(field);
    }
+   if(!data.students.length)roster.textContent='Todavía no hay alumnos en este curso.';
    for(const group of data.groups){
     const item=document.createElement('li');
     item.textContent=group.label+' · '+(group.members.join(', ')||'Sin integrantes')+' ';
@@ -74,7 +78,12 @@
   select.value=event.detail.some(c=>c.id===previous)?previous:'';
   void load();
  });
- select.addEventListener('change',load);
+ document.addEventListener('sim-open-course',event=>{
+  const course=event.detail;
+  select.value=course.id;
+  el('course-title').textContent=course.subject?course.subject+' · '+course.label:course.label;
+  void load();
+ });
  form.addEventListener('submit',async event=>{
   event.preventDefault();
   const ids=[...members.querySelectorAll('input:checked')].map(input=>input.value);
