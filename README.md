@@ -1,5 +1,7 @@
 <img src="site/assets/icon-192.png" alt="Monograma SimProX" width="64">
 
+**Portada:** Portal · revisión 01. Se numera por separado de SimProX Online.
+
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
 [![Revisión web 0.56.8](https://img.shields.io/badge/portal-0.56.8-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar)
