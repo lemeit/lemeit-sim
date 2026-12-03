@@ -56,7 +56,10 @@ async function listClasses(){
    const edit=document.createElement('button');edit.type='button';edit.textContent='Editar';
    edit.setAttribute('aria-label','Editar acceso de '+entry.label);
    edit.addEventListener('click',()=>editClass(entry));
-   action.append(edit);
+   const open=document.createElement('button');
+   open.type='button';open.textContent='Abrir curso';open.className='portal-button primary';
+   open.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('sim-open-course',{detail:entry})));
+   action.append(open,edit);
    const active=entry.active===1&&entry.expires_at>Date.now()/1000;
    const badge=document.createElement('span');badge.className='class-state '+(active?'active':'inactive');badge.textContent=active?'Activa':'Inactiva / vencida';state.append(badge);
    expires.textContent=classDate(entry.expires_at);
@@ -90,7 +93,10 @@ async function listClasses(){
     });
     action.append(button);
    }
-   tr.append(label,userCell,codeCell,state,expires,action);target.append(tr);
+   tr.dataset.courseId=entry.id;
+   const staff=document.createElement('td');
+   staff.dataset.courseTeachers='';staff.hidden=true;
+   tr.append(label,userCell,staff,codeCell,state,expires,action);target.append(tr);
   }
   document.dispatchEvent(new CustomEvent('sim-class-list-updated',{detail:classes.map(({id,label,username,subject})=>({id,label,username,subject}))}));
   message.textContent=classes.length?classes.length+' clases · '+classes.filter(c=>c.active===1&&c.expires_at>Date.now()/1000).length+' activas':'Todavía no hay clases. Creá el primer código arriba.';
