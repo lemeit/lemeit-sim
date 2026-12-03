@@ -1,6 +1,6 @@
 <img src="site/assets/icon-192.png" alt="Monograma SimProX" width="64">
 
-**Portada:** Portal · revisión 01. Se numera por separado de SimProX Online.
+**Portada:** Portal · revisión 02. Se numera por separado de SimProX Online.
 
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
