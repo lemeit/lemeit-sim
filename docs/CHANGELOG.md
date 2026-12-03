@@ -1,8 +1,9 @@
 # Historial de versiones de SimProX
 
-La numeración del portal comienza en 0.1.0; las entregas anteriores no tenían versión explícita.
-Online sigue la versión del portal. Desktop sigue la versión del paquete instalado.
-La portada lleva una revisión propia. Los cambios exclusivos del portal no incrementan la versión del simulador.
+La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
+Los cambios exclusivos de la portada incrementan su revisión.
+
+**Portal · revisión 02.** Novedades sobre el instalador para Windows, el acceso Online y los cambios de roles en desarrollo.
 
 **Portal · revisión 01.** Bienvenida en la portada, acceso compacto y enlace a Tecito.
 Para SimProX, las correcciones incrementan el tercer número y las nuevas capacidades el segundo;
