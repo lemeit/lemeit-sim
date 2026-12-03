@@ -1,6 +1,13 @@
-.access-wordmark { position: relative; margin: 0; }
-.access-wordmark sup { position: absolute; inset: -.85rem 0 auto auto; color: #9ae5b1; font-size: .95rem; }
-.access-sections { margin-top: 1.25rem; }
+.access-sections { max-width: 46rem; margin: 0 auto; }
+.access-wordmark {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  gap: .4rem;
+  margin: 0 auto 1.25rem;
+}
+.access-wordmark img { width: min(70%, 15rem); height: auto; }
+.access-wordmark sup { color: #16653e; font-size: .85rem; }
 
 #access-form {
   display: grid;
@@ -27,7 +34,6 @@
 .access-secondary { padding: .65em 1em; background: transparent; color: var(--accent); text-decoration: underline; }
 #access-message { grid-column: 1 / -1; margin: 0; }
 #access-message:empty { display: none; }
-.access-footer .portal-revision { flex-basis: auto; margin-inline-start: auto; }
 .access-footer .lemeit-signature, .access-footer .footer-wordmark { font-size: inherit; }
 
 @media (max-width: 30rem) {
@@ -35,5 +41,5 @@
   #access-submit { justify-self: start; }
 }
 
-.access-page main { padding-top: .8rem; }
+.access-page main { padding-top: clamp(1.25rem, 5vw, 3rem); }
 .access-footer nav { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .65rem 1.2rem; padding: 0; }

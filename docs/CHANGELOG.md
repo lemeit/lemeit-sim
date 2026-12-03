@@ -2,7 +2,9 @@
 
 La numeración del portal comienza en 0.1.0; las entregas anteriores no tenían versión explícita.
 Online sigue la versión del portal. Desktop sigue la versión del paquete instalado.
-Los cambios de portada y descargas incrementan la revisión web.
+La portada lleva una revisión propia. Los cambios exclusivos del portal no incrementan la versión del simulador.
+
+**Portal · revisión 01.** Bienvenida en la portada, acceso compacto y enlace a Tecito.
 Para SimProX, las correcciones incrementan el tercer número y las nuevas capacidades el segundo;
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
