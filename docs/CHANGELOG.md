@@ -11,6 +11,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.56.15 — 2026-12-04
+
+- Imagen del motor de respaldo: se extrae solo `/opt/dwsim-mcp` del paquete oficial; la extracción completa pisaba el enlace `/lib` de Debian y la construcción fallaba.
+
 ## 0.56.14 — 2026-12-04
 
 - Motor de respaldo opcional en la nube: imagen para contenedor (`deploy/cloud/`) con el motor DWSIM MCP oficial y el gateway, y reintento del Worker

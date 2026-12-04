@@ -7,13 +7,14 @@ ARG TARGETARCH
 ARG DWSIM_VERSION=10.2.15
 ARG DWSIM_SHA256_AMD64=4cf39e00e479a24f6af1352618eb8aab63b1825c9d10b06d033c6028fc114c3f
 ARG DWSIM_SHA256_ARM64=ee9ed325637d5971bcd0ccf904662765acef9d0d7c8b907e855ee35a9e1394a6
+# Se extrae solo /opt/dwsim-mcp: el paquete trae un lib/ real que pisaría el enlace /lib de Debian y rompería la imagen.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl python3 libfontconfig1 \
  && case "$TARGETARCH" in amd64) sha="$DWSIM_SHA256_AMD64";; arm64) sha="$DWSIM_SHA256_ARM64";; *) echo "Arquitectura no admitida: $TARGETARCH" >&2; exit 1;; esac \
  && curl --fail --location --retry 3 --max-time 240 -o /tmp/dwsim.deb \
       "https://github.com/DanWBR/dwsim10/releases/download/v${DWSIM_VERSION}/dwsim-mcp_${DWSIM_VERSION}_${TARGETARCH}.deb" \
  && printf '%s  %s\n' "$sha" /tmp/dwsim.deb | sha256sum --check - \
- && dpkg-deb --extract /tmp/dwsim.deb / \
+ && dpkg-deb --fsys-tarfile /tmp/dwsim.deb | tar --extract --directory / ./opt/dwsim-mcp \
  && rm -f /tmp/dwsim.deb \
  && apt-get purge -y curl && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
 RUN useradd --system --create-home --home-dir /home/sim sim
