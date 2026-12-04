@@ -6,6 +6,8 @@ import json
 import math
 import os
 import re
+import select
+import socket
 import subprocess
 import sys
 import threading
@@ -153,11 +155,95 @@ class IsolatedEngine(Engine):
         self.process.stdout.close()
 
 
+class CalcLimiter:
+    """Tope global de cálculos admitidos por minuto y por hora (piloto público)."""
+    def __init__(self, per_minute, per_hour):
+        self.per_minute, self.per_hour = per_minute, per_hour
+        self._times = deque()
+        self._lock = threading.Lock()
+
+    def admit(self, now=None):
+        """Devuelve un comprobante si hay cupo, o None si se alcanzó algún tope."""
+        now = time.monotonic() if now is None else now
+        with self._lock:
+            while self._times and now - self._times[0] >= 3600: self._times.popleft()
+            if len(self._times) >= self.per_hour: return None
+            recent = 0
+            for stamp in reversed(self._times):
+                if now - stamp >= 60: break
+                recent += 1
+            if recent >= self.per_minute: return None
+            self._times.append(now)
+            return now
+
+    def refund(self, token):
+        """Devuelve el cupo de un pedido que no llegó a calcularse."""
+        with self._lock:
+            try: self._times.remove(token)
+            except ValueError: pass
+
+
+class CalcQueue:
+    """Cola FIFO acotada delante del motor, que resuelve un solo cálculo por vez.
+
+    Reemplaza el rechazo inmediato («Motor ocupado») por una espera corta y justa.
+    El Worker corta a los 55 s, así que la espera máxima debe dejar margen al cálculo.
+    """
+    POLL_S = 0.25
+
+    def __init__(self, lock, max_waiting=16, max_wait_s=35.0):
+        self.lock, self.max_waiting, self.max_wait_s = lock, max_waiting, max_wait_s
+        self._cond = threading.Condition()
+        self._waiting = deque()
+        self.avg_calc_s = None  # promedio móvil de lo que tarda un cálculo
+        self._started = None
+
+    @property
+    def waiting(self):
+        return len(self._waiting)
+
+    def _took_turn(self):
+        self._started = time.monotonic()
+        return 'ok'
+
+    def enter(self, cancelled=lambda: False):
+        """'ok' (tiene el motor; llamar a leave), 'full', 'timeout' o 'cancelled'."""
+        ticket = object()
+        deadline = time.monotonic() + self.max_wait_s
+        with self._cond:
+            if not self._waiting and self.lock.acquire(blocking=False): return self._took_turn()
+            if len(self._waiting) >= self.max_waiting: return 'full'
+            # Si por la duración reciente no llegaría a tiempo, avisar ya en vez de hacerlo esperar en vano.
+            if self.avg_calc_s and (len(self._waiting) + 1) * self.avg_calc_s > self.max_wait_s: return 'full'
+            self._waiting.append(ticket)
+            try:
+                while True:
+                    if self._waiting[0] is ticket and self.lock.acquire(blocking=False): return self._took_turn()
+                    if cancelled(): return 'cancelled'
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0: return 'timeout'
+                    self._cond.wait(min(self.POLL_S, remaining))
+            finally:
+                self._waiting.remove(ticket)
+                self._cond.notify_all()
+
+    def leave(self):
+        if self._started is not None:
+            took = time.monotonic() - self._started
+            self.avg_calc_s = took if self.avg_calc_s is None else 0.7 * self.avg_calc_s + 0.3 * took
+            self._started = None
+        self.lock.release()
+        with self._cond: self._cond.notify_all()
+
+
 class BoundedServer(ThreadingHTTPServer):
     daemon_threads = True
-    def __init__(self, *args, **kwargs):
-        self.slots = threading.BoundedSemaphore(16)
-        self.jobs = deque(maxlen=120)
+    def __init__(self, *args, max_connections=64, queue_size=16, queue_wait_s=35.0,
+                 max_per_minute=30, max_per_hour=600, **kwargs):
+        # Cada cálculo en espera ocupa una conexión: el tope debe superar el largo de la cola.
+        self.slots = threading.BoundedSemaphore(max_connections)
+        self.queue = CalcQueue(LOCK, queue_size, queue_wait_s)
+        self.limiter = CalcLimiter(max_per_minute, max_per_hour)
         super().__init__(*args, **kwargs)
 
     def process_request(self, request, client_address):
@@ -556,8 +642,9 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if self.path == '/api/status': return self.json_response(200, gateway_status())
         if self.path == '/api/catalog':
-            # Desktop precarga el catálogo antes de aceptar solicitudes.
-            if self.server.desktop_mode and self.server.engine.catalog is not None:
+            # El catálogo se precarga al iniciar (Desktop y gateways públicos): servirlo
+            # desde memoria evita un 409 «Motor ocupado» mientras otro alumno calcula.
+            if self.server.engine.catalog is not None:
                 return self.json_response(200, self.server.engine.catalog)
             if not LOCK.acquire(blocking=False): return self.json_response(409, {'error': 'Motor ocupado. Volvé a intentar en unos segundos.'})
             try: self.json_response(200, self.server.engine.get_catalog())
@@ -595,15 +682,29 @@ class Handler(SimpleHTTPRequestHandler):
             if not 0 < length <= 100000: raise InputError('Proceso vacío o demasiado grande.')
             graph = json.loads(self.rfile.read(length))
         except (ValueError, TypeError) as exc: return self.json_response(400, {'error': str(exc)})
-        if not LOCK.acquire(blocking=False): return self.json_response(409, {'error': 'Motor ocupado. Volvé a calcular en unos segundos.'})
+        # Un proceso inválido se rechaza antes de pedir turno: no gasta cuota ni ocupa la cola.
+        catalog = None if dynamic else getattr(self.server.engine, 'catalog', None)
+        if catalog is not None:
+            try: validate_graph(graph, catalog)
+            except InputError as exc: return self.json_response(422, {'error': str(exc)})
+            except Exception as exc: return self.json_response(503, {'error': str(exc)})
+        token = self.server.limiter.admit() if self.server.public_origin else True
+        if token is None:
+            return self.json_response(429, {'error': 'El piloto alcanzó su límite de cálculos. Esperá unos minutos y volvé a intentar.'})
+        outcome = self.server.queue.enter(self.client_disconnected)
+        if outcome != 'ok':
+            if self.server.public_origin: self.server.limiter.refund(token)
+            if outcome == 'cancelled':
+                self.close_connection = True
+                return
+            if outcome == 'full':
+                return self.json_response(429, {'error': f'Hay {self.server.queue.waiting} cálculos en espera. Volvé a calcular en unos segundos.'})
+            return self.json_response(429, {'error': 'Tu cálculo esperó demasiado en la cola del motor. Volvé a calcular en unos segundos.'})
         try:
             if not dynamic:
-                catalog = self.server.engine.get_catalog()
-                validate_graph(graph, catalog)
-            now = time.monotonic()
-            if self.server.public_origin and (sum(now-t < 60 for t in self.server.jobs) >= 12 or sum(now-t < 3600 for t in self.server.jobs) >= 120):
-                return self.json_response(429, {'error': 'El piloto alcanzó su límite de cálculos. Esperá unos minutos y volvé a intentar.'})
-            self.server.jobs.append(now)
+                if catalog is None:
+                    catalog = self.server.engine.get_catalog()
+                    validate_graph(graph, catalog)
             if dynamic:
                 if self.server.shared_mcp:
                     data = run_real_tank(self.server.engine, graph)
@@ -619,7 +720,15 @@ class Handler(SimpleHTTPRequestHandler):
             self.json_response(200, data)
         except (InputError, DynamicInputError) as exc: self.json_response(422, {'error': str(exc)})
         except Exception as exc: self.json_response(503, {'error': str(exc)})
-        finally: LOCK.release()
+        finally: self.server.queue.leave()
+
+    def client_disconnected(self):
+        """True si el navegador (o el túnel) cerró la conexión mientras esperaba su turno."""
+        try:
+            readable, _, _ = select.select([self.connection], [], [], 0)
+            return bool(readable) and self.connection.recv(1, socket.MSG_PEEK) == b''
+        except (OSError, ValueError):
+            return True
 
 
 if __name__ == '__main__':
@@ -631,7 +740,14 @@ if __name__ == '__main__':
     parser.add_argument('--public-origin', default=None, help='Origen HTTPS autorizado, por ejemplo https://sim.lemeit.ar')
     parser.add_argument('--origin-key-file', default=None, help='Archivo privado para autenticar al Worker de Cloudflare')
     parser.add_argument('--desktop', action='store_true', help='Modo local de desarrollo sin servicios cloud')
+    parser.add_argument('--max-per-minute', type=int, default=30, help='Tope global de cálculos por minuto (solo con --public-origin)')
+    parser.add_argument('--max-per-hour', type=int, default=600, help='Tope global de cálculos por hora (solo con --public-origin)')
+    parser.add_argument('--queue-size', type=int, default=16, help='Cálculos que pueden esperar su turno')
+    parser.add_argument('--queue-wait', type=float, default=35.0, help='Segundos máximos de espera en cola (el Worker corta a los 55 s)')
     args = parser.parse_args()
+    if not (1 <= args.max_per_minute <= 600 and 1 <= args.max_per_hour <= 20000): parser.error('Topes de cálculo fuera de rango.')
+    if not (0 <= args.queue_size <= 48): parser.error('--queue-size debe estar entre 0 y 48.')
+    if not (1 <= args.queue_wait <= 45): parser.error('--queue-wait debe estar entre 1 y 45 s para quedar bajo el límite de 55 s del Worker.')
     if args.desktop and (args.public_origin or args.origin_key_file):
         parser.error('Desktop no admite publicación ni clave de origen.')
     if bool(args.engine_root) == bool(args.mcp_token_file):
@@ -642,7 +758,9 @@ if __name__ == '__main__':
         parser.error('En esta etapa Debian solo admite MCP en 127.0.0.1:5901.')
     if args.public_origin and not re.fullmatch(r'https://[a-z0-9.-]+', args.public_origin):
         parser.error('--public-origin debe ser un origen HTTPS sin ruta ni puerto.')
-    server = BoundedServer(('127.0.0.1', args.port), partial(Handler, directory=str(ROOT / 'site')))
+    server = BoundedServer(('127.0.0.1', args.port), partial(Handler, directory=str(ROOT / 'site')),
+                           queue_size=args.queue_size, queue_wait_s=args.queue_wait,
+                           max_per_minute=args.max_per_minute, max_per_hour=args.max_per_hour)
     server.desktop_mode = args.desktop
     server.shared_mcp = bool(args.mcp_token_file)
     if args.desktop: print('SimProx Desktop: engine', flush=True)

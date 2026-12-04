@@ -106,3 +106,11 @@ Motor ocupado: no iniciar otro cálculo simultáneo. supported:true acredita her
 El 26/11/2026 se reprodujo un fallo de dinámica con portal 0.51.6 y gateway Debian 0.47.5: estado y catálogo HTTP 200, pero /api/dynamics/capabilities devolvía «Operación no disponible». El servicio y túnel estaban activos. Tras actualizar el repositorio del servicio (/home/ll/lemeit-sim) y reiniciar el gateway, el usuario confirmó que Ejemplo 20 calculó y mostró Gráficas en Debian. No se aportó nueva versión exacta del gateway ni nueva serie numérica; se conserva la referencia anterior. No fue necesario atribuir el fallo a DWSIM o Cloudflare.
 
 Comprobar `systemctl show lemeit-sim.service -p WorkingDirectory`, estado del gateway y `/api/dynamics/capabilities`. Actualizar la copia efectiva del servicio con árbol limpio, ejecutar las pruebas indicadas arriba y reiniciar solo el gateway cuando no haya cálculos activos. Confirmar `supported: true` y repetir Ejemplo 20. No reinstalar el MCP ni el túnel como primer paso.
+
+## Cola y topes del gateway
+
+Los cálculos simultáneos esperan turno (un motor calcula de a uno). Parámetros de `server.py`:
+`--queue-size` (16 en espera), `--queue-wait` (35 s, máximo 45), `--max-per-minute` (30) y
+`--max-per-hour` (600; solo con `--public-origin`). Un pedido que no entra devuelve 429 con el motivo.
+Para estimar capacidad sin DWSIM: `python tools/load_test_gateway.py --alumnos 28 --calc-s 3`
+(medir antes el tiempo real de un cálculo y pasarlo con `--calc-s`).

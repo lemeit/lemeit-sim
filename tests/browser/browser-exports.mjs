@@ -824,7 +824,7 @@ test('Administración se abre desde el pie sin salir del editor',async t=>{
   assert.ok(mode && toolbar && mode.y+mode.height<=toolbar.y);
   await page.locator('footer #admin-nav-link').click();
   const dialog=page.locator('#admin-workspace');
-  await dialog.frameLocator('iframe').getByRole('heading',{name:'Clases y accesos'}).waitFor();
+  await dialog.frameLocator('iframe').getByRole('heading',{name:'Cursos',exact:true,level:1}).waitFor();
   assert.equal(page.url(),editorUrl);
   await dialog.getByRole('button',{name:'Cerrar Administración'}).click();
   assert.equal(await dialog.isVisible(),false);
