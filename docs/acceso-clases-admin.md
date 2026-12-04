@@ -1,15 +1,16 @@
 # Acceso por clase y seguridad
 
-Estado vigente: portal 0.17.2 · revisión 16/11/2026. Para el uso cotidiano del panel, ver [Administración de clases](administracion-clases.md).
+Estado vigente: portal 0.56.11 · revisión 04/12/2026. Las secciones sobre códigos de clase describen el acceso por curso, que sigue operativo junto con las cuentas individuales (0.55.0). Para el uso cotidiano del panel, ver [Administración de clases](administracion-clases.md).
 
 ## Roles y sesiones
 
 | Acceso | Credencial | Permisos | Duración de sesión |
 | --- | --- | --- | --- |
-| Alumno | Código compartido de clase, 12 caracteres | Editor, ejemplos, catálogo, cálculo y monitor de consulta | Hasta 4 h, sin superar el vencimiento o desactivación de la clase |
-| Administrador | Contraseña independiente | Editor y panel privado para crear, consultar y desactivar clases | Hasta 8 h; no muestra contador en pantalla |
+| Alumno | Cuenta individual o usuario del curso con su código | Editor, ejemplos, catálogo, cálculo y monitor de consulta | Hasta 4 h, sin superar el vencimiento o desactivación del curso |
+| Docente | Cuenta individual con clave | Lo del alumno, más Mis clases: padrón, grupos y proyectos de los cursos asignados | Hasta 8 h |
+| Administrador general | Usuario `admin` (`SIM_ADMIN_USERNAME`) y contraseña independiente | Editor y panel privado: cursos, docentes, cuentas y motores | Hasta 8 h; no muestra contador en pantalla |
 
-No hay correo ni cuentas personales del alumnado. La vigencia de clase empieza al crear el código. La interfaz ofrece 2, 4, 8 y 24 horas, o 7 días; la API administrativa admite horas enteras entre 1 y 720. Son plazos de clase, no una extensión automática de cada sesión individual.
+No se pide correo; las cuentas individuales las crea la administración o el docente y su clave se muestra una sola vez. La vigencia de clase empieza al crear el código. La interfaz ofrece 2, 4, 8 y 24 horas, o 7 días; la API administrativa admite horas enteras entre 1 y 720. Son plazos de clase, no una extensión automática de cada sesión individual.
 
 La cookie de sesión es `HttpOnly; Secure; SameSite=Strict`, con un identificador aleatorio. El Worker valida sesión, rol, vencimiento y estado de clase antes de reenviar solicitudes a los motores. El pie muestra identidad y, solo para alumnos, cuenta regresiva sincronizada con el servidor. Al vencer, avisa sin descartar el proyecto.
 
@@ -21,7 +22,7 @@ La cookie de sesión es `HttpOnly; Secure; SameSite=Strict`, con un identificado
 - `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`: inicio, salida y estado de la sesión actual.
 - `/api/auth/create-class`, `/api/auth/list-classes`, `/api/auth/disable-class`: requieren rol admin; el alumnado recibe 403.
 - `/api/catalog`, `/api/status`, `/api/simulate`: requieren sesión válida. Sin sesión, la API devuelve 401; si falta configuración válida, falla cerrada con 503.
-- Cálculos: hasta 4 por minuto y sesión de alumno. Intentos fallidos: 5 por 15 minutos, por IP y tipo de ingreso. No equivale a una prueba de carga concurrente ni a una protección total contra abuso distribuido.
+- Cálculos: hasta 12 por minuto y sesión de alumno en el Worker; además, el gateway aplica un tope global del piloto (30 por minuto y 600 por hora por defecto) con una cola de espera. Intentos fallidos: 5 por 15 minutos, por IP y tipo de ingreso. No equivale a una prueba de carga concurrente ni a una protección total contra abuso distribuido.
 
 **Herramientas → Estado de motores** es solo consulta y está disponible para usuarios autenticados. **Administración de clases** queda reservada a admin. No hay controles remotos de inicio, parada ni reinicio.
 
@@ -42,7 +43,7 @@ La configuración rechaza claves demasiado cortas. El diagnóstico registra solo
 
 ## Códigos consultables y migraciones
 
-La base contiene `classes`, `sessions`, `login_attempts` y `calculation_usage`. Las migraciones versionadas son:
+La base contiene `classes`, `sessions`, `login_attempts` y `calculation_usage`. Las migraciones versionadas (hay siete, `0001` a `0007`; las posteriores a la `0003` agregan proyectos de alumno, usuarios de curso, estructura docente y cuentas individuales) son:
 
 1. `0001_class_access.sql`: clases, sesiones e intentos.
 2. `0002_calculation_quotas.sql`: cuota por sesión.
