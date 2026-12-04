@@ -50,7 +50,7 @@ export async function handle(request, env, assets=ASSETS) {
     const dynamicTank=url.pathname==='/api/dynamics/tank'&&request.method==='POST';
     if(!catalog&&!status&&!calculate&&!dynamicCapabilities&&!dynamicTank)return error(404,'Operación no disponible.');
     const engineId=request.headers.get('X-SIM-Engine')||'windows';
-    if(!['windows','debian'].includes(engineId))return error(400,'Motor de cálculo no reconocido.');
+    if(!['windows','debian','cloud'].includes(engineId))return error(400,'Motor de cálculo no reconocido.');
     const origin=request.headers.get('Origin');
     if(origin&&origin!==url.origin)return error(403,'Origen no autorizado.');
     if(request.headers.get('Sec-Fetch-Site')==='cross-site')return error(403,'Origen no autorizado.');
@@ -66,15 +66,16 @@ export async function handle(request, env, assets=ASSETS) {
       const quota=await authorizeCalculation(env,gate.session);
       if(!quota.ok)return quota.response;
     }
-    const endpoint=engineId==='debian'?env.DEBIAN_ENGINE_URL:env.ENGINE_URL;
-    const key=engineId==='debian'?env.DEBIAN_ORIGIN_KEY:env.ORIGIN_KEY;
-    if(!endpoint||!key)return error(503,`El motor ${engineId==='debian'?'alternativo':'principal'} no está configurado.`);
+    const cloud=engineId==='cloud';
+    const endpoint=cloud?env.CLOUD_ENGINE_URL:engineId==='debian'?env.DEBIAN_ENGINE_URL:env.ENGINE_URL;
+    const key=cloud?env.CLOUD_ORIGIN_KEY:engineId==='debian'?env.DEBIAN_ORIGIN_KEY:env.ORIGIN_KEY;
+    const label=cloud?'de nube (respaldo)':engineId==='debian'?'alternativo':'principal';
+    if(!endpoint||!key)return error(503,`El motor ${label} no está configurado.`);
     const call=(target,secret,ms)=>fetch(target+url.pathname,{method:request.method,
         headers:{'Content-Type':'application/json','X-Origin-Key':secret,'Origin':url.origin,
           'User-Agent':request.headers.get('User-Agent')||'LemeitSim/0.2'},
         body,redirect:'manual',signal:AbortSignal.timeout(ms)});
     const isJson=response=>response.headers.get('Content-Type')?.includes('application/json');
-    const label=engineId==='debian'?'alternativo':'principal';
     let upstream,failure=null;
     try{
       upstream=await call(endpoint,key,55000);
@@ -87,7 +88,8 @@ export async function handle(request, env, assets=ASSETS) {
     }
     if(failure){
       // Respaldo opcional en la nube: solo si está configurado y únicamente cuando el motor elegido no se pudo contactar.
-      if(env.CLOUD_ENGINE_URL&&env.CLOUD_ORIGIN_KEY){
+      // Solo para cálculos: las consultas de estado y catálogo deben mostrar el estado real del motor elegido, no el de la nube.
+      if(!cloud&&(calculate||dynamicTank)&&env.CLOUD_ENGINE_URL&&env.CLOUD_ORIGIN_KEY){
         try{
           const backup=await call(env.CLOUD_ENGINE_URL,env.CLOUD_ORIGIN_KEY,40000);
           if(isJson(backup)){
@@ -98,7 +100,9 @@ export async function handle(request, env, assets=ASSETS) {
       }
       return error(503,`El motor ${label} no está disponible (${failure}). Comprobá su conexión; no se intentará calcular en otro motor.`);
     }
-    return new Response(upstream.body,{status:upstream.status,headers:headers('application/json; charset=utf-8')});
+    const out=headers('application/json; charset=utf-8');
+    if(cloud)out['X-SIM-Engine-Fallback']='cloud';
+    return new Response(upstream.body,{status:upstream.status,headers:out});
   }
   if(!['GET','HEAD'].includes(request.method))return error(405,'Método no disponible.');
   if(url.pathname==='/identidad.html')return Response.redirect(url.origin+'/portada.html',302);

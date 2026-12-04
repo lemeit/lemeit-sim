@@ -1,13 +1,16 @@
 # Motor de respaldo en la nube (opcional)
 
-Estado: **preparado, no desplegado ni probado en Google Cloud**. Sirve para cuando los motores de Windows y Debian no responden.
+Estado: **desplegado en Google Cloud Run y verificado con cálculos reales (0.57.0)**. Sirve para cuando los motores de Windows y Debian no responden.
 Sin las variables `CLOUD_ENGINE_URL` y `CLOUD_ORIGIN_KEY` el Worker se comporta exactamente como antes.
 
 ## Cómo funciona
 
 - El Worker intenta primero el motor elegido. Solo si **no se puede contactar** (error de conexión o túnel caído, es decir, una respuesta que no es JSON) reintenta en el motor de la nube.
   Un motor que responde (aunque diga «ocupado» o «límite») o que agota los 55 s **no** deriva a la nube.
-- La respuesta del respaldo lleva la cabecera `X-SIM-Engine-Fallback: cloud`. **La interfaz todavía no muestra este dato**: el resultado queda rotulado con el motor elegido (Windows o Debian). Pendiente: mostrarlo en la interfaz (cambia `site/`, que Desktop también empaqueta).
+- La respuesta del respaldo lleva la cabecera `X-SIM-Engine-Fallback: cloud`. Desde 0.57.0 la interfaz la lee: el cálculo queda rotulado «Nube», se registra en la actividad y el administrador recibe un aviso.
+- La derivación automática del Worker vale **solo para cálculos**. Las consultas de estado y catálogo nunca se responden con la nube en lugar del motor elegido (hasta 0.56.16 sí ocurría y el monitor mostraba datos de la nube como si fueran de Windows o Debian).
+- Modo automático de la interfaz: Windows → Debian → Nube. La nube solo se prueba si ninguno de los dos responde y se abandona apenas uno vuelve. El administrador también puede fijarla en el selector («Fijar respaldo · Nube») para probarla sin apagar las PC.
+- En Estado de motores, la tarjeta de nube se consulta solo con el botón «Comprobar nube»; las demás se actualizan solas.
 - La imagen (`deploy/cloud/Dockerfile`) baja el motor oficial DWSIM MCP 10.2.15 (SHA-256 verificado, amd64 y arm64), lo arranca solo en `127.0.0.1` con un token aleatorio y expone el gateway de SimProX. El gateway solo acepta pedidos con la clave de origen y el nombre de host configurado.
 
 ## Medido (Linux x86_64, motor 10.2.15, sin contenedor)
