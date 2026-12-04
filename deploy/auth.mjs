@@ -76,6 +76,18 @@ async function failed(db,key){
  await db.prepare('INSERT INTO login_attempts(actor_digest,failures,window_start) VALUES(?,1,?) ON CONFLICT(actor_digest) DO UPDATE SET failures=CASE WHEN ?>=window_start+900 THEN 1 ELSE failures+1 END,window_start=CASE WHEN ?>=window_start+900 THEN ? ELSE window_start END').bind(key,time,time,time,time).run();
 }
 async function ok(db,key){await db.prepare('DELETE FROM login_attempts WHERE actor_digest=?').bind(key).run();}
+// Limpieza de filas vencidas: sin tareas programadas, se ejecuta de forma oportunista al iniciar sesión.
+// Conserva un día de historial; solo toca sesiones vencidas, intentos de acceso viejos y cuotas de minutos pasados.
+const PRUNE_AFTER_S=86400;
+export async function pruneExpired(db,time=now()){
+ const cutoff=time-PRUNE_AFTER_S;
+ await db.batch([
+  db.prepare('DELETE FROM sessions WHERE expires_at<?').bind(cutoff),
+  db.prepare('DELETE FROM managed_sessions WHERE expires_at<?').bind(cutoff),
+  db.prepare('DELETE FROM login_attempts WHERE window_start<?').bind(cutoff),
+  db.prepare('DELETE FROM calculation_usage WHERE window_start<?').bind(Math.floor(cutoff/60))
+ ]);
+}
 async function issue(env,role,classId,account=null){
  // Una versión anterior del Worker solo reconoce cookies sin prefijo.
  const raw=(account?'m':'')+randomSession(),issued=now(),lifetime=role==='student'?4*3600:8*3600;
@@ -86,6 +98,7 @@ async function issue(env,role,classId,account=null){
  }else{
   await db.prepare('INSERT INTO sessions (session_digest,role,class_id,issued_at,expires_at) VALUES (?,?,?,?,?)').bind(key,role,classId,issued,issued+lifetime).run();
  }
+ if(Math.random()<0.05)await pruneExpired(db,issued).catch(()=>{});
  return {raw,lifetime};
 }
 function sameOrigin(request){

@@ -51,7 +51,7 @@ La base contiene `classes`, `sessions`, `login_attempts` y `calculation_usage`. 
 
 Desde 0.17.0 se conserva el HMAC para validar el ingreso y una copia cifrada AES-GCM para permitir consulta posterior exclusivamente al administrador. La clave se deriva con contexto propio de `SIM_SESSION_SECRET`; el cifrado queda ligado al ID de clase. El listado devuelve el código solo si la clase sigue activa y vigente; no envía el cifrado ni el HMAC al navegador.
 
-Los códigos anteriores no tienen copia cifrada y no pueden recuperarse, pero siguen siendo válidos hasta su vencimiento/desactivación. No se regeneran ni se invalidan clases al migrar. Si no se conservó un código anterior, crear un acceso nuevo. Una rotación de `SIM_SESSION_SECRET` invalida sesiones/códigos firmados con la clave anterior e impide descifrar su copia: planificar la renovación antes de cambiarlo.
+Los códigos anteriores no tienen copia cifrada y no pueden recuperarse, pero siguen siendo válidos hasta su vencimiento/desactivación. No se regeneran ni se invalidan clases al migrar. Si no se conservó un código anterior, crear un acceso nuevo. Una rotación de `SIM_SESSION_SECRET` tiene el alcance que se detalla en la sección siguiente: planificarla antes de cambiarlo.
 
 Los códigos son credenciales compartidas: se pueden reenviar, no identifican individualmente a alumnos y se comparten solo con la clase correspondiente.
 
@@ -62,3 +62,17 @@ La aplicación ya está publicada; las propuestas anteriores no son requisitos p
 Para próximas entregas: compilar y ejecutar comprobaciones relevantes; aplicar migraciones a la base y ambiente correctos antes del código que las necesita; revisar el despliegue efectivo y la versión de Ayuda → Acerca de. Usar un entorno aislado para ensayos que puedan alterar accesos reales. Ver [publicación y mantenimiento](despliegue-automatico.md).
 
 La web no enciende computadoras ni reinicia DWSIM. Recuperación y supervisión se realizan en cada equipo: [operación local](operacion-local.md) y [selección de motores](seleccion-manual-motores.md).
+
+## Mantenimiento de la base y rotación de `SIM_SESSION_SECRET`
+
+**Limpieza.** Desde 0.56.12, cada inicio de sesión tiene un 5 % de probabilidad de borrar sesiones (comunes y de cuentas) vencidas hace más de un día, intentos de acceso de hace más de un día y cuotas de cálculo de minutos pasados. No hay tareas programadas. Las clases, cuentas, alumnos y proyectos nunca se borran automáticamente.
+
+**Rotar `SIM_SESSION_SECRET`** (solo ante sospecha de filtración; no es mantenimiento de rutina). El valor se usa para firmar todo lo siguiente, así que cambiarlo:
+
+- cierra todas las sesiones abiertas (alumnado, docentes y administración);
+- invalida los códigos de curso ya emitidos y deja ilegibles sus copias cifradas: hay que renovar cada curso;
+- invalida las claves de las cuentas individuales de docentes y alumnos: hay que generar claves nuevas;
+- rompe el vínculo entre cada alias o clave personal de alumno y sus proyectos en la nube, que quedan en la base pero sin acceso desde la identidad anterior;
+- no afecta la contraseña administrativa, que se vuelve a derivar con el valor nuevo.
+
+Procedimiento: (1) avisar y esperar a que no haya clases en curso; (2) exportar los proyectos importantes desde la biblioteca; (3) cambiar el secreto en Cloudflare, sin pegarlo en chats ni commits; (4) publicar; (5) renovar los cursos, regenerar las claves de docentes y alumnos y comunicarlas. Si no hay sospecha de filtración, no rotarlo durante el ciclo lectivo.
