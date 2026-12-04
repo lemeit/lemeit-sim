@@ -6,4 +6,5 @@
 - Trabajar en ramas por tarea y preparar PR. El usuario autorizó publicar siempre las entregas de este proyecto: tras completar las pruebas, fusionar el PR y verificar la publicación en sim.lemeit.ar sin pedir confirmación adicional. No publicar si fallan las verificaciones.
 - .local/runtime contiene motor, claves y registros privados: nunca agregarlos a Git ni imprimir secretos.
 
+- Cada cambio relevante para quienes usan SimProX se informa también en «Novedades del proyecto» de `site/portada.html` (con fecha, en lenguaje claro y sin detalles de infraestructura) y en «Últimas novedades» de Acerca de (`site/index.html`). Cambiar la portada incrementa la revisión del portal (README, CHANGELOG y pie de la portada).
 - Marca exacta: SimProX. Mantener el repositorio lemeit-sim, sim.lemeit.ar y los identificadores de datos compatibles. El paquete Debian se llama simprox.
