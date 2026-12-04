@@ -11,6 +11,12 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.56.12 — 2026-12-04
+
+- Limpieza oportunista de la base de acceso: al iniciar sesión, con una probabilidad del 5 %, se borran sesiones vencidas hace más de un día,
+  intentos de acceso viejos y cuotas de cálculo de minutos pasados. No se tocan clases, cuentas ni proyectos.
+- Procedimiento y alcance de la rotación de `SIM_SESSION_SECRET` documentados en `docs/acceso-clases-admin.md`.
+
 ## 0.56.11 — 2026-12-04
 
 - El gateway pone en cola los cálculos simultáneos (FIFO, hasta 16 en espera y 35 s) en lugar de responder «Motor ocupado»;
