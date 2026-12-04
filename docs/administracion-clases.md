@@ -32,7 +32,9 @@ El pie del editor muestra rol, curso y, solo para alumnos, el tiempo restante. L
 
 ## Motores y servicios
 
-**Herramientas → Estado de motores** es de solo lectura y también está disponible para el alumnado. El panel de administración incluye **Estado de motores y recuperación** con comprobaciones de Windows y Debian, compatibilidad de operaciones y comandos para copiar. No hay encendido, detención ni reinicio remotos. Una computadora apagada no responde por su túnel. Consultar estados no ejecuta una simulación ni garantiza el siguiente cálculo.
+**Herramientas → Estado de motores** es de solo lectura y también está disponible para el alumnado. El panel de administración incluye **Estado de motores y recuperación** con comprobaciones de Windows y Debian, compatibilidad de operaciones y comandos para copiar. Desde 0.57.0 suma la tarjeta **Motor de nube (respaldo)**, que se consulta solo con **Comprobar nube** para no despertar la instancia, y el botón **Copiar estado**, que copia el estado en texto plano (con versión y fecha, sin claves) para compartirlo. El monitor de conexión del pie tiene **Copiar estado** y **Copiar registro**. No hay encendido, detención ni reinicio remotos desde el portal. Una computadora apagada no responde por su túnel. Consultar estados no ejecuta una simulación ni garantiza el siguiente cálculo.
+
+**Motor de nube.** En modo automático el editor prueba Windows, luego Debian y, solo si ninguno responde, la nube; en cuanto una PC vuelve, se abandona. El pie lo indica como «Nube (respaldo)» y un cálculo resuelto por el respaldo queda registrado y se avisa al administrador. El administrador puede fijarlo con **Fijar respaldo · Nube**. Detalles y puesta en marcha: [motor de respaldo](motor-nube-respaldo.md).
 
 Los cálculos simultáneos de una clase esperan turno en el gateway: hasta 16 en espera y 35 s. Si no hay lugar, el alumno recibe un aviso de límite y puede reintentar.
 

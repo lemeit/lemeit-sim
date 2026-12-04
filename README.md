@@ -1,6 +1,6 @@
 <img src="site/assets/icon-192.png" alt="Monograma SimProX" width="64">
 
-**Portada:** Portal · revisión 02. Se numera por separado de SimProX Online.
+**Portada:** Portal · revisión 03. Se numera por separado de SimProX Online.
 
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
@@ -36,6 +36,8 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
 | Estado | SimProX Online 0.57.0 · Desktop 0.54.30 | Revisión web 0.57.0. Paquete Debian 0.54.30-alpha.3 publicado. |
+
+SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
 El portal usa un único ingreso por usuario y clave. Cada clase tiene un usuario corto editable que se comparte con su clave. El panel de administración permite cambiar el nombre visible sin cambiar ese usuario. Antes de publicar 0.54.11, aplicar `migrations/0005_class_usernames.sql` a la base D1 de acceso.
 

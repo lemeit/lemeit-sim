@@ -33,7 +33,7 @@ Builds que ofrezca el panel. No copiar la clave del motor a GitHub ni al build.
 
 wrangler.jsonc apunta a lemeit-sim en la cuenta existente y conserva la fecha de
 compatibilidad 2026-11-06. `ENGINE_URL` y `DEBIAN_ENGINE_URL` están declaradas en la configuración pública.
-keep_vars preserva las variables adicionales del panel. `ORIGIN_KEY` y `DEBIAN_ORIGIN_KEY` permanecen como
+keep_vars preserva las variables adicionales del panel. `ORIGIN_KEY` y `DEBIAN_ORIGIN_KEY` (y, si se usa el respaldo en la nube, `CLOUD_ENGINE_URL` y `CLOUD_ORIGIN_KEY`; ver `motor-nube-respaldo.md`) permanecen como
 secretos de ejecución en Settings → Variables & Secrets: los despliegues normales
 de Wrangler conservan los secretos existentes. No agregar su valor a ningún archivo.
 

@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 03.** Novedad del 4 de diciembre: respaldo en la nube y estado para compartir (SimProX Online 0.57.0).
+
 **Portal · revisión 02.** Novedades sobre el instalador para Windows, el acceso Online y los cambios de roles en desarrollo.
 
 **Portal · revisión 01.** Bienvenida en la portada, acceso compacto y enlace a Tecito.
