@@ -11,6 +11,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.56.10 — 2026-12-04
+
+- Mostrar la potencia calculada para las corrientes de energía conectadas en Propiedades y Balances → Corrientes.
+
 ## 0.56.9 — 2026-12-02
 
 - Administración separa Cursos y Docentes. El padrón y los grupos se gestionan al abrir cada curso.

@@ -530,7 +530,11 @@ function renderInspector(){
     html+='<p class="inspector-section">ESTEQUIOMETRÍA MOLAR</p><p class="mini">Reactivos negativos, productos positivos; 0 para inertes.</p>';
     for(const c of graph.compounds)html+=field(`stoich:${c}`,c,'mol/mol',n.stoichiometry?.[c]??0);
   }
-  if(n.type==='EnergyStream')html+='<p class="inspector-description">Representa calor transferido, sin caudal de materia. En los calentadores y enfriadores actuales se especifica la temperatura de salida: DWSIM calcula la potencia térmica, que se consulta en el balance del equipo. Las corrientes de energía también pueden representar trabajo en otros equipos.</p>';
+  if(n.type==='EnergyStream'){
+    html+='<p class="inspector-description">Representa calor o trabajo, sin caudal de materia. La potencia se obtiene del balance del equipo conectado.</p>';
+    const transfer=SimproxFiles.energyTransfer(graph,result,n.id);
+    if(transfer)html+=`<p class="inspector-section">RESULTADOS</p><div class="inspector-readings"><div class="reading-row"><span>${transfer.kind==='shaft'?'Potencia de eje':'Potencia térmica'}</span><b>${shown('power_kW',transfer.power_kW)}</b></div></div><p class="mini">Signo positivo en el sentido de la flecha.</p>`;
+  }
   if(r&&n.type!=='MaterialStream')html+=`<p class="inspector-section">RESULTADOS DE DWSIM</p><div class="inspector-readings"><div class="reading-row">Temperatura <b>${fmt(r.temperature_K-273.15)} °C</b></div><div class="reading-row">Presión <b>${fmt(r.pressure_Pa/1000)} kPa</b></div><div class="reading-row">Caudal <b>${fmt(r.mass_flow_kg_s)} kg/s</b></div></div>`;
   if(dynamicResult&&!isStream(n)){
     const rows=dynamicObjectReadings(SimDynamics.prepare(graph),n);
@@ -680,6 +684,13 @@ function renderResults(){
       <dl>${properties.map(([label,key,number])=>reading(label,value(key,number))).join('')}</dl>
     </details>`;
   }).join('');
+  const energyCards=graph.nodes.filter(n=>n.type==='EnergyStream').map(n=>{
+    const transfer=SimproxFiles.energyTransfer(graph,result,n.id);
+    if(!transfer)return '';
+    const label=transfer.kind==='shaft'?'Potencia de eje':'Potencia térmica';
+    const power=shown('power_kW',transfer.power_kW);
+    return `<details class="results-card stream-result"><summary><span>${esc(n.name)}</span><strong>${power}</strong></summary><dl>${reading(label+' en el sentido de la flecha',power)}${reading('Equipo conectado',esc(nodeById(transfer.equipmentId)?.name||''))}</dl></details>`;
+  }).join('');
   const balances=result.balances.map(b=>{
     const type=nodeById(b.id)?.type;
     const isHX=type==='HeatExchanger';
@@ -706,7 +717,7 @@ function renderResults(){
   const recycleNote=result.recycle?`<p class="results-note"><strong>Recirculación estacionaria:</strong> ${esc(result.recycle.iterations)} iteraciones · residuo del caudal de retorno: ${shown('mass_flow',result.recycle.mass_residual_kg_s,null,9)} · residuo de temperatura: ${fmt(result.recycle.temperature_residual_K,4)} K · residuo de presión: ${fmt(result.recycle.pressure_residual_kPa,4)} kPa. El método usa una alimentación virtual de corte, que no forma parte del proyecto.</p>`:'';
   $('results').innerHTML=`<section class="balance-grid" data-results-content="balances">${balances||'<p class="results-note">Sin balances de equipos.</p>'}${recycleNote}
     <p class="results-note">Régimen estacionario. El trabajo de eje negativo indica potencia producida.</p></section>
-    <section class="stream-results" data-results-content="streams">${streamCards||'<p class="results-note">Sin corrientes calculadas.</p>'}</section>`;
+    <section class="stream-results" data-results-content="streams">${(streamCards+energyCards)||'<p class="results-note">Sin corrientes calculadas.</p>'}</section>`;
   selectResultsView(resultsView);
   $('result-meta').textContent='DWSIM 10.2.15 · '+fmt(result.elapsed_s,2)+' s';
 }
