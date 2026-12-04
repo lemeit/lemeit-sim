@@ -11,6 +11,13 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.56.14 — 2026-12-04
+
+- Motor de respaldo opcional en la nube: imagen para contenedor (`deploy/cloud/`) con el motor DWSIM MCP oficial y el gateway, y reintento del Worker
+  solo cuando el motor elegido no se puede contactar y hay `CLOUD_ENGINE_URL` y `CLOUD_ORIGIN_KEY` configurados. La respuesta lleva `X-SIM-Engine-Fallback: cloud`.
+- El gateway admite `--bind` y `--public-host` (solo con publicación y clave de origen). Sin esas opciones se comporta como antes.
+- Guía en `docs/motor-nube-respaldo.md`. Sin cambios en la interfaz ni en el comportamiento actual de Online.
+
 ## 0.56.13 — 2026-12-04
 
 - El bloqueo de intentos fallidos de ingreso del alumnado se cuenta por IP y usuario (5 en 15 minutos), de modo que el error de una persona
