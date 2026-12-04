@@ -67,15 +67,16 @@ async function actorKey(request,env,kind){
  const ip=request.headers.get('CF-Connecting-IP')||'unknown';
  return digest(env.SIM_SESSION_SECRET,'actor:'+kind+':'+ip);
 }
-async function limited(db,key){
+async function limited(db,key,max=5){
  const row=await db.prepare('SELECT failures,window_start FROM login_attempts WHERE actor_digest=?').bind(key).first();
- return !!row&&now()-row.window_start<900&&row.failures>=5;
+ return !!row&&now()-row.window_start<900&&row.failures>=max;
 }
 async function failed(db,key){
  const time=now();
  await db.prepare('INSERT INTO login_attempts(actor_digest,failures,window_start) VALUES(?,1,?) ON CONFLICT(actor_digest) DO UPDATE SET failures=CASE WHEN ?>=window_start+900 THEN 1 ELSE failures+1 END,window_start=CASE WHEN ?>=window_start+900 THEN ? ELSE window_start END').bind(key,time,time,time,time).run();
 }
 async function ok(db,key){await db.prepare('DELETE FROM login_attempts WHERE actor_digest=?').bind(key).run();}
+<<<<<<< Updated upstream
 // Limpieza de filas vencidas: sin tareas programadas, se ejecuta de forma oportunista al iniciar sesión.
 // Conserva un día de historial; solo toca sesiones vencidas, intentos de acceso viejos y cuotas de minutos pasados.
 const PRUNE_AFTER_S=86400;
@@ -88,6 +89,9 @@ export async function pruneExpired(db,time=now()){
   db.prepare('DELETE FROM calculation_usage WHERE window_start<?').bind(Math.floor(cutoff/60))
  ]);
 }
+=======
+const SHARED_IP_MAX_FAILURES=30;
+>>>>>>> Stashed changes
 async function issue(env,role,classId,account=null){
  // Una versión anterior del Worker solo reconoce cookies sin prefijo.
  const raw=(account?'m':'')+randomSession(),issued=now(),lifetime=role==='student'?4*3600:8*3600;
@@ -205,8 +209,11 @@ export async function authRoute(request,env){
   const unified=body.role===undefined;
   const username=normalizeUsername(body.username);
   const kind=(unified?username===adminUsername(env):body.role==='admin')?'admin':'student';
-  const actor=await actorKey(request,env,kind);
-  if(await limited(env.SIM_AUTH_DB,actor))return json({error:'Demasiados intentos. Probá nuevamente en 15 minutos.'},429);
+  // Alumnado: 5 fallos por IP y usuario (un error no bloquea a todo un colegio que comparte IP) y un tope amplio por IP.
+  // Administración conserva el límite estricto por IP.
+  const actor=await actorKey(request,env,kind==='admin'?kind:'student:'+username);
+  const actorIp=kind==='admin'?null:await actorKey(request,env,'student');
+  if(await limited(env.SIM_AUTH_DB,actor)||(actorIp&&await limited(env.SIM_AUTH_DB,actorIp,SHARED_IP_MAX_FAILURES)))return json({error:'Demasiados intentos. Probá nuevamente en 15 minutos.'},429);
   let role,classId=null,success=false,account=null;
   if(kind==='admin'){
    const provided=typeof body.password==='string'?body.password:'';
@@ -238,7 +245,7 @@ export async function authRoute(request,env){
     }
    }
   }
-  if(!success){await failed(env.SIM_AUTH_DB,actor);return json({error:'Credencial incorrecta o código vencido.'},401);}
+  if(!success){await failed(env.SIM_AUTH_DB,actor);if(actorIp)await failed(env.SIM_AUTH_DB,actorIp);return json({error:'Credencial incorrecta o código vencido.'},401);}
   await ok(env.SIM_AUTH_DB,actor);
   const s=await issue(env,role,classId,account);return json({ok:true,role,expires_at:now()+s.lifetime},200,{'Set-Cookie':sessionCookie(s.raw,s.lifetime)});
  }
