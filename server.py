@@ -625,7 +625,8 @@ class Handler(SimpleHTTPRequestHandler):
 
     def valid_host(self):
         host = self.headers.get('Host')
-        if host == 'sim-engine.internal':
+        public_hosts = getattr(self.server, 'public_hosts', ())
+        if host == 'sim-engine.internal' or host in public_hosts:
             key = self.headers.get('X-Origin-Key', '')
             return bool(self.server.origin_key and hmac.compare_digest(key, self.server.origin_key))
         return host in (f'localhost:{self.server.server_port}', f'127.0.0.1:{self.server.server_port}')
@@ -742,6 +743,8 @@ if __name__ == '__main__':
     parser.add_argument('--desktop', action='store_true', help='Modo local de desarrollo sin servicios cloud')
     parser.add_argument('--max-per-minute', type=int, default=30, help='Tope global de cálculos por minuto (solo con --public-origin)')
     parser.add_argument('--max-per-hour', type=int, default=600, help='Tope global de cálculos por hora (solo con --public-origin)')
+    parser.add_argument('--bind', default='127.0.0.1', help='Dirección de escucha; solo para el motor en la nube (por ejemplo 0.0.0.0 en un contenedor)')
+    parser.add_argument('--public-host', default=None, help='Nombres de host públicos del motor en la nube, separados por comas (por ejemplo los de *.run.app); exige clave de origen')
     parser.add_argument('--queue-size', type=int, default=16, help='Cálculos que pueden esperar su turno')
     parser.add_argument('--queue-wait', type=float, default=35.0, help='Segundos máximos de espera en cola (el Worker corta a los 55 s)')
     args = parser.parse_args()
@@ -758,10 +761,16 @@ if __name__ == '__main__':
         parser.error('En esta etapa Debian solo admite MCP en 127.0.0.1:5901.')
     if args.public_origin and not re.fullmatch(r'https://[a-z0-9.-]+', args.public_origin):
         parser.error('--public-origin debe ser un origen HTTPS sin ruta ni puerto.')
-    server = BoundedServer(('127.0.0.1', args.port), partial(Handler, directory=str(ROOT / 'site')),
+    if args.bind != '127.0.0.1' and not (args.public_origin and args.origin_key_file and args.public_host and not args.desktop):
+        parser.error('--bind distinto de 127.0.0.1 exige --public-origin, --origin-key-file y --public-host (y no admite --desktop).')
+    public_hosts = tuple(h for h in (args.public_host or '').split(',') if h)
+    if args.public_host and not (args.bind != '127.0.0.1' and public_hosts and all(re.fullmatch(r'[a-z0-9]([a-z0-9.-]*[a-z0-9])?', h) for h in public_hosts)):
+        parser.error('--public-host exige --bind y nombres de host válidos separados por comas.')
+    server = BoundedServer((args.bind, args.port), partial(Handler, directory=str(ROOT / 'site')),
                            queue_size=args.queue_size, queue_wait_s=args.queue_wait,
                            max_per_minute=args.max_per_minute, max_per_hour=args.max_per_hour)
     server.desktop_mode = args.desktop
+    server.public_hosts = public_hosts
     server.shared_mcp = bool(args.mcp_token_file)
     if args.desktop: print('SimProx Desktop: engine', flush=True)
     server.engine = RemoteMcpEngine(args.mcp_token_file, args.mcp_url) if server.shared_mcp else Engine(args.engine_root)
@@ -777,5 +786,5 @@ if __name__ == '__main__':
         with IsolatedEngine(args.engine_root) as bootstrap:
             if args.desktop: print('SimProx Desktop: catalog', flush=True)
             server.engine.catalog = bootstrap.get_catalog()
-    print(f'Simulador local: http://127.0.0.1:{server.server_port}', flush=True)
+    print(f'Simulador local: http://{args.bind}:{server.server_port}', flush=True)
     server.serve_forever()
