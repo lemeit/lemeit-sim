@@ -2,16 +2,16 @@
 
 Base científica y frontend compartido: SimProX 0.54.30. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
 
-**Debian 12 amd64:** compilación 0.54.30-alpha.1 con motor incluido. El flujo de distribución prepara un paquete Debian y un kit con las dependencias del sistema.
+**Debian 12 amd64:** compilación 0.54.30-alpha.3 con motor incluido. El flujo de distribución prepara un paquete Debian y un kit con las dependencias del sistema.
 
 Al iniciar, la bienvenida muestra el estado del servicio local, DWSIM y el catálogo termodinámico. El monograma Σ con X blanca se abre en 2,2 segundos. Un pulso recorre el PFD de flujo abierto e ilumina la bomba, el mezclador, el intercambiador de placas y el filtro y las etapas se actualizan durante el arranque y el editor se abre automáticamente al completar la carga. Si el arranque es rápido, la bienvenida permanece visible durante al menos 4,1 segundos. Si el arranque se detiene, corregí la configuración indicada y elegí **Reintentar**.
 
 ## Instalación en Debian 12 amd64
 
-El paquete `simprox_0.54.30~alpha.1_amd64.deb` incluye el editor, el gateway Python y DWSIM MCP 10.2.15. Si el Debian ya tiene las bibliotecas requeridas, se puede instalar el paquete directamente:
+El paquete `simprox_0.54.30~alpha.3_amd64.deb` incluye el editor, el gateway Python y DWSIM MCP 10.2.15. Si el Debian ya tiene las bibliotecas requeridas, se puede instalar el paquete directamente:
 
 ```bash
-sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./simprox_0.54.30~alpha.1_amd64.deb
+sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./simprox_0.54.30~alpha.3_amd64.deb
 ```
 
 Para una instalación sin conexión con dependencias faltantes, copiar el kit `simprox_0.54.30-debian12-amd64-offline.tar.gz` y su SHA-256. El kit está preparado para Debian 12 amd64. Si existen bibliotecas instaladas más recientes, APT verifica su compatibilidad antes de aplicar cambios.
@@ -19,8 +19,8 @@ Para una instalación sin conexión con dependencias faltantes, copiar el kit `s
 ```bash
 sha256sum -c simprox_0.54.30-debian12-amd64-offline.tar.gz.sha256
 tar -xzf simprox_0.54.30-debian12-amd64-offline.tar.gz
-sha256sum -c simprox_0.54.30~alpha.1_amd64.deb.sha256
-sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./dependencias/*.deb ./simprox_0.54.30~alpha.1_amd64.deb
+sha256sum -c simprox_0.54.30~alpha.3_amd64.deb.sha256
+sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./dependencias/*.deb ./simprox_0.54.30~alpha.3_amd64.deb
 ```
 
 Abrí **SimProX Desktop** desde el menú de aplicaciones. El paquete reemplaza al anterior `sim-desktop`. Los archivos de proyecto se guardan localmente en formato `.sim`.
