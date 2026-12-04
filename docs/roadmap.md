@@ -1,10 +1,10 @@
 # Hoja de ruta de SimProx
 
-> Nota de mantenimiento (24/11/2026): los hitos detallados más abajo incluyen instantáneas históricas y no sustituyen el historial de versiones. El código principal declara 0.47.4; los cambios de interpretación de intercambiadores se trabajan en 0.47.5 y están pendientes de CI/publicación. Ver [CHANGELOG](CHANGELOG.md) y [balances de intercambiadores](interpretacion-intercambiadores.md).
+> Nota de mantenimiento (04/12/2026): los hitos detallados más abajo incluyen instantáneas históricas y no sustituyen el historial de versiones. La versión vigente de SimProX Online figura en [CHANGELOG](CHANGELOG.md) y en Ayuda → Acerca de; Desktop tiene numeración propia (ver `desktop/CHANGELOG.md`). Ver [CHANGELOG](CHANGELOG.md) y [balances de intercambiadores](interpretacion-intercambiadores.md).
 
-## Prioridades a partir de 0.47.4
+## Prioridades (revisión del 04/12/2026; origen en 0.47.4)
 
-1. Corregir la presentación de calor interno y residuos energéticos en informes y explorador (0.47.5, en revisión).
+1. Corregir la presentación de calor interno y residuos energéticos en informes y explorador (entregado en 0.47.5).
 2. Validar numéricamente los ejemplos 17–19 de recirculación en Windows y Debian, registrando convergencia y balances.
 3. Completar matriz equipo/modo soportado/validado: dibujable no implica calculable.
 4. Ensayar accesos simultáneos de alumnos, identidad y recuperación de proyectos nube.
@@ -127,7 +127,7 @@ Los estados actuales son disponibilidad/ocupación o estado no confirmado; no se
 
 - Ingreso por código de 12 caracteres sin correo ni cuenta individual; sesiones seguras, vencimiento y desactivación, permisos comprobados en servidor antes de contactar motores.
 - Panel privado de clases con creación, estado, vencimiento y copia de códigos activos. Desde 0.17.0, copia cifrada además del HMAC; los códigos previos no son recuperables.
-- Cuota de cuatro cálculos por minuto y sesión de alumno; bloqueo temporal de intentos de acceso fallidos. No sustituye pruebas de carga ni identifica personalmente a cada alumno.
+- Cuota de cuatro cálculos por minuto y sesión de alumno en esa versión (hoy son 12; ver CHANGELOG); bloqueo temporal de intentos de acceso fallidos. No sustituye pruebas de carga ni identifica personalmente a cada alumno.
 - Pie compacto con clase, rol, cuenta regresiva solo para alumnos y salida; administrador sin contador. Diálogos con cierre exterior, Escape y botón; monitor sin tarjetas recortadas.
 - Tipografía unificada y resumen breve en Acerca de. Documentación de alumno, administración y operación sincronizada con la wiki.
 - Comprobaciones: 107 pruebas en 0.17.0, integración SQLite y recorridos locales de acceso/administración; revisión tipográfica y 18 comprobaciones relevantes en 0.17.1. Sin nuevos cálculos reales de DWSIM en esas entregas.
