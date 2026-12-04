@@ -9,9 +9,12 @@ const states={state:'ready',supported_equipment:['MaterialStream','EnergyStream'
 const example={nodes:[{id:'f',type:'MaterialStream'},{id:'m',type:'Mixer'},{id:'s',type:'MaterialStream'},{id:'d',type:'Splitter'},{id:'r',type:'MaterialStream'}],
 edges:[{from:'f',to:'m'},{from:'m',to:'s'},{from:'s',to:'d'},{from:'d',to:'r'},{from:'r',to:'m'}]};
 test('auto conserva destino efectivo o prueba alternativo; fijación no conmuta',()=>{
- assert.deepEqual([...routing.order('auto','windows')],['windows','debian']);
- assert.deepEqual([...routing.order('auto','debian')],['debian','windows']);
+ // La nube es solo el último recurso: primero los motores de las PC, siempre.
+ assert.deepEqual([...routing.order('auto','windows')],['windows','debian','cloud']);
+ assert.deepEqual([...routing.order('auto','debian')],['debian','windows','cloud']);
+ assert.deepEqual([...routing.order('auto','cloud')],['windows','debian','cloud']);
  assert.deepEqual([...routing.order('windows','debian')],['windows']);
+ assert.deepEqual([...routing.order('cloud','windows')],['cloud']);
 });
 test('los motores antiguos no reciben reciclado y un gateway con la capacidad sí',()=>{
  assert.equal(routing.supports(states,example),true);

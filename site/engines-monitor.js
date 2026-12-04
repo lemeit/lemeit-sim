@@ -1,10 +1,10 @@
 (()=>{
 'use strict';
 // Consulta de solo lectura. El historial es local a esta pestaña, sin persistencia ni secretos.
-const logs=[], history=new Map(),lastStatus={windows:null,debian:null};
+const logs=[], history=new Map(),lastStatus={windows:null,debian:null,cloud:null};
 const dialog=document.getElementById('services-dialog');
 const active=()=>!document.hidden&&(!dialog||dialog.open);
-const names={windows:'Motor principal',debian:'Motor alternativo'};
+const names={windows:'Motor principal',debian:'Motor alternativo',cloud:'Motor de nube (respaldo)'};
 const byId=id=>document.getElementById(id);
 const portalVersion=document.documentElement?.dataset?.portalVersion||'';
 const compatibility=globalThis.SimEngineCompatibility;
@@ -52,6 +52,9 @@ function snapshot(engine,summary,details){
     'Procesador':'Intel Core i9-10900 · 2,80 GHz',
     'Memoria instalada':'16 GB',
     'Gráficos':'Radeon RX 550/550 Series · 4 GB'
+  }:engine==='cloud'?{
+    'Sistema operativo':'Contenedor Debian 12 · Google Cloud Run',
+    'Uso':'Respaldo de emergencia; si estaba inactivo, la primera respuesta puede demorar unos segundos'
   }:{'Sistema operativo':'GNU/Linux Debian','Versión del sistema':'Pendiente de confirmar'};
   for(const [key,value] of Object.entries(hardware))field(dl,key,value);
 
@@ -108,8 +111,19 @@ async function refresh(){if(running||byId('admin-services')?.hidden)return;runni
   try{await Promise.all([check('windows'),check('debian')]);}
   finally{renderCompatibility();running=false;byId('refresh').disabled=false;}
 }
+function statusText(){
+  const copier=globalThis.SimStatusCopy;
+  const parts=['windows','debian','cloud'].map(id=>{const view=byId(id);return view?names[id]+' · '+(view.querySelector('.summary')?.textContent||'')+'\n'+copier.rows(view.querySelector('dl')):'';}).filter(Boolean);
+  const summary=byId('engine-compat-summary')?.textContent;
+  if(summary)parts.push('Compatibilidad entre motores: '+summary);
+  parts.push('Últimas comprobaciones\n'+(logs.length?logs.join('\n'):'Sin comprobaciones.'));
+  return copier.header('Estado de motores')+'\n\n'+parts.join('\n\n');
+}
 renderCompatibility();
 byId('refresh').addEventListener('click',refresh);
+// La nube se consulta solo a pedido: despertar la instancia de respaldo consume cuota y puede forzar un arranque en frío.
+byId('cloud-check')?.addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;try{await check('cloud');}finally{button.disabled=false;}});
+byId('services-copy')?.addEventListener('click',event=>{if(globalThis.SimStatusCopy)void globalThis.SimStatusCopy.copy(statusText(),event.currentTarget);});
 setInterval(()=>{if(byId('automatic').checked&&active())refresh();},30000);
 document.addEventListener('visibilitychange',()=>{if(active()&&byId('automatic').checked)refresh();});
 if(dialog){

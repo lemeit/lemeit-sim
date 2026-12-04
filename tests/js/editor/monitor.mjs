@@ -82,3 +82,39 @@ test('el monitor y Acerca de siguen mostrando diagnóstico y datos técnicos',as
  const about=html.split('<dialog id="about-dialog">')[1]?.split('</dialog>')[0]||'';
  assert.match(about,/DWSIM 10.2.15/);assert.match(about,/https:\/\/dwsim.org\//);
 });
+test('con las dos PC caídas, el modo automático usa la nube como último recurso y lo rotula',async()=>{
+ const down={'/api/status':response(503,{error:'Sin conexión'})};
+ const {context,calls,elements}=monitor({windows:down,debian:down});
+ assert.equal(await vm.runInContext('checkEngine({silent:true})',context),true);
+ assert.equal(readState(context).selectedEngine,'cloud');
+ assert.deepEqual(calls.map(x=>x.engine),['windows','debian','cloud','cloud']);
+ assert.match(elements.get('engine-current').textContent,/Automático · Nube \(respaldo\)/);
+ assert.match(readState(context).connectionCheck.message,/Respaldo en la nube: los motores de las PC no respondieron/);
+});
+test('en cuanto una PC vuelve, el modo automático abandona la nube',async()=>{
+ const {context}=monitor();
+ vm.runInContext("selectedEngine='cloud';",context);
+ await vm.runInContext('checkEngine({silent:true})',context);
+ assert.equal(readState(context).selectedEngine,'windows');
+});
+test('si no responde ningún motor, el diagnóstico los lista a todos',async()=>{
+ const down={'/api/status':response(503,{error:'Sin conexión'})};
+ const {context}=monitor({windows:down,debian:down,cloud:down});
+ assert.equal(await vm.runInContext('checkEngine({silent:true})',context),false);
+ assert.match(readState(context).connectionCheck.message,/Windows: .*Debian: .*Nube: /);
+});
+test('un cálculo resuelto por el respaldo en la nube se registra y se rotula',async()=>{
+ const withHeader={status:200,ok:true,headers:{get:name=>name==='X-SIM-Engine-Fallback'?'cloud':null},json:async()=>({elapsed_s:0.3,streams:{},equipment:{},balances:[],model:'NRTL'})};
+ const {context}=monitor({windows:{'/api/simulate':withHeader}});
+ vm.runInContext("hasProject=true;graph={nodes:[],edges:[],model:'NRTL',compounds:['Water']};renderDiagram=()=>{};renderInspector=()=>{};renderResults=()=>{};renderDiagnostics=()=>{};notice=()=>{};publishWorkspace=()=>{};toolIcon=()=>'';",context);
+ await vm.runInContext('calculate()',context);
+ const last=readState(context).lastCalculation;
+ assert.equal(last.ok,true);assert.equal(last.engine,'cloud');assert.equal(last.fallback,true);
+ assert.match(last.message,/respaldo en la nube/);
+});
+test('el indicador de conexión aclara cuando responde la nube',async()=>{
+ const down={'/api/status':response(503,{error:'Sin conexión'})};
+ const {context,elements}=monitor({windows:down,debian:down});
+ await vm.runInContext('checkEngine({silent:true})',context);
+ assert.match(elements.get('engine-state').textContent,/servicio disponible · nube/);
+});

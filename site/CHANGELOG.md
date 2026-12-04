@@ -11,6 +11,14 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.57.0 — 2026-12-04
+
+- Motor de nube (respaldo) visible y utilizable: el selector de motor del administrador suma «Fijar respaldo · Nube», y en modo automático la nube se prueba **solo después** de Windows y Debian; en cuanto una PC vuelve, se abandona. El pie, el monitor de conexión y el indicador lo rotulan como «Nube (respaldo)»; un cálculo resuelto por el respaldo queda registrado y se avisa al administrador.
+- Corrección: cuando un motor de las PC no respondía, las consultas de estado y catálogo recibían la respuesta de la nube y el monitor la mostraba como si fuera Windows o Debian. Ahora la derivación automática del Worker es solo para cálculos; el estado refleja el motor elegido.
+- Estado de motores: tarjeta del motor de nube con botón «Comprobar nube» (no se consulta sola, para no despertar la instancia ni gastar cuota).
+- Botones «Copiar estado» y «Copiar registro» en el monitor de conexión, y «Copiar estado» en Estado de motores y en Administración: copian texto plano con versión, fecha y sitio, sin claves ni direcciones privadas.
+- Afecta también a Desktop (archivos de `site/`): la opción de nube no aparece allí, pero los botones de copiar sí. Se incluirá en el próximo instalador acumulado.
+
 ## 0.56.16 — 2026-12-04
 
 - Imagen del motor de respaldo: instala `libicu72`, `libssl3`, `libstdc++6`, `libgcc-s1`, `zlib1g` y `libgssapi-krb5-2`, que el motor .NET 10 necesita y la imagen mínima de Debian no trae.
