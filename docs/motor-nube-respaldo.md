@@ -1,0 +1,35 @@
+# Motor de respaldo en la nube (opcional)
+
+Estado: **preparado, no desplegado ni probado en Google Cloud**. Sirve para cuando los motores de Windows y Debian no responden.
+Sin las variables `CLOUD_ENGINE_URL` y `CLOUD_ORIGIN_KEY` el Worker se comporta exactamente como antes.
+
+## Cómo funciona
+
+- El Worker intenta primero el motor elegido. Solo si **no se puede contactar** (error de conexión o túnel caído, es decir, una respuesta que no es JSON) reintenta en el motor de la nube.
+  Un motor que responde (aunque diga «ocupado» o «límite») o que agota los 55 s **no** deriva a la nube.
+- La respuesta del respaldo lleva la cabecera `X-SIM-Engine-Fallback: cloud`. **La interfaz todavía no muestra este dato**: el resultado queda rotulado con el motor elegido (Windows o Debian). Pendiente: mostrarlo en la interfaz (cambia `site/`, que Desktop también empaqueta).
+- La imagen (`deploy/cloud/Dockerfile`) baja el motor oficial DWSIM MCP 10.2.15 (SHA-256 verificado, amd64 y arm64), lo arranca solo en `127.0.0.1` con un token aleatorio y expone el gateway de SimProX. El gateway solo acepta pedidos con la clave de origen y el nombre de host configurado.
+
+## Medido (Linux x86_64, motor 10.2.15, sin contenedor)
+
+20 de 20 ejemplos calculan; los 10 casos de `validate_debian_examples.py` coinciden con las referencias de Windows. Cada cálculo tarda entre 0,2 y 0,5 s; el motor está listo en ~1,4 s; memoria ~670 MB tras las pruebas. No se construyó la imagen ni se ejecutó en arm64.
+
+## Puesta en marcha en Google Cloud (Cloud Run)
+
+Requiere cuenta de Google Cloud con facturación habilitada (el uso previsto cabe en el nivel gratuito mensual, pero hay que verificarlo en la [página de precios](https://cloud.google.com/run/pricing)).
+
+1. Crear un proyecto, activar Cloud Run, Artifact Registry, Cloud Build y Secret Manager, y crear un repositorio de Artifact Registry `simprox`.
+2. Crear la clave de origen y guardarla como secreto: `openssl rand -hex 32` → Secret Manager `sim-cloud-origin-key`.
+3. Construir: `gcloud builds submit --config deploy/cloud/cloudbuild.yaml --substitutions=_IMAGE=REGION-docker.pkg.dev/PROYECTO/simprox/motor .`
+4. Desplegar con una sola instancia y escala a cero:
+   `gcloud run deploy simprox-motor --image REGION-docker.pkg.dev/PROYECTO/simprox/motor --region REGION --memory 2Gi --cpu 1 --min-instances 0 --max-instances 1 --concurrency 8 --timeout 60 --allow-unauthenticated --set-secrets SIM_ORIGIN_KEY=sim-cloud-origin-key:latest --set-env-vars SIM_PUBLIC_HOST=pendiente.example`
+   (`--allow-unauthenticated` es necesario porque el Worker no usa credenciales de Google; el acceso lo protege la clave de origen.)
+5. Con la URL que muestra el despliegue (`https://simprox-motor-NUMERO.REGION.run.app`) y también la forma corta que muestre la consola, actualizar `SIM_PUBLIC_HOST` con **todos** los nombres de host separados por comas, sin `https://`.
+6. En Cloudflare, cargar `CLOUD_ENGINE_URL` (la URL con `https://`) y el secreto `CLOUD_ORIGIN_KEY` (el mismo valor del paso 2).
+7. Crear una alerta de presupuesto de US$ 1 en Facturación. No compartir la clave en chats ni commits.
+
+Para probar, apagar los túneles de Windows y Debian y calcular un ejemplo: debe responder el respaldo. Medir el tiempo del primer cálculo tras un rato sin uso.
+
+## Alternativa: Oracle Cloud (máquina Ampere A1 gratuita, arm64)
+
+El paquete `dwsim-mcp_10.2.15_arm64.deb` existe, pero **no se probó la ejecución en arm64**. Oracle puede retirar instancias que considere ociosas y a veces no hay capacidad al crearlas. La imagen se puede construir con `TARGETARCH=arm64`.

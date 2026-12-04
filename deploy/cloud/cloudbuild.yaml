@@ -1,0 +1,6 @@
+# Construye la imagen del motor de respaldo con Cloud Build:
+#   gcloud builds submit --config deploy/cloud/cloudbuild.yaml --substitutions=_IMAGE=REGION-docker.pkg.dev/PROYECTO/simprox/motor .
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '--build-arg', 'TARGETARCH=amd64', '-f', 'deploy/cloud/Dockerfile', '-t', '${_IMAGE}', '.']
+images: ['${_IMAGE}']

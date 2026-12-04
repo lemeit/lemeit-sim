@@ -69,14 +69,36 @@ export async function handle(request, env, assets=ASSETS) {
     const endpoint=engineId==='debian'?env.DEBIAN_ENGINE_URL:env.ENGINE_URL;
     const key=engineId==='debian'?env.DEBIAN_ORIGIN_KEY:env.ORIGIN_KEY;
     if(!endpoint||!key)return error(503,`El motor ${engineId==='debian'?'alternativo':'principal'} no está configurado.`);
-    try {
-      const upstream=await fetch(endpoint+url.pathname,{method:request.method,
-        headers:{'Content-Type':'application/json','X-Origin-Key':key,'Origin':url.origin,
+    const call=(target,secret,ms)=>fetch(target+url.pathname,{method:request.method,
+        headers:{'Content-Type':'application/json','X-Origin-Key':secret,'Origin':url.origin,
           'User-Agent':request.headers.get('User-Agent')||'LemeitSim/0.2'},
-        body,redirect:'manual',signal:AbortSignal.timeout(55000)});
-      if(!upstream.headers.get('Content-Type')?.includes('application/json'))return error(503,`El motor no está disponible. Respuesta de conexión: HTTP ${upstream.status}.`);
-      return new Response(upstream.body,{status:upstream.status,headers:headers('application/json; charset=utf-8')});
-    }catch(cause){console.warn(JSON.stringify({event:'engine_connection_failed',reason:String(cause)}));return error(503,`El motor ${engineId==='debian'?'alternativo':'principal'} no está disponible. Comprobá su conexión; no se intentará calcular en otro motor.`);}
+        body,redirect:'manual',signal:AbortSignal.timeout(ms)});
+    const isJson=response=>response.headers.get('Content-Type')?.includes('application/json');
+    const label=engineId==='debian'?'alternativo':'principal';
+    let upstream,failure=null;
+    try{
+      upstream=await call(endpoint,key,55000);
+      if(!isJson(upstream))failure=`HTTP ${upstream.status}`;
+    }catch(cause){
+      failure=String(cause);
+      console.warn(JSON.stringify({event:'engine_connection_failed',reason:failure}));
+      // Un cálculo que agotó los 55 s no puede reintentarse: no queda tiempo.
+      if(cause?.name==='TimeoutError')return error(503,`El motor ${label} no respondió a tiempo. Comprobá su conexión; no se intentará calcular en otro motor.`);
+    }
+    if(failure){
+      // Respaldo opcional en la nube: solo si está configurado y únicamente cuando el motor elegido no se pudo contactar.
+      if(env.CLOUD_ENGINE_URL&&env.CLOUD_ORIGIN_KEY){
+        try{
+          const backup=await call(env.CLOUD_ENGINE_URL,env.CLOUD_ORIGIN_KEY,40000);
+          if(isJson(backup)){
+            const out={...headers('application/json; charset=utf-8'),'X-SIM-Engine-Fallback':'cloud'};
+            return new Response(backup.body,{status:backup.status,headers:out});
+          }
+        }catch(cause){console.warn(JSON.stringify({event:'cloud_engine_failed',reason:String(cause)}));}
+      }
+      return error(503,`El motor ${label} no está disponible (${failure}). Comprobá su conexión; no se intentará calcular en otro motor.`);
+    }
+    return new Response(upstream.body,{status:upstream.status,headers:headers('application/json; charset=utf-8')});
   }
   if(!['GET','HEAD'].includes(request.method))return error(405,'Método no disponible.');
   if(url.pathname==='/identidad.html')return Response.redirect(url.origin+'/portada.html',302);
