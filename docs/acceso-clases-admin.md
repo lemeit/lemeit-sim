@@ -22,7 +22,7 @@ La cookie de sesión es `HttpOnly; Secure; SameSite=Strict`, con un identificado
 - `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`: inicio, salida y estado de la sesión actual.
 - `/api/auth/create-class`, `/api/auth/list-classes`, `/api/auth/disable-class`: requieren rol admin; el alumnado recibe 403.
 - `/api/catalog`, `/api/status`, `/api/simulate`: requieren sesión válida. Sin sesión, la API devuelve 401; si falta configuración válida, falla cerrada con 503.
-- Cálculos: hasta 12 por minuto y sesión de alumno en el Worker; además, el gateway aplica un tope global del piloto (30 por minuto y 600 por hora por defecto) con una cola de espera. Intentos fallidos: 5 por 15 minutos, por IP y tipo de ingreso. No equivale a una prueba de carga concurrente ni a una protección total contra abuso distribuido.
+- Cálculos: hasta 12 por minuto y sesión de alumno en el Worker; además, el gateway aplica un tope global del piloto (30 por minuto y 600 por hora por defecto) con una cola de espera. Intentos fallidos: alumnado, 5 por 15 minutos por IP y usuario, con un tope de 30 por IP; administración, 5 por 15 minutos por IP. No equivale a una prueba de carga concurrente ni a una protección total contra abuso distribuido.
 
 **Herramientas → Estado de motores** es solo consulta y está disponible para usuarios autenticados. **Administración de clases** queda reservada a admin. No hay controles remotos de inicio, parada ni reinicio.
 

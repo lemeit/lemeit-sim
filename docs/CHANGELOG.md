@@ -11,6 +11,12 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.56.13 — 2026-12-04
+
+- El bloqueo de intentos fallidos de ingreso del alumnado se cuenta por IP y usuario (5 en 15 minutos), de modo que el error de una persona
+  no bloquea a toda una clase que comparte la IP del colegio. Un tope amplio por IP (30 fallos en 15 minutos) limita la prueba de muchos usuarios.
+  Administración mantiene el límite de 5 por IP.
+
 ## 0.56.12 — 2026-12-04
 
 - Limpieza oportunista de la base de acceso: al iniciar sesión, con una probabilidad del 5 %, se borran sesiones vencidas hace más de un día,
