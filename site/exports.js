@@ -37,6 +37,18 @@ const SimproxFiles=(()=>{
   if(!(gained>0&&lost>0))return null;
   return {ceded_kW:lost,received_kW:gained,exchanged_kW:(lost+gained)/2,residual_kW:side[0]+side[1],side_delta_kW:side};
  }
+ // El balance usa signo positivo hacia el fluido. La corriente usa el sentido de su flecha.
+ function energyTransfer(graph,result,id){
+  if(!graph.nodes.some(n=>n.id===id&&n.type==='EnergyStream'))return null;
+  const edges=graph.edges.filter(edge=>edge.from===id||edge.to===id);
+  if(edges.length!==1)return null;
+  const edge=edges[0],intoEquipment=edge.from===id;
+  const equipmentId=intoEquipment?edge.to:edge.from;
+  const balance=result?.balances?.find(entry=>entry.id===equipmentId);
+  if(!finite(balance?.heat_to_fluid_kW))return null;
+  const power=intoEquipment?balance.heat_to_fluid_kW:-balance.heat_to_fluid_kW;
+  return {equipmentId,power_kW:power===0?0:power,kind:balance.energy_kind==='shaft'?'shaft':'heat'};
+ }
  function tables(graph,result){
   const name=id=>graph.nodes.find(n=>n.id===id)?.name||id;
   const streams=[['Corriente','Caudal [kg/s]','Temperatura [°C]','Presión [kPa]','Entalpía [kJ/kg]','Entropía [kJ/(kg K)]','Densidad [kg/m³]','Caudal molar [mol/s]']];
@@ -96,5 +108,5 @@ const SimproxFiles=(()=>{
   });
   return zip(files);
  }
- return {csv,tables,unified,xlsx,thermalExchange};
+ return {csv,tables,unified,xlsx,thermalExchange,energyTransfer};
 })();

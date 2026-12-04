@@ -11,7 +11,7 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
-## 0.56.10 — 2026-12-04
+## 0.56.11 — 2026-12-04
 
 - El gateway pone en cola los cálculos simultáneos (FIFO, hasta 16 en espera y 35 s) en lugar de responder «Motor ocupado»;
   estima la espera con la duración reciente de los cálculos y descarta a quien ya cerró la conexión.
@@ -19,6 +19,10 @@ El motor DWSIM conserva su propio número de versión.
 - Tope global del piloto configurable (`--max-per-minute` 30 y `--max-per-hour` 600 por defecto, antes 12 y 120),
   `--queue-size`, `--queue-wait`; hasta 64 conexiones simultáneas (antes 16, que cortaba sin responder).
 - Nueva `tools/load_test_gateway.py` para simular una clase sin DWSIM y pruebas automáticas de la cola.
+
+## 0.56.10 — 2026-12-04
+
+- Mostrar la potencia calculada para las corrientes de energía conectadas en Propiedades y Balances → Corrientes.
 
 ## 0.56.9 — 2026-12-02
 
