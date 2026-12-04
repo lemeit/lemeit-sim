@@ -112,3 +112,22 @@ test('intercambiador: exportación distingue intercambio de 40 kW y residuo prá
  assert.equal(api.thermalExchange(graph,incomplete,'hx'),null);
  assert.equal(api.tables(graph,incomplete)[1].rows[1][9],null);
 });
+
+test('potencia de la corriente de energía sigue la flecha y conserva cero',()=>{
+ const graph={nodes:[{id:'e',type:'EnergyStream'},{id:'u',type:'Cooler'}],edges:[{from:'u',to:'e'}]};
+ const balance={id:'u',heat_to_fluid_kW:-82.4,energy_kind:'heat'};
+ const result={balances:[balance]};
+ assert.equal(api.energyTransfer(graph,result,'e').power_kW,82.4);
+ assert.equal(api.energyTransfer(graph,result,'u'),null);
+ balance.heat_to_fluid_kW=0;
+ assert.equal(api.energyTransfer(graph,result,'e').power_kW,0);
+ balance.heat_to_fluid_kW=12;
+ assert.equal(api.energyTransfer(graph,result,'e').power_kW,-12);
+ graph.edges=[{from:'e',to:'u'}];
+ balance.energy_kind='shaft';
+ assert.equal(api.energyTransfer(graph,result,'e').kind,'shaft');
+ assert.equal(api.energyTransfer(graph,result,'e').power_kW,12);
+ assert.equal(api.energyTransfer(graph,null,'e'),null);
+ graph.edges=[];
+ assert.equal(api.energyTransfer(graph,result,'e'),null);
+});
