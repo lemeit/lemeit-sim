@@ -142,9 +142,9 @@ La versión del portal es independiente de **DWSIM 10.2.15**. La versión efecti
 
 ## Ingreso y administración
 
-- **Alumnos:** abrir [SimProX](https://sim.lemeit.ar/acceso.html), elegir Alumno e ingresar el código de clase de 12 caracteres. No se necesita correo ni cuenta individual.
-- **Administrador:** elegir Administrador e ingresar la contraseña privada. El panel permite crear clases, consultar/copiar sus códigos activos y desactivar accesos.
-- El pie muestra rol, nombre de clase, tiempo restante del alumnado y **Salir**. El administrador no muestra contador. La sesión de alumno dura hasta 4 horas o hasta el vencimiento/desactivación de la clase, lo que ocurra primero; la administrativa dura hasta 8 horas.
+- **Ingreso único:** abrir [SimProX](https://sim.lemeit.ar/acceso.html) e ingresar usuario y clave. El servidor determina el rol: alumno (con cuenta individual o con el acceso del curso, más alias y clave personal), docente o administración general (usuario `admin` por defecto).
+- **Administración y docentes:** el panel separa **Cursos** y **Docentes**. Permite crear cursos con vigencia, copiar y renovar códigos, dar de alta alumnos, armar grupos de trabajo y asignar cursos a docentes. Los docentes ven **Mis clases**.
+- El pie muestra rol, nombre del curso, tiempo restante del alumnado y **Salir**. El administrador no muestra contador. La sesión de alumno dura hasta 4 horas o hasta el vencimiento/desactivación de la clase, lo que ocurra primero; la administrativa dura hasta 8 horas.
 - Los códigos creados desde 0.17.0 quedan disponibles para el administrador mientras estén activos. Los anteriores siguen funcionando, pero no pueden recuperarse si no se conservaron.
 - **Herramientas → Estado de motores** es un monitor de consulta. **Administración de clases** es un acceso privado protegido en servidor. No hay inicio, parada ni reinicio remoto de motores.
 - Para cambiar de rol, cerrar la sesión actual. Elegir una opción en el formulario no concede permisos sin validar su credencial.

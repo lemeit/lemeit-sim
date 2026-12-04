@@ -1,44 +1,39 @@
-# Administrar clases y accesos
+# Administrar cursos, docentes y accesos
 
-Guía del portal 0.17.2 · revisión 16/11/2026.
+Guía del portal 0.56.11 · revisión 04/12/2026.
 
-## Entrar como administrador
+## Ingreso
 
-1. Abrir [la pantalla de ingreso](https://sim.lemeit.ar/acceso.html?role=admin).
-2. Elegir **Administrador** e ingresar la contraseña privada configurada para el portal.
-3. El panel abre **Clases y accesos**. Desde el editor también se llega por **Herramientas → Administración de clases**.
+La portada ([acceso](https://sim.lemeit.ar/acceso.html)) ofrece un solo formulario de **usuario y clave**. El servidor determina el rol según la credencial: administración general, docente, alumno con cuenta individual o acceso de clase. El administrador usa el usuario `admin` (configurable con `SIM_ADMIN_USERNAME`) y la contraseña privada del portal. Si ya hay una sesión abierta, el ingreso lo avisa y permite **Cambiar de usuario**. Desde el pie del editor, **Administración** abre el panel sin salir del proyecto; los docentes ven **Mis clases** en su lugar.
 
-Si el formulario indica que ya hay una sesión abierta, muestra a qué rol o clase pertenece. Para cambiar de acceso se puede cerrar esa sesión. Elegir Administrador no habilita permisos sin validar la contraseña. Una sesión de alumno que intenta abrir el panel privado vuelve al ingreso administrativo.
+## Cursos
 
-## Crear una clase
+El panel tiene dos secciones: **Cursos** y **Docentes**.
 
-1. Escribir el nombre que verá el alumnado, por ejemplo «Termodinámica · Grupo A».
-2. Elegir la vigencia: 2, 4, 8 o 24 horas, o 7 días.
-3. Pulsar **Crear código**. La vigencia empieza al crearlo, no al ingresar el primer alumno.
-4. Compartir el enlace del simulador y el código de 12 caracteres. No compartir la contraseña administrativa ni las claves de Cloudflare.
+1. En **Crear curso** escribir el *nombre visible* (por ejemplo «Termodinámica · Grupo A»), el *usuario de acceso* (corto y editable) y la vigencia: 2, 4, 8 o 24 horas, o 7 días.
+2. Pulsar **Crear código**. La vigencia empieza al crearlo. Compartir con el curso el usuario de acceso y el código; **Copiar código** y **Ocultar** controlan su visibilidad.
+3. **Cursos registrados** lista nombre, usuario, docentes, clave, estado y vencimiento. Desde ahí se puede editar el acceso (cambiar el usuario obliga a avisar al curso), renovar el código o desactivarlo. Renovar un código no borra los proyectos del curso. Desactivar invalida las sesiones vinculadas y pide confirmación.
 
-El código es compartido por la clase: no crea cuentas personales ni identifica individualmente a cada alumno.
+## Alumnos y grupos de trabajo
 
-## Consultar y copiar códigos
+Al abrir un curso se gestionan su padrón y sus grupos:
 
-El listado muestra nombre de clase, código de acceso, estado y vencimiento. Los nuevos códigos activos se pueden copiar nuevamente con **Copiar**, incluso después de recargar. Solo el administrador puede consultarlos.
+- **Agregar alumno:** nombre o alias y usuario individual; **Generar acceso** crea la clave, que se muestra una sola vez (copiarla antes de ocultar el aviso). Un alumno con cuenta individual ingresa directamente al editor.
+- **Grupos:** nombre y, con **Editar integrantes**, los alumnos del grupo. Un grupo tiene uno o más integrantes; para trabajo individual se asigna un alumno por grupo. Pertenecer a un grupo no cambia la credencial personal.
+- Los alumnos que entran con el acceso de curso se identifican luego con alias y clave personal para guardar y recuperar sus proyectos en la nube.
 
-Los códigos creados antes de 0.17.0 siguen funcionando, pero no tienen una copia recuperable. El listado muestra **Anterior · no recuperable**. Si no se conservó el código, crear un acceso nuevo y compartirlo; no se modifica ni desactiva el anterior automáticamente.
+## Docentes
 
-Una clase vencida o desactivada no muestra un código reutilizable. **Desactivar** invalida también las sesiones vinculadas; el portal pide confirmación antes de hacerlo.
+En **Docentes**, el administrador general crea la cuenta (nombre o alias, usuario y curso inicial), copia la clave —que aparece una sola vez— y puede **asignar** o **quitar** cursos o desactivar la cuenta. El docente gestiona solo los cursos que tiene asignados desde **Mis clases**: padrón, grupos y consulta de proyectos individuales, que conservan a su propietario.
 
 ## Tiempo de acceso y salida
 
-El pie del editor muestra el nombre de clase y el acceso restante del alumno. La sesión dura como máximo cuatro horas y nunca supera el vencimiento de la clase. Si la clase continúa vigente, se puede volver a ingresar con su código para renovar la sesión. Al finalizar el acceso, el editor avisa sin cerrar el proyecto; guardar el archivo antes de volver a ingresar.
-
-El administrador ve **Administrador · Sesión administrativa**, sin contador. Su sesión tiene un vencimiento interno de ocho horas. **Salir**, en el pie, cierra la sesión; guardar antes los cambios del proyecto.
+El pie del editor muestra rol, curso y, solo para alumnos, el tiempo restante. La sesión de alumno dura como máximo cuatro horas y nunca supera el vencimiento del curso; las demás sesiones duran hasta ocho horas. Al finalizar el acceso, el editor avisa sin cerrar el proyecto: guardar antes de volver a ingresar. **Salir** cierra la sesión.
 
 ## Motores y servicios
 
-**Herramientas → Estado de motores** abre un diálogo de solo lectura de Windows y Debian, también disponible al alumnado. No es el panel de clases. El estado del motor seleccionado se consulta además desde el pie del editor.
+**Herramientas → Estado de motores** es de solo lectura y también está disponible para el alumnado. El panel de administración incluye **Estado de motores y recuperación** con comprobaciones de Windows y Debian, compatibilidad de operaciones y comandos para copiar. No hay encendido, detención ni reinicio remotos. Una computadora apagada no responde por su túnel. Consultar estados no ejecuta una simulación ni garantiza el siguiente cálculo.
 
-El panel privado incluye un bloque separado de motores y ayuda de recuperación local. No ofrece encendido, detención ni reinicio remotos. Una computadora apagada no responde por su propio túnel.
+Los cálculos simultáneos de una clase esperan turno en el gateway: hasta 16 en espera y 35 s. Si no hay lugar, el alumno recibe un aviso de límite y puede reintentar.
 
-Los diálogos se cierran con su botón, Escape o clic fuera. Consultar estados no ejecuta una simulación ni garantiza el éxito del siguiente cálculo.
-
-[Volver al índice](README.md) · [Configuración técnica y seguridad](acceso-clases-admin.md).
+[Volver al índice](README.md) · [Configuración técnica y seguridad](acceso-clases-admin.md) · [Roles y equipos](roles-docentes.md).

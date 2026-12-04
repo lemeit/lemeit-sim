@@ -5,10 +5,10 @@
 ## Prioridades (revisión del 04/12/2026; origen en 0.47.4)
 
 1. Corregir la presentación de calor interno y residuos energéticos en informes y explorador (entregado en 0.47.5).
-2. Validar numéricamente los ejemplos 17–19 de recirculación en Windows y Debian, registrando convergencia y balances.
-3. Completar matriz equipo/modo soportado/validado: dibujable no implica calculable.
-4. Ensayar accesos simultáneos de alumnos, identidad y recuperación de proyectos nube.
-5. Auditar wiki, guía de alumnos, manual de administradores y ayudas contextuales frente a la interfaz publicada.
+2. Validar numéricamente los ejemplos 17–19 de recirculación en Windows y Debian, registrando convergencia y balances (hoy solo cuentan con verificación analítica; sin registro de corrida en ambos motores en esta revisión).
+3. Completar matriz equipo/modo soportado/validado: dibujable no implica calculable (sin verificar en la revisión del 04/12/2026).
+4. Ensayar accesos simultáneos de alumnos con una clase real: el gateway pone en cola los cálculos desde 0.56.11 y hay un simulador de carga (`tools/load_test_gateway.py`), pero falta medir el tiempo real de un cálculo y repetir la prueba. La solución de fondo para clases grandes es un segundo motor o el cálculo asíncrono.
+5. Auditar wiki, guía de alumnos, manual de administradores y ayudas contextuales frente a la interfaz publicada (acceso, administración y versiones de Desktop sincronizados el 04/12/2026; queda el resto de las guías).
 
 Estado al 17 de noviembre de 2026 · portal 0.21.4. Este editor no es todavía una réplica completa de DWSIM.
 El alcance operativo se muestra en el [catálogo de la aplicación](https://sim.lemeit.ar/catalogo.html). Las capacidades se distinguen por su nivel de verificación: publicado y comprobado, implementado pero pendiente de comprobar, o planificado.
