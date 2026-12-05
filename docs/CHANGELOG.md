@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 07.** Corrección de la versión indicada en una novedad de la portada.
+
 **Portal · revisión 06.** Novedad del 5 de diciembre: corrientes nuevas sin especificar (SimProX Online 0.57.4).
 
 **Portal · revisión 05.** Novedad del 4 de diciembre: ventanas y paneles homogéneos (SimProX Online 0.57.3).
