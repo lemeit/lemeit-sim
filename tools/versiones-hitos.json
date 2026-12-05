@@ -1,0 +1,27 @@
+{
+  "ramas": [
+    {"id": "online", "nombre": "Online", "color": "online"},
+    {"id": "desktop", "nombre": "Desktop", "color": "desktop", "padre": "online", "desde": "2026-11-26", "etiqueta": "Nace Desktop"},
+    {"id": "debian", "nombre": "Debian", "color": "debian", "padre": "desktop", "desde": "2026-12-01", "etiqueta": "Paquete Debian"},
+    {"id": "windows", "nombre": "Windows", "color": "windows", "padre": "desktop", "desde": "2026-12-02", "etiqueta": "Instalador Windows"}
+  ],
+  "hitos": [
+    {"rama": "online", "version": "0.1.0", "titulo": "Primera versión (ΣIM)"},
+    {"rama": "online", "version": "0.5.0", "titulo": "Ejemplos básicos"},
+    {"rama": "online", "version": "0.6.0", "titulo": "Elección de motor Windows o Debian"},
+    {"rama": "online", "version": "0.12.0", "titulo": "Intercambiador de calor"},
+    {"rama": "online", "version": "0.21.0", "titulo": "Paneles acoplables estilo CAD"},
+    {"rama": "online", "version": "0.36.0", "titulo": "Motor automático por disponibilidad"},
+    {"rama": "online", "version": "0.40.0", "titulo": "Proyectos en la nube"},
+    {"rama": "online", "version": "0.48.0", "titulo": "Dinámica de tanques"},
+    {"rama": "online", "version": "0.50.0", "titulo": "Gráficas generales"},
+    {"rama": "online", "version": "0.54.0", "titulo": "Vista Simple para el aula"},
+    {"rama": "online", "version": "0.55.0", "titulo": "Cuentas individuales"},
+    {"rama": "online", "version": "0.56.0", "titulo": "Grupos de trabajo"},
+    {"rama": "online", "version": "0.57.0", "titulo": "Respaldo de cálculo en la nube"},
+    {"rama": "desktop", "version": "0.1.0-alpha.1", "titulo": "Primera versión de Desktop"},
+    {"rama": "desktop", "version": "0.53.3-alpha.1", "titulo": "Sigue la numeración del portal"},
+    {"rama": "debian", "version": "0.54.30-alpha.3", "titulo": "Paquete Debian publicado"},
+    {"rama": "windows", "version": "0.54.30-alpha.3", "titulo": "Instalador Windows publicado"}
+  ]
+}

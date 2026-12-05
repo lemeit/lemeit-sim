@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 09.** Novedad del 5 de diciembre: historia gráfica de versiones (SimProX Online 0.58.0).
+
 **Portal · revisión 08.** Novedad del 5 de diciembre: composición en las etiquetas de corriente (SimProX Online 0.57.5).
 
 **Portal · revisión 07.** Corrección de la versión indicada en una novedad de la portada.
@@ -22,6 +24,12 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.58.0 — 2026-12-05
+
+- Historia de versiones: línea de tiempo gráfica con el tronco de Online, la bifurcación de Desktop (26 de noviembre) y las ramas Debian y Windows. Cada punto muestra versión, fecha y resumen. Disponible en la portada (resumen), en `historia.html` (completa) y en Ayuda → Historia de versiones.
+- Los datos salen de `site/versiones.json`, generado con `node tools/generar-versiones.mjs` a partir de los historiales y de `tools/versiones-hitos.json` (hitos y ramas). Una prueba falla si el archivo no está al día o si falta la versión actual. Una rama nueva se agrega en `versiones-hitos.json`.
+- Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado (el enlace de Ayuda queda oculto allí por ahora).
 
 ## 0.57.5 — 2026-12-05
 
