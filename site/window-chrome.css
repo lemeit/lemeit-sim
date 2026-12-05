@@ -26,3 +26,8 @@
 :root .sim-shell dialog .dialog-body{padding-bottom:28px}
 :root .sim-shell dialog .sim-dialog-size{border-radius:0 0 8px 0}
 @media (max-width:640px){:root .sim-shell dialog{max-width:calc(100vw - 16px)}}
+
+/* Secciones avanzadas del inspector (0.59) */
+.advanced-section{margin-top:12px;border-top:1px solid var(--line,#d0d7de);padding-top:8px}
+.advanced-section>summary{cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.advanced-note{font-style:italic}
