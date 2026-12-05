@@ -1,0 +1,1982 @@
+{
+ "ramas": [
+  {
+   "id": "online",
+   "nombre": "Online",
+   "color": "online"
+  },
+  {
+   "id": "desktop",
+   "nombre": "Desktop",
+   "color": "desktop",
+   "padre": "online",
+   "desde": "2026-11-26",
+   "etiqueta": "Nace Desktop"
+  },
+  {
+   "id": "debian",
+   "nombre": "Debian",
+   "color": "debian",
+   "padre": "desktop",
+   "desde": "2026-12-01",
+   "etiqueta": "Paquete Debian"
+  },
+  {
+   "id": "windows",
+   "nombre": "Windows",
+   "color": "windows",
+   "padre": "desktop",
+   "desde": "2026-12-02",
+   "etiqueta": "Instalador Windows"
+  }
+ ],
+ "versiones": [
+  {
+   "id": "0.1.0",
+   "rama": "online",
+   "fecha": "2026-11-07",
+   "resumen": "Versión y cambios visibles en Acerca de.",
+   "hito": "Primera versión (ΣIM)"
+  },
+  {
+   "id": "0.1.1",
+   "rama": "online",
+   "fecha": "2026-11-07",
+   "padre": "0.1.0",
+   "resumen": "Ventanas minimalistas con identidad SIMPROX, sin control circular tipo Mac."
+  },
+  {
+   "id": "0.2.0",
+   "rama": "online",
+   "fecha": "2026-11-07",
+   "padre": "0.1.1",
+   "resumen": "Inspector de corrientes con Condiciones, Composición y Resultados."
+  },
+  {
+   "id": "0.2.1",
+   "rama": "online",
+   "fecha": "2026-11-07",
+   "padre": "0.2.0",
+   "resumen": "Configuración reproducible de Wrangler para publicar el Worker existente desde Workers Builds al actualizar main; pendiente de conectar GitHub en…"
+  },
+  {
+   "id": "0.2.2",
+   "rama": "online",
+   "fecha": "2026-11-07",
+   "padre": "0.2.1",
+   "resumen": "Monitor: las consultas del catálogo se describen como comprobaciones de disponibilidad."
+  },
+  {
+   "id": "0.3.0",
+   "rama": "online",
+   "fecha": "2026-11-07",
+   "padre": "0.2.2",
+   "resumen": "SIMPROX pasa a llamarse ΣIM · Simulación de procesos. Dominio y repositorio sin cambios."
+  },
+  {
+   "id": "0.4.0",
+   "rama": "online",
+   "fecha": "2026-11-07",
+   "padre": "0.3.0",
+   "resumen": "Manifest PWA de ΣIM: nombre, iconos, inicio y ventana standalone."
+  },
+  {
+   "id": "0.4.1",
+   "rama": "online",
+   "fecha": "2026-11-07",
+   "padre": "0.4.0",
+   "resumen": "Cabecera del simulador y catálogo con marca ΣIM sin bajada, ampliada dentro de la misma barra."
+  },
+  {
+   "id": "0.4.2",
+   "rama": "online",
+   "fecha": "2026-11-08",
+   "padre": "0.4.1",
+   "resumen": "Marca de cabecera reducida a 86 × 24 px, con descripción legible al lado. Barra de 42 px conservada."
+  },
+  {
+   "id": "0.5.0",
+   "rama": "online",
+   "fecha": "2026-11-08",
+   "padre": "0.4.2",
+   "resumen": "Cinco ejemplos básicos en el menú: mezcla de agua, calentamiento, enfriamiento, división y mezcla agua–etanol con NRTL.",
+   "hito": "Ejemplos básicos"
+  },
+  {
+   "id": "0.6.0",
+   "rama": "online",
+   "fecha": "2026-11-11",
+   "padre": "0.5.0",
+   "resumen": "Selección manual del motor de cálculo desde el editor: PC remota Windows (predeterminado) o notebook Debian online.",
+   "hito": "Elección de motor Windows o Debian"
+  },
+  {
+   "id": "0.7.0",
+   "rama": "online",
+   "fecha": "2026-11-12",
+   "padre": "0.6.0",
+   "resumen": "Ejemplo 06: balance ternario agua–etanol–acetona con cuatro alimentaciones, dos mezcladores y un divisor, más problema inverso resuelto por…"
+  },
+  {
+   "id": "0.7.1",
+   "rama": "online",
+   "fecha": "2026-11-12",
+   "padre": "0.7.0",
+   "resumen": "Inicio automático Windows opcional al iniciar sesión: enable-autostart.ps1 y disable-autostart.ps1, sin contraseñas ni cambios de política de…"
+  },
+  {
+   "id": "0.7.2",
+   "rama": "online",
+   "fecha": "2026-11-12",
+   "padre": "0.7.1",
+   "resumen": "Cabeceras fijas en las ocho ventanas; solo el contenido se desplaza y la barra queda debajo del cierre."
+  },
+  {
+   "id": "0.7.3",
+   "rama": "online",
+   "fecha": "2026-11-12",
+   "padre": "0.7.2",
+   "resumen": "Controles propios de incremento/decremento en todos los campos numéricos, también en el inspector dinámico, conservando edición nativa y…"
+  },
+  {
+   "id": "0.8.0",
+   "rama": "online",
+   "fecha": "2026-11-12",
+   "padre": "0.7.3",
+   "resumen": "Ejemplo 09: red térmica NRTL agua–etanol–acetona con mezcla, división 65/35, calentamiento, enfriamiento y recombinación."
+  },
+  {
+   "id": "0.9.0",
+   "rama": "online",
+   "fecha": "2026-11-12",
+   "padre": "0.8.0",
+   "resumen": "Guía 01–10 navegable: índice lateral, búsqueda, ejercicios plegables, anterior/siguiente y regreso al mismo proyecto mediante guía integrada, sin…"
+  },
+  {
+   "id": "0.9.1",
+   "rama": "online",
+   "fecha": "2026-11-12",
+   "padre": "0.9.0",
+   "resumen": "Ayuda centrada en la guía de uso y la tutoriales de DWSIM en inglés; planificación y adaptación quedan en la documentación del repositorio."
+  },
+  {
+   "id": "0.9.2",
+   "rama": "online",
+   "fecha": "2026-11-14",
+   "padre": "0.9.1",
+   "resumen": "Regresión real Windows–Debian de los diez ejemplos 01–10: 10/10 aprobados en Debian DWSIM MCP 10.2.15, HTTP 200, tolerancias explícitas, informe…"
+  },
+  {
+   "id": "0.10.0",
+   "rama": "online",
+   "fecha": "2026-11-14",
+   "padre": "0.9.2",
+   "resumen": "Separador flash adiabático vapor–líquido con tipo MCP Vessel, 1 entrada y 2 salidas, disponible en biblioteca e inspector y como Ejemplo 11…"
+  },
+  {
+   "id": "0.11.0",
+   "rama": "online",
+   "fecha": "2026-11-14",
+   "padre": "0.10.0",
+   "resumen": "Bomba y válvula agregadas al editor con símbolos, configuración y ejemplo 12; el gateway usa tipos MCP Pump y Valve."
+  },
+  {
+   "id": "0.12.0",
+   "rama": "online",
+   "fecha": "2026-11-15",
+   "padre": "0.11.0",
+   "resumen": "Nuevo HeatExchanger con dos alimentaciones y dos productos materiales (lados caliente y frío), editor visual e inspector de potencia transferida,…",
+   "hito": "Intercambiador de calor"
+  },
+  {
+   "id": "0.13.0",
+   "rama": "online",
+   "fecha": "2026-11-15",
+   "padre": "0.12.0",
+   "resumen": "Monitor del gateway de cálculo: versión del servidor fijada al arranque de Python, fecha/hora de inicio, tiempo activo, estado ocupado/disponible…"
+  },
+  {
+   "id": "0.14.0",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.13.0",
+   "resumen": "Panel de diagnóstico de solo lectura para Windows y Debian (/admin.html): disponibilidad, versión efectiva del gateway, hora de inicio, uptime y…"
+  },
+  {
+   "id": "0.14.1",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.14.0",
+   "resumen": "Herramientas → Motores y servicios abre un diálogo integrado de solo lectura, sin navegación ni acciones administrativas."
+  },
+  {
+   "id": "0.14.2",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.14.1",
+   "resumen": "Respeta el atributo hidden en el formulario de ingreso: cada rol muestra solo su campo de credencial. Corrección visual; se conservan los…"
+  },
+  {
+   "id": "0.14.3",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.14.2",
+   "resumen": "Simplifica el texto de ingreso: «Ingresá un código de clase para utilizar el simulador» y «El acceso es temporal»."
+  },
+  {
+   "id": "0.15.0",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.14.3",
+   "resumen": "Franja debajo del menú con rol, nombre de clase y cuenta regresiva. El panel de administración muestra «Administrador · Sesión administrativa»."
+  },
+  {
+   "id": "0.16.0",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.15.0",
+   "resumen": "Reorganiza ingreso y panel privado: selección clara de alumno/administrador, sesión existente visible, salida explícita y administración centrada…"
+  },
+  {
+   "id": "0.17.0",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.16.0",
+   "resumen": "Integra rol, nombre de clase, contador del alumnado y salida en el pie existente del editor y del panel privado. Elimina la franja adicional sobre…"
+  },
+  {
+   "id": "0.17.1",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.17.0",
+   "resumen": "Unifica tipografía del pie en la fuente de interfaz; la identificación de sesión hereda el mismo color y fuente que sus controles vecinos.…"
+  },
+  {
+   "id": "0.17.2",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.17.1",
+   "resumen": "Consolida README e índice de documentación; agrega guía cotidiana de administración y actualiza acceso/seguridad, flujo de trabajo, despliegue,…"
+  },
+  {
+   "id": "0.17.3",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.17.2",
+   "resumen": "Enlaces directos a ejemplos, ayuda, catálogo y adaptación sin sesión redirigen al ingreso con aviso claro y retorno a la página elegida. Destinos…"
+  },
+  {
+   "id": "0.17.4",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.17.3",
+   "resumen": "Administración: seguimiento de cambios de disponibilidad, ocupación y estado no confirmado de Windows y Debian; historial limitado a 20 eventos en…"
+  },
+  {
+   "id": "0.17.5",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.17.4",
+   "resumen": "La revisión previa del proyecto muestra parámetros de equipo obligatorios faltantes, no numéricos o fuera de rango: bombas, válvulas,…"
+  },
+  {
+   "id": "0.18.0",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.17.5",
+   "resumen": "Ayuda contextual en el inspector de los 12 tipos de objetos: enlace directo al capítulo correspondiente de la wiki de ΣIM."
+  },
+  {
+   "id": "0.19.0",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.18.0",
+   "resumen": "Actividad guiada opcional para el Ejemplo 13: reconocer entradas y especificación, formular dos predicciones, ejecutar el cálculo manualmente y…"
+  },
+  {
+   "id": "0.19.1",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.19.0",
+   "resumen": "La actividad guiada pasa a estar integrada en el Ejemplo 13, sin una entrada adicional en el menú Ejemplos."
+  },
+  {
+   "id": "0.20.0",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.19.1",
+   "resumen": "Ventanas de trabajo flexibles en escritorio: intercambiar biblioteca y propiedades, flotarlas y acoplarlas, moverlas por cabecera y restaurar la…"
+  },
+  {
+   "id": "0.20.1",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.20.0",
+   "resumen": "Arrastre corregido para los paneles flotantes, incluso por encima del SVG del editor."
+  },
+  {
+   "id": "0.21.0",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.20.1",
+   "resumen": "Nuevo administrador de paneles estilo CAD: arrastrar desde una franja visible y acoplar a izquierda, derecha, arriba o abajo con vista previa.",
+   "hito": "Paneles acoplables estilo CAD"
+  },
+  {
+   "id": "0.21.1",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.21.0",
+   "resumen": "Controles de acoplamiento minimalistas: reemplaza el selector grande por un icono compacto de tres puntos que conserva las cinco posiciones y…"
+  },
+  {
+   "id": "0.21.2",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.21.1",
+   "resumen": "Se refuerza el arrastre nativo de equipos y corrientes desde la biblioteca al lienzo, con indicación visual del destino."
+  },
+  {
+   "id": "0.21.3",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.21.2",
+   "resumen": "Corrección del arrastre desde Equipos y corrientes: seguimiento por puntero (ratón/lápiz) hasta el lienzo, con vista previa visible. No depende…"
+  },
+  {
+   "id": "0.21.4",
+   "rama": "online",
+   "fecha": "2026-11-16",
+   "padre": "0.21.3",
+   "resumen": "Tipografía y escala de los select del inspector unificadas con el resto de ΣIM (11 px, fuente institucional); incluye base y expresión de…"
+  },
+  {
+   "id": "0.22.0",
+   "rama": "online",
+   "fecha": "2026-11-17",
+   "padre": "0.21.4",
+   "resumen": "Selección múltiple por rectángulo desde el fondo del diagrama, Ctrl+A / Cmd+A o Ver → Seleccionar todo. Shift+clic suma o quita objetos;…"
+  },
+  {
+   "id": "0.22.1",
+   "rama": "online",
+   "fecha": "2026-11-17",
+   "padre": "0.22.0",
+   "resumen": "Rectángulo de selección sin relleno: solo contorno discontinuo para conservar visible el diagrama durante el gesto. Sin cambios en selección,…"
+  },
+  {
+   "id": "0.22.2",
+   "rama": "online",
+   "fecha": "2026-11-17",
+   "padre": "0.22.1",
+   "resumen": "El nombre de cada ejercicio es un botón accesible que abre su caso, reutilizando la carga y confirmación existentes. Resolución conserva su acción…"
+  },
+  {
+   "id": "0.23.0",
+   "rama": "online",
+   "fecha": "2026-11-17",
+   "padre": "0.22.2",
+   "resumen": "En desarrollo, sin publicar: segunda paleta DWSIM con diez SVG originales, manteniendo ΣIM y sus símbolos originales."
+  },
+  {
+   "id": "0.23.1",
+   "rama": "online",
+   "fecha": "2026-11-17",
+   "padre": "0.23.0",
+   "resumen": "Selector de diseño dentro de Equipos y corrientes; siluetas DWSIM más diferenciadas y acento azul compatible con ambos temas."
+  },
+  {
+   "id": "0.23.2",
+   "rama": "online",
+   "fecha": "2026-11-17",
+   "padre": "0.23.1",
+   "resumen": "Biblioteca y selector de símbolos compactos, sin marco adicional."
+  },
+  {
+   "id": "0.23.3",
+   "rama": "online",
+   "fecha": "2026-11-17",
+   "padre": "0.23.2",
+   "resumen": "Biblioteca: flecha recta para materia y flecha en zigzag verde para energía, en ambas paletas y en la vista previa de arrastre."
+  },
+  {
+   "id": "0.24.0",
+   "rama": "online",
+   "fecha": "2026-11-17",
+   "padre": "0.23.3",
+   "resumen": "Compresor adiabático de gas con presión de descarga, eficiencia isentrópica y corriente de energía opcional. Símbolos propios en ΣIM y DWSIM,…"
+  },
+  {
+   "id": "0.25.0",
+   "rama": "online",
+   "fecha": "2026-11-17",
+   "padre": "0.24.0",
+   "resumen": "Energía: flecha recta de trazos verdes en biblioteca y vista previa, coherente con la corriente del lienzo."
+  },
+  {
+   "id": "0.26.0",
+   "rama": "online",
+   "fecha": "2026-11-17",
+   "padre": "0.25.0",
+   "resumen": "Expansor adiabático de gas: presión de descarga, eficiencia isentrópica y corriente de energía de salida opcional. Símbolos en ambas paletas,…"
+  },
+  {
+   "id": "0.26.1",
+   "rama": "online",
+   "fecha": "2026-11-17",
+   "padre": "0.26.0",
+   "resumen": "Guías de usuario y mensajes de ejemplos sin referencias a Windows/Debian ni registros internos de pruebas. Se conservan datos numéricos,…"
+  },
+  {
+   "id": "0.26.2",
+   "rama": "online",
+   "fecha": "2026-11-17",
+   "padre": "0.26.1",
+   "resumen": "Estado técnico de motores identifica Windows 11 Home Single Language 25H2, compilación 26200.9974, CPU, memoria y gráficos declarados del equipo…"
+  },
+  {
+   "id": "0.27.0",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.26.2",
+   "resumen": "El PFD y la biblioteca usan el modo de dibujo predeterminado de DWSIM; se retiró el selector visual."
+  },
+  {
+   "id": "0.27.1",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.27.0",
+   "resumen": "Corrientes de energía distinguidas por trazos en el listado DWSIM y en el diagrama, también al seleccionar."
+  },
+  {
+   "id": "0.28.0",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.27.1",
+   "resumen": "Todas las referencias del diagrama (nombre, tipo y valores) se agrupan en llamadas instrumentales: línea fina quebrada, flecha abierta y texto…"
+  },
+  {
+   "id": "0.28.1",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.28.0",
+   "resumen": "Los nombres de corrientes, nombres y tipos de equipos vuelven a rótulos simples sin flechas."
+  },
+  {
+   "id": "0.28.2",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.28.1",
+   "resumen": "Las licencias y el historial se abren en el editor y permiten volver con el botón, Escape o el historial del navegador."
+  },
+  {
+   "id": "0.28.3",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.28.2",
+   "resumen": "Llamadas de valores adaptativas: evalúan ambos lados y tres alturas arriba/abajo, penalizando bordes visibles y solapamientos con equipos y tramos…"
+  },
+  {
+   "id": "0.28.4",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.28.3",
+   "resumen": "Puertos de mezclador, divisor, compresor, expansor y bomba ajustados a las caras de conexión, evitando esquinas extremas. Conserva índices y…"
+  },
+  {
+   "id": "0.28.5",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.28.4",
+   "resumen": "Corrientes: busca alternativas ortogonales por fuera de los equipos cuando el codo guardado cruza un cuerpo. Conserva el codo manual válido y las…"
+  },
+  {
+   "id": "0.29.0",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.28.5",
+   "resumen": "CSV para Excel con configuración argentina y CSV internacional para corrientes y balances. Conserva la precisión del motor."
+  },
+  {
+   "id": "0.29.1",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.29.0",
+   "resumen": "Las puntas de las llamadas de valores se anclan al borde del cuerpo de la flecha de su corriente, usando el mismo tramo, escala y orientación del…"
+  },
+  {
+   "id": "0.30.0",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.29.1",
+   "resumen": "Exportar resultados abre un diálogo previo con formato, datos y separador decimal coma/punto para CSV; recuerda la elección. Excel conserva…"
+  },
+  {
+   "id": "0.30.1",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.30.0",
+   "resumen": "Las llamadas de valores sustituyen la punta abierta por un círculo hueco pequeño, anclado al cuerpo de la flecha de corriente."
+  },
+  {
+   "id": "0.31.0",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.30.1",
+   "resumen": "Exportar resultados como opción principal: todos los datos por defecto. Excel conserva pestañas Corrientes, Balances, Componentes y Datos; CSV…"
+  },
+  {
+   "id": "0.32.0",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.31.0",
+   "resumen": "El lienzo permite mostrar una cuadrícula y, por separado, ajustar equipos, extremos libres y codos a pasos de 20 unidades."
+  },
+  {
+   "id": "0.33.0",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.32.0",
+   "resumen": "Estado de motores y Administración comparan lado a lado las operaciones que anuncian los gateways Windows y Debian (supportedequipment)."
+  },
+  {
+   "id": "0.34.0",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.33.0",
+   "resumen": "El pie del diagrama reemplaza la advertencia permanente por tres estados dinámicos: Sin resultados, Resultados vigentes y Recalcular; durante una…"
+  },
+  {
+   "id": "0.34.1",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.34.0",
+   "resumen": "El pie del diagrama muestra una sola vez el estado del cálculo, a la derecha y con el color correspondiente."
+  },
+  {
+   "id": "0.35.0",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.34.1",
+   "resumen": "Nuevo Ejemplo 17, recirculación estacionaria de agua sin reacción con mezclador y divisor (60 % producto / 40 % retorno)."
+  },
+  {
+   "id": "0.35.1",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.35.0",
+   "resumen": "Herramientas → Diagnóstico se convierte en consola técnica con eventos estructurados, filtro de advertencias/errores, tiempos, motor, versión y HTTP."
+  },
+  {
+   "id": "0.36.0",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.35.1",
+   "resumen": "Selección automática de Windows o Debian por disponibilidad y capacidades; modo manual reservado al administrador.",
+   "hito": "Motor automático por disponibilidad"
+  },
+  {
+   "id": "0.36.1",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.36.0",
+   "resumen": "Corregida la etiqueta de motor fijado: al elegir Windows o Debian refleja inmediatamente el destino seleccionado, incluso si el gateway está…"
+  },
+  {
+   "id": "0.36.2",
+   "rama": "online",
+   "fecha": "2026-11-18",
+   "padre": "0.36.1",
+   "resumen": "Corregidos los controles del diálogo Herramientas → Diagnóstico: etiqueta Eventos sin cortes de palabra, selector alineado y botones que se…"
+  },
+  {
+   "id": "0.37.0",
+   "rama": "online",
+   "fecha": "2026-11-19",
+   "padre": "0.36.2",
+   "resumen": "Nuevos ejemplos 18 (70/30) y 19 (50/50) de recirculación estacionaria simple de agua: archivos JSON editables, casos del navegador y resolución en…"
+  },
+  {
+   "id": "0.38.0",
+   "rama": "online",
+   "fecha": "2026-11-19",
+   "padre": "0.37.0",
+   "resumen": "Editor de ejercicios: título, enunciado, consignas y observaciones editables y persistidos en el JSON del proceso."
+  },
+  {
+   "id": "0.38.1",
+   "rama": "online",
+   "fecha": "2026-11-19",
+   "padre": "0.38.0",
+   "resumen": "Ajuste del ancho del botón «Ejercicio y notas…» en la barra superior: ya no se recorta el texto."
+  },
+  {
+   "id": "0.39.0",
+   "rama": "online",
+   "fecha": "2026-11-19",
+   "padre": "0.38.1",
+   "resumen": "Unificación del título del proyecto y ejercicio: el editor didáctico reutiliza el nombre del proyecto y no crea otro título."
+  },
+  {
+   "id": "0.40.0",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.39.0",
+   "resumen": "Primera biblioteca persistente de proyectos por alumno y clase en Cloudflare D1: guardado explícito, reapertura desde cualquier navegador y…",
+   "hito": "Proyectos en la nube"
+  },
+  {
+   "id": "0.40.1",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.40.0",
+   "resumen": "Se retira información técnica innecesaria del diálogo de proyectos de estudiantes."
+  },
+  {
+   "id": "0.41.0",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.40.1",
+   "resumen": "Accesos rápidos a biblioteca y guardado en la nube junto al botón de guardar del editor; identidad del alumno o clase visible en la barra."
+  },
+  {
+   "id": "0.42.0",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.41.0",
+   "resumen": "Archivo reorganizado en Proyecto, Mis proyectos en nube, Exportar y presentar y Copias en esta computadora; distingue guardar nube de descargar JSON."
+  },
+  {
+   "id": "0.42.1",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.42.0",
+   "resumen": "Unifica diagrama y tablas seleccionadas en una sola hoja PDF A4/A3/Oficio; orientación automática por proporción del diagrama y reservas para…"
+  },
+  {
+   "id": "0.42.2",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.42.1",
+   "resumen": "Biblioteca nube: «Cambiar alumno…» mantiene activa la clase, permite ingresar con otro alias o crear una identidad nueva y conserva los proyectos…"
+  },
+  {
+   "id": "0.42.3",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.42.2",
+   "resumen": "Compacta tipografía y alturas de las tablas en reportes de una sola hoja para dar mayor superficie al diagrama del proceso."
+  },
+  {
+   "id": "0.43.0",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.42.3",
+   "resumen": "Editor de proyecto integrado: Actividad / Anotaciones / Datos del informe en un solo diálogo con pestañas, guardado conjunto, cancelación y acceso…"
+  },
+  {
+   "id": "0.43.1",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.43.0",
+   "resumen": "El reporte PDF permite incluir enunciado, consignas y observaciones de «Editar proyecto → Actividad» con una casilla habilitada por defecto."
+  },
+  {
+   "id": "0.43.2",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.43.1",
+   "resumen": "Edición de anotaciones directamente sobre el diagrama: doble clic abre editor superpuesto, Ctrl+Enter guarda, Esc descarta, Supr elimina la nota…"
+  },
+  {
+   "id": "0.43.3",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.43.2",
+   "resumen": "Se elimina definitivamente el botón fantasma junto a «Calcular» (resto obsoleto de «Rótulo»)."
+  },
+  {
+   "id": "0.44.0",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.43.3",
+   "resumen": "El botón «Calcular» recupera el triángulo Play y conserva una luz pequeña y diferenciada para indicar cálculo en curso, resultado correcto,…"
+  },
+  {
+   "id": "0.45.0",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.44.0",
+   "resumen": "Ecuaciones por operación unitaria con balances globales y por componente a partir de los resultados vigentes de DWSIM."
+  },
+  {
+   "id": "0.46.0",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.45.0",
+   "resumen": "Navegación del lienzo con la rueda presionada o con el botón izquierdo en modo «Desplazar». Esc vuelve a la edición y «Ajustar» centra el diagrama."
+  },
+  {
+   "id": "0.46.1",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.46.0",
+   "resumen": "«Anterior» y «Siguiente» quedan arriba en el explorador. El contenido de ecuaciones y balances tiene desplazamiento propio."
+  },
+  {
+   "id": "0.46.2",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.46.1",
+   "resumen": "El desplazamiento con trackpad se activa al mantener Espacio y arrastrar con clic. Se retira el botón de la barra."
+  },
+  {
+   "id": "0.47.0",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.46.2",
+   "resumen": "Espacio y arrastre funcionan después de usar un botón de la barra."
+  },
+  {
+   "id": "0.47.1",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.47.0",
+   "resumen": "Resultados con vistas separadas de balances y corrientes, lecturas en formato compacto y controles de ventana alineados en el encabezado."
+  },
+  {
+   "id": "0.47.2",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.47.1",
+   "resumen": "Acceso desde la barra a todos los menús principales y botones de inserción para cada equipo y corriente."
+  },
+  {
+   "id": "0.47.3",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.47.2",
+   "resumen": "Icono de tanque para Equipos e icono de flechas para Corrientes. Botones y símbolos de la lista con espacio para verse completos."
+  },
+  {
+   "id": "0.47.4",
+   "rama": "online",
+   "fecha": "2026-11-20",
+   "padre": "0.47.3",
+   "resumen": "Equipos agrupados por categoría, con símbolos compartidos entre los selectores de inserción y la paleta lateral. Los desplegables se alinean al…"
+  },
+  {
+   "id": "0.47.5",
+   "rama": "online",
+   "fecha": "2026-11-24",
+   "padre": "0.47.4",
+   "resumen": "En balances y explorador, distingue cambio neto de entalpía del intercambiador de la potencia térmica transferida entre sus dos circuitos."
+  },
+  {
+   "id": "0.47.6",
+   "rama": "online",
+   "fecha": "2026-11-24",
+   "padre": "0.47.5",
+   "resumen": "Ventanas independientes: sincronizan modo y motor efectivo desde la ventana principal; muestran el motor del cálculo completado sin recalcular ni…"
+  },
+  {
+   "id": "0.47.7",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.47.6",
+   "resumen": "Botón Calcular con símbolo delta/play original de ΣIM, mayor tamaño y jerarquía visual sin efectos decorativos."
+  },
+  {
+   "id": "0.47.8",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.47.7",
+   "resumen": "Explorador didáctico: altura estable del panel al recorrer etapas, abrir ecuaciones o cambiar entre corrientes y equipos; el contenido variable se…"
+  },
+  {
+   "id": "0.47.9",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.47.8",
+   "resumen": "Elimina triángulos nativos en detalles informativos del simulador, administración y ayudas; indicador uniforme +/− con foco visible y teclado."
+  },
+  {
+   "id": "0.47.10",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.47.9",
+   "resumen": "Catálogo de compuestos: deja de aparentar que termina alfabéticamente en C; muestra favoritos de uso frecuente y paginación «Mostrar más» sin…"
+  },
+  {
+   "id": "0.48.0",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.47.10",
+   "resumen": "Primer módulo de dinámica de tanques didáctico de ΣIM, sin atribuir resultados al integrador de DWSIM: balance integral de masa a densidad…",
+   "hito": "Dinámica de tanques"
+  },
+  {
+   "id": "0.48.1",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.48.0",
+   "resumen": "Separador horizontal ↕ entre ventanas laterales: apariencia mínima, línea de 1 px y área invisible de arrastre; se mantiene el ajuste y…"
+  },
+  {
+   "id": "0.49.0",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.48.1",
+   "resumen": "Renderizador científico SVG reutilizable, independiente del motor y de la operación unitaria; ejes rotulados, unidades, leyenda y procedencia,…"
+  },
+  {
+   "id": "0.49.1",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.49.0",
+   "resumen": "Ventana Gráficas accesible desde Ver y barra de Simulación; apertura directa desde el diálogo del tanque. Ejes XY configurables, segunda curva de…"
+  },
+  {
+   "id": "0.49.2",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.49.1",
+   "resumen": "Nombre del módulo simplificado a Gráficas en menús, ventana y documentación. Sin cambios en cálculos ni series."
+  },
+  {
+   "id": "0.49.3",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.49.2",
+   "resumen": "Unifica completamente los selectores de equipos y de modelo termodinámico: fondo, borde, radio, altura, tipografía y espaciado compartidos en…"
+  },
+  {
+   "id": "0.50.0",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.49.3",
+   "resumen": "Gráficas generales: resultados estacionarios de corrientes, balances y componentes, series dinámicas y tablas numéricas propias CSV/TSV. Ejes XY,…",
+   "hito": "Gráficas generales"
+  },
+  {
+   "id": "0.50.1",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.50.0",
+   "resumen": "Modelos analíticos de gas ideal (isentrópico, isotérmico y politrópico), cinética de primer orden y enfriamiento de Newton, con parámetros…"
+  },
+  {
+   "id": "0.50.2",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.50.1",
+   "resumen": "Origen de datos en Gráficas con identificación del método, sin nombres de servidores Windows/Debian. Mensajes de dinámica simplificados;…"
+  },
+  {
+   "id": "0.50.3",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.50.2",
+   "resumen": "Gráficas prioriza ejes y resultados; formato/importación secundarios. Modelos de gas ideal solo en compresión/expansión gaseosa confirmada, nunca…"
+  },
+  {
+   "id": "0.50.4",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.50.3",
+   "resumen": "Calcular cambia a verde cuando el resultado es válido; rojo solo para fallos. Gráficas se abre tras calcular como panel no modal, flotante o…"
+  },
+  {
+   "id": "0.50.5",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.50.4",
+   "resumen": "Corrige apertura de Gráficas desde la barra y el menú, recupera el panel desde Solo diagrama y su posición guardada; informa errores de…"
+  },
+  {
+   "id": "0.50.6",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.50.5",
+   "resumen": "Gráficas abre como ventana flotante compacta por defecto, con acoplamiento voluntario. El botón alterna mostrar/ocultar y refleja la visibilidad.…"
+  },
+  {
+   "id": "0.51.0",
+   "rama": "online",
+   "fecha": "2026-11-25",
+   "padre": "0.50.6",
+   "resumen": "Régimen de simulación persistente por proyecto, estacionario o dinámico. Ejemplo 20 activa dinámica, Calcular ejecuta el integrador DWSIM y abre…"
+  },
+  {
+   "id": "0.51.1",
+   "rama": "online",
+   "fecha": "2026-11-26",
+   "padre": "0.51.0",
+   "resumen": "Alinea conexiones del tanque con las paredes del símbolo; distingue motor ocupado de falta de capacidad dinámica; segunda curva con eje Y derecho…"
+  },
+  {
+   "id": "0.51.2",
+   "rama": "online",
+   "fecha": "2026-11-26",
+   "padre": "0.51.1",
+   "resumen": "Subtítulo automático o personalizado, muestras de color y formato independiente de la segunda curva. Manual de recuperación integrado en…"
+  },
+  {
+   "id": "0.51.3",
+   "rama": "online",
+   "fecha": "2026-11-26",
+   "padre": "0.51.2",
+   "resumen": "Sincroniza la ayuda, el manual de uso y las referencias de Gráficas, Ejemplo 20 y recuperación administrativa."
+  },
+  {
+   "id": "0.51.4",
+   "rama": "online",
+   "fecha": "2026-11-26",
+   "padre": "0.51.3",
+   "resumen": "Recupera el logo, la presentación y los créditos en Acerca de. La ficha conserva tres novedades y enlaza al historial en GitHub."
+  },
+  {
+   "id": "0.51.5",
+   "rama": "online",
+   "fecha": "2026-11-26",
+   "padre": "0.51.4",
+   "resumen": "Centraliza las pruebas en tests/ y actualiza los comandos de comprobación en la documentación y en Operación y recuperación."
+  },
+  {
+   "id": "0.51.6",
+   "rama": "online",
+   "fecha": "2026-11-26",
+   "padre": "0.51.5",
+   "resumen": "Guarda el formato de Gráficas con el proyecto, alinea el selector de régimen y deja el guardado en la nube como acción principal para el alumnado.…"
+  },
+  {
+   "id": "0.51.7",
+   "rama": "online",
+   "fecha": "2026-11-26",
+   "padre": "0.51.6",
+   "resumen": "Conserva la última corrida DWSIM con el proyecto para consultar resultados y gráficas al reabrirlo."
+  },
+  {
+   "id": "0.51.8",
+   "rama": "online",
+   "fecha": "2026-11-26",
+   "padre": "0.51.7",
+   "resumen": "Abre la gráfica del tanque en un panel flotante proporcionado y aumenta la altura de la curva y sus exportaciones. Balances y corrientes muestran…"
+  },
+  {
+   "id": "0.51.9",
+   "rama": "online",
+   "fecha": "2026-11-26",
+   "padre": "0.51.8",
+   "resumen": "Gráficas abre el Ejemplo 14 con presión frente a volumen específico con marcadores más visibles y rótulos de entrada y salida. También explica…"
+  },
+  {
+   "id": "0.51.10",
+   "rama": "online",
+   "fecha": "2026-11-27",
+   "padre": "0.51.9",
+   "resumen": "Amplía las zonas invisibles de agarre de equipos y corrientes y muestra el cursor de desplazamiento durante el arrastre."
+  },
+  {
+   "id": "0.51.11",
+   "rama": "online",
+   "fecha": "2026-11-27",
+   "padre": "0.51.10",
+   "resumen": "Permite ensanchar o achicar cada grupo de herramientas acoplado o flotante. Amplía la zona de agarre del borde derecho y suaviza el tirador de…"
+  },
+  {
+   "id": "0.51.12",
+   "rama": "online",
+   "fecha": "2026-11-27",
+   "padre": "0.51.11",
+   "resumen": "La lectura del catálogo precargado y la consulta de capacidades dinámicas en Windows dejan libre el bloqueo del cálculo local. Una solicitud en…"
+  },
+  {
+   "id": "0.51.13",
+   "rama": "online",
+   "fecha": "2026-11-27",
+   "padre": "0.51.12",
+   "resumen": "Al cerrar Desktop o el proyecto, avisa si el proyecto o la última corrida tienen cambios sin guardar. Permite cancelar, cerrar sin guardar o…"
+  },
+  {
+   "id": "0.52.0",
+   "rama": "online",
+   "fecha": "2026-11-27",
+   "padre": "0.51.13",
+   "resumen": "Exploración contextual en el PFD: tarjeta anclada, navegación, reproducción y detalle técnico, también para muestras dinámicas."
+  },
+  {
+   "id": "0.53.0",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.52.0",
+   "resumen": "Viñetas de exploración ancladas al PFD, con flecha, arrastre, tamaño ajustable y escala de texto."
+  },
+  {
+   "id": "0.53.1",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.53.0",
+   "resumen": "Corrige el contraste de las categorías del menú Ejemplos en tema claro y oscuro."
+  },
+  {
+   "id": "0.53.2",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.53.1",
+   "resumen": "Las categorías de Ejemplos en Desktop usan el fondo del menú en los temas claro y oscuro."
+  },
+  {
+   "id": "0.53.3",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.53.2",
+   "resumen": "Desktop abre un diálogo nativo para guardar copias .sim y confirma la ruta cuando termina la escritura."
+  },
+  {
+   "id": "0.53.4",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.53.3",
+   "resumen": "Desktop alpha.2 prepara el paquete piloto para Debian 12 y el índice APT de prueba."
+  },
+  {
+   "id": "0.53.5",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.53.4",
+   "resumen": "Desktop alpha.4 incorpora una bienvenida interactiva con el estado real del arranque y la opción de reintentar."
+  },
+  {
+   "id": "0.53.6",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.53.5",
+   "resumen": "Mejora la notación y el ajuste al ancho de las ecuaciones de materia y energía en el panel de resultados inicial."
+  },
+  {
+   "id": "0.53.7",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.53.6",
+   "resumen": "SimProx pasa a ser el nombre del portal, Desktop y la documentación. El paquete Debian se instala como simprox."
+  },
+  {
+   "id": "0.53.8",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.53.7",
+   "resumen": "Desktop incorpora una bienvenida animada con un reactor, flujo en las tuberías y apertura automática del editor al completar el arranque."
+  },
+  {
+   "id": "0.53.9",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.53.8",
+   "resumen": "Bienvenida de Desktop con un punto luminoso que recorre el diagrama y etapas de carga visibles. Nueva identidad visual ΣimProX y monograma Σ× para…"
+  },
+  {
+   "id": "0.53.10",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.53.9",
+   "resumen": "Logo de Acerca de con contraste sobre fondo grafito en Online y Desktop. La bienvenida ocupa menos espacio y usa un boceto de proceso sin rótulos.…"
+  },
+  {
+   "id": "0.53.11",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.53.10",
+   "resumen": "El editor permite elegir entre Claro original, Oscuro original, Papel cálido y Petróleo. La elección se conserva al reabrir."
+  },
+  {
+   "id": "0.53.12",
+   "rama": "online",
+   "fecha": "2026-11-28",
+   "padre": "0.53.11",
+   "resumen": "Bienvenida Online integrada en el acceso de alumnos y administración, con el mismo diagrama de flujo abierto animado de Desktop."
+  },
+  {
+   "id": "0.54.0",
+   "rama": "online",
+   "fecha": "2026-11-29",
+   "padre": "0.53.12",
+   "resumen": "Vista Simple para el aula con paleta Lemeit, inicio para abrir ejemplos y recorrido de predicción y comprobación. El selector permite cambiar a…",
+   "hito": "Vista Simple para el aula"
+  },
+  {
+   "id": "0.54.1",
+   "rama": "online",
+   "fecha": "2026-11-29",
+   "padre": "0.54.0",
+   "resumen": "Acceso Online en una sola tarjeta, favicon Lemeit y contraste del enlace Administración en Vista Simple."
+  },
+  {
+   "id": "0.54.2",
+   "rama": "online",
+   "fecha": "2026-11-29",
+   "padre": "0.54.1",
+   "resumen": "El sol y la luna alternan la paleta Lemeit. Vista Completa ofrece estilos adicionales desde Ver → Apariencia, incluido el rojo y negro original.…"
+  },
+  {
+   "id": "0.54.3",
+   "rama": "online",
+   "fecha": "2026-11-29",
+   "padre": "0.54.2",
+   "resumen": "Gráficas flotantes en Vista Simple y en pantallas pequeñas. Los cálculos dinámicos y los diagramas de estados de compresión o expansión abren su…"
+  },
+  {
+   "id": "0.54.4",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.3",
+   "resumen": "Barra unificada en Vista Simple, tipografía Design Lemeit, botones con iconos y texto más grande."
+  },
+  {
+   "id": "0.54.5",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.4",
+   "resumen": "Barra compacta y atajo Alt + Mayús + V. Ejemplos con acceso numérico y filtros temáticos. Gráficas en Vista Simple con edición desplegable para…"
+  },
+  {
+   "id": "0.54.6",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.5",
+   "resumen": "Paleta oscura de Design Lemeit, con superficie secundaria para dar más claridad al diagrama."
+  },
+  {
+   "id": "0.54.7",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.6",
+   "resumen": "Desktop: ajuste de altura y tipografía de los menús en Vista Simple con la barra de título personalizada."
+  },
+  {
+   "id": "0.54.8",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.7",
+   "resumen": "Vista Simple permite ajustar el ancho del panel Explorar proceso desde el borde izquierdo. En celular el panel se ubica debajo del diagrama."
+  },
+  {
+   "id": "0.54.9",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.8",
+   "resumen": "Portada de acceso integrada para alumnos y administradores. Botón compacto para alternar las vistas y bienvenida Desktop en una ventana de tamaño…"
+  },
+  {
+   "id": "0.54.10",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.9",
+   "resumen": "La confirmación de cierre de sesión queda centrada, con botones legibles y un mensaje específico en administración."
+  },
+  {
+   "id": "0.54.11",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.10",
+   "resumen": "Ingreso único por usuario y clave, usuarios cortos editables para las clases y bienvenida animada con ayuda, licencias y autoría públicas."
+  },
+  {
+   "id": "0.54.12",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.11",
+   "resumen": "Autoría presenta el desarrollo de SimProX en presente y tiene una vista propia, separada de las licencias."
+  },
+  {
+   "id": "0.54.13",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.12",
+   "resumen": "Se unifica la marca de SimProX en óxido y crema con el monograma Σ/X en el portal, la bienvenida y la documentación."
+  },
+  {
+   "id": "0.54.14",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.13",
+   "resumen": "Confirmaciones compactas con superficies y botones de la paleta Lemeit."
+  },
+  {
+   "id": "0.54.15",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.14",
+   "resumen": "Bienvenida compartida con seis bocetos animados alrededor del PFD y el logotipo Σ/Pro en óxido."
+  },
+  {
+   "id": "0.54.16",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.15",
+   "resumen": "Explorar proceso muestra el resumen y las variables calculadas. Las operaciones adiabáticas distinguen el residuo de entalpía del calor externo."
+  },
+  {
+   "id": "0.54.17",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.16",
+   "resumen": "«Simulación de procesos» abarca el ancho del nombre SimProX en la marca compartida de Online y Desktop, la galería y la documentación."
+  },
+  {
+   "id": "0.54.18",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.17",
+   "resumen": "Vista Simple oculta los controles de distribución y de ventana separada de los paneles."
+  },
+  {
+   "id": "0.54.19",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.18",
+   "resumen": "Los paneles flotantes se mantienen debajo del menú y las herramientas al abrir, mover, redimensionar o recuperar su posición."
+  },
+  {
+   "id": "0.54.20",
+   "rama": "online",
+   "fecha": "2026-11-30",
+   "padre": "0.54.19",
+   "resumen": "Portada pública para acceso por clase y descarga Desktop. Firma transparente y monograma Σ/X con las letras del nombre."
+  },
+  {
+   "id": "0.54.21",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.20",
+   "resumen": "Animación continua de la Σ y la X. La portada pública usa una sola firma."
+  },
+  {
+   "id": "0.54.22",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.21",
+   "resumen": "Favicon con la X blanca ajustada al hueco de la Σ color ladrillo."
+  },
+  {
+   "id": "0.54.23",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.22",
+   "resumen": "Portada pública con el cuadro de bienvenida y el logo animado de SimProX."
+  },
+  {
+   "id": "0.54.24",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.23",
+   "resumen": "Óxido más oscuro en las variantes de marca sobre fondo oscuro y la bienvenida."
+  },
+  {
+   "id": "0.54.25",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.24",
+   "resumen": "Presentación de SimProX y del motor DWSIM en la portada. El enlace de acceso dice «Ingresar a una clase»."
+  },
+  {
+   "id": "0.54.26",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.25",
+   "resumen": "Portada con accesos destacados a Online y Desktop, wiki, contacto y novedades del proyecto."
+  },
+  {
+   "id": "0.54.27",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.26",
+   "resumen": "Contacto, wiki y licencias alineados en el pie de portada."
+  },
+  {
+   "id": "0.54.28",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.27",
+   "resumen": "Descargas Debian del paquete con motor integrado y del kit sin conexión, con instrucciones y SHA-256."
+  },
+  {
+   "id": "0.54.29",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.28",
+   "resumen": "Instrucciones integradas en Descargas con controles +/− y monograma con una X más gruesa y separada."
+  },
+  {
+   "id": "0.54.30",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.29",
+   "resumen": "Firma de Proyectos Lemeit con la tipografía del editor en portada y bienvenidas."
+  },
+  {
+   "id": "0.54.31",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.30",
+   "resumen": "Instrucciones plegadas dentro de Descargas y enlaces a los paquetes Desktop 0.54.30."
+  },
+  {
+   "id": "0.54.32",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.31",
+   "resumen": "Proyectos Lemeit y Contacto alineados en el pie de la portada. Pasos de actualización en Descargas."
+  },
+  {
+   "id": "0.54.33",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.32",
+   "resumen": "Portada de ancho fluido, con navegación distribuida y texto de «Cómo funciona» a todo el ancho del contenido."
+  },
+  {
+   "id": "0.54.34",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.33",
+   "resumen": "Origen del nombre SimProX y de la sigma del logotipo en portada, README y Acerca de."
+  },
+  {
+   "id": "0.54.35",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.34",
+   "resumen": "Historia del nombre SimProX y de la X como símbolo de las preguntas que se exploran al simular."
+  },
+  {
+   "id": "0.54.36",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.35",
+   "resumen": "Descargas priorizadas en la portada, distintivo de Debian, referencia a GNU GPL y contacto a través de Lemeit."
+  },
+  {
+   "id": "0.54.37",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.36",
+   "resumen": "Identificación de Online y Desktop junto al logotipo en la bienvenida y el editor."
+  },
+  {
+   "id": "0.54.38",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.37",
+   "resumen": "Descargas Debian actualizadas a 0.54.30 alpha 2 y logotipo de Debian visible sin iniciar sesión."
+  },
+  {
+   "id": "0.54.39",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.38",
+   "resumen": "Resultados dinámicos del Ejemplo 20 en el inspector de Vista Completa."
+  },
+  {
+   "id": "0.54.40",
+   "rama": "online",
+   "fecha": "2026-12-01",
+   "padre": "0.54.39",
+   "resumen": "Superíndice Online en verde en la bienvenida y el editor."
+  },
+  {
+   "id": "0.54.41",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.40",
+   "resumen": "Enlace de aportes voluntarios por Tecito en la portada y en Ayuda → Acerca de de SimProX Online."
+  },
+  {
+   "id": "0.54.42",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.41",
+   "resumen": "Descargas Desktop alpha 3 y actualización automática de la portada al completarse la publicación del paquete. Créditos sin enlaces redundantes."
+  },
+  {
+   "id": "0.54.43",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.42",
+   "resumen": "Ícono de taza junto al enlace de aportes en la portada y en Acerca de."
+  },
+  {
+   "id": "0.54.44",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.43",
+   "resumen": "El indicador Online aparece con el logotipo de ingreso y queda con un pulso suave. También identifica el panel de administración."
+  },
+  {
+   "id": "0.54.45",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.44",
+   "resumen": "Acerca de identifica la edición y el enlace a Tecito pasa al menú Ayuda de Online."
+  },
+  {
+   "id": "0.54.46",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.45",
+   "resumen": "Verde del indicador Online de Administración ajustado al fondo de la cabecera."
+  },
+  {
+   "id": "0.54.47",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.46",
+   "resumen": "Tecito queda al final del menú Ayuda de Online, con una línea separadora."
+  },
+  {
+   "id": "0.54.48",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.47",
+   "resumen": "Monograma ΣX definitivo en el favicon y los íconos de SimProX."
+  },
+  {
+   "id": "0.54.49",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.48",
+   "resumen": "Taza de línea fina en los enlaces de Tecito de la portada y Ayuda."
+  },
+  {
+   "id": "0.54.50",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.49",
+   "resumen": "Favicon con esquinas redondeadas, taza de Tecito de 17 px y enlace de Contacto por correo."
+  },
+  {
+   "id": "0.54.51",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.50",
+   "resumen": "Ícono redondeado para la instalación de SimProX Online como PWA."
+  },
+  {
+   "id": "0.54.52",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.51",
+   "resumen": "Administración integrada desde el pie del editor y controles de Vista Simple adaptados a ventanas angostas."
+  },
+  {
+   "id": "0.54.53",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.52",
+   "resumen": "Acceso único desde la portada, formulario compacto y sesión de administrador sin rótulos repetidos."
+  },
+  {
+   "id": "0.54.54",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.53",
+   "resumen": "El pie del editor muestra la clase una sola vez y conserva el alias del alumno."
+  },
+  {
+   "id": "0.55.0",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.54.54",
+   "resumen": "SimProX Online incorpora cuentas individuales para alumnos y docentes. Administración general puede crearlas y asignar clases a los docentes.",
+   "hito": "Cuentas individuales"
+  },
+  {
+   "id": "0.55.1",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.55.0",
+   "resumen": "Bienvenida Desktop ajustada a una sola pantalla, editor maximizado por el sistema y plataforma visible en Acerca de."
+  },
+  {
+   "id": "0.56.0",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.55.1",
+   "resumen": "Mis clases permite crear y consultar grupos de trabajo de uno o más alumnos.",
+   "hito": "Grupos de trabajo"
+  },
+  {
+   "id": "0.56.1",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.56.0",
+   "resumen": "Versiones separadas en Acerca de y en la portada."
+  },
+  {
+   "id": "0.56.2",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.56.1",
+   "resumen": "Descarga del instalador de SimProX Desktop para Windows x64 y su SHA-256."
+  },
+  {
+   "id": "0.56.3",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.56.2",
+   "resumen": "Acceso con enlaces agrupados, versión identificada y descripción del trabajo en clase. La portada también se abre desde Ayuda en el simulador Online."
+  },
+  {
+   "id": "0.56.4",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.56.3",
+   "resumen": "Requisitos del sistema y pasos de instalación y actualización de Desktop en Windows y Debian. Revisión del portal visible en el pie de la portada."
+  },
+  {
+   "id": "0.56.5",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.56.4",
+   "resumen": "Presentación técnica destacada, formulario de ingreso compacto y enlaces del pie con tamaño uniforme."
+  },
+  {
+   "id": "0.56.6",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.56.5",
+   "resumen": "Acceso Online con el banner, la navegación y el diseño de secciones de la portada."
+  },
+  {
+   "id": "0.56.7",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.56.6",
+   "resumen": "El acceso reúne la documentación en Manual de uso y alinea la versión con los enlaces del pie."
+  },
+  {
+   "id": "0.56.8",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.56.7",
+   "resumen": "Los enlaces del acceso Online se reúnen en el pie y se actualiza la descripción del trabajo en clase."
+  },
+  {
+   "id": "0.56.9",
+   "rama": "online",
+   "fecha": "2026-12-02",
+   "padre": "0.56.8",
+   "resumen": "Administración separa Cursos y Docentes. El padrón y los grupos se gestionan al abrir cada curso."
+  },
+  {
+   "id": "0.56.10",
+   "rama": "online",
+   "fecha": "2026-12-04",
+   "padre": "0.56.9",
+   "resumen": "Mostrar la potencia calculada para las corrientes de energía conectadas en Propiedades y Balances → Corrientes."
+  },
+  {
+   "id": "0.56.11",
+   "rama": "online",
+   "fecha": "2026-12-04",
+   "padre": "0.56.10",
+   "resumen": "El gateway pone en cola los cálculos simultáneos (FIFO, hasta 16 en espera y 35 s) en lugar de responder «Motor ocupado»;"
+  },
+  {
+   "id": "0.56.12",
+   "rama": "online",
+   "fecha": "2026-12-04",
+   "padre": "0.56.11",
+   "resumen": "Limpieza oportunista de la base de acceso: al iniciar sesión, con una probabilidad del 5 %, se borran sesiones vencidas hace más de un día,"
+  },
+  {
+   "id": "0.56.13",
+   "rama": "online",
+   "fecha": "2026-12-04",
+   "padre": "0.56.12",
+   "resumen": "El bloqueo de intentos fallidos de ingreso del alumnado se cuenta por IP y usuario (5 en 15 minutos), de modo que el error de una persona"
+  },
+  {
+   "id": "0.56.14",
+   "rama": "online",
+   "fecha": "2026-12-04",
+   "padre": "0.56.13",
+   "resumen": "Motor de respaldo opcional en la nube: imagen para contenedor (deploy/cloud/) con el motor DWSIM MCP oficial y el gateway, y reintento del Worker"
+  },
+  {
+   "id": "0.56.15",
+   "rama": "online",
+   "fecha": "2026-12-04",
+   "padre": "0.56.14",
+   "resumen": "Imagen del motor de respaldo: se extrae solo /opt/dwsim-mcp del paquete oficial; la extracción completa pisaba el enlace /lib de Debian y la…"
+  },
+  {
+   "id": "0.56.16",
+   "rama": "online",
+   "fecha": "2026-12-04",
+   "padre": "0.56.15",
+   "resumen": "Imagen del motor de respaldo: instala libicu72, libssl3, libstdc++6, libgcc-s1, zlib1g y libgssapi-krb5-2, que el motor .NET 10 necesita y la…"
+  },
+  {
+   "id": "0.57.0",
+   "rama": "online",
+   "fecha": "2026-12-04",
+   "padre": "0.56.16",
+   "resumen": "Motor de nube (respaldo) visible y utilizable: el selector de motor del administrador suma «Fijar respaldo · Nube», y en modo automático la nube…",
+   "hito": "Respaldo de cálculo en la nube"
+  },
+  {
+   "id": "0.57.1",
+   "rama": "online",
+   "fecha": "2026-12-04",
+   "padre": "0.57.0",
+   "resumen": "Alumnado: mensajes escuetos sobre el servicio de cálculo. El pie y el indicador muestran «Motor habitual» o «Motor de respaldo» y «Motor de…"
+  },
+  {
+   "id": "0.57.2",
+   "rama": "online",
+   "fecha": "2026-12-04",
+   "padre": "0.57.1",
+   "resumen": "Copiar estado: un único botón con el ícono de copiar, igual al del diagnóstico y con el tamaño y borde del botón de cerrar, en el Monitor de…"
+  },
+  {
+   "id": "0.57.3",
+   "rama": "online",
+   "fecha": "2026-12-04",
+   "padre": "0.57.2",
+   "resumen": "Ventanas y paneles homogéneos: mismo botón de cierre (ícono, 32 px, rojo al pasar el cursor) en todos los diálogos y en los paneles flotantes…"
+  },
+  {
+   "id": "0.57.4",
+   "rama": "online",
+   "fecha": "2026-12-05",
+   "padre": "0.57.3",
+   "resumen": "Corrientes nuevas sin especificar: al agregar una corriente de materia ya no se cargan 25 °C, 101,325 kPa, 1 kg/s ni 100 % del primer compuesto.…"
+  },
+  {
+   "id": "0.57.5",
+   "rama": "online",
+   "fecha": "2026-12-05",
+   "padre": "0.57.4",
+   "resumen": "Composición en las etiquetas de corriente: nueva opción en Configuración («Mostrar la composición en las corrientes del diagrama», apagada por…"
+  },
+  {
+   "id": "0.58.0",
+   "rama": "online",
+   "fecha": "2026-12-05",
+   "padre": "0.57.5",
+   "resumen": "Historia de versiones: línea de tiempo gráfica con el tronco de Online, la bifurcación de Desktop (26 de noviembre) y las ramas Debian y Windows.…"
+  },
+  {
+   "id": "0.1.0-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-26",
+   "resumen": "Estructura Tauri 2, icono RGBA de respaldo, gateway Python local iniciado desde Rust, modo --desktop y carga del frontend compartido.",
+   "hito": "Primera versión de Desktop"
+  },
+  {
+   "id": "0.53.3-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-28",
+   "padre": "0.1.0-alpha.1",
+   "resumen": "Guardar copia abre el selector del sistema y confirma la ubicación del archivo .sim al terminar.",
+   "hito": "Sigue la numeración del portal"
+  },
+  {
+   "id": "0.53.4-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-28",
+   "padre": "0.53.3-alpha.1",
+   "resumen": "Orden fijo de herramientas en Online y Desktop, con Calcular antes de Diagrama y ajuste automático al ancho."
+  },
+  {
+   "id": "0.53.4-alpha.2",
+   "rama": "desktop",
+   "fecha": "2026-11-28",
+   "padre": "0.53.4-alpha.1",
+   "resumen": "Compilación de un paquete piloto Debian 12 amd64 para el motor MCP existente y preparación de índices APT firmados."
+  },
+  {
+   "id": "0.53.5-alpha.3",
+   "rama": "desktop",
+   "fecha": "2026-11-28",
+   "padre": "0.53.4-alpha.2",
+   "resumen": "Apertura nativa de proyectos .sim y .json. El paquete Debian registra .sim para abrirlo desde el explorador con ΣIM cerrado."
+  },
+  {
+   "id": "0.53.5-alpha.4",
+   "rama": "desktop",
+   "fecha": "2026-11-28",
+   "padre": "0.53.5-alpha.3",
+   "resumen": "Bienvenida de ΣIM Desktop con las etapas del servicio local, el motor DWSIM y el catálogo termodinámico. Permite reintentar y abrir el editor al…"
+  },
+  {
+   "id": "0.53.7-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-28",
+   "padre": "0.53.5-alpha.4",
+   "resumen": "Nueva marca SimProx y paquete Debian simprox, que reemplaza el paquete piloto sim-desktop."
+  },
+  {
+   "id": "0.53.8-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-28",
+   "padre": "0.53.7-alpha.1",
+   "resumen": "Bienvenida animada con el estado real del arranque y entrada automática al editor."
+  },
+  {
+   "id": "0.53.9-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-28",
+   "padre": "0.53.8-alpha.1",
+   "resumen": "Bienvenida con un recorrido luminoso por el diagrama y etapas de carga sin desplegables. Monograma Σ× en el icono de la aplicación."
+  },
+  {
+   "id": "0.53.10-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-28",
+   "padre": "0.53.9-alpha.1",
+   "resumen": "Bienvenida compacta con boceto animado sin rótulos y logo de Acerca de más legible."
+  },
+  {
+   "id": "0.53.11-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-28",
+   "padre": "0.53.10-alpha.1",
+   "resumen": "Selector de apariencia con Papel cálido y Petróleo."
+  },
+  {
+   "id": "0.53.12-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-28",
+   "padre": "0.53.11-alpha.1",
+   "resumen": "La bienvenida comparte el logotipo y el diagrama de flujo abierto animado con Online."
+  },
+  {
+   "id": "0.54.0-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-29",
+   "padre": "0.53.12-alpha.1",
+   "resumen": "Selector de Vista Simple y Vista Completa compartido con Online."
+  },
+  {
+   "id": "0.54.1-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-29",
+   "padre": "0.54.0-alpha.1",
+   "resumen": "Icono nativo en colores Lemeit. El flujo de empaquetado Debian se ejecuta manualmente."
+  },
+  {
+   "id": "0.54.2-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-29",
+   "padre": "0.54.1-alpha.1",
+   "resumen": "Apariencias Lemeit claro y oscuro y estilos adicionales en Vista Completa."
+  },
+  {
+   "id": "0.54.3-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-29",
+   "padre": "0.54.2-alpha.1",
+   "resumen": "Gráficas flotantes y paleta visual en el editor compartido."
+  },
+  {
+   "id": "0.54.4-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.3-alpha.1",
+   "resumen": "Barra unificada y tipografía Design Lemeit en Vista Simple."
+  },
+  {
+   "id": "0.54.5-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.4-alpha.1",
+   "resumen": "Barra compacta, ejemplos ordenados y edición de gráficas en Vista Simple."
+  },
+  {
+   "id": "0.54.6-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.5-alpha.1",
+   "resumen": "Alineación del tema oscuro con Design Lemeit."
+  },
+  {
+   "id": "0.54.7-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.6-alpha.1",
+   "resumen": "Los controles de Vista Simple quedan alineados debajo de la barra de título en Desktop."
+  },
+  {
+   "id": "0.54.8-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.7-alpha.1",
+   "resumen": "Ancho ajustable en el panel Explorar proceso de Vista Simple."
+  },
+  {
+   "id": "0.54.9-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.8-alpha.1",
+   "resumen": "Ventana de inicio compacta y botón de vista simplificado."
+  },
+  {
+   "id": "0.54.10-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.9-alpha.1",
+   "resumen": "Los botones principales del editor compartido conservan el contraste en los cuadros de diálogo."
+  },
+  {
+   "id": "0.54.11-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.10-alpha.1",
+   "resumen": "La bienvenida local comparte el logo animado de la paleta Lemeit con el portal."
+  },
+  {
+   "id": "0.54.12-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.11-alpha.1",
+   "resumen": "Acerca de presenta SimProX como un proyecto en desarrollo."
+  },
+  {
+   "id": "0.54.13-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.12-alpha.1",
+   "resumen": "La bienvenida, la barra y Acerca de usan el monograma Σ/X y la marca SimProX en óxido."
+  },
+  {
+   "id": "0.54.14-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.13-alpha.1",
+   "resumen": "Confirmaciones compactas con superficies y botones de la paleta Lemeit."
+  },
+  {
+   "id": "0.54.15-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.14-alpha.1",
+   "resumen": "Bienvenida compartida con seis bocetos animados alrededor del PFD y el logotipo Σ/Pro en óxido."
+  },
+  {
+   "id": "0.54.16-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.15-alpha.1",
+   "resumen": "Explorar proceso muestra el resumen y las variables calculadas. Las operaciones adiabáticas distinguen el residuo de entalpía del calor externo."
+  },
+  {
+   "id": "0.54.17-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.16-alpha.1",
+   "resumen": "Bajada de SimProX alineada con el nombre en la bienvenida y en el editor."
+  },
+  {
+   "id": "0.54.18-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.17-alpha.1",
+   "resumen": "Vista Simple oculta los controles de distribución y de ventana separada de los paneles."
+  },
+  {
+   "id": "0.54.19-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.18-alpha.1",
+   "resumen": "Los paneles flotantes se mantienen debajo del menú y las herramientas al abrir, mover, redimensionar o recuperar su posición."
+  },
+  {
+   "id": "0.54.20-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-11-30",
+   "padre": "0.54.19-alpha.1",
+   "resumen": "Firma y monograma transparentes, compartidos con SimProX Online."
+  },
+  {
+   "id": "0.54.21-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-12-01",
+   "padre": "0.54.20-alpha.1",
+   "resumen": "Animación continua de la Σ y la X. La portada pública usa una sola firma."
+  },
+  {
+   "id": "0.54.22-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-12-01",
+   "padre": "0.54.21-alpha.1",
+   "resumen": "Favicon con la X blanca ajustada al hueco de la Σ color ladrillo."
+  },
+  {
+   "id": "0.54.23-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-12-01",
+   "padre": "0.54.22-alpha.1",
+   "resumen": "Portada pública con el cuadro de bienvenida y el logo animado de SimProX."
+  },
+  {
+   "id": "0.54.24-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-12-01",
+   "padre": "0.54.23-alpha.1",
+   "resumen": "Óxido más oscuro en las variantes de marca sobre fondo oscuro y la bienvenida."
+  },
+  {
+   "id": "0.54.27-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-12-01",
+   "padre": "0.54.24-alpha.1",
+   "resumen": "Paquete Debian con motor DWSIM MCP integrado por stdio y kit de instalación sin red."
+  },
+  {
+   "id": "0.54.29-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-12-01",
+   "padre": "0.54.27-alpha.1",
+   "resumen": "Lanzador e ícono de SimProX Desktop asociados al identificador GTK en GNOME."
+  },
+  {
+   "id": "0.54.30-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-12-01",
+   "padre": "0.54.29-alpha.1",
+   "resumen": "Firma de Proyectos Lemeit con la tipografía del editor en portada y bienvenidas."
+  },
+  {
+   "id": "0.54.30-alpha.2",
+   "rama": "desktop",
+   "fecha": "2026-12-01",
+   "padre": "0.54.30-alpha.1",
+   "resumen": "Superíndice Desktop en la bienvenida y el encabezado del editor."
+  },
+  {
+   "id": "0.54.30-alpha.3",
+   "rama": "desktop",
+   "fecha": "2026-12-01",
+   "padre": "0.54.30-alpha.2",
+   "resumen": "Resultados dinámicos del Ejemplo 20 en el inspector de Vista Completa."
+  },
+  {
+   "id": "0.54.30-alpha.3",
+   "rama": "debian",
+   "fecha": "2026-12-01",
+   "padre": "0.54.30-alpha.3",
+   "resumen": "Paquete Debian publicado",
+   "hito": "Paquete Debian publicado"
+  },
+  {
+   "id": "0.54.30-alpha.3",
+   "rama": "windows",
+   "fecha": "2026-12-02",
+   "padre": "0.54.30-alpha.3",
+   "resumen": "Instalador Windows publicado",
+   "hito": "Instalador Windows publicado"
+  }
+ ]
+}

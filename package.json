@@ -1,6 +1,6 @@
 {
   "name": "lemeit-sim",
-  "version": "0.57.5",
+  "version": "0.58.0",
   "private": true,
   "engines": {
     "node": ">=22"
@@ -8,6 +8,7 @@
   "scripts": {
     "test": "node --test tests/js/*/*.mjs",
     "test:exports-browser": "node --test tests/browser/browser-exports.mjs",
+    "versiones": "node tools/generar-versiones.mjs",
     "build": "node deploy/build.mjs",
     "build:verified": "npm test && npm run build",
     "predeploy": "npm run build:verified",

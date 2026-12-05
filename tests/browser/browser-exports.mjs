@@ -1672,4 +1672,6 @@ test('La composición se puede mostrar en las etiquetas de corriente',async t=>{
  await page.waitForFunction(()=>document.querySelector('#result-validity')?.dataset.state==='valid');
  const after=await page.locator('.node-composition').allTextContents();
  assert.ok(after.length>=before.length&&after.every(text=>/^[wx]: /.test(text)));
+ // La composición va sobre la línea de lectura, nunca encima de la guía de la flecha.
+ assert.equal(await page.locator('.diagram-callout:has(.node-composition) .node-composition').first().getAttribute('y'),'-13');
 });

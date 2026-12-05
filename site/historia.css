@@ -1,0 +1,20 @@
+/* Historia de versiones. Los colores de rama se pueden ajustar con las variables --hv-*. */
+.history{--hv-online:#9b3d00;--hv-desktop:#2f6f6b;--hv-debian:#a80030;--hv-windows:#0067b8;--hv-line:#8a8070;margin:18px 0}
+:root[data-theme=dark] .history,.history[data-dark]{--hv-online:#ff9a5c;--hv-desktop:#58b8b0;--hv-debian:#ff6b8a;--hv-windows:#5aa9ff;--hv-line:#9a9288}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .history{--hv-online:#ff9a5c;--hv-desktop:#58b8b0;--hv-debian:#ff6b8a;--hv-windows:#5aa9ff;--hv-line:#9a9288}}
+.history-scroll{overflow-x:auto;overflow-y:hidden;padding:4px 0 10px;border:1px solid var(--spx-border,#e0d9cc);border-radius:8px;background:var(--spx-surface,transparent)}
+.history-scroll:focus-visible{outline:2px solid var(--hv-online);outline-offset:2px}
+.history-svg{display:block;width:100%;height:auto;min-width:820px;max-width:none;font:11px/1.2 system-ui,sans-serif;color:inherit}
+.history-link{fill:none;stroke-width:2.5;stroke-linecap:round}
+.history-link.is-fork{stroke-dasharray:5 4}
+.hv-online.history-link{stroke:var(--hv-online)}.hv-desktop.history-link{stroke:var(--hv-desktop)}.hv-debian.history-link{stroke:var(--hv-debian)}.hv-windows.history-link{stroke:var(--hv-windows)}
+.history-node{cursor:pointer}.history-node circle{stroke:var(--spx-surface,#fff);stroke-width:2;fill:currentColor}
+.history-node.hv-online{color:var(--hv-online)}.history-node.hv-desktop{color:var(--hv-desktop)}.history-node.hv-debian{color:var(--hv-debian)}.history-node.hv-windows{color:var(--hv-windows)}
+.history-node:hover circle,.history-node:focus-visible circle{stroke:currentColor;stroke-width:3}
+.history-node:focus-visible{outline:none}
+.history-label{fill:var(--spx-text,currentColor);font-size:13.5px;pointer-events:none}
+.history-lane{font-weight:700;font-size:14px}.history-lane.hv-online,.history-fork.hv-online{fill:var(--hv-online)}.history-lane.hv-desktop,.history-fork.hv-desktop{fill:var(--hv-desktop)}.history-lane.hv-debian,.history-fork.hv-debian{fill:var(--hv-debian)}.history-lane.hv-windows,.history-fork.hv-windows{fill:var(--hv-windows)}
+.history-fork{font-size:12px;font-style:italic}
+.history-detail{margin-top:10px;padding:10px 12px;border-left:3px solid var(--hv-online);background:var(--spx-surface-2,rgba(128,128,128,.08));border-radius:0 6px 6px 0;min-height:3.4em}
+.history-detail p{margin:2px 0 0;font-size:13px}
+@media (max-width:640px){.history-svg{font-size:10px}}
