@@ -15,6 +15,12 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.57.2 — 2026-12-04
+
+- Copiar estado: un único botón con el ícono de copiar, igual al del diagnóstico y con el tamaño y borde del botón de cerrar, en el Monitor de conexión, en Estado de motores y en Administración. Muestra una tilde al copiar. Se retiran «Copiar estado» y «Copiar registro» en texto: el botón copia el estado y el registro juntos.
+- Consola de conexión: mayor contraste del texto y de las horas.
+- Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado.
+
 ## 0.57.1 — 2026-12-04
 
 - Alumnado: mensajes escuetos sobre el servicio de cálculo. El pie y el indicador muestran «Motor habitual» o «Motor de respaldo» y «Motor de cálculo · disponible», sin Windows, Debian, códigos HTTP ni latencias; los avisos técnicos sobre motores se reemplazan por «El servicio de cálculo no está disponible en este momento. Probá de nuevo en unos minutos.». El diagnóstico tampoco muestra la versión del gateway. La administración conserva todo el detalle.
