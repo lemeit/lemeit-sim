@@ -12,6 +12,17 @@ globalThis.SimproxStreams=(()=>{
   function unit(n,key){const selected=n.units?.[key];return Object.hasOwn(units[key],selected)?selected:defaultUnit(key);}
   function toCanonical(key,value,selected){const [factor,offset]=units[key][selected];return value*factor+offset;}
   function fromCanonical(key,value,selected){if(!Number.isFinite(value))return null;const [factor,offset]=units[key][selected];return (value-offset)/factor;}
-  function issues(n,compounds){const out=[],spec=n.flash_spec||'TP';if(!Object.hasOwn(specs,spec))return ['Especificación flash inválida.'];for(const k of specs[spec]){const v=n[k];if(!Number.isFinite(v))out.push('Completá '+k+'.');else if(k==='temperature_C'&&v<=-273.15)out.push('La temperatura debe superar el cero absoluto.');else if(k==='pressure_kPa'&&v<=0)out.push('La presión absoluta debe ser positiva.');else if(k==='vapor_fraction'&&(v<0||v>1))out.push('La fracción de vapor debe estar entre 0 y 1.');}if(!['mass','molar'].includes(n.flow_basis||'mass'))out.push('Base de caudal inválida.');if(!['mass','molar'].includes(n.composition_basis||'mass'))out.push('Base de composición inválida.');if(!(n[(n.flow_basis||'mass')==='mass'?'mass_flow':'molar_flow']>0))out.push('Completá un caudal positivo.');const fractions=compounds.map(c=>n.composition?.[c]);if(fractions.some(v=>!Number.isFinite(v)||v<0||v>1)||Math.abs(fractions.reduce((a,b)=>a+b,0)-1)>1e-6)out.push('Las fracciones deben estar entre 0 y 1 y sumar 1.');return out;}
-  return {units,systems,specs,unit,defaultUnit,setSystem,toCanonical,fromCanonical,issues};
+  function issues(n,compounds){const out=[],spec=n.flash_spec||'TP';if(!Object.hasOwn(specs,spec))return ['Especificación flash inválida.'];for(const k of specs[spec]){const v=n[k];if(!Number.isFinite(v))out.push('Falta definir '+(missingLabels[k]||k)+'.');else if(k==='temperature_C'&&v<=-273.15)out.push('La temperatura debe superar el cero absoluto.');else if(k==='pressure_kPa'&&v<=0)out.push('La presión absoluta debe ser positiva.');else if(k==='vapor_fraction'&&(v<0||v>1))out.push('La fracción de vapor debe estar entre 0 y 1.');}if(!['mass','molar'].includes(n.flow_basis||'mass'))out.push('Base de caudal inválida.');if(!['mass','molar'].includes(n.composition_basis||'mass'))out.push('Base de composición inválida.');if(!(n[(n.flow_basis||'mass')==='mass'?'mass_flow':'molar_flow']>0))out.push(n[(n.flow_basis||'mass')==='mass'?'mass_flow':'molar_flow']==null?'Falta definir el caudal.':'El caudal debe ser positivo.');const fractions=compounds.map(c=>n.composition?.[c]);if(fractions.some(v=>!Number.isFinite(v)||v<0||v>1)||Math.abs(fractions.reduce((a,b)=>a+b,0)-1)>1e-6)out.push('Las fracciones deben estar entre 0 y 1 y sumar 1.');return out;}
+  const missingLabels={temperature_C:'temperatura',pressure_kPa:'presión',enthalpy_kJ_kg:'entalpía',entropy_kJ_kgK:'entropía',vapor_fraction:'fracción de vapor'};
+  // Datos que el usuario todavía no cargó en una corriente de entrada nueva (valores vacíos, no inválidos).
+  function missing(n,compounds){
+    const out=[],spec=n.flash_spec||'TP';
+    for(const k of specs[spec]||[])if(n[k]===null||n[k]===undefined)out.push(missingLabels[k]);
+    const flow=(n.flow_basis||'mass')==='mass'?'mass_flow':'molar_flow';
+    if(n[flow]===null||n[flow]===undefined)out.push('caudal');
+    const sum=compounds.reduce((total,c)=>total+(Number(n.composition?.[c])||0),0);
+    if(!(sum>0))out.push('composición');
+    return out;
+  }
+  return {units,systems,specs,unit,defaultUnit,setSystem,toCanonical,fromCanonical,issues,missing};
 })();
