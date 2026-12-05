@@ -22,9 +22,6 @@
 :root .sim-shell :is(dialog .dialog-actions>button:not(.primary-button,.calculate-button,.portal-button.primary,.dialog-done),dialog .outline-button,dialog .portal-button:not(.primary),.process-explorer-panel .explorer-actions button){min-height:var(--wc-btn-h);padding:7px 14px;border:1px solid var(--spx-border);border-radius:var(--wc-radius);background:var(--spx-surface);color:var(--spx-text);font:600 12px/1.4 var(--spx-font-sans);cursor:pointer}
 :root .sim-shell :is(dialog .dialog-actions>button:not(.primary-button,.calculate-button,.portal-button.primary,.dialog-done),dialog .outline-button,dialog .portal-button:not(.primary),.process-explorer-panel .explorer-actions button):hover:not(:disabled){background:var(--spx-surface-2);border-color:var(--spx-accent)}
 :root .sim-shell dialog :is(button,.portal-button):focus-visible{outline:2px solid var(--spx-accent);outline-offset:2px}
-/* Controles de paneles acoplables (flotante, posición, tamaño). */
-:root .sim-shell .sim-cad-heading{min-height:40px}
-:root .sim-shell .sim-cad-heading .sim-cad-float,:root .sim-shell .sim-cad-heading .sim-cad-position{height:var(--wc-close);border-radius:var(--wc-radius)}
 /* Agarre de tamaño: reserva espacio para no tapar contenido ni botones. */
 :root .sim-shell dialog .dialog-body{padding-bottom:28px}
 :root .sim-shell dialog .sim-dialog-size{border-radius:0 0 8px 0}
