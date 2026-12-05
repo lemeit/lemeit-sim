@@ -37,6 +37,36 @@ Estado: **propuesta de trabajo** (5 de diciembre de 2026). Sirve para decidir qu
 | Columna de absorción | Etapas, presiones, alimentaciones de líquido y gas | Depende de las columnas |
 | Válvula de seguridad | Presión de apertura, caída de presión de alivio | Requiere modo dinámico para tener sentido didáctico |
 
+## Verificado con el motor real (5 de diciembre de 2026)
+
+El motor DWSIM MCP 10.2.15 se ejecutó en un entorno Linux con el mismo paquete que usa la nube (SHA-256 `4cf39e00…114c3f`). `tools/probe_servicios_059.py` comprueba 16 casos y los 16 pasaron. El script también se puede correr en Windows y Debian:
+
+```
+python3 tools/probe_servicios_059.py --token-file RUTA_AL_TOKEN
+```
+
+| Equipo | Modo (`CalcMode` / propiedad) | Variable | Unidad en el conector | Verificado |
+|---|---|---|---|---|
+| Calentador | `OutletTemperature` | `OutletTemperature` | K | 70 °C → 70,00 °C |
+| Calentador | `HeatAdded` | `DeltaQ` (también `HeatDuty`) | kW | 100 kW sobre 1 kg/s de agua → +23,93 °C |
+| Calentador | `TemperatureChange` | `DeltaT` | K | +20 → 45 °C |
+| Calentador | `OutletVaporFraction` | `OutletVaporFraction` | 0–1 | 0,5 → 99,97 °C a 101,3 kPa |
+| Enfriador | `HeatRemoved` | `DeltaQ` | kW | 50 kW → −11,95 °C (el enfriador no admite `HeatAdded`) |
+| Calentador y enfriador | cualquiera | `DeltaP` | Pa | 10 000 → −10 kPa |
+| Válvula | `DeltaP` | `DeltaP` | Pa | 100 000 → 400 kPa desde 500 kPa |
+| Válvula | `OutletPressure` | `PROP_VA_2` | **bar** | 2 → 200 kPa |
+| Válvula | `Kv_Liquid` (`Kv_Gas`, `Kv_Steam`, `Kv_General`) | `Kv`, `OpeningPct` | — / % | Kv 50 al 100 % → ΔP 0,5 kPa con 1 kg/s |
+| Divisor | `SplitRatios` | `SR1` | 0–1 | 0,3 → 0,3 / 0,7 kg/s |
+| Divisor | `StreamMassFlowSpec` | `StreamFlowSpec` (salida 1) | kg/s | 0,25 → 0,25 / 0,75 kg/s |
+| Divisor | `StreamMoleFlowSpec` | `StreamFlowSpec` (salida 1) | mol/s | 5 mol/s de agua → 0,090 kg/s |
+| Divisor | `StreamVolumetricFlowSpec` | `StreamFlowSpec` | m³/s | pendiente de comprobar |
+| Mezclador | `PressureCalculation` = `Average`, `Maximum`, `Minimum` | — | — | 300 y 150 kPa → 225, 300 y 150 kPa |
+
+Notas del motor:
+
+- Un nombre de propiedad o de modo inválido devuelve la lista de los válidos: sirve para descubrir parámetros (`dwsim_unitop_set` con un nombre inexistente). Ejemplos para los equipos siguientes: bomba (`CalcMode`, `DeltaP`, `Efficiency`, curvas `CurveHead`…), compresor y expansor (`ProcessPath`, `AdiabaticEfficiency`, `PolytropicEfficiency`, `POut`, `PressureRatio`), intercambiador (`CalculationMode`, `HXType`, `FlowDir`, `HotSidePressureDrop`, `ColdSidePressureDrop`, `Area`, `MITA`, `HeatLoss`), separador (`CalculationMode`, `FlashPressure`, `FlashTemperature`), reactores (`OutletTemperature`, `DeltaP`, `HeatExchangeArea`, coeficientes de transferencia y camisa) y columnas (`NumberOfStages`, `CondenserType`, `DistillateFlowRate`, `Condenser_Specification_Value`, `Global_Stage_Efficiency`, `MaxIterations`).
+- El divisor con `Stream2FlowSpec` solo no alcanza para fijar la salida 2: usar la salida 1.
+
 ## Parámetros comunes a todo el proyecto (modo avanzado)
 
 - **Paquete de propiedades** y algoritmo de flash (bucles anidados, inside-out, minimización de Gibbs): hoy solo se elige el paquete.
