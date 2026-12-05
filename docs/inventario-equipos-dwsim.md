@@ -76,7 +76,7 @@ Notas del motor:
 
 ## Orden de trabajo propuesto
 
-1. **0.59 · Servicios simples**: mezclador, divisor, calentador, enfriador y válvula. Modos de cálculo y ΔP.
+1. **0.59 · Servicios simples** (entregado): mezclador, divisor, calentador, enfriador y válvula. Modos de cálculo y ΔP.
 2. **0.60 · Máquinas e intercambio**: bomba, compresor, expansor e intercambiador.
 3. **0.61 · Separación y reacción**: flash, tanque y reactores (modo térmico, ΔP, varias reacciones).
 4. **0.62 · Columnas**: destilación y absorción como proyecto propio, con ejemplo validado.

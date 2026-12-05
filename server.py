@@ -278,6 +278,13 @@ def ports(kind):
     return result
 
 
+# Modos avanzados (0.59). Los proyectos sin estos campos conservan el comportamiento anterior.
+HEATER_MODES = ('temperature', 'duty', 'delta_t', 'vapor_fraction')
+VALVE_MODES = ('outlet_pressure', 'delta_p', 'kv')
+SPLITTER_MODES = ('ratio', 'mass_flow', 'molar_flow')
+MIXER_PRESSURE = {'average': 'Average', 'maximum': 'Maximum', 'minimum': 'Minimum'}
+
+
 def validate_graph(graph, catalog):
     if not isinstance(graph, dict): raise InputError('El archivo debe contener un proceso.')
     nodes, edges = graph.get('nodes'), graph.get('edges')
@@ -321,6 +328,8 @@ def validate_graph(graph, catalog):
         adjacency[a['id']].append(b['id'])
     active, done = set(), set()
     recycle_shape = simple_recycle_shape(graph)
+    if recycle_shape and by_id[recycle_shape['splitter']].get('split_mode', 'ratio') != 'ratio':
+        raise InputError('En una recirculación el divisor debe usar una fracción (razón), no un caudal fijo.')
     def visit(ident):
         if ident in active:
             if not recycle_shape: raise InputError('Recirculación no admitida: solo se admiten recirculaciones con lazo simple Mezclador → Divisor → Mezclador, sin reacción.')
@@ -366,11 +375,17 @@ def validate_graph(graph, catalog):
                 # Primer modo pedagógico: intercambiar una potencia conocida sin especificar
                 # temperaturas de salida, evitando sobreespecificación térmica.
                 number(node.get('heat_duty_kW'), name + ': calor intercambiado (kW)', 0.000001, 1000000)
+            if kind == 'Mixer' and node.get('pressure_mode') is not None and node['pressure_mode'] not in MIXER_PRESSURE:
+                raise InputError(f'{name}: presión de salida del mezclador inválida.')
             if kind == 'Separator' and (len(ins) != 1 or len(outs) != 2):
                 raise InputError(f'{name}: conectá una entrada, salida de vapor (1) y salida de líquido (2).')
             if kind == 'Splitter':
                 if len(outs) != 2: raise InputError(f'{name}: conectá las dos salidas del divisor.')
-                number(node.get('split'), name + ': fracción de salida 1', .000001, .999999)
+                mode = node.get('split_mode', 'ratio')
+                if mode not in SPLITTER_MODES: raise InputError(f'{name}: modo del divisor inválido.')
+                if mode == 'ratio': number(node.get('split'), name + ': fracción de salida 1', .000001, .999999)
+                elif mode == 'mass_flow': number(node.get('outlet1_mass_kg_s'), name + ': caudal másico de la salida 1 (kg/s)', .000001, 1000000)
+                else: number(node.get('outlet1_mol_s'), name + ': caudal molar de la salida 1 (mol/s)', .000001, 1000000)
             if kind == 'Tank':
                 if len(ins) != 1 or len(outs) != 1:
                     raise InputError(f'{name}: conectá una entrada y una salida de materia.')
@@ -379,13 +394,25 @@ def validate_graph(graph, catalog):
             if kind in ('Pump', 'Compressor', 'Expander', 'Valve'):
                 if len(ins) != 1 or len(outs) != 1:
                     raise InputError(f'{name}: conectá una entrada y una salida de materia.')
-                number(node.get('outlet_pressure_kPa'), name + ': presión absoluta de salida (kPa)', 0.001, 1000000)
+                valve_mode = node.get('calc_mode', 'outlet_pressure') if kind == 'Valve' else 'outlet_pressure'
+                if kind == 'Valve' and valve_mode not in VALVE_MODES: raise InputError(f'{name}: modo de la válvula inválido.')
+                if valve_mode == 'outlet_pressure': number(node.get('outlet_pressure_kPa'), name + ': presión absoluta de salida (kPa)', 0.001, 1000000)
+                elif valve_mode == 'delta_p': number(node.get('delta_p_kPa'), name + ': caída de presión (kPa)', 0.000001, 1000000)
+                else:
+                    number(node.get('kv'), name + ': coeficiente Kv', 0.0001, 1000000)
+                    number(node.get('opening_pct'), name + ': apertura (%)', 0.1, 100)
                 if kind in ('Pump', 'Compressor', 'Expander'):
                     number(node.get('efficiency_pct'), name + ': eficiencia (%)', 0.01, 100)
                 # La dirección de cambio de presión se comprueba en el resultado físico del motor,
                 # ya que las corrientes intermedias no especifican su presión en el JSON.
             if kind in ('Heater', 'Cooler'):
-                number(node.get('outlet_C'), name + ': temperatura objetivo (°C)', -273.14, 3000)
+                mode = node.get('calc_mode', 'temperature')
+                if mode not in HEATER_MODES: raise InputError(f'{name}: modo de cálculo inválido.')
+                if mode == 'temperature': number(node.get('outlet_C'), name + ': temperatura objetivo (°C)', -273.14, 3000)
+                elif mode == 'duty': number(node.get('duty_kW'), name + ': calor (kW)', 0.000001, 1000000)
+                elif mode == 'delta_t': number(node.get('delta_t_K'), name + ': variación de temperatura (K)', 0.000001, 3000)
+                else: number(node.get('outlet_vf'), name + ': fracción de vapor de salida', 0, 1)
+                if node.get('pressure_drop_kPa') is not None: number(node['pressure_drop_kPa'], name + ': caída de presión (kPa)', 0, 1000000)
             if kind in REACTORS:
                 if len(outs) != 2: raise InputError(f'{name}: conectá las salidas de vapor (1) y líquido (2).')
                 stoich = node.get('stoichiometry')
@@ -466,8 +493,19 @@ def simulate(engine, graph):
         for node in graph['nodes']:
             props = None
             if node['type'] in ('Heater', 'Cooler'):
-                props = {'CalcMode': 'OutletTemperature', 'OutletTemperature': node['outlet_C'] + 273.15}
-            if node['type'] == 'Splitter': props = {'OperationMode': 'SplitRatios', 'SR1': node['split']}
+                heater, mode = node['type'] == 'Heater', node.get('calc_mode', 'temperature')
+                if mode == 'duty': props = {'CalcMode': 'HeatAdded' if heater else 'HeatRemoved', 'DeltaQ': node['duty_kW']}
+                elif mode == 'delta_t': props = {'CalcMode': 'TemperatureChange', 'DeltaT': node['delta_t_K'] if heater else -node['delta_t_K']}
+                elif mode == 'vapor_fraction': props = {'CalcMode': 'OutletVaporFraction', 'OutletVaporFraction': node['outlet_vf']}
+                else: props = {'CalcMode': 'OutletTemperature', 'OutletTemperature': node['outlet_C'] + 273.15}
+                # DeltaP del conector está en Pa (verificado con tools/probe_servicios_059.py).
+                if node.get('pressure_drop_kPa'): props['DeltaP'] = node['pressure_drop_kPa'] * 1000
+            if node['type'] == 'Splitter':
+                mode = node.get('split_mode', 'ratio')
+                if mode == 'mass_flow': props = {'OperationMode': 'StreamMassFlowSpec', 'StreamFlowSpec': node['outlet1_mass_kg_s']}
+                elif mode == 'molar_flow': props = {'OperationMode': 'StreamMoleFlowSpec', 'StreamFlowSpec': node['outlet1_mol_s']}
+                else: props = {'OperationMode': 'SplitRatios', 'SR1': node['split']}
+            if node['type'] == 'Mixer' and node.get('pressure_mode'): props = {'PressureCalculation': MIXER_PRESSURE[node['pressure_mode']]}
             if node['type'] == 'Pump':
                 # MCP 10.2.15 interpreta PROP_PU_5 en bar, no en Pa: 500 kPa -> 5 bar.
                 props = {'CalcMode': 'OutletPressure', 'PROP_PU_1': node['efficiency_pct'], 'PROP_PU_5': node['outlet_pressure_kPa'] / 100}
@@ -483,8 +521,11 @@ def simulate(engine, graph):
                 # y HeatDuty en kW (propiedad nativa del equipo DWSIM).
                 props = {'CalculationMode': 'CalcBothTemp', 'HeatDuty': node['heat_duty_kW']}
             if node['type'] == 'Valve':
-                # Misma convención de presión en el adaptador MCP; verificar con prueba real.
-                props = {'CalcMode': 'OutletPressure', 'PROP_VA_2': node['outlet_pressure_kPa'] / 100}
+                mode = node.get('calc_mode', 'outlet_pressure')
+                if mode == 'delta_p': props = {'CalcMode': 'DeltaP', 'DeltaP': node['delta_p_kPa'] * 1000}
+                elif mode == 'kv': props = {'CalcMode': 'Kv_Liquid', 'Kv': node['kv'], 'OpeningPct': node['opening_pct']}
+                # PROP_VA_2 está en bar en el adaptador MCP (verificado con tools/probe_servicios_059.py).
+                else: props = {'CalcMode': 'OutletPressure', 'PROP_VA_2': node['outlet_pressure_kPa'] / 100}
             if node['type'] in REACTORS:
                 props = {'ReactionSetID':node['id'] + '-set', 'ReactorOperationMode':'OutletTemperature', 'OutletTemperature':node['outlet_C'] + 273.15}
             if props: call('dwsim_unitop_set', name=node['name'], properties=props)

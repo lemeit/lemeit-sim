@@ -1692,3 +1692,18 @@ test('El interruptor Simple / Avanzado muestra ambas opciones y marca la activa'
  await page.waitForTimeout(300); // la transición de color dura 150 ms
  assert.deepEqual(await active(),[first==='simple'?'Avanzado':'Simple']);
 });
+
+test('Inspector: los modos avanzados solo se ven en Avanzado y conservan el cálculo',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await page.evaluate(()=>{graph.nodes.push({id:'hx',type:'Heater',name:'Calentador prueba',x:300,y:300,outlet_C:70,calc_mode:'duty',duty_kW:100});selection={node:'hx'};renderInspector();});
+  assert.equal(await page.locator('#inspector .advanced-section').count(),0,'En modo simple no hay secciones avanzadas');
+  assert.match(await page.locator('#inspector').innerText(),/opciones avanzadas/);
+  await page.locator('#workspace-view').click();
+  assert.equal(await page.locator('#inspector .advanced-section').count(),1);
+  assert.equal(await page.locator('#inspector [data-field="duty_kW"]').inputValue(),'100');
+  await page.locator('#inspector select[data-field="calc_mode"]').selectOption('vapor_fraction');
+  assert.equal(await page.locator('#inspector [data-field="outlet_vf"]').count(),1);
+  assert.equal(await page.evaluate(()=>nodeById('hx').calc_mode),'vapor_fraction');
+  await page.locator('#inspector select[data-field="calc_mode"]').selectOption('temperature');
+  assert.equal(await page.locator('#inspector [data-field="outlet_C"]').count(),1);
+});

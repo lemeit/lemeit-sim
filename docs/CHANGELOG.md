@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 11.** Novedad del 5 de diciembre: modos avanzados en servicios simples (SimProX Online 0.59.0).
+
 **Portal · revisión 10.** Novedad del 5 de diciembre: interruptor Simple | Avanzado (SimProX Online 0.58.1).
 
 **Portal · revisión 09.** Novedad del 5 de diciembre: historia gráfica de versiones (SimProX Online 0.58.0).
@@ -26,6 +28,17 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.59.0 — 2026-12-05
+
+- **Modos avanzados** (visibles solo con el interruptor en Avanzado; el modo Simple y los proyectos guardados no cambian):
+  - Calentador y enfriador: temperatura de salida, calor agregado o retirado (kW), variación de temperatura (K) o fracción de vapor de salida; caída de presión opcional.
+  - Válvula: presión de salida, caída de presión o coeficiente Kv con apertura (líquidos).
+  - Divisor: fracción, caudal másico o caudal molar de la salida 1. En recirculaciones se exige la fracción.
+  - Mezclador: presión de salida mínima, promedio o máxima de las entradas.
+- Los parámetros se comprobaron con el motor DWSIM real (`tools/probe_servicios_059.py`) y de punta a punta con `simulate`.
+- Si un equipo usa opciones avanzadas y se vuelve al modo Simple, el cálculo las conserva y el inspector avisa.
+- Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado.
 
 ## 0.58.1 — 2026-12-05
 

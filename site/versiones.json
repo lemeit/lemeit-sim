@@ -1675,6 +1675,13 @@
    "resumen": "Interruptor Simple | Avanzado: reemplaza el botón que decía «Simple» o «Completa» según el modo actual y generaba confusión. Ahora se ven siempre…"
   },
   {
+   "id": "0.59.0",
+   "rama": "online",
+   "fecha": "2026-12-05",
+   "padre": "0.58.1",
+   "resumen": "Modos avanzados (visibles solo con el interruptor en Avanzado; el modo Simple y los proyectos guardados no cambian):"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
