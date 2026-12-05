@@ -227,12 +227,8 @@
   min-height:28px;
 }
 .sim-desktop body[data-workspace-view="complete"] .app-header #workspace-view{
-  padding:3px 6px;
-  background:transparent;
-  border-color:transparent;
-}
-.sim-desktop body[data-workspace-view="complete"] .app-header #workspace-view:hover{
-  background:var(--spx-surface-2);
+  padding:2px;
+  min-height:24px;
 }
 
 .desktop-title-brand { gap: .2rem; }

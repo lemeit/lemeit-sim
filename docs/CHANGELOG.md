@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 10.** Novedad del 5 de diciembre: interruptor Simple | Avanzado (SimProX Online 0.58.1).
+
 **Portal · revisión 09.** Novedad del 5 de diciembre: historia gráfica de versiones (SimProX Online 0.58.0).
 
 **Portal · revisión 08.** Novedad del 5 de diciembre: composición en las etiquetas de corriente (SimProX Online 0.57.5).
@@ -24,6 +26,12 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.58.1 — 2026-12-05
+
+- Interruptor **Simple | Avanzado**: reemplaza el botón que decía «Simple» o «Completa» según el modo actual y generaba confusión. Ahora se ven siempre las dos opciones y la activa va resaltada. Alt + Mayús + V sigue alternando. «Vista Completa» pasa a llamarse **modo avanzado**.
+- Inventario de parámetros de DWSIM por equipo y plan de entregas para el modo avanzado (`docs/inventario-equipos-dwsim.md`).
+- Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado.
 
 ## 0.58.0 — 2026-12-05
 
