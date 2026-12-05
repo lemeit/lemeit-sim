@@ -118,3 +118,40 @@ test('el indicador de conexión aclara cuando responde la nube',async()=>{
  await vm.runInContext('checkEngine({silent:true})',context);
  assert.match(elements.get('engine-state').textContent,/servicio disponible · nube/);
 });
+test('el alumnado ve un estado escueto: motor habitual o de respaldo, sin equipos ni códigos HTTP',async()=>{
+ const down={'/api/status':response(503,{error:'Sin conexión'})};
+ const {context,elements}=monitor({windows:down,debian:down});
+ vm.runInContext("document.body.dataset.sessionRole='student';",context);
+ await vm.runInContext('checkEngine({silent:true})',context);
+ vm.runInContext('paintConnection()',context);
+ assert.equal(elements.get('engine-current').textContent,'Motor de respaldo');
+ assert.equal(elements.get('engine-state').textContent,'Motor de cálculo · disponible · respaldo');
+ assert.equal(elements.get('engine-metrics').textContent,'');
+ for(const id of ['engine-current','engine-state','engine-metrics'])assert.doesNotMatch(elements.get(id).textContent,/Windows|Debian|Nube|HTTP|ms/i);
+});
+test('el alumnado con las PC disponibles ve «Motor habitual»',async()=>{
+ const {context,elements}=monitor();
+ vm.runInContext("document.body.dataset.sessionRole='student';",context);
+ await vm.runInContext('checkEngine({silent:true})',context);
+ vm.runInContext('paintConnection()',context);
+ assert.equal(elements.get('engine-current').textContent,'Motor habitual');
+});
+test('los avisos técnicos sobre motores se reemplazan para el alumnado y se conservan para el administrador',()=>{
+ const {context,elements}=monitor();
+ const say=(role,text)=>{vm.runInContext(`document.body.dataset.sessionRole='${role}';notice(${JSON.stringify(text)},true);`,context);return elements.get('notice').textContent;};
+ const technical='El motor principal no está disponible (HTTP 530). Comprobá su conexión.';
+ assert.equal(say('student',technical),'El servicio de cálculo no está disponible en este momento. Probá de nuevo en unos minutos.');
+ assert.equal(say('student','No hay un motor disponible y compatible con el proceso.'),'El servicio de cálculo no está disponible en este momento. Probá de nuevo en unos minutos.');
+ assert.equal(say('student','Agregá al menos una corriente de entrada.'),'Agregá al menos una corriente de entrada.');
+ assert.equal(say('admin',technical),technical);
+});
+test('con las PC disponibles el modo automático nunca elige la nube',async()=>{
+ const {context}=monitor();
+ await vm.runInContext('checkEngine({silent:true})',context);
+ assert.equal(readState(context).selectedEngine,'windows');
+});
+test('si solo cae Windows, el automático usa Debian y no la nube',async()=>{
+ const {context}=monitor({windows:{'/api/status':response(503,{error:'x'})}});
+ await vm.runInContext('checkEngine({silent:true})',context);
+ assert.equal(readState(context).selectedEngine,'debian');
+});

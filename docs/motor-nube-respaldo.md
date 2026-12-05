@@ -31,6 +31,18 @@ Requiere cuenta de Google Cloud con facturación habilitada (el uso previsto cab
 6. En Cloudflare, cargar `CLOUD_ENGINE_URL` (la URL con `https://`) y el secreto `CLOUD_ORIGIN_KEY` (el mismo valor del paso 2).
 7. Crear una alerta de presupuesto de US$ 1 en Facturación. No compartir la clave en chats ni commits.
 
+## Actualizar la imagen de la nube
+
+La imagen lleva el código del gateway (`server.py`) de la versión con la que se construyó. Hay que reconstruirla y volver a desplegarla **solo** cuando cambie el gateway (el Estado de motores avisa si su versión es anterior a la mínima compatible, `data-gateway-min-version`). Desde Cloud Shell:
+
+```bash
+cd ~/lemeit-sim && git pull
+gcloud builds submit --config deploy/cloud/cloudbuild.yaml --substitutions=_IMAGE=REGION-docker.pkg.dev/PROYECTO/simprox/motor .
+gcloud run deploy simprox-motor --image REGION-docker.pkg.dev/PROYECTO/simprox/motor --region REGION
+```
+
+Sin más opciones, el despliegue conserva la memoria, los límites, los secretos y las variables ya configurados. Para reiniciar sin cambiar el código, desplegar una revisión nueva: `gcloud run services update simprox-motor --region REGION --update-env-vars REINICIO=$(date +%s)`.
+
 Para probar, apagar los túneles de Windows y Debian y calcular un ejemplo: debe responder el respaldo. Medir el tiempo del primer cálculo tras un rato sin uso.
 
 ## Alternativa: Oracle Cloud (máquina Ampere A1 gratuita, arm64)

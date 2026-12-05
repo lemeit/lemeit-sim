@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 04.** Novedad del 4 de diciembre: avisos más simples del motor de cálculo (SimProX Online 0.57.1).
+
 **Portal · revisión 03.** Novedad del 4 de diciembre: respaldo en la nube y estado para compartir (SimProX Online 0.57.0).
 
 **Portal · revisión 02.** Novedades sobre el instalador para Windows, el acceso Online y los cambios de roles en desarrollo.
@@ -12,6 +14,14 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.57.1 — 2026-12-04
+
+- Alumnado: mensajes escuetos sobre el servicio de cálculo. El pie y el indicador muestran «Motor habitual» o «Motor de respaldo» y «Motor de cálculo · disponible», sin Windows, Debian, códigos HTTP ni latencias; los avisos técnicos sobre motores se reemplazan por «El servicio de cálculo no está disponible en este momento. Probá de nuevo en unos minutos.». El diagnóstico tampoco muestra la versión del gateway. La administración conserva todo el detalle.
+- Modo automático (sin cambios de comportamiento, ahora cubierto por pruebas): Windows → Debian → nube; la nube solo si ninguno responde y se abandona apenas una PC vuelve. No requiere ninguna acción del usuario.
+- Estado de motores: el aviso de versión del gateway compara con la **versión mínima compatible** (`data-gateway-min-version`, hoy 0.56.16) y no con la del portal, por lo que ya no da falsas alarmas cuando el portal cambia sin que cambie el gateway. Debe actualizarse cuando cambie `server.py`.
+- Las consultas de estado ya no dicen «no se intentará calcular en otro motor»; ese aviso queda solo para cálculos.
+- Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado.
 
 ## 0.57.0 — 2026-12-04
 

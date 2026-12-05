@@ -45,6 +45,10 @@ test('monitor en las dos vistas consulta la API y muestra diferencias en una tab
    assert.ok(html.indexOf('engine-compatibility.js')<html.indexOf('engines-monitor.js'));
    const version=JSON.parse(readFileSync(new URL('../../../package.json',import.meta.url),'utf8')).version;
    assert.ok(html.includes('data-portal-version="'+version+'"'));
+   const minimum=html.match(/data-gateway-min-version="([^"]+)"/)?.[1];
+   assert.ok(minimum,'falta la versión mínima del gateway');
+   const parts=text=>text.split('.').map(Number);
+   assert.ok(parts(minimum).join()<=parts(version).join()||parts(minimum)[1]<=parts(version)[1]);
  }
  const script=load('engines-monitor.js');
  assert.match(script,/lastStatus\[engine\]=null/);
