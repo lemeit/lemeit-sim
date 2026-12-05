@@ -397,7 +397,7 @@ function calloutGeometry(n,g=isStream(n)?streamGeometry(n):null,exportRoutes=nul
   for(const distance of [20,40,80])for(const side of [1,-1])for(const vertical of [-1,1]){
     const elbow={x:anchor.x+side*18,y:anchor.y+vertical*distance},end=elbow.x+side*width;
     const x=Math.min(elbow.x,end)+6,y=elbow.y-8;
-    const box={left:x-4,right:x+width,top:y-14,bottom:y+5+extra};
+    const box={left:x-4,right:x+width,top:y-14-extra,bottom:y+5};
     const area=(box.right-box.left)*(box.bottom-box.top);
     let score=(exportRoutes?0:(area-overlap(box,viewport))*20)+(distance-20)*2;
     // Al cambiar el sentido u orientación del tramo, girar hacia su zona exterior.
@@ -422,7 +422,7 @@ function renderCallout(n,g,r,feed,exportRoutes){
   const composition=compositionLine(n,r,feed);
   if(reading||composition){
     const c=calloutGeometry(n,g,exportRoutes);
-    html+=`<g class="diagram-callout"><path class="callout-leader" d="${c.line}"/><circle class="callout-tip" cx="${c.anchor.x}" cy="${c.anchor.y}" r="3"/><g class="callout-text" transform="translate(${c.x} ${c.y})"><text class="node-reading" x="0" y="0">${reading}</text>${composition?`<text class="node-reading node-composition" x="0" y="${reading?13:0}">${esc(composition)}</text>`:''}</g></g>`;
+    html+=`<g class="diagram-callout"><path class="callout-leader" d="${c.line}"/><circle class="callout-tip" cx="${c.anchor.x}" cy="${c.anchor.y}" r="3"/><g class="callout-text" transform="translate(${c.x} ${c.y})"><text class="node-reading" x="0" y="0">${reading}</text>${composition?`<text class="node-reading node-composition" x="0" y="${reading?-13:0}">${esc(composition)}</text>`:''}</g></g>`;
   }
   return html;
 }

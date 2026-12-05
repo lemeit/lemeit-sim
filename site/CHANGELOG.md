@@ -29,6 +29,7 @@ El motor DWSIM conserva su propio número de versión.
 
 - Historia de versiones: línea de tiempo gráfica con el tronco de Online, la bifurcación de Desktop (26 de noviembre) y las ramas Debian y Windows. Cada punto muestra versión, fecha y resumen. Disponible en la portada (resumen), en `historia.html` (completa) y en Ayuda → Historia de versiones.
 - Los datos salen de `site/versiones.json`, generado con `node tools/generar-versiones.mjs` a partir de los historiales y de `tools/versiones-hitos.json` (hitos y ramas). Una prueba falla si el archivo no está al día o si falta la versión actual. Una rama nueva se agrega en `versiones-hitos.json`.
+- Corrección: la línea de composición de las etiquetas de corriente ya no se superpone con la guía de la flecha; se dibuja sobre la línea de temperatura, presión y caudal.
 - Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado (el enlace de Ayuda queda oculto allí por ahora).
 
 ## 0.57.5 — 2026-12-05
