@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 05.** Novedad del 4 de diciembre: ventanas y paneles homogéneos (SimProX Online 0.57.3).
+
 **Portal · revisión 04.** Novedad del 4 de diciembre: avisos más simples del motor de cálculo (SimProX Online 0.57.1).
 
 **Portal · revisión 03.** Novedad del 4 de diciembre: respaldo en la nube y estado para compartir (SimProX Online 0.57.0).
@@ -14,6 +16,12 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.57.3 — 2026-12-04
+
+- Ventanas y paneles homogéneos: mismo botón de cierre (ícono, 32 px, rojo al pasar el cursor) en todos los diálogos y en los paneles flotantes (Gráficas, Explorar proceso, Configuración, Ayuda de Desktop), botones primarios (marrón relleno) y secundarios (blanco con borde) con el criterio de la pantalla de inicio, y misma cabecera.
+- «Explorar ejemplos» y el resto de las ventanas: la cabecera queda fija y solo se desplaza el contenido, por lo que la barra de desplazamiento ya no se superpone con el botón de cierre. El agarre de tamaño reserva su espacio.
+- Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado.
 
 ## 0.57.2 — 2026-12-04
 

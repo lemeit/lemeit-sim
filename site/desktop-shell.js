@@ -101,7 +101,7 @@ globalThis.SimDesktopShell=(()=>{
     if(!menu)return;
     const closeMenus=()=>document.querySelectorAll('.app-menu[open],.footer-info[open]').forEach(e=>e.removeAttribute('open'));
     const dialog=document.createElement('dialog');dialog.id='desktop-help-dialog';dialog.setAttribute('aria-labelledby','desktop-help-title');
-    dialog.innerHTML='<form method="dialog"><div class="dialog-heading"><h2 id="desktop-help-title">Ayuda</h2><button class="dialog-close" aria-label="Cerrar" value="close">×</button></div><div class="dialog-body desktop-help-body"></div></form>';
+    dialog.innerHTML='<form method="dialog"><div class="dialog-heading"><h2 id="desktop-help-title">Ayuda</h2><button class="dialog-close" aria-label="Cerrar" title="Cerrar" value="close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dialog-body desktop-help-body"></div></form>';
     (document.querySelector('.sim-shell')||document.body).append(dialog);
     const body=dialog.querySelector('.dialog-body');
     let request=0;
