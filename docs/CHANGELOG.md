@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 08.** Novedad del 5 de diciembre: composición en las etiquetas de corriente (SimProX Online 0.57.5).
+
 **Portal · revisión 07.** Corrección de la versión indicada en una novedad de la portada.
 
 **Portal · revisión 06.** Novedad del 5 de diciembre: corrientes nuevas sin especificar (SimProX Online 0.57.4).
@@ -20,6 +22,11 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.57.5 — 2026-12-05
+
+- Composición en las etiquetas de corriente: nueva opción en Configuración («Mostrar la composición en las corrientes del diagrama», apagada por defecto). Agrega una segunda línea con las tres fracciones mayores (`w:` másica, `x:` molar, según la base de cada corriente) y «+N» si hay más. Con resultados vigentes muestra los valores calculados por DWSIM; antes de calcular, los cargados en las alimentaciones. También aparece en las exportaciones del diagrama.
+- Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado.
 
 ## 0.57.4 — 2026-12-05
 

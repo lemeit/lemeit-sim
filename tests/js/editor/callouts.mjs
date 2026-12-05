@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 const app=readFileSync(new URL('../../../site/app.js',import.meta.url),'utf8');
-const context={viewX:-1000,viewY:-1000,zoom:.25,graph:{nodes:[]},TYPES:{Pump:{w:80,h:80,short:'Bomba'},MaterialStream:{short:'Materia'}},isStream:n=>n.type.endsWith('Stream'),symbolScale:n=>n.scale??1};
+const context={viewX:-1000,viewY:-1000,zoom:.25,graph:{nodes:[]},TYPES:{Pump:{w:80,h:80,short:'Bomba'},MaterialStream:{short:'Materia'}},isStream:n=>n.type.endsWith('Stream'),symbolScale:n=>n.scale??1,compositionLine:()=>'',isFeed:()=>false,result:null};
 runInNewContext(app.slice(app.indexOf('function calloutGeometry('),app.indexOf('function renderCallout(')),context);
 test('llamadas siguen el tramo real y el tamaño del equipo sin modificar el proyecto',()=>{
  const n={type:'MaterialStream',name:'Alimentación',mass_flow:1},g={points:[{x:-80,y:40},{x:120,y:40},{x:120,y:80}]};

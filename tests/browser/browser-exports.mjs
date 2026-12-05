@@ -1658,3 +1658,18 @@ test('Desktop Simple reserva espacio para los menús debajo del título de venta
     await page.locator('#examples-menu > summary').click();
   }
 });
+
+test('La composición se puede mostrar en las etiquetas de corriente',async t=>{
+ const page=await browserPage(t);
+ await openProject(page,example);
+ assert.equal(await page.locator('.node-composition').count(),0);
+ await page.locator('#tools-menu summary').click();await page.locator('#settings-button').click();
+ await page.locator('#settings-composition').check();
+ await page.locator('#settings-dialog [data-close-dialog]').first().click();
+ const before=await page.locator('.node-composition').allTextContents();
+ assert.ok(before.length>0&&before.every(text=>/^[wx]: .+ \d[.,]\d/.test(text)),before.join('|'));
+ await page.locator('#calculate-button').click();
+ await page.waitForFunction(()=>document.querySelector('#result-validity')?.dataset.state==='valid');
+ const after=await page.locator('.node-composition').allTextContents();
+ assert.ok(after.length>=before.length&&after.every(text=>/^[wx]: /.test(text)));
+});
