@@ -358,6 +358,20 @@ function renderPalette(){
   });
 }
 // Las llamadas son decoración del objeto: no agregan puertos ni conexiones.
+// Composición de la corriente para la etiqueta del diagrama: calculada por DWSIM si hay resultados vigentes, o la cargada en una alimentación.
+let showCompositionLabels=false;
+function compositionLine(n,r,feed){
+  if(!showCompositionLabels||n.type!=='MaterialStream')return '';
+  const molar=(n.composition_basis||'mass')==='molar',mixture=r?.phases?.find(p=>p.name==='Mixture')??r?.phases?.[0];
+  let values;
+  if(r&&mixture?.compounds)values=graph.compounds.map(c=>[c,mixture.compounds[c]?.[molar?'mole_fraction':'mass_fraction']]);
+  else if(feed&&SimproxStreams.missing(n,graph.compounds).length===0&&!r)values=graph.compounds.map(c=>[c,n.composition?.[c]]);
+  else return '';
+  const present=values.filter(([,v])=>Number.isFinite(v)&&v>1e-4).sort((x,y)=>y[1]-x[1]);
+  if(!present.length)return '';
+  const shownList=present.slice(0,3).map(([c,v])=>`${c} ${fmt(v,2)}`),more=present.length-3;
+  return `${molar?'x':'w'}: ${shownList.join(' · ')}${more>0?` · +${more}`:''}`;
+}
 function calloutGeometry(n,g=isStream(n)?streamGeometry(n):null,exportRoutes=null){
   let anchor,tangent={x:1,y:0};
   if(g){
@@ -367,7 +381,7 @@ function calloutGeometry(n,g=isStream(n)?streamGeometry(n):null,exportRoutes=nul
     anchor=g.arrowAnchor??(longest.a?{x:(longest.a.x+longest.b.x)/2,y:(longest.a.y+longest.b.y)/2}:g.a);
     tangent=g.arrowDirection??tangent;
   }else{const t=TYPES[n.type],scale=symbolScale(n);anchor={x:t.w*scale*.8,y:t.h*scale*.2};}
-  const width=145,dx=g?0:n.x,dy=g?0:n.y;
+  const compText=compositionLine(n,result?.streams?.[n.id],isFeed(n)),width=Math.max(145,Math.ceil(compText.length*5.6)),extra=compText?13:0,dx=g?0:n.x,dy=g?0:n.y;
   const viewport={left:viewX-dx,top:viewY-dy,right:viewX+1000/zoom-dx,bottom:viewY+520/zoom-dy};
   const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
   const obstacles=[];
@@ -383,7 +397,7 @@ function calloutGeometry(n,g=isStream(n)?streamGeometry(n):null,exportRoutes=nul
   for(const distance of [20,40,80])for(const side of [1,-1])for(const vertical of [-1,1]){
     const elbow={x:anchor.x+side*18,y:anchor.y+vertical*distance},end=elbow.x+side*width;
     const x=Math.min(elbow.x,end)+6,y=elbow.y-8;
-    const box={left:x-4,right:x+width,top:y-14,bottom:y+5};
+    const box={left:x-4,right:x+width,top:y-14,bottom:y+5+extra};
     const area=(box.right-box.left)*(box.bottom-box.top);
     let score=(exportRoutes?0:(area-overlap(box,viewport))*20)+(distance-20)*2;
     // Al cambiar el sentido u orientación del tramo, girar hacia su zona exterior.
@@ -405,9 +419,10 @@ function renderCallout(n,g,r,feed,exportRoutes){
   let html=`<text class="${g?'stream-label':'equipment-label'}" text-anchor="middle" x="${x}" y="${y}">${esc(n.name)}</text>`;
 
   const unspecified=!r&&feed&&SimproxStreams.missing(n,graph.compounds).length>0,reading=unspecified?'sin especificar':r?`${shown('temperature_C',r.temperature_K-273.15,n,2)} · ${shown('pressure_kPa',r.pressure_Pa/1000,n,2)} · ${shown('mass_flow',r.mass_flow_kg_s,n)}`:feed&&(n.flash_spec||'TP')==='TP'&&(n.flow_basis||'mass')==='mass'?`${shown('temperature_C',n.temperature_C,n,1)} · ${shown('pressure_kPa',n.pressure_kPa,n,2)} · ${shown('mass_flow',n.mass_flow,n)}`:'';
-  if(reading){
+  const composition=compositionLine(n,r,feed);
+  if(reading||composition){
     const c=calloutGeometry(n,g,exportRoutes);
-    html+=`<g class="diagram-callout"><path class="callout-leader" d="${c.line}"/><circle class="callout-tip" cx="${c.anchor.x}" cy="${c.anchor.y}" r="3"/><g class="callout-text" transform="translate(${c.x} ${c.y})"><text class="node-reading" x="0" y="0">${reading}</text></g></g>`;
+    html+=`<g class="diagram-callout"><path class="callout-leader" d="${c.line}"/><circle class="callout-tip" cx="${c.anchor.x}" cy="${c.anchor.y}" r="3"/><g class="callout-text" transform="translate(${c.x} ${c.y})"><text class="node-reading" x="0" y="0">${reading}</text>${composition?`<text class="node-reading node-composition" x="0" y="${reading?13:0}">${esc(composition)}</text>`:''}</g></g>`;
   }
   return html;
 }
@@ -1757,9 +1772,9 @@ function bindWorkspaceTools(){
   $('diagnostics-clear').onclick=()=>{diagnosticEvents.length=0;renderDiagnosticLog();$('diagnostics-copy-status').textContent='Eventos locales limpiados';};
   $('diagnostics-copy').onclick=async()=>{const button=$('diagnostics-copy'),status=$('diagnostics-copy-status'),content=diagnosticReport();try{if(!navigator.clipboard?.writeText)throw Error('Clipboard API no disponible');await navigator.clipboard.writeText(content);status.textContent='Copiado';button.title='Diagnóstico copiado';}catch{status.textContent='No se pudo copiar. Usá Descargar diagnóstico.';button.title='Copiar diagnóstico';}};
   $('diagnostics-download').onclick=()=>downloadLocal('sim-diagnostico.json',diagnosticReport(),'application/json;charset=utf-8');
-  try{const p=JSON.parse(localStorage.getItem('simprox-ui')||'{}');if(Object.hasOwn(SimproxStreams.systems,p.units)){unitSystem=p.units;SimproxStreams.setSystem(unitSystem);}if(Number.isInteger(p.digits)&&p.digits>=0&&p.digits<=8)resultDigits=p.digits;document.body.classList.toggle('hide-canvas-hints',p.hints===false);}catch{}
-  $('settings-button').onclick=()=>{$('settings-unit-system').value=unitSystem;$('settings-digits').value=resultDigits;$('settings-hints').checked=!document.body.classList.contains('hide-canvas-hints');$('settings-dialog').showModal();closeMenus();};
-  const saveSettings=()=>{const chosen=$('settings-unit-system').value;if(chosen!==unitSystem&&Object.hasOwn(SimproxStreams.systems,chosen)){unitSystem=chosen;SimproxStreams.setSystem(chosen);graph.unit_system=chosen;for(const n of graph.nodes)n.units={};changed({physical:false});renderInspector();renderDiagram();}const digits=Number($('settings-digits').value);if(!Number.isInteger(digits)||digits<0||digits>8)return;resultDigits=digits;const hints=$('settings-hints').checked;document.body.classList.toggle('hide-canvas-hints',!hints);try{localStorage.setItem('simprox-ui',JSON.stringify({digits,hints,units:unitSystem}));}catch{}if(result)renderResults();};$('settings-unit-system').onchange=saveSettings;$('settings-digits').onchange=saveSettings;$('settings-hints').onchange=saveSettings;
+  try{const p=JSON.parse(localStorage.getItem('simprox-ui')||'{}');if(Object.hasOwn(SimproxStreams.systems,p.units)){unitSystem=p.units;SimproxStreams.setSystem(unitSystem);}if(Number.isInteger(p.digits)&&p.digits>=0&&p.digits<=8)resultDigits=p.digits;document.body.classList.toggle('hide-canvas-hints',p.hints===false);showCompositionLabels=p.composition===true;}catch{}
+  $('settings-button').onclick=()=>{$('settings-unit-system').value=unitSystem;$('settings-digits').value=resultDigits;$('settings-hints').checked=!document.body.classList.contains('hide-canvas-hints');$('settings-composition').checked=showCompositionLabels;$('settings-dialog').showModal();closeMenus();};
+  const saveSettings=()=>{const chosen=$('settings-unit-system').value;if(chosen!==unitSystem&&Object.hasOwn(SimproxStreams.systems,chosen)){unitSystem=chosen;SimproxStreams.setSystem(chosen);graph.unit_system=chosen;for(const n of graph.nodes)n.units={};changed({physical:false});renderInspector();renderDiagram();}const digits=Number($('settings-digits').value);if(!Number.isInteger(digits)||digits<0||digits>8)return;resultDigits=digits;const hints=$('settings-hints').checked,composition=$('settings-composition').checked;document.body.classList.toggle('hide-canvas-hints',!hints);const compositionChanged=composition!==showCompositionLabels;showCompositionLabels=composition;try{localStorage.setItem('simprox-ui',JSON.stringify({digits,hints,units:unitSystem,composition}));}catch{}if(compositionChanged)renderDiagram();if(result)renderResults();};$('settings-unit-system').onchange=saveSettings;$('settings-digits').onchange=saveSettings;$('settings-hints').onchange=saveSettings;$('settings-composition').onchange=saveSettings;
   $('unit-calculator-button').onclick=()=>{closeMenus();SimUnitCalculator.open(graph);};
   document.querySelectorAll('a[href="ejemplos.html"]').forEach(link=>link.onclick=e=>{e.preventDefault();closeMenus();document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());SimGuide.open($('guide-dialog'),$('guide-host'));});
   $('close-project-button').onclick=()=>{
