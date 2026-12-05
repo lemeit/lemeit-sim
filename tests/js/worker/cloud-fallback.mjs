@@ -52,9 +52,12 @@ test('un motor que responde JSON, aunque esté ocupado, no deriva a la nube',asy
 test('sin respaldo configurado el error es el de siempre',async t=>{
   t.mock.method(globalThis,'fetch',async()=>{throw new TypeError('fetch failed');});
   const {CLOUD_ENGINE_URL,CLOUD_ORIGIN_KEY,...plain}=env;
-  const response=await ask({},plain);
+  const response=await calc(undefined,plain);
   assert.equal(response.status,503);
-  assert.match((await response.json()).error,/no se intentará calcular en otro motor/);
+  assert.match((await response.json()).error,/No se intentó calcular en otro motor/);
+  const status=await ask({},plain);
+  assert.equal(status.status,503);
+  assert.doesNotMatch((await status.json()).error,/calcular/); // una consulta de estado no calcula nada
 });
 test('tiempo agotado no reintenta en la nube',async t=>{
   let calls=0;

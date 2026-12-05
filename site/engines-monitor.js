@@ -7,6 +7,8 @@ const active=()=>!document.hidden&&(!dialog||dialog.open);
 const names={windows:'Motor principal',debian:'Motor alternativo',cloud:'Motor de nube (respaldo)'};
 const byId=id=>document.getElementById(id);
 const portalVersion=document.documentElement?.dataset?.portalVersion||'';
+// Versión mínima del gateway compatible con este portal: cambia solo cuando cambia el código del gateway (server.py), no con cada versión del portal.
+const gatewayMinVersion=document.documentElement?.dataset?.gatewayMinVersion||portalVersion;
 const compatibility=globalThis.SimEngineCompatibility;
 function renderCompatibility(){
   const table=byId('engine-compat-table'),summary=byId('engine-compat-summary');if(!table||!summary||!compatibility)return;
@@ -19,11 +21,11 @@ function renderCompatibility(){
     tbody.append(tr);
   }
   const unknown=['windows','debian'].filter(engine=>!lastStatus[engine]);
-  const old=['windows','debian'].filter(engine=>lastStatus[engine]&&olderVersion(lastStatus[engine].gateway_version,portalVersion));
+  const old=['windows','debian'].filter(engine=>lastStatus[engine]&&olderVersion(lastStatus[engine].gateway_version,gatewayMinVersion));
   const different=rows.filter(row=>row.windows!=='unknown'&&row.debian!=='unknown'&&row.windows!==row.debian);
   const notices=[];
   if(unknown.length)notices.push('Sin estado confirmado: '+unknown.join(', ')+'.');
-  if(old.length)notices.push('Gateway con versión anterior al portal: '+old.join(', ')+'. Actualizar el servicio local y volver a comprobar.');
+  if(old.length)notices.push('Gateway con versión anterior a la compatible: '+old.join(', ')+'. Actualizar el servicio local y volver a comprobar.');
   if(different.length)notices.push(different.length+' operaciones con compatibilidad diferente entre motores.');
   if(!notices.length)notices.push('Ambos gateways anuncian las mismas operaciones y no son anteriores al portal.');
   summary.textContent=notices.join(' ');
@@ -85,7 +87,7 @@ async function check(engine){
     const entry=transition(engine,data.state,'gateway '+data.gateway_version,time);
     snapshot(engine,state,{
       'Versión del gateway':data.gateway_version,
-      'Compatibilidad':olderVersion(data.gateway_version,portalVersion)?'Versión anterior al portal: puede requerir actualización del gateway':'No se detectó una versión anterior al portal; comprobar la tabla de operaciones',
+      'Compatibilidad':olderVersion(data.gateway_version,gatewayMinVersion)?'Versión anterior a la compatible ('+gatewayMinVersion+'): puede requerir actualización del gateway':'Versión compatible; comprobar la tabla de operaciones',
       'Iniciado':startedAt.toLocaleString('es-AR'),
       'Tiempo activo':(data.uptime_s/3600).toFixed(1)+' h',
       'Estado desde':new Date(entry.since).toLocaleString('es-AR'),

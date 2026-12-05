@@ -84,7 +84,7 @@ export async function handle(request, env, assets=ASSETS) {
       failure=String(cause);
       console.warn(JSON.stringify({event:'engine_connection_failed',reason:failure}));
       // Un cálculo que agotó los 55 s no puede reintentarse: no queda tiempo.
-      if(cause?.name==='TimeoutError')return error(503,`El motor ${label} no respondió a tiempo. Comprobá su conexión; no se intentará calcular en otro motor.`);
+      if(cause?.name==='TimeoutError')return error(503,`El motor ${label} no respondió a tiempo. Comprobá su conexión.${calculate||dynamicTank?' No se intentó calcular en otro motor.':''}`);
     }
     if(failure){
       // Respaldo opcional en la nube: solo si está configurado y únicamente cuando el motor elegido no se pudo contactar.
@@ -98,7 +98,7 @@ export async function handle(request, env, assets=ASSETS) {
           }
         }catch(cause){console.warn(JSON.stringify({event:'cloud_engine_failed',reason:String(cause)}));}
       }
-      return error(503,`El motor ${label} no está disponible (${failure}). Comprobá su conexión; no se intentará calcular en otro motor.`);
+      return error(503,`El motor ${label} no está disponible (${failure}). Comprobá su conexión.${calculate||dynamicTank?' No se intentó calcular en otro motor.':''}`);
     }
     const out=headers('application/json; charset=utf-8');
     if(cloud)out['X-SIM-Engine-Fallback']='cloud';
