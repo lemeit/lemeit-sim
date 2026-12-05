@@ -1,11 +1,15 @@
 body:not([data-workspace-view="simple"]) .simple-only { display: none !important; }
+/* Interruptor de modo: ambas opciones siempre visibles; la activa se rellena. */
 #workspace-view {
-  display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:3px 7px;
-  border:1px solid var(--spx-border);border-radius:6px;background:var(--spx-surface);color:var(--spx-text);
+  display:inline-flex;align-items:stretch;gap:0;min-height:30px;padding:2px;
+  border:1px solid var(--spx-border);border-radius:8px;background:var(--spx-surface-2);color:var(--spx-text-dim);
   font:600 12px var(--spx-font-sans);cursor:pointer;
 }
+#workspace-view .mode-option{display:inline-flex;align-items:center;padding:3px 11px;border-radius:6px;transition:background-color .15s,color .15s}
+body[data-workspace-view="simple"] #workspace-view [data-mode="simple"],
+body[data-workspace-view="complete"] #workspace-view [data-mode="complete"]{background:var(--spx-accent);color:var(--spx-accent-fg,#fff)}
+#workspace-view:hover:not([hidden]){border-color:var(--spx-accent)}
 #workspace-view[hidden] { display:none!important; }
-#workspace-view[aria-pressed="true"] { border-color:var(--spx-accent); }
 #workspace-view:focus-visible { outline:2px solid var(--spx-accent);outline-offset:2px; }
 body[data-workspace-view="simple"] :is(.app-header,.desktop-titlebar) {
   background: var(--spx-bg) !important;

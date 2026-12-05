@@ -1465,7 +1465,7 @@ test('Desktop: Abrir usa el selector nativo y Exportar PDF confirma el archivo e
 test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   const picker=page.locator('#workspace-view');
-  assert.equal(await picker.getAttribute('aria-pressed'),'false');
+  assert.equal(await picker.getAttribute('aria-checked'),'false');
   await page.locator('#theme-toggle').click();
   assert.equal(await page.locator('#diagram').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(43, 36, 29)');
   assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).getPropertyValue('--spx-accent').trim()),'#D9691F');
@@ -1478,9 +1478,9 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
     assert(mode.x+mode.width<=width);
   }
   await page.keyboard.press('Alt+Shift+KeyV');
-  assert.equal(await picker.getAttribute('aria-pressed'),'true');
+  assert.equal(await picker.getAttribute('aria-checked'),'true');
   await page.keyboard.press('Alt+Shift+KeyV');
-  assert.equal(await picker.getAttribute('aria-pressed'),'false');
+  assert.equal(await picker.getAttribute('aria-checked'),'false');
   await page.locator('#examples-menu > summary').click();
   const numeric=page.getByText('Por número',{exact:true});
   await numeric.click();
@@ -1674,4 +1674,21 @@ test('La composición se puede mostrar en las etiquetas de corriente',async t=>{
  assert.ok(after.length>=before.length&&after.every(text=>/^[wx]: /.test(text)));
  // La composición va sobre la línea de lectura, nunca encima de la guía de la flecha.
  assert.equal(await page.locator('.diagram-callout:has(.node-composition) .node-composition').first().getAttribute('y'),'-13');
+});
+
+test('El interruptor Simple / Avanzado muestra ambas opciones y marca la activa',async t=>{
+ const page=await browserPage(t);
+ await openProject(page,example);
+ const mode=page.locator('#workspace-view');
+ assert.equal(await mode.getAttribute('role'),'switch');
+ assert.deepEqual(await mode.locator('.mode-option').allTextContents(),['Simple','Avanzado']);
+ const bodyView=()=>page.locator('body').getAttribute('data-workspace-view');
+ const active=()=>page.evaluate(()=>[...document.querySelectorAll('#workspace-view .mode-option')].filter(o=>getComputedStyle(o).backgroundColor!=='rgba(0, 0, 0, 0)').map(o=>o.textContent));
+ await page.waitForTimeout(300);
+ const first=await bodyView();
+ assert.deepEqual(await active(),[first==='simple'?'Simple':'Avanzado']);
+ await mode.click();
+ assert.equal(await mode.getAttribute('aria-checked'),String(first==='simple'));
+ await page.waitForTimeout(300); // la transición de color dura 150 ms
+ assert.deepEqual(await active(),[first==='simple'?'Avanzado':'Simple']);
 });

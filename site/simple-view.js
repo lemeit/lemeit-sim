@@ -1,7 +1,6 @@
 'use strict';
 (() => {
   const selector = document.getElementById('workspace-view');
-  const viewLabel = document.getElementById('workspace-view-label');
   const add = document.getElementById('simple-add');
   const body = document.body;
   const toolbar = document.querySelector('.command-bar');
@@ -13,9 +12,9 @@
   function apply(view) {
     body.dataset.workspaceView = view;
     const complete = view === 'complete';
-    viewLabel.textContent = complete ? 'Completa' : 'Simple';
-    selector.setAttribute('aria-pressed', String(complete));
-    selector.title = complete ? 'Cambiar a Vista Simple (Alt + Mayús + V)' : 'Cambiar a Vista Completa (Alt + Mayús + V)';
+    selector.setAttribute('aria-checked', String(complete));
+    selector.setAttribute('aria-label', complete ? 'Modo avanzado activado' : 'Modo simple activado');
+    selector.title = complete ? 'Pasar a modo simple (Alt + Mayús + V)' : 'Pasar a modo avanzado (Alt + Mayús + V)';
     if (view === 'simple') headerActions.before(toolbar);
     else toolbarHome.after(toolbar);
     document.querySelectorAll('.app-menu[open]').forEach(menu => { menu.open = false; });
