@@ -404,7 +404,7 @@ function renderCallout(n,g,r,feed,exportRoutes){
   const x=g?g.label.x:equipmentLabelX(n),y=g?g.label.y:t.h*scale+20;
   let html=`<text class="${g?'stream-label':'equipment-label'}" text-anchor="middle" x="${x}" y="${y}">${esc(n.name)}</text>`;
 
-  const reading=r?`${shown('temperature_C',r.temperature_K-273.15,n,2)} · ${shown('pressure_kPa',r.pressure_Pa/1000,n,2)} · ${shown('mass_flow',r.mass_flow_kg_s,n)}`:feed&&(n.flash_spec||'TP')==='TP'&&(n.flow_basis||'mass')==='mass'?`${shown('temperature_C',n.temperature_C,n,1)} · ${shown('pressure_kPa',n.pressure_kPa,n,2)} · ${shown('mass_flow',n.mass_flow,n)}`:'';
+  const unspecified=!r&&feed&&SimproxStreams.missing(n,graph.compounds).length>0,reading=unspecified?'sin especificar':r?`${shown('temperature_C',r.temperature_K-273.15,n,2)} · ${shown('pressure_kPa',r.pressure_Pa/1000,n,2)} · ${shown('mass_flow',r.mass_flow_kg_s,n)}`:feed&&(n.flash_spec||'TP')==='TP'&&(n.flow_basis||'mass')==='mass'?`${shown('temperature_C',n.temperature_C,n,1)} · ${shown('pressure_kPa',n.pressure_kPa,n,2)} · ${shown('mass_flow',n.mass_flow,n)}`:'';
   if(reading){
     const c=calloutGeometry(n,g,exportRoutes);
     html+=`<g class="diagram-callout"><path class="callout-leader" d="${c.line}"/><circle class="callout-tip" cx="${c.anchor.x}" cy="${c.anchor.y}" r="3"/><g class="callout-text" transform="translate(${c.x} ${c.y})"><text class="node-reading" x="0" y="0">${reading}</text></g></g>`;
@@ -554,7 +554,7 @@ function addNode(type,pos){
   if(graph.nodes.length>=30)return notice('Esta versión admite hasta 30 objetos.',true);
   const t=TYPES[type];let number=1;while(graph.nodes.some(n=>n.name===`${t.short} ${number}`))number++;
   const node={id:'n'+crypto.randomUUID().replaceAll('-','').slice(0,16),type,name:`${t.short} ${number}`,x:snapCoordinate(pos?.x??290+(graph.nodes.length%4)*45),y:snapCoordinate(pos?.y??90+(graph.nodes.length%5)*55)};
-  if(type==='MaterialStream')Object.assign(node,{temperature_C:25,pressure_kPa:101.325,mass_flow:1,composition:Object.fromEntries(graph.compounds.map((c,i)=>[c,i===0?1:0]))});
+  if(type==='MaterialStream')Object.assign(node,{temperature_C:null,pressure_kPa:null,mass_flow:null,composition:Object.fromEntries(graph.compounds.map(c=>[c,0]))}); // Sin especificar: los datos los define el usuario.
   if(type==='Heater'||type==='Cooler')node.outlet_C=type==='Heater'?70:25;
   if(type==='Splitter')node.split=.5;
   if(type==='HeatExchanger')node.heat_duty_kW=40;
@@ -764,6 +764,8 @@ async function calculate(){
   finally{calculationPending=false;}
 }
 async function calculateProject(){
+  const incomplete=graph.nodes.filter(isFeed).map(n=>[n,SimproxStreams.missing(n,graph.compounds)]).filter(([,list])=>list.length);
+  if(incomplete.length){const [first,list]=incomplete[0];return notice(`«${first.name}» está sin especificar: falta ${list.join(', ')}.${incomplete.length>1?` Hay ${incomplete.length-1} corriente${incomplete.length>2?'s':''} más por completar.`:''}`,true);}
   if(SimDynamics.regime(graph)==='dynamic')return calculateDynamic();
   const drawingOnly=graph.nodes.find(n=>TYPES[n.type].diagramOnly);
   if(drawingOnly)return notice(`«${drawingOnly.name}» está disponible para dibujar el PFD. Quitalo para calcular este proyecto.`,true);

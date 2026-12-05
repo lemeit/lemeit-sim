@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 06.** Novedad del 5 de diciembre: corrientes nuevas sin especificar (SimProX Online 0.57.4).
+
 **Portal · revisión 05.** Novedad del 4 de diciembre: ventanas y paneles homogéneos (SimProX Online 0.57.3).
 
 **Portal · revisión 04.** Novedad del 4 de diciembre: avisos más simples del motor de cálculo (SimProX Online 0.57.1).
@@ -16,6 +18,12 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.57.4 — 2026-12-05
+
+- Corrientes nuevas sin especificar: al agregar una corriente de materia ya no se cargan 25 °C, 101,325 kPa, 1 kg/s ni 100 % del primer compuesto. Temperatura, presión, caudal y composición quedan vacíos y la etiqueta del diagrama dice «sin especificar» hasta que se definan.
+- Calcular se detiene con un aviso claro si una corriente de entrada está sin especificar («Materia 1 está sin especificar: falta temperatura, caudal, composición»). Los avisos de revisión usan nombres en español.
+- Los ejemplos y proyectos guardados no cambian. Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado.
 
 ## 0.57.3 — 2026-12-04
 
