@@ -282,6 +282,11 @@ def ports(kind):
 HEATER_MODES = ('temperature', 'duty', 'delta_t', 'vapor_fraction')
 VALVE_MODES = ('outlet_pressure', 'delta_p', 'kv')
 SPLITTER_MODES = ('ratio', 'mass_flow', 'molar_flow')
+PUMP_MODES = ('outlet_pressure', 'delta_p', 'power')
+COMPRESSOR_MODES = ('outlet_pressure', 'delta_p', 'pressure_ratio', 'power')
+EXPANDER_MODES = ('outlet_pressure', 'delta_p', 'power')
+MACHINE_MODES = {'Pump': PUMP_MODES, 'Compressor': COMPRESSOR_MODES, 'Expander': EXPANDER_MODES}
+HX_MODES = ('duty', 'hot_out', 'cold_out', 'ua')
 MIXER_PRESSURE = {'average': 'Average', 'maximum': 'Maximum', 'minimum': 'Minimum'}
 
 
@@ -374,7 +379,17 @@ def validate_graph(graph, catalog):
                     raise InputError(f'{name}: conectá dos alimentaciones (caliente y fría) y dos productos (caliente y frío) en puertos distintos.')
                 # Primer modo pedagógico: intercambiar una potencia conocida sin especificar
                 # temperaturas de salida, evitando sobreespecificación térmica.
-                number(node.get('heat_duty_kW'), name + ': calor intercambiado (kW)', 0.000001, 1000000)
+                mode = node.get('calc_mode', 'duty')
+                if mode not in HX_MODES: raise InputError(f'{name}: modo de cálculo inválido.')
+                if mode == 'duty': number(node.get('heat_duty_kW'), name + ': calor intercambiado (kW)', 0.000001, 1000000)
+                elif mode == 'hot_out': number(node.get('hot_out_C'), name + ': temperatura de salida caliente (°C)', -273.14, 3000)
+                elif mode == 'cold_out': number(node.get('cold_out_C'), name + ': temperatura de salida fría (°C)', -273.14, 3000)
+                else:
+                    number(node.get('area_m2'), name + ': área (m²)', 0.000001, 1000000)
+                    number(node.get('u_W_m2K'), name + ': coeficiente global U (W/m²K)', 0.000001, 1000000)
+                if node.get('flow_dir', 'counter') not in ('counter', 'co'): raise InputError(f'{name}: sentido del flujo inválido.')
+                for key, label in (('hot_dp_kPa', 'lado caliente'), ('cold_dp_kPa', 'lado frío')):
+                    if node.get(key) is not None: number(node[key], f'{name}: caída de presión del {label} (kPa)', 0, 1000000)
             if kind == 'Mixer' and node.get('pressure_mode') is not None and node['pressure_mode'] not in MIXER_PRESSURE:
                 raise InputError(f'{name}: presión de salida del mezclador inválida.')
             if kind == 'Separator' and (len(ins) != 1 or len(outs) != 2):
@@ -394,15 +409,19 @@ def validate_graph(graph, catalog):
             if kind in ('Pump', 'Compressor', 'Expander', 'Valve'):
                 if len(ins) != 1 or len(outs) != 1:
                     raise InputError(f'{name}: conectá una entrada y una salida de materia.')
-                valve_mode = node.get('calc_mode', 'outlet_pressure') if kind == 'Valve' else 'outlet_pressure'
-                if kind == 'Valve' and valve_mode not in VALVE_MODES: raise InputError(f'{name}: modo de la válvula inválido.')
+                valve_mode = node.get('calc_mode', 'outlet_pressure')
+                if valve_mode not in (VALVE_MODES if kind == 'Valve' else MACHINE_MODES[kind]): raise InputError(f'{name}: modo de cálculo inválido.')
                 if valve_mode == 'outlet_pressure': number(node.get('outlet_pressure_kPa'), name + ': presión absoluta de salida (kPa)', 0.001, 1000000)
-                elif valve_mode == 'delta_p': number(node.get('delta_p_kPa'), name + ': caída de presión (kPa)', 0.000001, 1000000)
+                elif valve_mode == 'delta_p': number(node.get('delta_p_kPa'), name + ': diferencia de presión (kPa)', 0.000001, 1000000)
+                elif valve_mode == 'pressure_ratio': number(node.get('pressure_ratio'), name + ': relación de presiones', 1.000001, 1000)
+                elif valve_mode == 'power': number(node.get('power_kW'), name + ': potencia (kW)', 0.000001, 10000000)
                 else:
                     number(node.get('kv'), name + ': coeficiente Kv', 0.0001, 1000000)
                     number(node.get('opening_pct'), name + ': apertura (%)', 0.1, 100)
                 if kind in ('Pump', 'Compressor', 'Expander'):
                     number(node.get('efficiency_pct'), name + ': eficiencia (%)', 0.01, 100)
+                if kind == 'Compressor' and node.get('process_path', 'adiabatic') not in ('adiabatic', 'polytropic'):
+                    raise InputError(f'{name}: camino de compresión inválido.')
                 # La dirección de cambio de presión se comprueba en el resultado físico del motor,
                 # ya que las corrientes intermedias no especifican su presión en el JSON.
             if kind in ('Heater', 'Cooler'):
@@ -507,19 +526,38 @@ def simulate(engine, graph):
                 else: props = {'OperationMode': 'SplitRatios', 'SR1': node['split']}
             if node['type'] == 'Mixer' and node.get('pressure_mode'): props = {'PressureCalculation': MIXER_PRESSURE[node['pressure_mode']]}
             if node['type'] == 'Pump':
+                mode = node.get('calc_mode', 'outlet_pressure')
+                if mode == 'delta_p': props = {'CalcMode': 'Delta_P', 'DeltaP': node['delta_p_kPa'] * 1000, 'Efficiency': node['efficiency_pct']}
+                elif mode == 'power': props = {'CalcMode': 'Power', 'DeltaQ': node['power_kW'], 'Efficiency': node['efficiency_pct']}
                 # MCP 10.2.15 interpreta PROP_PU_5 en bar, no en Pa: 500 kPa -> 5 bar.
-                props = {'CalcMode': 'OutletPressure', 'PROP_PU_1': node['efficiency_pct'], 'PROP_PU_5': node['outlet_pressure_kPa'] / 100}
+                else: props = {'CalcMode': 'OutletPressure', 'PROP_PU_1': node['efficiency_pct'], 'PROP_PU_5': node['outlet_pressure_kPa'] / 100}
             if node['type'] == 'Tank':
                 # Propiedades CLR verificadas en MCP Windows: Volume m³ y DeltaP Pa.
                 props = {'Volume': node['volume_m3'], 'DeltaP': node['pressure_drop_kPa'] * 1000, 'IgnorePhase': False}
             if node['type'] in ('Compressor', 'Expander'):
                 # Propiedades CLR verificadas en MCP Windows 10.2.15: POut en Pa.
-                props = {'CalcMode': 'OutletPressure', 'ProcessPath': 'Adiabatic',
-                         'POut': node['outlet_pressure_kPa'] * 1000, 'AdiabaticEfficiency': node['efficiency_pct']}
+                mode = node.get('calc_mode', 'outlet_pressure')
+                polytropic = node['type'] == 'Compressor' and node.get('process_path') == 'polytropic'
+                props = {'ProcessPath': 'Polytropic' if polytropic else 'Adiabatic'}
+                props['PolytropicEfficiency' if polytropic else 'AdiabaticEfficiency'] = node['efficiency_pct']
+                power_mode = 'PowerRequired' if node['type'] == 'Compressor' else 'PowerGenerated'
+                if mode == 'delta_p': props.update({'CalcMode': 'Delta_P', 'DeltaP': node['delta_p_kPa'] * 1000})
+                elif mode == 'pressure_ratio': props.update({'CalcMode': 'PressureRatio', 'PressureRatio': node['pressure_ratio']})
+                elif mode == 'power': props.update({'CalcMode': power_mode, 'DeltaQ': node['power_kW']})
+                else: props.update({'CalcMode': 'OutletPressure', 'POut': node['outlet_pressure_kPa'] * 1000})
             if node['type'] == 'HeatExchanger':
                 # Hipótesis MCP a verificar en Debian: CalcBothTemp (modo 2)
                 # y HeatDuty en kW (propiedad nativa del equipo DWSIM).
-                props = {'CalculationMode': 'CalcBothTemp', 'HeatDuty': node['heat_duty_kW']}
+                mode = node.get('calc_mode', 'duty')
+                # El modo nombra la temperatura que se ESPECIFICA; DWSIM calcula la del otro lado.
+                if mode == 'hot_out': props = {'CalculationMode': 'CalcTempColdOut', 'HotSideOutletTemperature': node['hot_out_C'] + 273.15}
+                elif mode == 'cold_out': props = {'CalculationMode': 'CalcTempHotOut', 'ColdSideOutletTemperature': node['cold_out_C'] + 273.15}
+                elif mode == 'ua': props = {'CalculationMode': 'CalcBothTemp_UA', 'Area': node['area_m2'], 'OverallCoefficient': node['u_W_m2K']}
+                else: props = {'CalculationMode': 'CalcBothTemp', 'HeatDuty': node['heat_duty_kW']}
+                if mode == 'ua': props['FlowDir'] = 'CoCurrent' if node.get('flow_dir') == 'co' else 'CounterCurrent'
+                # Caídas de presión por lado en Pa (verificado con tools/probe_maquinas_060.py).
+                if node.get('hot_dp_kPa'): props['HotSidePressureDrop'] = node['hot_dp_kPa'] * 1000
+                if node.get('cold_dp_kPa'): props['ColdSidePressureDrop'] = node['cold_dp_kPa'] * 1000
             if node['type'] == 'Valve':
                 mode = node.get('calc_mode', 'outlet_pressure')
                 if mode == 'delta_p': props = {'CalcMode': 'DeltaP', 'DeltaP': node['delta_p_kPa'] * 1000}
@@ -571,7 +609,7 @@ def simulate(engine, graph):
                 raise InputError(node['name'] + ': la presión de descarga del expansor debe ser menor que la de entrada.')
             if not expanding and not product['pressure_Pa'] > feed['pressure_Pa']:
                 raise InputError(node['name'] + ': la presión de descarga debe superar la de entrada. Para expandir, usá el expansor.')
-            if not math.isclose(product['pressure_Pa'], node['outlet_pressure_kPa'] * 1000, rel_tol=1e-5, abs_tol=1):
+            if node.get('calc_mode', 'outlet_pressure') == 'outlet_pressure' and not math.isclose(product['pressure_Pa'], node['outlet_pressure_kPa'] * 1000, rel_tol=1e-5, abs_tol=1):
                 raise InputError(node['name'] + ': el motor no conservó la presión de descarga especificada.')
             if not equipment[node['id']].get('calculated') or equipment[node['id']].get('error'):
                 raise InputError(node['name'] + ': la máquina no terminó de calcularse correctamente.')

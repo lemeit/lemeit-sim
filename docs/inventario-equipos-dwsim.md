@@ -62,6 +62,15 @@ python3 tools/probe_servicios_059.py --token-file RUTA_AL_TOKEN
 | Divisor | `StreamVolumetricFlowSpec` | `StreamFlowSpec` | m³/s | pendiente de comprobar |
 | Mezclador | `PressureCalculation` = `Average`, `Maximum`, `Minimum` | — | — | 300 y 150 kPa → 225, 300 y 150 kPa |
 
+Máquinas e intercambiador (`tools/probe_maquinas_060.py`, 14 de 14):
+
+| Equipo | Modo | Propiedades | Verificado |
+|---|---|---|---|
+| Bomba | `Delta_P` / `Power` | `DeltaP` (Pa) / `DeltaQ` (kW), `Efficiency` | ΔP 200 kPa → 301,3 kPa; 1 kW → 849 kPa |
+| Compresor | `Delta_P`, `PressureRatio`, `PowerRequired` | `DeltaP` (Pa), `PressureRatio`, `DeltaQ` (kW); `ProcessPath` Adiabatic o Polytropic con `AdiabaticEfficiency` o `PolytropicEfficiency` | relación 3 → 303,98 kPa; 50 kW exactos |
+| Expansor | `Delta_P`, `PowerGenerated` | igual; `PressureRatio` es salida/entrada y el modo politrópico da resultados incoherentes: no se ofrecen | ΔP 400 kPa → 100 kPa; 50 kW exactos |
+| Intercambiador | `CalcTempHotOut`, `CalcTempColdOut`, `CalcBothTemp_UA` | `ColdSideOutletTemperature`/`HotSideOutletTemperature` (K), `Area` (m²), `OverallCoefficient` (W/m²K), `FlowDir`, `HotSidePressureDrop`/`ColdSidePressureDrop` (Pa) | fría 50 °C → caliente 60,1 °C; U·A 1 kW/K → 76,5 / 33,5 °C |
+
 Notas del motor:
 
 - Un nombre de propiedad o de modo inválido devuelve la lista de los válidos: sirve para descubrir parámetros (`dwsim_unitop_set` con un nombre inexistente). Ejemplos para los equipos siguientes: bomba (`CalcMode`, `DeltaP`, `Efficiency`, curvas `CurveHead`…), compresor y expansor (`ProcessPath`, `AdiabaticEfficiency`, `PolytropicEfficiency`, `POut`, `PressureRatio`), intercambiador (`CalculationMode`, `HXType`, `FlowDir`, `HotSidePressureDrop`, `ColdSidePressureDrop`, `Area`, `MITA`, `HeatLoss`), separador (`CalculationMode`, `FlashPressure`, `FlashTemperature`), reactores (`OutletTemperature`, `DeltaP`, `HeatExchangeArea`, coeficientes de transferencia y camisa) y columnas (`NumberOfStages`, `CondenserType`, `DistillateFlowRate`, `Condenser_Specification_Value`, `Global_Stage_Efficiency`, `MaxIterations`).
@@ -77,7 +86,7 @@ Notas del motor:
 ## Orden de trabajo propuesto
 
 1. **0.59 · Servicios simples** (entregado): mezclador, divisor, calentador, enfriador y válvula. Modos de cálculo y ΔP.
-2. **0.60 · Máquinas e intercambio**: bomba, compresor, expansor e intercambiador.
+2. **0.60 · Máquinas e intercambio** (entregado): bomba, compresor, expansor e intercambiador.
 3. **0.61 · Separación y reacción**: flash, tanque y reactores (modo térmico, ΔP, varias reacciones).
 4. **0.62 · Columnas**: destilación y absorción como proyecto propio, con ejemplo validado.
 

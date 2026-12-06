@@ -472,8 +472,8 @@ function field(key,label,unit,value,options={}){
 const isAdvancedView=()=>document.body.dataset.workspaceView==='complete';
 const advancedSection=(title,body)=>`<details class="advanced-section" open><summary>${esc(title)} · avanzado</summary>${body}</details>`;
 const advancedNote=()=>'<p class="mini advanced-note">Este equipo usa opciones avanzadas. Pasá a «Avanzado» para verlas o editarlas.</p>';
-const ADVANCED_SELECTS=['calc_mode','split_mode','pressure_mode'];
-const usesAdvanced=n=>(['Heater','Cooler'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='temperature')||n.pressure_drop_kPa>0))||(n.type==='Valve'&&n.calc_mode&&n.calc_mode!=='outlet_pressure')||(n.type==='Splitter'&&n.split_mode&&n.split_mode!=='ratio')||(n.type==='Mixer'&&!!n.pressure_mode);
+const ADVANCED_SELECTS=['calc_mode','split_mode','pressure_mode','process_path','flow_dir'];
+const usesAdvanced=n=>(['Pump','Compressor','Expander'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='outlet_pressure')||n.process_path==='polytropic'))||(n.type==='HeatExchanger'&&((n.calc_mode&&n.calc_mode!=='duty')||n.hot_dp_kPa>0||n.cold_dp_kPa>0))||(['Heater','Cooler'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='temperature')||n.pressure_drop_kPa>0))||(n.type==='Valve'&&n.calc_mode&&n.calc_mode!=='outlet_pressure')||(n.type==='Splitter'&&n.split_mode&&n.split_mode!=='ratio')||(n.type==='Mixer'&&!!n.pressure_mode);
 function heaterAdvanced(n){
   const heater=n.type==='Heater',mode=n.calc_mode||'temperature';
   let body=selectField('calc_mode','Modo de cálculo',[['temperature','Temperatura de salida'],['duty',heater?'Calor agregado':'Calor retirado'],['delta_t',heater?'Aumento de temperatura':'Descenso de temperatura'],['vapor_fraction','Fracción de vapor de salida']],mode);
@@ -499,6 +499,27 @@ function splitterAdvanced(n){
 }
 function mixerAdvanced(n){
   return advancedSection('Presión de salida',selectField('pressure_mode','Presión de salida',[['','La menor de las entradas (por defecto)'],['minimum','Mínima de las entradas'],['average','Promedio de las entradas'],['maximum','Máxima de las entradas']],n.pressure_mode||''));
+}
+function machineAdvanced(n){
+  const mode=n.calc_mode||'outlet_pressure',comp=n.type==='Compressor',exp=n.type==='Expander';
+  const modes=[['outlet_pressure','Presión de salida'],['delta_p',exp?'Caída de presión':'Aumento de presión']];
+  if(comp)modes.push(['pressure_ratio','Relación de presiones']);
+  modes.push(['power',exp?'Potencia generada':n.type==='Pump'?'Potencia requerida':'Potencia requerida']);
+  let body=selectField('calc_mode','Modo de cálculo',modes,mode);
+  if(mode==='delta_p')body+=field('delta_p_kPa',exp?'Caída de presión':'Aumento de presión','kPa',n.delta_p_kPa,{min:0.000001});
+  if(mode==='pressure_ratio')body+=field('pressure_ratio','Relación de presiones (salida/entrada)','–',n.pressure_ratio,{min:1.000001});
+  if(mode==='power')body+=field('power_kW',exp?'Potencia generada':'Potencia requerida','kW',n.power_kW,{min:0.000001});
+  if(comp)body+=selectField('process_path','Camino de compresión',[['adiabatic','Adiabático (eficiencia isentrópica)'],['polytropic','Politrópico (eficiencia politrópica)']],n.process_path||'adiabatic');
+  return advancedSection('Modo de cálculo',body);
+}
+function exchangerAdvanced(n){
+  const mode=n.calc_mode||'duty';
+  let body=selectField('calc_mode','Qué se especifica',[['duty','Calor intercambiado'],['hot_out','Temperatura de salida caliente'],['cold_out','Temperatura de salida fría'],['ua','Área y coeficiente global U']],mode);
+  if(mode==='hot_out')body+=field('hot_out_C','Temperatura de salida caliente','°C',n.hot_out_C,{});
+  if(mode==='cold_out')body+=field('cold_out_C','Temperatura de salida fría','°C',n.cold_out_C,{});
+  if(mode==='ua'){body+=field('area_m2','Área de intercambio','m²',n.area_m2,{min:0.000001})+field('u_W_m2K','Coeficiente global U','W/m²K',n.u_W_m2K,{min:0.000001})+selectField('flow_dir','Sentido del flujo',[['counter','A contracorriente'],['co','En paralelo (a favor de la corriente)']],n.flow_dir||'counter');}
+  body+=field('hot_dp_kPa','Caída de presión · lado caliente','kPa',n.hot_dp_kPa,{min:0})+field('cold_dp_kPa','Caída de presión · lado frío','kPa',n.cold_dp_kPa,{min:0});
+  return advancedSection('Modo de cálculo y pérdidas',body+'<p class="mini">Dejá las caídas de presión vacías para 0 kPa. El sentido del flujo solo cambia el resultado al especificar área y U.</p>');
 }
 function selectField(key,label,values,value){return `<label class="field"><span class="field-label">${esc(label)}</span><select data-field="${key}">${values.map(([v,l])=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;}
 const streamTabs=new Map();
@@ -560,13 +581,15 @@ function renderInspector(){
   if(!isStream(n))html+=`<p class="inspector-section">DISEÑO</p><label class="field"><span class="field-label">Tamaño del símbolo · %</span><input data-field="scale" type="number" min="50" max="300" step="10" value="${Math.round(symbolScale(n)*100)}"></label><p class="mini">Tamaño gráfico; no modifica las dimensiones físicas del equipo.</p>`;
   if(n.type==='MaterialStream')html+=renderStreamInspector(n,r);
   if(n.type==='Heater'||n.type==='Cooler')html+=`<p class="inspector-description">Especificación: temperatura de salida. El motor calcula el calor transferido al fluido. Caída de presión nula.</p>${(n.calc_mode||'temperature')==='temperature'||!isAdvancedView()?streamField(n,'outlet_C'):''}`+(isAdvancedView()?heaterAdvanced(n):usesAdvanced(n)?advancedNote():'');
-  if(n.type==='HeatExchanger')html+=`<p class="inspector-description">Intercambiador de dos corrientes sin mezcla. Puerto 1: caliente, puerto 2: frío. Se especifica únicamente la potencia térmica transferida del caliente al frío (kW); DWSIM calcula ambas temperaturas de salida. El modelo inicial no incluye pérdidas externas ni caídas de presión.</p>${field('heat_duty_kW','Calor transferido','kW',n.heat_duty_kW,{min:0.000001})}`;
+  if(n.type==='HeatExchanger')html+=`<p class="inspector-description">Intercambiador de dos corrientes sin mezcla. Puerto 1: caliente, puerto 2: frío. Se especifica únicamente la potencia térmica transferida del caliente al frío (kW); DWSIM calcula ambas temperaturas de salida. El modelo inicial no incluye pérdidas externas ni caídas de presión.</p>${((n.calc_mode||'duty')==='duty'||!isAdvancedView())?field('heat_duty_kW','Calor transferido','kW',n.heat_duty_kW,{min:0.000001}):''}`;
+  if(n.type==='HeatExchanger')html+=isAdvancedView()?exchangerAdvanced(n):usesAdvanced(n)?advancedNote():'';
+  if(['Pump','Compressor','Expander'].includes(n.type))html+=isAdvancedView()?machineAdvanced(n):usesAdvanced(n)?advancedNote():'';
   if(TYPES[n.type].diagramOnly)html+='<p class="inspector-description">Disponible para dibujar y conectar en el PFD. Cálculo sin implementar en SimProx.</p>';
   if(n.type==='Tank'&&SimDynamics.regime(graph)==='dynamic')html+=`<p class="inspector-description">Tanque dinámico: nivel y caudales variables con el tiempo. El estado inicial lo define DWSIM.</p>${field('volume_m3','Volumen útil','m³',n.volume_m3,{min:0.000001})}`;
   if(n.type==='Tank'&&SimDynamics.regime(graph)!=='dynamic')html+=`<button type="button" class="outline-button tank-dynamic-open" data-tank-dynamic="${esc(n.id)}" title="Estudiar el llenado mediante DWSIM real o el modelo didáctico">Dinámica del tanque · nivel y curvas…</button><p class="inspector-description">Tanque de líquido en régimen estacionario. Especificá volumen útil y pérdida de presión. DWSIM calcula el tiempo de residencia V/Q y el estado de salida. No simula nivel, llenado, vaciado ni separación de fases.</p>${field('volume_m3','Volumen útil','m³',n.volume_m3,{min:0.000001})}${field('pressure_drop_kPa','Pérdida de presión','kPa',n.pressure_drop_kPa,{min:0})}${Number.isFinite(result?.equipment[n.id]?.residence_time_s)?`<p class="reading-row">Tiempo de residencia: <strong>${fmt(result.equipment[n.id].residence_time_s/60,3)} min</strong></p>`:''}`;
-  if(n.type==='Expander')html+=`<p class="inspector-description">Expansión adiabática de gas con producción de trabajo de eje. Especificá una presión absoluta de descarga menor que la entrada y la eficiencia isentrópica. Solo alimentación vapor; sin curvas ni modo politrópico.</p>${field('outlet_pressure_kPa','Presión de descarga','kPa abs',n.outlet_pressure_kPa,{min:0.001})}${field('efficiency_pct','Eficiencia isentrópica','%',n.efficiency_pct,{min:0.01})}${Number.isFinite(result?.equipment[n.id]?.shaft_power_generated_kW)?`<p class="reading-row">Potencia de eje producida: <strong>${fmt(result.equipment[n.id].shaft_power_generated_kW,3)} kW</strong></p>`:''}`;
-  if(n.type==='Compressor')html+=`<p class="inspector-description">Compresión adiabática de gas: especificá presión absoluta de descarga y eficiencia isentrópica. DWSIM calcula temperatura y potencia de eje. Solo alimentación completamente vapor; sin curvas ni modo politrópico.</p>${field('outlet_pressure_kPa','Presión de descarga','kPa abs',n.outlet_pressure_kPa,{min:0.001})}${field('efficiency_pct','Eficiencia isentrópica','%',n.efficiency_pct,{min:0.01})}`;
-  if(n.type==='Pump')html+=`<p class="inspector-description">Bomba de líquido con presión absoluta de salida y eficiencia. El motor calcula potencia y temperatura. No usar para alimentar con vapor.</p>${field('outlet_pressure_kPa','Presión de descarga','kPa abs',n.outlet_pressure_kPa,{min:0.001})}${field('efficiency_pct','Eficiencia','%',n.efficiency_pct,{min:0.01})}`;
+  if(n.type==='Expander')html+=`<p class="inspector-description">Expansión adiabática de gas con producción de trabajo de eje. Especificá una presión absoluta de descarga menor que la entrada y la eficiencia isentrópica. Solo alimentación vapor; sin curvas ni modo politrópico.</p>${((n.calc_mode||'outlet_pressure')==='outlet_pressure'||!isAdvancedView())?field('outlet_pressure_kPa','Presión de descarga','kPa abs',n.outlet_pressure_kPa,{min:0.001}):''}${field('efficiency_pct','Eficiencia isentrópica','%',n.efficiency_pct,{min:0.01})}${Number.isFinite(result?.equipment[n.id]?.shaft_power_generated_kW)?`<p class="reading-row">Potencia de eje producida: <strong>${fmt(result.equipment[n.id].shaft_power_generated_kW,3)} kW</strong></p>`:''}`;
+  if(n.type==='Compressor')html+=`<p class="inspector-description">Compresión adiabática de gas: especificá presión absoluta de descarga y eficiencia isentrópica. DWSIM calcula temperatura y potencia de eje. Solo alimentación completamente vapor; sin curvas. El camino politrópico está en modo Avanzado.</p>${((n.calc_mode||'outlet_pressure')==='outlet_pressure'||!isAdvancedView())?field('outlet_pressure_kPa','Presión de descarga','kPa abs',n.outlet_pressure_kPa,{min:0.001}):''}${field('efficiency_pct','Eficiencia isentrópica','%',n.efficiency_pct,{min:0.01})}`;
+  if(n.type==='Pump')html+=`<p class="inspector-description">Bomba de líquido con presión absoluta de salida y eficiencia. El motor calcula potencia y temperatura. No usar para alimentar con vapor.</p>${((n.calc_mode||'outlet_pressure')==='outlet_pressure'||!isAdvancedView())?field('outlet_pressure_kPa','Presión de descarga','kPa abs',n.outlet_pressure_kPa,{min:0.001}):''}${field('efficiency_pct','Eficiencia','%',n.efficiency_pct,{min:0.01})}`;
   if(n.type==='Valve')html+=`<p class="inspector-description">Válvula de expansión por estrangulamiento: presión absoluta de salida. La presión debe ser menor que la de entrada; DWSIM calcula temperatura y fases.</p>${(n.calc_mode||'outlet_pressure')==='outlet_pressure'||!isAdvancedView()?field('outlet_pressure_kPa','Presión de salida','kPa abs',n.outlet_pressure_kPa,{min:0.001}):''}`+(isAdvancedView()?valveAdvanced(n):usesAdvanced(n)?advancedNote():'');
   if(n.type==='Separator')html+='<p class="inspector-description">Separación de equilibrio vapor–líquido, sin reparto fijo. Puerto 1: vapor. Puerto 2: líquido. En la primera versión opera adiabáticamente con la alimentación ya acondicionada.</p>';
   if(n.type==='Splitter')html+=`<p class="inspector-description">Dos salidas con la misma composición. La fracción restante sale por el puerto 2.</p>${field('split','Fracción hacia salida 1','kg/kg',n.split,{min:0.000001})}<p class="mini">Salida 2: ${fmt(1-n.split,4)}</p>`+(isAdvancedView()?splitterAdvanced(n):usesAdvanced(n)?advancedNote():'');
@@ -1127,7 +1150,7 @@ function bindEvents(){
     if(key==='composition_basis'){convertCompositionBase(n,e.target.value);return;}
     if(key==='flow_basis'){convertFlowBase(n,e.target.value);return;}
     if(ADVANCED_SELECTS.includes(key)){if(e.target.value==='')delete n[key];else n[key]=e.target.value;changed();renderInspector();return;}
-    if(key==='pressure_drop_kPa'&&e.target.value===''){delete n[key];changed();renderInspector();return;}
+    if(['pressure_drop_kPa','hot_dp_kPa','cold_dp_kPa'].includes(key)&&e.target.value===''){delete n[key];changed();renderInspector();return;}
     if(key==='flash_spec'){n.flash_spec=e.target.value;changed();renderInspector();return;}
     if(key==='scale'){const value=Number(e.target.value);if(Number.isFinite(value)&&value>=50&&value<=300){n.scale=value/100;changed({physical:false});}else notice('El tamaño gráfico debe estar entre 50 y 300 %.',true);renderInspector();return;}
     if(['base_compound','phase','reactor-type'].includes(key)){if(key==='reactor-type')n.type=e.target.value;else n[key]=e.target.value;changed();renderInspector();return;}
@@ -1591,7 +1614,10 @@ function equipmentSpecificationIssues(node){
     case 'Compressor':
     case 'Expander':
     case 'Valve':
-      if(node.type==='Valve'&&node.calc_mode==='delta_p')requireNumber('delta_p_kPa','la caída de presión en kPa',0.000001,1000000);
+      if(node.type!=='Valve'&&node.calc_mode==='delta_p')requireNumber('delta_p_kPa','la diferencia de presión en kPa',0.000001,1000000);
+      else if(node.type!=='Valve'&&node.calc_mode==='pressure_ratio')requireNumber('pressure_ratio','la relación de presiones',1.000001,1000);
+      else if(node.type!=='Valve'&&node.calc_mode==='power')requireNumber('power_kW','la potencia en kW',0.000001,10000000);
+      else if(node.type==='Valve'&&node.calc_mode==='delta_p')requireNumber('delta_p_kPa','la caída de presión en kPa',0.000001,1000000);
       else if(node.type==='Valve'&&node.calc_mode==='kv'){requireNumber('kv','el coeficiente Kv',0.0001,1000000);requireNumber('opening_pct','la apertura en %',0.1,100);}
       else requireNumber('outlet_pressure_kPa','la presión absoluta de salida en kPa',0.001,1000000);
       if(['Pump','Compressor','Expander'].includes(node.type))requireNumber('efficiency_pct','la eficiencia isentrópica en %',0.01,100);
@@ -1600,9 +1626,14 @@ function equipmentSpecificationIssues(node){
       requireNumber('volume_m3','el volumen útil en m³',0.000001,1000000);
       requireNumber('pressure_drop_kPa','la pérdida de presión en kPa',0,1000000);
       break;
-    case 'HeatExchanger':
-      requireNumber('heat_duty_kW','la potencia térmica transferida en kW',0.000001,1000000);
-      break;
+    case 'HeatExchanger':{
+      const mode=node.calc_mode||'duty';
+      if(mode==='duty')requireNumber('heat_duty_kW','la potencia térmica transferida en kW',0.000001,1000000);
+      else if(mode==='hot_out')requireNumber('hot_out_C','la temperatura de salida caliente en °C',-273.14,3000);
+      else if(mode==='cold_out')requireNumber('cold_out_C','la temperatura de salida fría en °C',-273.14,3000);
+      else{requireNumber('area_m2','el área en m²',0.000001,1000000);requireNumber('u_W_m2K','el coeficiente global U en W/m²K',0.000001,1000000);}
+      for(const key of ['hot_dp_kPa','cold_dp_kPa'])if(node[key]!==undefined)requireNumber(key,'la caída de presión en kPa',0,1000000);
+      break;}
     case 'ConversionReactor':
     case 'EquilibriumReactor':
       requireNumber('outlet_C','la temperatura de reacción en °C',-273.14,3000);
