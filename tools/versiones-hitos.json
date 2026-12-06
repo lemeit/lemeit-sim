@@ -21,6 +21,7 @@
     {"rama": "online", "version": "0.57.0", "titulo": "Respaldo de cálculo en la nube"},
     {"rama": "desktop", "version": "0.1.0-alpha.1", "titulo": "Primera versión de Desktop"},
     {"rama": "desktop", "version": "0.53.3-alpha.1", "titulo": "Sigue la numeración del portal"},
+    {"rama": "desktop", "version": "0.61.0-alpha.1", "titulo": "Candidata acumulada para Windows y Debian"},
     {"rama": "debian", "version": "0.54.30-alpha.3", "titulo": "Paquete Debian publicado"},
     {"rama": "windows", "version": "0.54.30-alpha.3", "titulo": "Instalador Windows publicado"}
   ]

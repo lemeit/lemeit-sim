@@ -2,7 +2,7 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
-## 0.61.0-alpha.1 — En preparación
+## 0.61.0-alpha.1 — 2026-12-06 · Candidata
 
 - Corrientes de energía con potencia en Propiedades y Balances → Corrientes.
 - Selector Simple | Avanzado, ventanas uniformes y etiquetas de composición.

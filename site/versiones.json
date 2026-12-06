@@ -1998,6 +1998,14 @@
    "resumen": "Resultados dinámicos del Ejemplo 20 en el inspector de Vista Completa."
   },
   {
+   "id": "0.61.0-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-12-06",
+   "padre": "0.54.30-alpha.3",
+   "resumen": "Corrientes de energía con potencia en Propiedades y Balances → Corrientes.",
+   "hito": "Candidata acumulada para Windows y Debian"
+  },
+  {
    "id": "0.54.30-alpha.3",
    "rama": "debian",
    "fecha": "2026-12-01",
