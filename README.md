@@ -1,6 +1,6 @@
 <img src="site/assets/icon-192.png" alt="Monograma SimProX" width="64">
 
-**Portada:** Portal · revisión 10. Se numera por separado de SimProX Online.
+**Portada:** Portal · revisión 14. Se numera por separado de SimProX Online.
 
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
@@ -35,7 +35,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.61.0 · Desktop 0.54.30 | Revisión web 0.61.0. Paquete Debian 0.54.30-alpha.3 publicado. |
+| Estado | SimProX Online 0.61.0 · Desktop 0.54.30 | Revisión web 0.61.0. Desktop 0.61.0-alpha.1 en preparación para Windows y Debian. La descarga publicada es 0.54.30-alpha.3. |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 

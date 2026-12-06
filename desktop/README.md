@@ -1,6 +1,6 @@
 # SimProX Desktop
 
-Base científica y frontend compartido: SimProX 0.54.30. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
+Candidata Desktop 0.61.0-alpha.1, con editor y gateway de SimProX 0.61.0. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
 
 **Debian 12 amd64:** compilación 0.54.30-alpha.3 con motor incluido. El flujo de distribución prepara un paquete Debian y un kit con las dependencias del sistema.
 

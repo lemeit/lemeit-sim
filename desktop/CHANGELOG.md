@@ -2,7 +2,13 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
-## En desarrollo
+## 0.61.0-alpha.1 — En preparación
+
+- Corrientes de energía con potencia en Propiedades y Balances → Corrientes.
+- Selector Simple | Avanzado, ventanas uniformes y etiquetas de composición.
+- Modos avanzados en servicios, máquinas, intercambiadores y reactores, disponibles desde el gateway local.
+- Paquetes de prueba para Windows x64 y Debian 12 amd64. La publicación depende de la validación de los artefactos.
+
 
 - La bienvenida se ajusta al tamaño de la ventana. El editor usa la maximización del sistema y Acerca de muestra la plataforma.
 
