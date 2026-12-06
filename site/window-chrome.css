@@ -31,3 +31,5 @@
 .advanced-section{margin-top:12px;border-top:1px solid var(--line,#d0d7de);padding-top:8px}
 .advanced-section>summary{cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
 .advanced-note{font-style:italic}
+
+.tecito-icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-inline-end:.35em;background:currentColor;-webkit-mask:url(/assets/tecito.svg) center/contain no-repeat;mask:url(/assets/tecito.svg) center/contain no-repeat}

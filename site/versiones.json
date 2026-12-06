@@ -1682,6 +1682,13 @@
    "resumen": "Modos avanzados (visibles solo con el interruptor en Avanzado; el modo Simple y los proyectos guardados no cambian):"
   },
   {
+   "id": "0.59.1",
+   "rama": "online",
+   "fecha": "2026-12-06",
+   "padre": "0.59.0",
+   "resumen": "Modo Simple: menú reordenado según el flujo de trabajo (Archivo · Ejemplos | Agregar | Calcular · Explorar proceso · Balances · Gráficas | modo ·…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

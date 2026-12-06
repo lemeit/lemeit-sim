@@ -1707,3 +1707,16 @@ test('Inspector: los modos avanzados solo se ven en Avanzado y conservan el cál
   await page.locator('#inspector select[data-field="calc_mode"]').selectOption('temperature');
   assert.equal(await page.locator('#inspector [data-field="outlet_C"]').count(),1);
 });
+
+test('Modo Simple: Ayuda queda junto al tema, Acerca de lista 5 novedades y hay enlace a Tecito',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  assert.equal(await page.locator('.header-actions #help-menu').count(),1,'Ayuda va en el extremo derecho en Simple');
+  await page.locator('#workspace-view').click();
+  assert.equal(await page.locator('.app-menus #help-menu').count(),1,'En Avanzado Ayuda vuelve al menú principal');
+  await page.locator('#help-menu summary').click();
+  const tea=page.locator('#help-menu a[href="https://tecito.app/simprox"]');
+  assert.match(await tea.innerText(),/Ayudar a SimProX con un tecito/);
+  assert.equal(await tea.locator('.tecito-icon').count(),1);
+  assert.equal(await page.locator('#about-dialog h3:has-text("Últimas novedades") + ul > li').count(),5);
+  assert.equal(await page.locator('#about-dialog .about-more a[href="/portada.html#novedades"]').count(),1);
+});

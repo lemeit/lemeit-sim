@@ -11,3 +11,6 @@
   letter-spacing: -.7px;
 }
 .lemeit-signature .footer-wordmark span { color: #9b3d00; }
+
+/* Taza de Tecito: hereda el color del texto y respeta los temas (0.59.1) */
+.tecito-icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-inline-end:.35em;background:currentColor;-webkit-mask:url(/assets/tecito.svg) center/contain no-repeat;mask:url(/assets/tecito.svg) center/contain no-repeat}

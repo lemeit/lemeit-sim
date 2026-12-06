@@ -254,3 +254,36 @@ body[data-workspace-view="simple"] #charts-simple-edit {
     display:block!important;
   }
 }
+
+/* Menú de Simple (0.59.1): flujo Archivo · Ejemplos | Agregar | Calcular · Explorar · Balances · Gráficas | Modo · Tema · Ayuda */
+body[data-workspace-view="simple"] .app-header{gap:6px 14px;align-items:center}
+body[data-workspace-view="simple"] .app-menus{gap:2px}
+body[data-workspace-view="simple"] .app-header .app-menu>summary{padding:7px 11px;font-size:13px;font-weight:500;border-radius:7px;color:var(--spx-text-dim)!important;background:transparent}
+body[data-workspace-view="simple"] .app-header .app-menu>summary:hover,
+body[data-workspace-view="simple"] .app-header .app-menu[open]>summary{background:var(--spx-surface-2);color:var(--spx-text)!important}
+body[data-workspace-view="simple"] .app-header .command-bar{border:0;border-left:1px solid var(--spx-border);border-radius:0;padding-inline:14px 0;margin-inline:2px 0;background:transparent;box-shadow:none;gap:4px 6px}
+body[data-workspace-view="simple"] .command-bar :is(#process-explorer-open,#simple-balances,#charts-open){background:transparent;border-color:transparent;box-shadow:none;color:var(--spx-text-dim)}
+body[data-workspace-view="simple"] .command-bar :is(#process-explorer-open,#simple-balances,#charts-open):not(:disabled):hover{background:var(--spx-surface-2);color:var(--spx-text)}
+body[data-workspace-view="simple"] .command-bar #simple-add{background:transparent;border:1px solid var(--spx-accent);color:var(--spx-accent);font-weight:600}
+body[data-workspace-view="simple"] .command-bar #simple-add:hover,
+body[data-workspace-view="simple"] .command-bar #simple-add[aria-pressed="true"]{background:var(--spx-accent);color:var(--spx-accent-fg,#fff)}
+body[data-workspace-view="simple"] .command-bar #calculate-button{margin-inline-end:6px}
+body[data-workspace-view="simple"] .header-actions{gap:10px;align-items:center}
+body[data-workspace-view="simple"] .header-actions #help-menu{margin-inline-start:6px;padding-inline-start:12px;border-left:1px solid var(--spx-border)}
+body[data-workspace-view="simple"] .header-actions #help-menu>.menu-panel{left:auto;right:0}
+body[data-workspace-view="simple"] .app-header .app-menu>summary,
+body[data-workspace-view="simple"] .app-header #theme-toggle{border:1px solid transparent!important;box-shadow:none!important;background:transparent}
+body[data-workspace-view="simple"] .app-header #theme-toggle:hover,
+body[data-workspace-view="simple"] .app-header .app-menu>summary:hover,
+body[data-workspace-view="simple"] .app-header .app-menu[open]>summary{background:var(--spx-surface-2)!important}
+body[data-workspace-view="simple"] .app-header .command-bar{flex:1 1 auto;min-width:0;flex-wrap:nowrap}
+body[data-workspace-view="simple"] .app-header .command-bar .project-tools{flex:0 1 150px;min-width:100px}
+body[data-workspace-view="simple"] .app-header .command-bar :is(button):not(#calculate-button){padding-inline:9px}
+body[data-workspace-view="simple"] .app-header .command-bar .simulation-tools{flex-wrap:nowrap;gap:2px}
+@media (max-width:1499px){body[data-workspace-view="simple"] .app-header .command-bar .project-tools{display:none}}
+body[data-workspace-view="simple"] .app-header{gap:6px 8px}
+body[data-workspace-view="simple"] .app-header .app-menu>summary{padding:7px 8px}
+body[data-workspace-view="simple"] .app-header .command-bar{padding-inline:10px 0}
+body[data-workspace-view="simple"] .app-header .command-bar :is(button):not(#calculate-button){padding-inline:7px}
+body[data-workspace-view="simple"] .header-actions{gap:4px}
+body[data-workspace-view="simple"] .header-actions #help-menu{margin-inline-start:2px;padding-inline-start:6px}
