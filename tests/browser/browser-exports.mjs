@@ -1742,3 +1742,20 @@ test('Inspector avanzado de máquinas e intercambiador: modos, campos y vuelta a
   await page.locator('#inspector select[data-field="calc_mode"]').selectOption('duty');
   assert.equal(await page.locator('#inspector [data-field="heat_duty_kW"]').inputValue(),'40');
 });
+
+test('Inspector avanzado de reactores: modo térmico y caída de presión',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await page.evaluate(()=>{
+    graph.nodes.push({id:'rx',type:'ConversionReactor',name:'Reactor prueba',x:300,y:300,outlet_C:500,conversion:50,phase:'Vapor',base_compound:graph.compounds[0],stoichiometry:Object.fromEntries(graph.compounds.map(c=>[c,0])),thermal_mode:'isothermal'});
+    selection={node:'rx'};renderInspector();
+  });
+  assert.equal(await page.locator('#inspector .advanced-section').count(),0);
+  assert.match(await page.locator('#inspector').innerText(),/opciones avanzadas/);
+  await page.locator('#workspace-view').click();
+  assert.equal(await page.locator('#inspector select[data-field="thermal_mode"]').inputValue(),'isothermal');
+  assert.equal(await page.locator('#inspector option[value="adiabatic"]').count(),1);
+  await page.locator('#inspector select[data-field="reactor-type"]').selectOption('EquilibriumReactor');
+  assert.equal(await page.locator('#inspector option[value="adiabatic"]').count(),0,'El equilibrio no ofrece adiabático');
+  await page.locator('#inspector select[data-field="thermal_mode"]').selectOption('temperature');
+  assert.equal(await page.locator('#inspector [data-field="outlet_C"]').count(),1);
+});

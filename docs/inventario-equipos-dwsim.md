@@ -87,7 +87,7 @@ Notas del motor:
 
 1. **0.59 · Servicios simples** (entregado): mezclador, divisor, calentador, enfriador y válvula. Modos de cálculo y ΔP.
 2. **0.60 · Máquinas e intercambio** (entregado): bomba, compresor, expansor e intercambiador.
-3. **0.61 · Separación y reacción**: flash, tanque y reactores (modo térmico, ΔP, varias reacciones).
+3. **0.61 · Reacción** (entregado, parcial): reactores con modo térmico (temperatura de salida, isotérmico, adiabático solo en conversión) y ΔP. Pendientes: varias reacciones y el separador flash (`Vessel` con `OverrideT`/`FlashTemperature` y `OverrideP`/`FlashPressure`, verificados, pero que exigen una corriente de energía de entrada: requiere sumar un puerto de energía al separador). El tanque estacionario no tiene más parámetros útiles sin dinámica.
 4. **0.62 · Columnas**: destilación y absorción como proyecto propio, con ejemplo validado.
 
 Cada entrega incluye: asignación de propiedades en `server.py` y `validate_graph`, formulario avanzado plegable, sonda MCP en Windows y Debian, pruebas, un ejemplo validado cuando corresponda, documentación y la actualización del historial y de las novedades.

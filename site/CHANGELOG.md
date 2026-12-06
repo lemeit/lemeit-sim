@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 14.** Novedad del 6 de diciembre: modo térmico de los reactores (SimProX Online 0.61.0).
+
 **Portal · revisión 13.** Novedad del 6 de diciembre: modos avanzados en máquinas e intercambiador (SimProX Online 0.60.0).
 
 **Portal · revisión 12.** Novedad del 6 de diciembre: menú más claro y taza de Tecito (SimProX Online 0.59.1).
@@ -32,6 +34,13 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.61.0 — 2026-12-06
+
+- **Reactores** (conversión y equilibrio), solo con el interruptor en Avanzado: modo térmico por temperatura de salida (como hasta ahora), isotérmico o adiabático (solo conversión; en el reactor de equilibrio el motor no converge en modo adiabático y no se ofrece) y caída de presión.
+- Verificado de punta a punta con el motor DWSIM real sobre los ejemplos de reactores (isotérmico = temperatura de entrada; adiabático con calor nulo; ΔP en Pa).
+- Pendiente (decisión de diseño): el separador flash con temperatura o presión especificadas exige una corriente de energía de entrada en el equipo (verificado), que hoy el separador no tiene. El tanque estacionario ya expone todo lo que el motor admite sin dinámica.
+- Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado.
 
 ## 0.60.0 — 2026-12-06
 
