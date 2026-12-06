@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 12.** Novedad del 6 de diciembre: menú más claro y taza de Tecito (SimProX Online 0.59.1).
+
 **Portal · revisión 11.** Novedad del 5 de diciembre: modos avanzados en servicios simples (SimProX Online 0.59.0).
 
 **Portal · revisión 10.** Novedad del 5 de diciembre: interruptor Simple | Avanzado (SimProX Online 0.58.1).
@@ -28,6 +30,13 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.59.1 — 2026-12-06
+
+- Modo Simple: menú reordenado según el flujo de trabajo (Archivo · Ejemplos | Agregar | Calcular · Explorar proceso · Balances · Gráficas | modo · tema · Ayuda). **Ayuda** pasa al extremo derecho, separada de Agregar. Botones secundarios sin borde y un solo botón destacado (Agregar) más Calcular. El nombre del proyecto solo se muestra en pantallas anchas (≥ 1500 px).
+- «Acerca de» → Últimas novedades muestra solo las 5 más recientes y enlaza a la portada (Novedades del proyecto) y a la Historia de versiones. Regla de mantenimiento: al sumar una novedad se quita la quinta.
+- Taza de **Tecito** propia (`assets/tecito.svg`, hereda color y tema) con el texto «Ayudar a SimProX con un tecito» en portada, acceso, menú Ayuda y Acerca de.
+- Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado.
 
 ## 0.59.0 — 2026-12-05
 
