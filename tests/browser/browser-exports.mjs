@@ -1720,3 +1720,25 @@ test('Modo Simple: Ayuda queda junto al tema, Acerca de lista 5 novedades y hay 
   assert.equal(await page.locator('#about-dialog h3:has-text("Últimas novedades") + ul > li').count(),5);
   assert.equal(await page.locator('#about-dialog .about-more a[href="/portada.html#novedades"]').count(),1);
 });
+
+test('Inspector avanzado de máquinas e intercambiador: modos, campos y vuelta a Simple',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await page.evaluate(()=>{
+    graph.nodes.push({id:'cp',type:'Compressor',name:'Compresor prueba',x:300,y:300,outlet_pressure_kPa:300,efficiency_pct:75,calc_mode:'pressure_ratio',pressure_ratio:3},
+      {id:'hx2',type:'HeatExchanger',name:'Intercambiador prueba',x:400,y:300,heat_duty_kW:40,calc_mode:'ua',area_m2:2,u_W_m2K:500});
+    selection={node:'cp'};renderInspector();
+  });
+  assert.equal(await page.locator('#inspector .advanced-section').count(),0);
+  assert.match(await page.locator('#inspector').innerText(),/opciones avanzadas/);
+  await page.locator('#workspace-view').click();
+  assert.equal(await page.locator('#inspector [data-field="pressure_ratio"]').inputValue(),'3');
+  assert.equal(await page.locator('#inspector [data-field="outlet_pressure_kPa"]').count(),0,'El campo simple se oculta mientras otro modo está activo');
+  await page.locator('#inspector select[data-field="process_path"]').selectOption('polytropic');
+  assert.equal(await page.evaluate(()=>nodeById('cp').process_path),'polytropic');
+  await page.evaluate(()=>{selection={node:'hx2'};renderInspector();});
+  assert.equal(await page.locator('#inspector [data-field="u_W_m2K"]').inputValue(),'500');
+  await page.locator('#inspector select[data-field="calc_mode"]').selectOption('hot_out');
+  assert.equal(await page.locator('#inspector [data-field="hot_out_C"]').count(),1);
+  await page.locator('#inspector select[data-field="calc_mode"]').selectOption('duty');
+  assert.equal(await page.locator('#inspector [data-field="heat_duty_kW"]').inputValue(),'40');
+});

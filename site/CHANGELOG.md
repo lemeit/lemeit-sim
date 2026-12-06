@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 13.** Novedad del 6 de diciembre: modos avanzados en máquinas e intercambiador (SimProX Online 0.60.0).
+
 **Portal · revisión 12.** Novedad del 6 de diciembre: menú más claro y taza de Tecito (SimProX Online 0.59.1).
 
 **Portal · revisión 11.** Novedad del 5 de diciembre: modos avanzados en servicios simples (SimProX Online 0.59.0).
@@ -30,6 +32,16 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.60.0 — 2026-12-06
+
+- **Modos avanzados** (solo con el interruptor en Avanzado; Simple y proyectos guardados no cambian):
+  - Bomba: presión de salida, aumento de presión o potencia requerida.
+  - Compresor: presión de salida, aumento de presión, relación de presiones o potencia; camino adiabático o politrópico.
+  - Expansor: presión de salida, caída de presión o potencia generada (solo adiabático: el modo politrópico del motor da resultados incoherentes y no se ofrece).
+  - Intercambiador: calor intercambiado, temperatura de salida caliente o fría, o área y coeficiente global U con sentido del flujo; caída de presión por lado.
+- Verificado con el motor DWSIM real: `tools/probe_maquinas_060.py` (14 comprobaciones) y de punta a punta con `simulate`.
+- Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado.
 
 ## 0.59.1 — 2026-12-06
 
