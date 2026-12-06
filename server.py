@@ -286,6 +286,7 @@ PUMP_MODES = ('outlet_pressure', 'delta_p', 'power')
 COMPRESSOR_MODES = ('outlet_pressure', 'delta_p', 'pressure_ratio', 'power')
 EXPANDER_MODES = ('outlet_pressure', 'delta_p', 'power')
 MACHINE_MODES = {'Pump': PUMP_MODES, 'Compressor': COMPRESSOR_MODES, 'Expander': EXPANDER_MODES}
+REACTOR_MODES = ('temperature', 'adiabatic', 'isothermal')
 HX_MODES = ('duty', 'hot_out', 'cold_out', 'ua')
 MIXER_PRESSURE = {'average': 'Average', 'maximum': 'Maximum', 'minimum': 'Minimum'}
 
@@ -441,7 +442,11 @@ def validate_graph(graph, catalog):
                     raise InputError(f'{name}: usá coeficientes negativos para reactivos y positivos para productos.')
                 if stoich.get(node.get('base_compound'), 0) >= 0: raise InputError(f'{name}: el compuesto base debe ser un reactivo.')
                 if node.get('phase') not in ('Vapor', 'Liquid', 'Mixture'): raise InputError('Seleccioná una fase de reacción.')
-                number(node.get('outlet_C'), name + ': temperatura de reacción (°C)', -273.14, 3000)
+                rmode = node.get('thermal_mode', 'temperature')
+                if rmode not in REACTOR_MODES: raise InputError(f'{name}: modo térmico del reactor inválido.')
+                if rmode == 'adiabatic' and kind == 'EquilibriumReactor': raise InputError(f'{name}: el reactor de equilibrio no admite modo adiabático en esta versión; usá temperatura de salida o isotérmico.')
+                if rmode == 'temperature': number(node.get('outlet_C'), name + ': temperatura de reacción (°C)', -273.14, 3000)
+                if node.get('pressure_drop_kPa') is not None: number(node['pressure_drop_kPa'], name + ': caída de presión (kPa)', 0, 1000000)
                 if kind == 'ConversionReactor': number(node.get('conversion'), name + ': conversión (%)', 0, 100)
     return by_id
 
@@ -565,7 +570,12 @@ def simulate(engine, graph):
                 # PROP_VA_2 está en bar en el adaptador MCP (verificado con tools/probe_servicios_059.py).
                 else: props = {'CalcMode': 'OutletPressure', 'PROP_VA_2': node['outlet_pressure_kPa'] / 100}
             if node['type'] in REACTORS:
-                props = {'ReactionSetID':node['id'] + '-set', 'ReactorOperationMode':'OutletTemperature', 'OutletTemperature':node['outlet_C'] + 273.15}
+                rmode = node.get('thermal_mode', 'temperature')
+                props = {'ReactionSetID': node['id'] + '-set'}
+                if rmode == 'adiabatic': props['ReactorOperationMode'] = 'Adiabatic'
+                elif rmode == 'isothermal': props['ReactorOperationMode'] = 'Isothermic'
+                else: props.update({'ReactorOperationMode': 'OutletTemperature', 'OutletTemperature': node['outlet_C'] + 273.15})
+                if node.get('pressure_drop_kPa'): props['DeltaP'] = node['pressure_drop_kPa'] * 1000
             if props: call('dwsim_unitop_set', name=node['name'], properties=props)
         solved = call('dwsim_solve_run', timeout_s=30)
         if not solved.get('ok'): raise InputError('DWSIM no resolvió el proceso: ' + '; '.join(str(e) for e in solved.get('errors', [])))

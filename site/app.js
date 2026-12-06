@@ -472,8 +472,8 @@ function field(key,label,unit,value,options={}){
 const isAdvancedView=()=>document.body.dataset.workspaceView==='complete';
 const advancedSection=(title,body)=>`<details class="advanced-section" open><summary>${esc(title)} · avanzado</summary>${body}</details>`;
 const advancedNote=()=>'<p class="mini advanced-note">Este equipo usa opciones avanzadas. Pasá a «Avanzado» para verlas o editarlas.</p>';
-const ADVANCED_SELECTS=['calc_mode','split_mode','pressure_mode','process_path','flow_dir'];
-const usesAdvanced=n=>(['Pump','Compressor','Expander'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='outlet_pressure')||n.process_path==='polytropic'))||(n.type==='HeatExchanger'&&((n.calc_mode&&n.calc_mode!=='duty')||n.hot_dp_kPa>0||n.cold_dp_kPa>0))||(['Heater','Cooler'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='temperature')||n.pressure_drop_kPa>0))||(n.type==='Valve'&&n.calc_mode&&n.calc_mode!=='outlet_pressure')||(n.type==='Splitter'&&n.split_mode&&n.split_mode!=='ratio')||(n.type==='Mixer'&&!!n.pressure_mode);
+const ADVANCED_SELECTS=['calc_mode','split_mode','pressure_mode','process_path','flow_dir','thermal_mode'];
+const usesAdvanced=n=>(isReactor(n)&&((n.thermal_mode&&n.thermal_mode!=='temperature')||n.pressure_drop_kPa>0))||(['Pump','Compressor','Expander'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='outlet_pressure')||n.process_path==='polytropic'))||(n.type==='HeatExchanger'&&((n.calc_mode&&n.calc_mode!=='duty')||n.hot_dp_kPa>0||n.cold_dp_kPa>0))||(['Heater','Cooler'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='temperature')||n.pressure_drop_kPa>0))||(n.type==='Valve'&&n.calc_mode&&n.calc_mode!=='outlet_pressure')||(n.type==='Splitter'&&n.split_mode&&n.split_mode!=='ratio')||(n.type==='Mixer'&&!!n.pressure_mode);
 function heaterAdvanced(n){
   const heater=n.type==='Heater',mode=n.calc_mode||'temperature';
   let body=selectField('calc_mode','Modo de cálculo',[['temperature','Temperatura de salida'],['duty',heater?'Calor agregado':'Calor retirado'],['delta_t',heater?'Aumento de temperatura':'Descenso de temperatura'],['vapor_fraction','Fracción de vapor de salida']],mode);
@@ -511,6 +511,12 @@ function machineAdvanced(n){
   if(mode==='power')body+=field('power_kW',exp?'Potencia generada':'Potencia requerida','kW',n.power_kW,{min:0.000001});
   if(comp)body+=selectField('process_path','Camino de compresión',[['adiabatic','Adiabático (eficiencia isentrópica)'],['polytropic','Politrópico (eficiencia politrópica)']],n.process_path||'adiabatic');
   return advancedSection('Modo de cálculo',body);
+}
+function reactorAdvanced(n){
+  const mode=n.thermal_mode||'temperature',modes=[['temperature','Temperatura de salida'],['isothermal','Isotérmico (salida a la temperatura de entrada)']];
+  if(n.type==='ConversionReactor')modes.push(['adiabatic','Adiabático (DWSIM calcula la temperatura)']);
+  const body=selectField('thermal_mode','Modo térmico',modes,mode)+field('pressure_drop_kPa','Caída de presión','kPa',n.pressure_drop_kPa,{min:0});
+  return advancedSection('Modo térmico y pérdidas',body+'<p class="mini">Dejá la caída de presión vacía para 0 kPa. El reactor de equilibrio no admite modo adiabático en esta versión.</p>');
 }
 function exchangerAdvanced(n){
   const mode=n.calc_mode||'duty';
@@ -601,9 +607,10 @@ function renderInspector(){
     html+=selectField('phase','Fase de reacción',[['Vapor','Vapor'],['Liquid','Líquido'],['Mixture','Mezcla']],n.phase);
     if(n.type==='ConversionReactor')html+=field('conversion','Conversión del reactivo base','%',n.conversion,{min:0});
     else html+='<p class="mini">Equilibrio por fugacidades; constante calculada por DWSIM a partir de las energías de formación. No implica equilibrio instantáneo en un reactor real.</p>';
-    html+=streamField(n,'outlet_C');
+    if((n.thermal_mode||'temperature')==='temperature'||!isAdvancedView())html+=streamField(n,'outlet_C');
     html+='<p class="inspector-section">ESTEQUIOMETRÍA MOLAR</p><p class="mini">Reactivos negativos, productos positivos; 0 para inertes.</p>';
     for(const c of graph.compounds)html+=field(`stoich:${c}`,c,'mol/mol',n.stoichiometry?.[c]??0);
+    html+=isAdvancedView()?reactorAdvanced(n):usesAdvanced(n)?advancedNote():'';
   }
   if(n.type==='EnergyStream'){
     html+='<p class="inspector-description">Representa calor o trabajo, sin caudal de materia. La potencia se obtiene del balance del equipo conectado.</p>';
@@ -1153,7 +1160,7 @@ function bindEvents(){
     if(['pressure_drop_kPa','hot_dp_kPa','cold_dp_kPa'].includes(key)&&e.target.value===''){delete n[key];changed();renderInspector();return;}
     if(key==='flash_spec'){n.flash_spec=e.target.value;changed();renderInspector();return;}
     if(key==='scale'){const value=Number(e.target.value);if(Number.isFinite(value)&&value>=50&&value<=300){n.scale=value/100;changed({physical:false});}else notice('El tamaño gráfico debe estar entre 50 y 300 %.',true);renderInspector();return;}
-    if(['base_compound','phase','reactor-type'].includes(key)){if(key==='reactor-type')n.type=e.target.value;else n[key]=e.target.value;changed();renderInspector();return;}
+    if(['base_compound','phase','reactor-type'].includes(key)){if(key==='reactor-type'){n.type=e.target.value;if(n.type==='EquilibriumReactor'&&n.thermal_mode==='adiabatic')delete n.thermal_mode;}else n[key]=e.target.value;changed();renderInspector();return;}
     if(key==='name'){const value=e.target.value.trim();if(!value||graph.nodes.some(other=>other!==n&&other.name===value)){notice('Usá un nombre único y no vacío.',true);renderInspector();return;}n.name=value;changed({physical:false});if(result)renderResults();}
     else{const value=Number(e.target.value);if(e.target.value===''||!Number.isFinite(value)){notice('Ingresá un valor numérico.',true);renderInspector();return;}if(key.startsWith('fraction:')){n.composition??={};n.composition[key.slice(9)]=value/(n.fraction_display==='percent'?100:1);}else if(key.startsWith('stoich:')){n.stoichiometry??={};n.stoichiometry[key.slice(7)]=value;}else n[key]=value;changed();}
     renderInspector();
@@ -1636,7 +1643,9 @@ function equipmentSpecificationIssues(node){
       break;}
     case 'ConversionReactor':
     case 'EquilibriumReactor':
-      requireNumber('outlet_C','la temperatura de reacción en °C',-273.14,3000);
+      if((node.thermal_mode||'temperature')==='temperature')requireNumber('outlet_C','la temperatura de reacción en °C',-273.14,3000);
+      if(node.thermal_mode==='adiabatic'&&node.type==='EquilibriumReactor')issues.push('el reactor de equilibrio no admite modo adiabático: elegí temperatura de salida o isotérmico.');
+      if(node.pressure_drop_kPa!==undefined)requireNumber('pressure_drop_kPa','la caída de presión en kPa',0,1000000);
       if(node.type==='ConversionReactor')requireNumber('conversion','la conversión en %',0,100);
       if(!['Vapor','Liquid','Mixture'].includes(node.phase))issues.push('seleccioná una fase de reacción.');
       if(typeof node.base_compound!=='string'||!node.base_compound)issues.push('seleccioná el reactivo base.');
