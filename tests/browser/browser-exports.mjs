@@ -1659,6 +1659,50 @@ test('Desktop Simple reserva espacio para los menús debajo del título de venta
   }
 });
 
+test('Online y Desktop: diálogos compactos, acciones principales y tirador en la esquina',async t=>{
+  for(const desktop of [false,true]){
+    const page=await browserPage(t,result,desktop?async page=>{
+      await page.route('**/desktop-mode.js',route=>route.fulfill({
+        contentType:'text/javascript',body:"globalThis.SimDesktop=true;globalThis.SimDesktopEngine='windows';"
+      }));
+    }:undefined,'simple');
+    await page.setViewportSize({width:1280,height:800});
+    for(const id of ['local-project-dialog','settings-dialog','about-dialog']){
+      const dialog=page.locator('#'+id);
+      await dialog.evaluate(node=>node.showModal());
+      assert.equal(await dialog.locator('.sim-dialog-size').count(),0);
+      await dialog.locator('.dialog-heading .dialog-close').click();
+    }
+    const colors=await page.locator('#local-project-dialog').evaluate(dialog=>{
+      dialog.showModal();
+      const colors=[...dialog.querySelectorAll('.local-project-controls button')]
+        .map(button=>getComputedStyle(button).backgroundColor);
+      dialog.close();
+      return colors;
+    });
+    assert.notEqual(colors[0],colors[1]);
+    const diagnosis=page.locator('#diagnostics-dialog');
+    await diagnosis.evaluate(dialog=>dialog.showModal());
+    const grip=diagnosis.getByRole('button',{name:'Redimensionar ventana'});
+    for(const key of [null,'ArrowRight','ArrowDown']){
+      if(key)await grip.press(key);
+      const box=await diagnosis.boundingBox();
+      const handle=await grip.boundingBox();
+      assert(Math.abs(box.x+box.width-handle.x-handle.width)<=2);
+      assert(Math.abs(box.y+box.height-handle.y-handle.height)<=2);
+    }
+    await diagnosis.getByRole('button',{name:'Listo',exact:true}).click();
+    await page.locator('#charts-open').click();
+    const charts=page.locator('#charts-dialog');
+    const panel=await charts.boundingBox();
+    const title=await charts.locator('.panel-heading').boundingBox();
+    assert(Math.abs(panel.x-title.x)<=2);
+    assert(Math.abs(panel.width-title.width)<=2);
+    assert(await charts.locator('.sim-cad-size-grip').isVisible());
+    await charts.locator('#charts-close').click();
+  }
+});
+
 test('La composición se puede mostrar en las etiquetas de corriente',async t=>{
  const page=await browserPage(t);
  await openProject(page,example);

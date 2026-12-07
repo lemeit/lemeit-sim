@@ -4,6 +4,8 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 
 ## En desarrollo
 
+- Cabeceras y cierres coherentes en los diálogos y en Gráficas; Biblioteca local, Configuración y Acerca de se ajustan al contenido, sin control de redimensionado.
+
 - La bienvenida se ajusta al tamaño de la ventana. El editor usa la maximización del sistema y Acerca de muestra la plataforma.
 
 ## 0.54.30-alpha.3 — 2026-12-01

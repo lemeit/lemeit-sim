@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 export function validateRelease(html,history,servedHistory,desktopVersion,onlinePages=[]){
-  const about=html.match(/<dialog id="about-dialog">([\s\S]*?)<\/dialog>/)?.[1]||'';
+  const about=html.match(/<dialog id="about-dialog"[^>]*>([\s\S]*?)<\/dialog>/)?.[1]||'';
   const visible=about.match(/data-desktop-version="([^"]+)"/)?.[1];
   const latest=history.match(/^## (\d+\.\d+\.\d+) —/m)?.[1];
   const revision=html.match(/data-portal-version="([^"]+)"/)?.[1];

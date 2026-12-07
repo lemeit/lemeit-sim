@@ -79,7 +79,7 @@ test('el monitor y Acerca de siguen mostrando diagnóstico y datos técnicos',as
  assert.match(elements.get('server-details').innerHTML,/Motor principal/);
  assert.match(elements.get('connection-console').innerHTML,/class="console-boot"/);
  const html=readFileSync(new URL('../../../site/index.html',import.meta.url),'utf8');
- const about=html.split('<dialog id="about-dialog">')[1]?.split('</dialog>')[0]||'';
+ const about=html.match(/<dialog id="about-dialog"[^>]*>([\s\S]*?)<\/dialog>/)?.[1]||'';
  assert.match(about,/DWSIM 10.2.15/);assert.match(about,/https:\/\/dwsim.org\//);
 });
 test('con las dos PC caídas, el modo automático usa la nube como último recurso y lo rotula',async()=>{

@@ -1703,6 +1703,13 @@
    "resumen": "Reactores (conversión y equilibrio), solo con el interruptor en Avanzado: modo térmico por temperatura de salida (como hasta ahora), isotérmico o…"
   },
   {
+   "id": "0.61.1",
+   "rama": "online",
+   "fecha": "2026-12-07",
+   "padre": "0.61.0",
+   "resumen": "Se unifican las cabeceras, cierres y acciones en ventanas. Configuración, Biblioteca y Acerca de se ajustan al contenido. Gráficas y Diagnóstico…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
