@@ -47,6 +47,12 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## 0.61.4 — 2026-12-07
+
+- El logotipo de SimProX de Acerca de, de la consola y de los README usa la misma alternancia de colores que la portada: Σ y «Pro» en óxido, «im» y X en tinta. El logotipo de Desktop del README conserva «Desktop» como superíndice.
+- La wiki (`lemeit-wiki`) recibe el mismo logotipo y la documentación de las vistas Simple y Avanzado y de los modos avanzados de los equipos.
+- Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado.
+
 ## 0.61.3 — 2026-12-07
 
 - El botón Equipos y corrientes abre la biblioteca en Simple aunque esté oculta en Avanzado. El cierre de Explorar proceso tiene menos tamaño y más margen.
