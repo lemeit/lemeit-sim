@@ -7,7 +7,7 @@
 
 **SimProX Desktop** es la versión instalable de SimProX: el mismo editor en español, con gateway y motor DWSIM locales, para trabajar sin conexión. El Ing. Luciano Lamaita lo desarrolla con fines pedagógicos y sin finalidad comercial. Sitio y descargas: https://sim.lemeit.ar/#descargas · [Historial de Desktop](CHANGELOG.md) · [Distribución](DISTRIBUTION.md) · [SimProX Online y repositorio](../README.md).
 
-Base científica y frontend compartido: SimProX 0.54.30. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
+Candidata para pruebas: Desktop 0.61.0-alpha.3. Frontend compartido con SimProX Online 0.61.7. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
 
 **Debian 12 amd64:** compilación 0.54.30-alpha.3 con motor incluido. El flujo de distribución prepara un paquete Debian y un kit con las dependencias del sistema.
 

@@ -1745,6 +1745,13 @@
    "resumen": "El logo, los textos y los íconos de la barra Simple se compactan en ventanas de escritorio medianas para conservar una sola fila."
   },
   {
+   "id": "0.61.7",
+   "rama": "online",
+   "fecha": "2026-12-07",
+   "padre": "0.61.6",
+   "resumen": "Explorar proceso, Gráficas y los diálogos y paneles internos comparten contraste y estilo del botón de cierre, sin resaltado rojo. En Gráficas…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
@@ -2038,6 +2045,27 @@
    "fecha": "2026-12-01",
    "padre": "0.54.30-alpha.2",
    "resumen": "Resultados dinámicos del Ejemplo 20 en el inspector de Vista Completa."
+  },
+  {
+   "id": "0.61.0-alpha.1",
+   "rama": "desktop",
+   "fecha": "2026-12-06",
+   "padre": "0.54.30-alpha.3",
+   "resumen": "Potencia de corrientes de energía en Propiedades y Balances → Corrientes. Caso 8 validado en Propiedades con el motor local de Windows."
+  },
+  {
+   "id": "0.61.0-alpha.2",
+   "rama": "desktop",
+   "fecha": "2026-12-07",
+   "padre": "0.61.0-alpha.1",
+   "resumen": "Paleta de equipos en Simple con íconos y nombres en filas, y columnas según el ancho disponible."
+  },
+  {
+   "id": "0.61.0-alpha.3",
+   "rama": "desktop",
+   "fecha": "2026-12-07",
+   "padre": "0.61.0-alpha.2",
+   "resumen": "Cierres internos consistentes con el tema y tiradores de las ventanas flotantes separados de la barra de desplazamiento."
   },
   {
    "id": "0.54.30-alpha.3",

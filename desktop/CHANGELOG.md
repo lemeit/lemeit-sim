@@ -2,14 +2,25 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
-## En desarrollo
+## 0.61.0-alpha.3 — 2026-12-07 · Candidata
 
-- El logotipo usa los colores de la portada (Σ y «Pro» en óxido, «im» y X en tinta).
+- Cierres internos consistentes con el tema y tiradores de las ventanas flotantes separados de la barra de desplazamiento.
+- Se incluye la barra compacta del modo Simple.
+
+## 0.61.0-alpha.2 — 2026-12-07 · Candidata
+
+- Paleta de equipos en Simple con íconos y nombres en filas, y columnas según el ancho disponible.
+- Confirmación de cierre con las tres acciones alineadas y «Guardar en biblioteca y cerrar» destacada.
+
 - Equipos y corrientes vuelve a abrir la biblioteca en Simple y el botón de cierre de Explorar proceso es más compacto.
 
 - Cabeceras y cierres coherentes en los diálogos y en Gráficas; Biblioteca local, Configuración y Acerca de se ajustan al contenido, sin control de redimensionado. Créditos y licencias usan el mismo marco, con desplazamiento solo en el texto.
 
 - La bienvenida se ajusta al tamaño de la ventana. El editor usa la maximización del sistema y Acerca de muestra la plataforma.
+
+## 0.61.0-alpha.1 — 2026-12-06 · Candidata
+
+- Potencia de corrientes de energía en Propiedades y Balances → Corrientes. Caso 8 validado en Propiedades con el motor local de Windows.
 
 ## 0.54.30-alpha.3 — 2026-12-01
 

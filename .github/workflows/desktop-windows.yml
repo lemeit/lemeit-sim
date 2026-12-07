@@ -1,4 +1,4 @@
-name: Prueba del runtime Desktop en Windows
+name: Instalador de SimProX Desktop para Windows
 
 on:
   workflow_dispatch:
@@ -17,12 +17,28 @@ permissions:
 jobs:
   windows:
     runs-on: windows-2025
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Probar el runtime desde PowerShell
+      - name: Verificar el motor local y construir el instalador
         shell: pwsh
-        run: ./desktop/scripts/build-windows.ps1
+        run: ./desktop/scripts/build-windows.ps1 -BuildInstaller
+      - name: Preparar instalador y suma SHA-256
+        shell: pwsh
+        run: |
+          $bundles = @(Get-ChildItem desktop/src-tauri/target -Recurse -Filter '*-setup.exe' |
+            Where-Object { $_.Directory.Name -eq 'nsis' })
+          if ($bundles.Count -ne 1) { throw "Se esperaba un instalador NSIS, se encontraron $($bundles.Count)." }
+          $installer = $bundles[0]
+          $hash = (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          New-Item -ItemType Directory -Path desktop/dist -Force | Out-Null
+          Copy-Item -LiteralPath $installer.FullName -Destination desktop/dist
+          Set-Content -LiteralPath "desktop/dist/$($installer.Name).sha256" -Encoding ascii -Value "$hash  $($installer.Name)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simprox-windows-x64
+          path: desktop/dist/
+          if-no-files-found: error
