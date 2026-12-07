@@ -1718,7 +1718,7 @@ test('Modo Simple: Ayuda queda junto al tema, Acerca de lista 5 novedades y hay 
   assert.match(await tea.innerText(),/Ayudar a SimProX con un tecito/);
   assert.equal(await tea.locator('.tecito-icon').count(),1);
   assert.equal(await page.locator('#about-dialog h3:has-text("Últimas novedades") + ul > li').count(),5);
-  assert.equal(await page.locator('#about-dialog .about-more a[href="/portada.html#novedades"]').count(),1);
+  assert.equal(await page.locator('#about-dialog .about-more a[href="/historia.html"]').count(),1);
 });
 
 test('Inspector avanzado de máquinas e intercambiador: modos, campos y vuelta a Simple',async t=>{
