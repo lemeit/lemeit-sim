@@ -224,8 +224,6 @@ body[data-workspace-view="simple"] #charts-dialog #charts-export-png {
 }
 
 @media (min-width:1151px) {
-  body[data-workspace-view="simple"] .app-header { flex-wrap:nowrap; }
-  body[data-workspace-view="simple"] .app-header .command-bar { flex-wrap:nowrap; }
   body[data-workspace-view="simple"] .command-bar .project-tools { flex:1 1 0; }
   body[data-workspace-view="simple"] .command-bar #project-title { min-width:0;text-overflow:ellipsis; }
   body[data-workspace-view="simple"] .app-header .header-actions { flex:0 0 auto; }

@@ -1490,11 +1490,17 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   await page.locator('#theme-toggle').click();
   for (const width of [1280,1422]){
     await page.setViewportSize({width,height:800});
-    const toolbar=await page.locator('#calculate-button').boundingBox();
-    const mode=await picker.boundingBox();
-    assert(Math.abs(toolbar.y-mode.y)<8);
-    assert(mode.x+mode.width<=width);
+    for(const target of ['#calculate-button','#workspace-view','#charts-open','#help-menu > summary']){
+      const control=await page.locator(target).boundingBox();
+      assert(control.x>=0&&control.x+control.width<=width,target+' queda dentro de la pantalla');
+    }
   }
+  await page.setViewportSize({width:1280,height:800});
+  await page.addStyleTag({content:'body[data-workspace-view="simple"] .app-header .app-menu > summary { font-size: 15px }'});
+  const help=page.locator('#help-menu > summary');
+  const helpBox=await help.boundingBox();
+  assert(helpBox.x+helpBox.width<=1280);
+  await help.click({trial:true});
   await page.keyboard.press('Alt+Shift+KeyV');
   assert.equal(await picker.getAttribute('aria-checked'),'true');
   await page.keyboard.press('Alt+Shift+KeyV');

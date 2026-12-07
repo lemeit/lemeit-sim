@@ -1724,6 +1724,13 @@
    "resumen": "El botón Equipos y corrientes abre la biblioteca en Simple aunque esté oculta en Avanzado. El cierre de Explorar proceso tiene menos tamaño y más…"
   },
   {
+   "id": "0.61.4",
+   "rama": "online",
+   "fecha": "2026-12-07",
+   "padre": "0.61.3",
+   "resumen": "La cabecera de Simple puede ocupar otra fila para mantener las herramientas y Ayuda dentro del ancho de la pantalla."
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
