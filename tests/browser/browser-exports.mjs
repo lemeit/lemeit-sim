@@ -1621,6 +1621,10 @@ test('La ventana de Gráficas se mueve y redimensiona en Vista Simple',async t=>
   const page=await browserPage(t,result,undefined,'simple');
   await openProject(page,example);
   await page.locator('#calculate-button').click();
+  for(const width of [390,1180,1280]){
+    await page.setViewportSize({width,height:800});
+    await page.locator('#charts-open').click({trial:true});
+  }
   await page.locator('#charts-open').click();
   await page.locator('#charts-content').waitFor();
   assert(await page.getByRole('button',{name:'Descargar PNG'}).isVisible());

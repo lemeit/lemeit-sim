@@ -276,10 +276,15 @@ body[data-workspace-view="simple"] .app-header #theme-toggle{border:1px solid tr
 body[data-workspace-view="simple"] .app-header #theme-toggle:hover,
 body[data-workspace-view="simple"] .app-header .app-menu>summary:hover,
 body[data-workspace-view="simple"] .app-header .app-menu[open]>summary{background:var(--spx-surface-2)!important}
-body[data-workspace-view="simple"] .app-header .command-bar{flex:1 1 auto;min-width:0;flex-wrap:nowrap}
+body[data-workspace-view="simple"] .app-header .command-bar{
+  flex:1 0 auto;min-width:0;max-width:100%;flex-wrap:wrap
+}
+@media (max-width:1150px) {
+  body[data-workspace-view="simple"] .app-header .command-bar{flex-basis:100%}
+}
 body[data-workspace-view="simple"] .app-header .command-bar .project-tools{flex:0 1 150px;min-width:100px}
 body[data-workspace-view="simple"] .app-header .command-bar :is(button):not(#calculate-button){padding-inline:9px}
-body[data-workspace-view="simple"] .app-header .command-bar .simulation-tools{flex-wrap:nowrap;gap:2px}
+body[data-workspace-view="simple"] .app-header .command-bar .simulation-tools{flex-wrap:wrap;gap:2px}
 @media (max-width:1499px){body[data-workspace-view="simple"] .app-header .command-bar .project-tools{display:none}}
 body[data-workspace-view="simple"] .app-header{gap:6px 8px}
 body[data-workspace-view="simple"] .app-header .app-menu>summary{padding:7px 8px}
