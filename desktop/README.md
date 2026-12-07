@@ -1,4 +1,4 @@
-<img src="../site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360"><sup><b>Desktop</b></sup>
+<img src="assets/sim-logo-desktop.svg" alt="SimProX Desktop · Simulación de procesos" width="400">
 
 [![Windows y Debian](https://img.shields.io/badge/plataformas-Windows%20x64%20%2F%20Debian%2012-F4F3EE?style=flat-square&labelColor=2A211A)](DISTRIBUTION.md)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
