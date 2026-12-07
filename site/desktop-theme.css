@@ -233,3 +233,6 @@
 
 .desktop-title-brand { gap: .2rem; }
 .desktop-title-brand sup { transform: translateY(-.65em); font-weight: 650; }
+
+.sim-desktop .sim-shell #desktop-unsaved-dialog{width:min(560px,calc(100vw - 24px))}
+#desktop-unsaved-error:empty{display:none}

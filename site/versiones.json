@@ -2030,7 +2030,7 @@
    "rama": "desktop",
    "fecha": "2026-12-07",
    "padre": "0.61.0-alpha.1",
-   "resumen": "Equipos y corrientes vuelve a abrir la biblioteca en Simple y el botón de cierre de Explorar proceso es más compacto."
+   "resumen": "Confirmación de cierre con las tres acciones alineadas y «Guardar en biblioteca y cerrar» destacada."
   },
   {
    "id": "0.54.30-alpha.3",

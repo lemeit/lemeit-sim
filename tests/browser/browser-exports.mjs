@@ -1311,6 +1311,13 @@ test('Desktop avisa tras calcular y guarda la última corrida antes de cerrar',a
   await page.locator('#calculate-button').click();
   await page.waitForFunction(()=>document.querySelector('#calculation-state').textContent==='Resultados vigentes');
   await closeProject();
+  await warning.waitFor();
+  const buttons=await warning.locator('.dialog-actions button').evaluateAll(nodes=>nodes.map(node=>{
+    const box=node.getBoundingClientRect();
+    return {y:box.y,height:box.height};
+  }));
+  assert.equal(buttons.length,3);
+  assert(buttons.every(button=>button.y===buttons[0].y&&button.height===buttons[0].height));
   const canceled=warning.evaluate(dialog=>new Promise(resolve=>dialog.addEventListener('close',resolve,{once:true})));
   await warning.getByRole('button',{name:'Cancelar'}).click();
   await canceled;
