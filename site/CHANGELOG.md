@@ -47,7 +47,7 @@ El motor DWSIM conserva su propio número de versión.
 
 ## 0.61.2 — 2026-12-07
 
-- Se unifican las cabeceras, cierres y acciones en ventanas. Configuración, Biblioteca y Acerca de se ajustan al contenido. Gráficas y Diagnóstico conservan el ajuste de tamaño.
+- Se unifican las cabeceras, cierres y acciones en ventanas. Configuración, Biblioteca y Acerca de se ajustan al contenido. Créditos y licencias mantienen la cabecera y el botón de salida visibles al desplazar el texto. Gráficas y Diagnóstico conservan el ajuste de tamaño.
 
 ## 0.61.1 — 2026-12-07
 

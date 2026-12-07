@@ -1769,9 +1769,10 @@ footer #session-banner #session-role{font:600 10px/1.4 var(--spx-font-sans);colo
 
 .app-header #admin-nav-link{text-decoration:none;white-space:nowrap}
 #information-dialog{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px)}
-#information-dialog .dialog-body{max-height:55dvh;overflow:auto}
+#information-dialog[open]{display:flex;flex-direction:column}
+#information-dialog .dialog-body{flex:1 1 auto;min-height:0;overflow:auto}
 #information-dialog pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
-#information-dialog .dialog-actions{margin:0;padding:12px 20px}
+#information-dialog .dialog-actions{flex:0 0 auto;margin:0;padding:12px 20px}
 
 .stream-node .connected-port .port{opacity:0}
 .node:hover .connected-port .port,.node.selected .connected-port .port,.node .connected-port:focus .port,.node .connected-port.snap-target .port{opacity:1}

@@ -1667,7 +1667,7 @@ test('Online y Desktop: diálogos compactos, acciones principales y tirador en l
       }));
     }:undefined,'simple');
     await page.setViewportSize({width:1280,height:800});
-    for(const id of ['local-project-dialog','settings-dialog','about-dialog']){
+    for(const id of ['local-project-dialog','settings-dialog','about-dialog','information-dialog']){
       const dialog=page.locator('#'+id);
       await dialog.evaluate(node=>node.showModal());
       assert.equal(await dialog.locator('.sim-dialog-size').count(),0);
@@ -1681,6 +1681,14 @@ test('Online y Desktop: diálogos compactos, acciones principales y tirador en l
       return colors;
     });
     assert.notEqual(colors[0],colors[1]);
+    const information=page.locator('#information-dialog');
+    await information.evaluate(dialog=>{
+      dialog.querySelector('pre').textContent=Array(90).fill('Contenido de la licencia').join('\n');
+      dialog.showModal();
+    });
+    assert(await information.locator('.dialog-body').evaluate(body=>body.scrollHeight>body.clientHeight));
+    await information.getByRole('button',{name:'Volver',exact:true}).click();
+    assert(!await information.isVisible());
     const diagnosis=page.locator('#diagnostics-dialog');
     await diagnosis.evaluate(dialog=>dialog.showModal());
     const grip=diagnosis.getByRole('button',{name:'Redimensionar ventana'});
