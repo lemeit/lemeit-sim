@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 15.** Políticas de firma de Windows y privacidad de Desktop y Online, enlazadas desde la portada.
+
 **Portal · revisión 14.** Novedad del 6 de diciembre: modo térmico de los reactores (SimProX Online 0.61.0).
 
 **Portal · revisión 13.** Novedad del 6 de diciembre: modos avanzados en máquinas e intercambiador (SimProX Online 0.60.0).
