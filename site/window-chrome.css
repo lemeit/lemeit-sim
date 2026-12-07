@@ -42,9 +42,10 @@
 :root .sim-shell #local-project-dialog > .dialog-body{max-height:calc(85dvh - 40px);overflow:auto}
 :root .sim-shell #local-project-dialog .local-project-list{max-height:none;overflow:visible}
 :root .sim-shell #process-explorer-panel .explorer-top #process-explorer-close{
-  width:var(--wc-close);min-width:var(--wc-close);height:var(--wc-close);min-height:var(--wc-close);
-  padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+  flex:0 0 24px;width:24px;min-width:24px;height:24px;min-height:24px;
+  margin-inline-end:8px;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
 }
+:root .sim-shell #process-explorer-panel .explorer-top #process-explorer-close svg{width:13px;height:13px}
 :root .sim-shell #process-explorer-panel .explorer-top #process-explorer-close:hover{
   background:var(--spx-close-bg)!important;color:var(--spx-close-fg)!important;
 }

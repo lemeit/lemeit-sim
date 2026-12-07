@@ -1462,6 +1462,24 @@ test('Desktop: Abrir usa el selector nativo y Exportar PDF confirma el archivo e
  assert.equal(await page.evaluate(()=>globalThis.pdfSignature),'%PDF-');
 });
 
+test('Agregar en Simple abre la biblioteca oculta y permite insertar un equipo',async t=>{
+  const page=await browserPage(t);
+  await openProject(page,example);
+  const equipment=page.locator('.equipment-panel');
+  await page.locator('#diagram-library').evaluate(button=>button.click());
+  assert(await equipment.getAttribute('hidden')!==null);
+  await page.locator('#workspace-view').click();
+  await page.locator('#simple-add').click();
+  const cooler=equipment.locator('[data-type="Cooler"]');
+  await cooler.waitFor();
+  const nodes=page.locator('#diagram .node');
+  const count=await nodes.count();
+  await cooler.click();
+  assert.equal(await nodes.count(),count+1);
+  await page.locator('#workspace-view').click();
+  assert(await equipment.getAttribute('hidden')!==null);
+});
+
 test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   const picker=page.locator('#workspace-view');
@@ -1507,6 +1525,12 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const explorer=page.locator('#process-explorer-panel');
   assert(await explorer.isVisible());
   assert.equal(await explorer.evaluate(el=>el.parentElement.dataset.edge),'right');
+  const close=await explorer.locator('#process-explorer-close').boundingBox();
+  const header=await explorer.locator('.explorer-top').boundingBox();
+  assert.equal(close.width,24);
+  assert.equal(close.height,24);
+  assert(header.x+header.width-close.x-close.width>=8);
+
   const grip=page.locator('.sim-cad-slot[data-edge="right"] > .sim-cad-resizer');
   const initial=await explorer.boundingBox();
   const handle=await grip.boundingBox();

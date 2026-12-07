@@ -3,6 +3,8 @@
   const selector = document.getElementById('workspace-view');
   const add = document.getElementById('simple-add');
   const body = document.body;
+  const equipment = document.querySelector('.equipment-panel');
+  let equipmentWasHidden = equipment.hidden;
   const toolbar = document.querySelector('.command-bar');
   const toolbarHome = document.createComment('command-bar');
   toolbar.before(toolbarHome);
@@ -12,6 +14,12 @@
   const query = new URLSearchParams(location.search);
   const announceView = () => document.dispatchEvent(new Event('simprox-view'));
   function apply(view) {
+    if (view === 'simple') equipmentWasHidden = equipment.hidden;
+    else if (body.dataset.workspaceView === 'simple') {
+      equipment.hidden = equipmentWasHidden;
+      body.classList.remove('simple-palette');
+      add.setAttribute('aria-pressed','false');
+    }
     body.dataset.workspaceView = view;
     const complete = view === 'complete';
     selector.setAttribute('aria-checked', String(complete));
@@ -47,6 +55,7 @@
   });
   add.addEventListener('click', () => {
     const open = body.classList.toggle('simple-palette');
+    if (open) equipment.hidden = false;
     add.setAttribute('aria-pressed', String(open));
     announceView();
   });
