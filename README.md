@@ -11,7 +11,7 @@ Simulador de procesos con interfaz web en español y motor DWSIM. El Ing. Lucian
 SimProX reúne Sim de simulación y Pro de procesos. La X nace de una pregunta: ¿qué pasa si cambio algo en el proceso? La Σ del logotipo se lee como S y recuerda las sumas que hacemos para saber qué entra y qué sale.
 
 El paquete Debian y el comando se llaman `simprox`. El repositorio se llama `lemeit-sim`.
-[Portada y descargas](https://sim.lemeit.ar/) · Portal revisión 16 · [Code signing policy](https://sim.lemeit.ar/firma.html) · [Privacidad](https://sim.lemeit.ar/privacidad.html) · Identidad SimProX en óxido, crema y tinta cálida.
+[Portada y descargas](https://sim.lemeit.ar/) · Portal revisión 17 · [Code signing policy](https://sim.lemeit.ar/firma.html) · [Privacidad](https://sim.lemeit.ar/privacidad.html) · Identidad SimProX en óxido, crema y tinta cálida.
 
 Es un piloto, no una réplica completa del editor de DWSIM.
 [Catálogo de objetos](https://sim.lemeit.ar/catalogo.html) · [Hoja de ruta](docs/roadmap.md).

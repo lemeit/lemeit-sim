@@ -80,5 +80,8 @@ footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2
 .command-copy [role="status"]:empty { display: none; }
 .command-example pre { margin-top: 0; }
 
-.edition h2 sup { margin-inline-start: .2em; font-size: .48em; }
+.edition-title { display: inline-flex; align-items: flex-start; gap: .25rem; max-width: 100%; }
+.edition-title img { width: min(11rem, 52vw); height: auto; min-width: 0; }
+.edition-title sup { font-size: .52em; margin-block-start: .15rem; }
 .edition-online { color: #137343; }
+.edition-desktop { color: var(--accent); }

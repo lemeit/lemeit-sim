@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 17.** Logotipo e identificación visual de Online y Desktop en la portada.
+
 **Portal · revisión 16.** Portada en la dirección principal, acceso directo a /online y páginas independientes de firma y privacidad.
 
 **Portal · revisión 15.** Políticas de firma de Windows y privacidad de Desktop y Online, enlazadas desde la portada.
