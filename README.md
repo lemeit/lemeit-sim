@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![SimProX Online 0.61.4](https://img.shields.io/badge/online-0.61.4-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
+[![SimProX Online 0.61.5](https://img.shields.io/badge/online-0.61.5-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -18,11 +18,25 @@ Es un piloto, no una réplica completa del editor de DWSIM.
 
 **SimProX Online** reúne el ingreso de alumnos y administradores en una portada. Los alumnos ingresan el usuario corto y la clave de su clase. Administración usa el usuario `admin` por defecto y la contraseña existente. El usuario se puede configurar con `SIM_ADMIN_USERNAME`. **SimProX Desktop** muestra una ventana compacta con el progreso del arranque local.
 
-El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro usa los colores de Design Lemeit y su superficie secundaria en el diagrama. En **Vista Completa → Ver → Apariencia** también están Papel cálido, Petróleo y Rojo y negro original.
+El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro usa los colores de Design Lemeit y su superficie secundaria en el diagrama. En **Avanzado → Ver → Apariencia** también están Papel cálido, Petróleo y Rojo y negro original.
 
 ## Vistas del editor
 
-**Vista Simple** prioriza ejemplos, edición del diagrama, cálculo y exploración guiada. **Vista Completa** abre los menús y herramientas del editor. El selector conserva el proyecto, el zoom y la corrida vigente al cambiar de vista.
+El interruptor **Simple | Avanzado** de la barra cambia de vista sin perder el proyecto, el zoom ni la corrida vigente. **Simple** prioriza ejemplos, edición del diagrama, cálculo y exploración guiada, con una barra mínima y la ayuda junto al menú. **Avanzado** abre los menús y herramientas del editor y habilita los **modos de especificación** de los equipos:
+
+| Equipo | Qué se puede especificar en Avanzado |
+| --- | --- |
+| Calentador y enfriador | Calor, variación de temperatura o fracción de vapor de salida; caída de presión |
+| Válvula | Caída de presión, presión de salida o Kv con apertura |
+| Divisor | Fracciones, caudal másico o caudal molar de una salida |
+| Mezclador | Presión de salida: promedio, máxima o mínima |
+| Bomba | Presión de salida, aumento de presión o potencia |
+| Compresor | Presión de salida, aumento, relación de presiones o potencia; adiabático o politrópico |
+| Expansor | Presión de salida, caída de presión o potencia generada |
+| Intercambiador | Calor, temperatura de salida caliente o fría, o área y U; sentido del flujo y caída por lado |
+| Reactores (conversión y equilibrio) | Temperatura de salida, isotérmico o adiabático (solo conversión) y caída de presión |
+
+Los proyectos guardados y la vista Simple no cambian: los modos avanzados son campos opcionales. Todos se comprobaron con el motor DWSIM real (`docs/inventario-equipos-dwsim.md`). El separador flash con temperatura o presión especificadas y las columnas quedan pendientes.
 
 ## Modalidades de SimProX
 
@@ -31,7 +45,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.61.4 · Desktop 0.54.30 | Revisión web 0.61.4. Paquete Debian 0.54.30-alpha.3 publicado. |
+| Estado | SimProX Online 0.61.5 | Paquete publicado: 0.54.30-alpha.3 (Debian y Windows). |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 

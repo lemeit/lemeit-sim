@@ -3,7 +3,7 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 20.** Novedad de Online 0.61.4 sobre la barra adaptable.
+**Portal · revisión 20.** Novedad de Online 0.61.5 sobre la barra adaptable.
 
 **Portal · revisión 19.** Novedad de Online 0.61.3 sobre Equipos y corrientes y Explorar proceso.
 
@@ -49,9 +49,15 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
-## 0.61.4 — 2026-12-07
+## 0.61.5 — 2026-12-07
 
 - La cabecera de Simple puede ocupar otra fila para mantener las herramientas y Ayuda dentro del ancho de la pantalla.
+
+## 0.61.4 — 2026-12-07
+
+- El logotipo de SimProX de Acerca de, de la consola y de los README usa la misma alternancia de colores que la portada: Σ y «Pro» en óxido, «im» y X en tinta. El logotipo de Desktop del README conserva «Desktop» como superíndice.
+- La wiki (`lemeit-wiki`) recibe el mismo logotipo y la documentación de las vistas Simple y Avanzado y de los modos avanzados de los equipos.
+- Afecta también a Desktop (`site/`); se incluirá en el próximo instalador acumulado.
 
 ## 0.61.3 — 2026-12-07
 
