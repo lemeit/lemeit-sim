@@ -114,13 +114,13 @@
 }
 .sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading{
   background:#15181c!important;color:#ebedf0!important;
-  padding:0 0 0 7px!important;min-height:30px!important;
+  padding:0 0 0 10px!important;min-height:30px!important;
 }
 .sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading :is(.sim-cad-float,.sim-cad-position):hover{
   background-color:#363b42!important;border-color:transparent!important;
 }
 .sim-desktop .sim-shell .sim-cad-heading :is(#charts-close,#results-close,.sim-cad-close){
-  width:30px!important;min-width:30px!important;height:27px!important;min-height:27px!important;
+  flex:0 0 36px!important;width:36px!important;min-width:36px!important;height:30px!important;min-height:30px!important;
   border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
   color:inherit!important;font:400 18px/1 system-ui,sans-serif!important;
   padding:0!important;display:inline-flex;align-items:center;justify-content:center;
