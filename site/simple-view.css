@@ -290,3 +290,20 @@ body[data-workspace-view="simple"] .app-header .command-bar{padding-inline:10px 
 body[data-workspace-view="simple"] .app-header .command-bar :is(button):not(#calculate-button){padding-inline:7px}
 body[data-workspace-view="simple"] .header-actions{gap:4px}
 body[data-workspace-view="simple"] .header-actions #help-menu{margin-inline-start:2px;padding-inline-start:6px}
+
+@media (1151px <= width <= 1399px) {
+  body[data-workspace-view="simple"] .app-header { gap: 5px; }
+  body[data-workspace-view="simple"] .app-header .sim-brand img { width: 94px; }
+  body[data-workspace-view="simple"] .app-header .app-menus { gap: 2px; }
+  body[data-workspace-view="simple"] .app-header .command-bar { padding-inline-start: 6px; }
+  body[data-workspace-view="simple"] .app-header :is(.app-menu > summary,.command-bar button,#workspace-view) {
+    font-size: 12px;
+    padding-inline: 5px;
+    gap: 4px;
+  }
+  body[data-workspace-view="simple"] .app-header :is(.app-menus,.command-bar,.header-actions) svg {
+    width: 13px;
+    height: 13px;
+  }
+  body[data-workspace-view="simple"] .app-header #workspace-view .mode-option { padding-inline: 7px; }
+}
