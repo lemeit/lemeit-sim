@@ -18,7 +18,8 @@ cleanup() {
     rm -f "$log"
 }
 trap cleanup EXIT
-python3 - "$root" <<'PY'
+version=$(dpkg-query -W -f='${Version}' simprox)
+python3 - "$root" "${version/~alpha./-alpha.}" <<'PY'
 import json
 import sys
 import time
@@ -39,7 +40,7 @@ else:
 assert catalog['engine'] == 'DWSIM 10.2.15'
 assert catalog['compound_count'] > 0
 with urlopen(base + '/', timeout=5) as response:
-    assert b'0.54.30' in response.read()
+    assert ('SimProX Desktop · ' + sys.argv[2]).encode() in response.read()
 case = (root / 'site/examples/mix.json').read_bytes()
 request = Request(base + '/api/simulate', data=case, headers={'Content-Type': 'application/json'})
 with urlopen(request, timeout=50) as response:

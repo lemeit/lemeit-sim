@@ -31,7 +31,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.61.3 · Desktop 0.54.30 | Revisión web 0.61.3. Paquete Debian 0.54.30-alpha.3 publicado. |
+| Estado | SimProX Online 0.61.3 · Desktop 0.61.0-alpha.2 en pruebas | Revisión web 0.61.3. Paquete Debian 0.54.30-alpha.3 publicado. |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
