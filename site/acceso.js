@@ -2,9 +2,9 @@
  'use strict';
  const el=id=>document.getElementById(id),form=el('access-form'),identity=el('access-identity'),password=el('access-password'),message=el('access-message'),submit=el('access-submit');
  const params=new URLSearchParams(location.search);
- const pages=new Map([['/','abrir el simulador'],['/index.html','abrir el simulador'],['/ejemplos.html','ver los ejemplos'],['/ayuda.html','ver la guía de uso'],['/catalogo.html','consultar el catálogo'],['/adaptacion.html','consultar la guía de adaptación']]);
- const requested=params.get('next'),next=pages.has(requested)?requested:null;
- const destination=role=>next||(['admin','teacher'].includes(role)?'/admin.html':'/');
+ const pages=new Map([['/online','abrir el simulador'],['/index.html','abrir el simulador'],['/ejemplos.html','ver los ejemplos'],['/ayuda.html','ver la guía de uso'],['/catalogo.html','consultar el catálogo'],['/adaptacion.html','consultar la guía de adaptación']]);
+ const requested=params.get('next')==='/'?'/online':params.get('next'),next=pages.has(requested)?requested:null;
+ const destination=role=>next||(['admin','teacher'].includes(role)?'/admin.html':'/online');
  if(next){el('access-notice').textContent='Iniciá sesión para '+pages.get(next)+'. Después de ingresar, volverás a esa página.';el('access-notice').hidden=false;}
 
  form.addEventListener('submit',async event=>{

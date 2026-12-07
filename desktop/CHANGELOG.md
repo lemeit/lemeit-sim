@@ -7,10 +7,8 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 - Corrientes de energía con potencia en Propiedades y Balances → Corrientes.
 - Selector Simple | Avanzado, ventanas uniformes y etiquetas de composición.
 - Modos avanzados en servicios, máquinas, intercambiadores y reactores, disponibles desde el gateway local.
-- Paquetes de prueba para Windows x64 y Debian 12 amd64. La publicación depende de la validación de los artefactos.
-
-
 - La bienvenida se ajusta al tamaño de la ventana. El editor usa la maximización del sistema y Acerca de muestra la plataforma.
+- Paquetes de prueba para Windows x64 y Debian 12 amd64. La publicación depende de la validación de los artefactos.
 
 ## 0.54.30-alpha.3 — 2026-12-01
 

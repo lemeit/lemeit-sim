@@ -28,10 +28,10 @@ const env=(role='student')=>({
 });
 const sessionHeaders={'Cookie':'sim_session='+('b'.repeat(64))};
 const asset=(p)=>({[p]:{data:btoa('ARCHIVO'),type:'text/html'}});
-test('acceso público solo a la pantalla de ingreso',async()=>{
+test('la pantalla de ingreso es pública y el editor exige sesión',async()=>{
  const a=await handle(new Request('https://sim.lemeit.ar/acceso.html'),{},asset('/acceso.html'));
  assert.equal(a.status,200);
- const b=await handle(new Request('https://sim.lemeit.ar/'),{},asset('/index.html'));
+ const b=await handle(new Request('https://sim.lemeit.ar/online'),{},asset('/index.html'));
  assert.equal(b.status,302);
 });
 test('usuario sin sesión no puede consultar ni calcular desde el motor',async()=>{

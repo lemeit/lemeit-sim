@@ -16,6 +16,16 @@ test('ingreso y continuar vuelven a ejemplos con aviso claro',async()=>{
 });
 test('destinos externos, scripts, API y administración no se aceptan como retorno',async()=>{
  for(const path of ['https://evil.test/','//evil.test/','/\\evil.test/','/api/auth/me','/admin.html','/app.js']){
-  const h=setup(path);await settle();assert.equal(h.el('access-notice').hidden,true,path);await h.events['access-form:submit']({preventDefault(){}});assert.deepEqual(h.destinations,['/'],path);
+  const h=setup(path);await settle();assert.equal(h.el('access-notice').hidden,true,path);await h.events['access-form:submit']({preventDefault(){}});assert.deepEqual(h.destinations,['/online'],path);
+ }
+});
+
+test('las rutas de retorno nueva y anterior abren Online',async()=>{
+ for(const path of ['/online','/']){
+  const h=setup(path);
+  await settle();
+  assert.equal(h.el('access-continue').href,'/online');
+  await h.events['access-form:submit']({preventDefault(){}});
+  assert.deepEqual(h.destinations,['/online']);
  }
 });

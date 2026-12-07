@@ -26,10 +26,21 @@ test('deniega cálculos sin configuración de acceso',async()=>{
  const r=await workerHandle(new Request('https://sim.lemeit.ar/api/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}),{});
  assert.equal(r.status,503);
 });
-test('la raíz redirige a la portada si no existe sesión',async()=>{
- const r=await workerHandle(new Request('https://sim.lemeit.ar/'),{});
- assert.equal(r.status,302);
- assert.equal(r.headers.get('Location'),'https://sim.lemeit.ar/portada.html');
+test('la raíz y las políticas son públicas con o sin sesión',async()=>{
+ for(const [route,asset] of [['/','/portada.html'],['/firma.html','/firma.html'],['/privacidad.html','/privacidad.html']]){
+  const request=new Request('https://sim.lemeit.ar'+route);
+  const assets={[asset]:{type:'text/html',data:btoa(asset)}};
+  for(const serve of [workerHandle,handle]){
+   const response=await serve(request,{},assets);
+   assert.equal(response.status,200);
+   assert.equal(await response.text(),asset);
+  }
+ }
+});
+test('Online envía al acceso cuando no hay sesión',async()=>{
+ const response=await workerHandle(new Request('https://sim.lemeit.ar/online'),{});
+ assert.equal(response.status,302);
+ assert.equal(response.headers.get('Location'),'https://sim.lemeit.ar/acceso.html?next=%2Fonline');
 });
 
 test('el logo de Debian se sirve sin iniciar sesión',async()=>{
@@ -44,7 +55,7 @@ test('el logo de Debian se sirve sin iniciar sesión',async()=>{
 });
 
 test('interfaz disponible sin motor',async()=>{
-  const r=await handle(new Request('https://sim.lemeit.ar/'),{}, {'/index.html':{type:'text/html',data:btoa('Editor')}});
+  const r=await handle(new Request('https://sim.lemeit.ar/online'),{}, {'/index.html':{type:'text/html',data:btoa('Editor')}});
   assert.equal(r.status,200);assert.equal(await r.text(),'Editor');
   assert.match(r.headers.get('Cache-Control'),/no-transform/);
   assert.match(r.headers.get('Content-Security-Policy'),/script-src 'self';/);

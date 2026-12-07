@@ -1,10 +1,6 @@
-<img src="site/assets/icon-192.png" alt="Monograma SimProX" width="64">
-
-**Portada:** Portal · revisión 14. Se numera por separado de SimProX Online.
-
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![Revisión web 0.61.0](https://img.shields.io/badge/portal-0.61.0-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar)
+[![SimProX Online 0.61.1](https://img.shields.io/badge/online-0.61.1-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -15,7 +11,7 @@ Simulador de procesos con interfaz web en español y motor DWSIM. El Ing. Lucian
 SimProX reúne Sim de simulación y Pro de procesos. La X nace de una pregunta: ¿qué pasa si cambio algo en el proceso? La Σ del logotipo se lee como S y recuerda las sumas que hacemos para saber qué entra y qué sale.
 
 El paquete Debian y el comando se llaman `simprox`. El repositorio se llama `lemeit-sim`.
-Sitio y descargas: https://sim.lemeit.ar/portada.html · Identidad SimProX en óxido, crema y tinta cálida.
+[Portada y descargas](https://sim.lemeit.ar/) · Portal revisión 17 · [Code signing policy](https://sim.lemeit.ar/firma.html) · [Privacidad](https://sim.lemeit.ar/privacidad.html) · Identidad SimProX en óxido, crema y tinta cálida.
 
 Es un piloto, no una réplica completa del editor de DWSIM.
 [Catálogo de objetos](https://sim.lemeit.ar/catalogo.html) · [Hoja de ruta](docs/roadmap.md).
@@ -35,7 +31,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 | Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.61.0 · Desktop 0.54.30 | Revisión web 0.61.0. Desktop 0.61.0-alpha.1 en preparación para Windows y Debian. La descarga publicada es 0.54.30-alpha.3. |
+| Estado | SimProX Online 0.61.1 · Desktop 0.54.30 | Revisión web 0.61.1. Desktop 0.61.0-alpha.1 en preparación para Windows y Debian. La descarga publicada es 0.54.30-alpha.3. |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 

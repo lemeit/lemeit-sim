@@ -1,6 +1,13 @@
-# SimProX Desktop
+<img src="../site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360"><sup><b>Desktop</b></sup>
 
-Candidata Desktop 0.61.0-alpha.1, con editor y gateway de SimProX 0.61.0. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
+[![Windows y Debian](https://img.shields.io/badge/plataformas-Windows%20x64%20%2F%20Debian%2012-F4F3EE?style=flat-square&labelColor=2A211A)](DISTRIBUTION.md)
+[![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
+[![Estado alpha](https://img.shields.io/badge/estado-alpha-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](CHANGELOG.md)
+[![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](../LICENSE)
+
+**SimProX Desktop** es la versión instalable de SimProX: el mismo editor en español, con gateway y motor DWSIM locales, para trabajar sin conexión. El Ing. Luciano Lamaita lo desarrolla con fines pedagógicos y sin finalidad comercial. Sitio y descargas: https://sim.lemeit.ar/#descargas · [Historial de Desktop](CHANGELOG.md) · [Distribución](DISTRIBUTION.md) · [SimProX Online y repositorio](../README.md).
+
+Candidata Desktop 0.61.0-alpha.1, con editor y gateway de SimProX 0.61.1. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
 
 **Debian 12 amd64:** compilación 0.54.30-alpha.3 con motor incluido. El flujo de distribución prepara un paquete Debian y un kit con las dependencias del sistema.
 

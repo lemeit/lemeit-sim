@@ -106,14 +106,15 @@ export async function handle(request, env, assets=ASSETS) {
   }
   if(!['GET','HEAD'].includes(request.method))return error(405,'Método no disponible.');
   if(url.pathname==='/identidad.html')return Response.redirect(url.origin+'/portada.html',302);
-  const path=url.pathname==='/'?'/index.html':url.pathname;
+  if(url.pathname==='/online/')return Response.redirect(url.origin+'/online'+url.search,302);
+  const path=url.pathname==='/'?'/portada.html':url.pathname==='/online'?'/index.html':url.pathname;
   // La portada de acceso es pública; el resto, incluido el editor y el panel,
   // requiere una sesión vigente. No confiar en ocultar botones con JavaScript.
-  const publicPaths=new Set(['/portada.html','/portada.css','/portada.js','/historia.html','/historia.js','/historia.css','/versiones.json','/lemeit-signature.css','/acceso.html','/acceso.css','/assets/sim-wordmark-pro-claro.svg','/assets/sim-wordmark-pro-oscuro.svg','/assets/icon-192.png','/assets/pwa-icon-192.png','/assets/pwa-icon-512.png','/assets/icon-512.png','/assets/icon-maskable-512.png','/acceso.js','/simprox-theme.css','/style.css','/theme-toggle.js','/favicon.ico','/assets/favicon.svg','/assets/tecito.svg','/assets/sim-wordmark.svg','/assets/sim-wordmark-lemeit.svg','/assets/sim-wordmark-lemeit-dark.svg','/assets/sim-logo.svg','/assets/welcome-flow.svg','/assets/welcome-brand.svg','/assets/debian-openlogo.svg','/licenses/NOTICE.md','/creditos.html','/licenses/Asap-OFL.txt','/licenses/DWSIM-GPL-3.txt','/licenses/jsPDF-MIT.txt','/licenses/svg2pdf-MIT.txt','/manifest.webmanifest','/sw.js','/offline.html']);
+  const publicPaths=new Set(['/firma.html','/privacidad.html','/portada.html','/portada.css','/portada.js','/historia.html','/historia.js','/historia.css','/versiones.json','/lemeit-signature.css','/acceso.html','/acceso.css','/assets/sim-wordmark-pro-claro.svg','/assets/sim-wordmark-pro-oscuro.svg','/assets/icon-192.png','/assets/pwa-icon-192.png','/assets/pwa-icon-512.png','/assets/icon-512.png','/assets/icon-maskable-512.png','/acceso.js','/simprox-theme.css','/style.css','/theme-toggle.js','/favicon.ico','/assets/favicon.svg','/assets/tecito.svg','/assets/sim-wordmark.svg','/assets/sim-wordmark-lemeit.svg','/assets/sim-wordmark-lemeit-dark.svg','/assets/sim-logo.svg','/assets/welcome-flow.svg','/assets/welcome-brand.svg','/assets/debian-openlogo.svg','/licenses/NOTICE.md','/creditos.html','/licenses/Asap-OFL.txt','/licenses/DWSIM-GPL-3.txt','/licenses/jsPDF-MIT.txt','/licenses/svg2pdf-MIT.txt','/manifest.webmanifest','/sw.js','/offline.html']);
   if(!publicPaths.has(path)){
     const gate=await authorize(request,env,['/admin.html','/admin-classes.js','/admin-accounts.js','/admin-groups.js'].includes(path)?'staff':path==='/admin-monitor.js'?'admin':'student');
     if(!gate.ok){
-      if(path==='/index.html')return Response.redirect(url.origin+(url.pathname==='/'?'/portada.html':'/acceso.html'),302);
+      if(path==='/index.html')return Response.redirect(url.origin+(url.pathname==='/online'?'/acceso.html?next=%2Fonline':'/acceso.html'),302);
       if(path==='/admin.html'&&[401,403].includes(gate.response.status))return Response.redirect(url.origin+'/acceso.html?role=admin',302);
       if(path.endsWith('.html')&&[401,403].includes(gate.response.status)){
         const login=new URL('/acceso.html',url);login.searchParams.set('next',path);
