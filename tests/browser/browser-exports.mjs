@@ -1462,14 +1462,14 @@ test('Desktop: Abrir usa el selector nativo y Exportar PDF confirma el archivo e
  assert.equal(await page.evaluate(()=>globalThis.pdfSignature),'%PDF-');
 });
 
-test('Agregar en Simple abre la biblioteca oculta y permite insertar un equipo',async t=>{
+test('Equipos y corrientes en Simple abre la biblioteca oculta y permite insertar un equipo',async t=>{
   const page=await browserPage(t);
   await openProject(page,example);
   const equipment=page.locator('.equipment-panel');
   await page.locator('#diagram-library').evaluate(button=>button.click());
   assert(await equipment.getAttribute('hidden')!==null);
   await page.locator('#workspace-view').click();
-  await page.locator('#simple-add').click();
+  await page.getByRole('button',{name:'Equipos y corrientes',exact:true}).click();
   const cooler=equipment.locator('[data-type="Cooler"]');
   await cooler.waitFor();
   const nodes=page.locator('#diagram .node');

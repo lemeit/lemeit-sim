@@ -3,7 +3,7 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 19.** Novedad de Online 0.61.3 sobre Agregar y Explorar proceso.
+**Portal · revisión 19.** Novedad de Online 0.61.3 sobre Equipos y corrientes y Explorar proceso.
 
 **Portal · revisión 18.** Novedad de Online 0.61.2 sobre ventanas y botones.
 
@@ -49,7 +49,7 @@ El motor DWSIM conserva su propio número de versión.
 
 ## 0.61.3 — 2026-12-07
 
-- Agregar abre la biblioteca de equipos en Simple aunque esté oculta en Avanzado. El cierre de Explorar proceso tiene menos tamaño y más margen.
+- El botón Equipos y corrientes abre la biblioteca en Simple aunque esté oculta en Avanzado. El cierre de Explorar proceso tiene menos tamaño y más margen.
 
 ## 0.61.2 — 2026-12-07
 
