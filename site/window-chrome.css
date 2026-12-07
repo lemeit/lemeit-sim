@@ -46,3 +46,16 @@
   margin-inline-end:8px;
 }
 :root .sim-shell #process-explorer-panel .explorer-top #process-explorer-close svg{width:13px;height:13px}
+
+/* Balances conserva la altura de sus controles de acoplamiento. */
+:root .sim-shell #results-panel .results-tools #results-close{
+  flex-basis:23px;width:23px;min-width:23px;height:23px;min-height:23px
+}
+@media (min-width: 761px) {
+  :root .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] {
+    padding-block-end:24px!important;
+  }
+  :root .sim-shell #charts-dialog[data-sim-cad-mode="float"]{
+    padding-block-end:24px!important;
+  }
+}

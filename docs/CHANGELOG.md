@@ -55,7 +55,7 @@ El motor DWSIM conserva su propio número de versión.
 
 ## 0.61.7 — 2026-12-07
 
-- Explorar proceso, Gráficas y los diálogos y paneles internos comparten contraste y estilo del botón de cierre, sin resaltado rojo.
+- Explorar proceso, Gráficas y los diálogos y paneles internos comparten contraste y estilo del botón de cierre, sin resaltado rojo. En Gráficas flotante, el tirador de tamaño queda debajo de la zona de desplazamiento.
 
 ## 0.61.6 — 2026-12-07
 

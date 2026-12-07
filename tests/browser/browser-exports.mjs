@@ -1764,7 +1764,11 @@ test('Online y Desktop: diálogos compactos, acciones principales y tirador en l
     const title=await charts.locator('.panel-heading').boundingBox();
     assert(Math.abs(panel.x-title.x)<=2);
     assert(Math.abs(panel.width-title.width)<=2);
-    assert(await charts.locator('.sim-cad-size-grip').isVisible());
+    const chartGrip=charts.locator('.sim-cad-size-grip');
+    assert(await chartGrip.isVisible());
+    const chartBody=await charts.locator('.charts-body').boundingBox();
+    const chartHandle=await chartGrip.boundingBox();
+    assert(chartBody.y+chartBody.height<=chartHandle.y,'El tirador queda debajo del área de scroll');
     assert.deepEqual(await closeStyle(charts.locator('#charts-close')),standard);
     await charts.locator('#charts-close').click();
   }
