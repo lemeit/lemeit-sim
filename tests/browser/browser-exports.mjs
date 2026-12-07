@@ -863,14 +863,14 @@ test('Calcular propio, tema único y navegación integrada',async t=>{
   assert.equal(await appearance.inputValue(),'light');
   await page.goto(new URL('/admin.html',page.url()).href,{waitUntil:'networkidle'});
   assert.equal(await page.locator('#theme-toggle').count(),1);
-  assert.equal(await page.locator('.admin-header-navigation a[href="/"]').count(),1);
+  assert.equal(await page.locator('.admin-header-navigation a[href="/online"]').count(),1);
   await page.goto(new URL('/acceso.html',page.url()).href,{waitUntil:'networkidle'});
   assert.equal(await page.locator('.access-page > header').count(),0);
   assert(await page.getByRole('heading',{name:'SimProX'}).isVisible());
   assert(await page.getByLabel('Usuario',{exact:true}).isVisible());
   assert(await page.getByLabel('Clave',{exact:true}).isVisible());
   assert.equal(await page.locator('#access-form input').count(),2);
-  assert.equal(await page.getByRole('link',{name:'Volver a la portada',exact:true}).getAttribute('href'),'/portada.html');
+  assert.equal(await page.getByRole('link',{name:'Volver a la portada',exact:true}).getAttribute('href'),'/');
   await page.route('**/api/auth/login',async route=>{
     assert.deepEqual(route.request().postDataJSON(),{username:'lab-ind',password:'TEST-CLASS-CODE'});
     await route.fulfill({status:401,json:{error:'Credencial incorrecta o código vencido.'}});
