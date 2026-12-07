@@ -1731,6 +1731,13 @@
    "resumen": "El logotipo de SimProX de Acerca de, de la consola y de los README usa la misma alternancia de colores que la portada: Σ y «Pro» en óxido, «im» y…"
   },
   {
+   "id": "0.61.5",
+   "rama": "online",
+   "fecha": "2026-12-07",
+   "padre": "0.61.4",
+   "resumen": "La cabecera de Simple puede ocupar otra fila para mantener las herramientas y Ayuda dentro del ancho de la pantalla."
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
