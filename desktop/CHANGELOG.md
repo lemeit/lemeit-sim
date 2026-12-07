@@ -4,6 +4,8 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 
 ## En desarrollo
 
+- Equipos y corrientes vuelve a abrir la biblioteca en Simple y el botón de cierre de Explorar proceso es más compacto.
+
 - Cabeceras y cierres coherentes en los diálogos y en Gráficas; Biblioteca local, Configuración y Acerca de se ajustan al contenido, sin control de redimensionado. Créditos y licencias usan el mismo marco, con desplazamiento solo en el texto.
 
 - La bienvenida se ajusta al tamaño de la ventana. El editor usa la maximización del sistema y Acerca de muestra la plataforma.

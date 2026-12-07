@@ -1717,6 +1717,13 @@
    "resumen": "Se unifican las cabeceras, cierres y acciones en ventanas. Configuración, Biblioteca y Acerca de se ajustan al contenido. Créditos y licencias…"
   },
   {
+   "id": "0.61.3",
+   "rama": "online",
+   "fecha": "2026-12-07",
+   "padre": "0.61.2",
+   "resumen": "El botón Equipos y corrientes abre la biblioteca en Simple aunque esté oculta en Avanzado. El cierre de Explorar proceso tiene menos tamaño y más…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
