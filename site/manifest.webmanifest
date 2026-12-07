@@ -4,7 +4,7 @@
   "short_name": "SimProX",
   "description": "Simulación de procesos con motor DWSIM. Los cálculos requieren conexión al servidor.",
   "lang": "es-AR",
-  "start_url": "/",
+  "start_url": "/online",
   "scope": "/",
   "display": "standalone",
   "background_color": "#101215",
