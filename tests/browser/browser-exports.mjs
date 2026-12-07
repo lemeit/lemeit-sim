@@ -1500,6 +1500,8 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const help=page.locator('#help-menu > summary');
   const helpBox=await help.boundingBox();
   assert(helpBox.x+helpBox.width<=1280);
+  const brandBox=await page.locator('.sim-brand').boundingBox();
+  assert(Math.abs(helpBox.y+helpBox.height/2-brandBox.y-brandBox.height/2)<4,'Ayuda comparte fila con el logo a 1280 px');
   await help.click({trial:true});
   await page.keyboard.press('Alt+Shift+KeyV');
   assert.equal(await picker.getAttribute('aria-checked'),'true');
