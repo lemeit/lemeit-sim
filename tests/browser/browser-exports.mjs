@@ -1709,6 +1709,28 @@ test('Online y Desktop: diálogos compactos, acciones principales y tirador en l
       assert.equal(await dialog.locator('.sim-dialog-size').count(),0);
       await dialog.locator('.dialog-heading .dialog-close').click();
     }
+    const closeStyle=async button=>{
+      const read=()=>button.evaluate(node=>{
+        const style=getComputedStyle(node);
+        return [style.backgroundColor,style.color,style.borderTopColor,style.borderTopLeftRadius];
+      });
+      await page.mouse.move(0,0);
+      await button.evaluate(node=>{node.blur();node.style.transition='none';});
+      const normal=await read();
+      await button.hover();
+      return {normal,hover:await read()};
+    };
+    const settings=page.locator('#settings-dialog');
+    await settings.evaluate(dialog=>dialog.showModal());
+    const standard=await closeStyle(settings.locator('.dialog-close'));
+    assert.notEqual(standard.normal[0],standard.hover[0]);
+    await settings.locator('.dialog-close').click();
+    await openProject(page,example);
+    await page.locator('#calculate-button').click();
+    await page.locator('#process-explorer-open').click();
+    const explorerClose=page.locator('#process-explorer-close');
+    assert.deepEqual(await closeStyle(explorerClose),standard);
+    await explorerClose.click();
     const colors=await page.locator('#local-project-dialog').evaluate(dialog=>{
       dialog.showModal();
       const colors=[...dialog.querySelectorAll('.local-project-controls button')]
@@ -1743,6 +1765,7 @@ test('Online y Desktop: diálogos compactos, acciones principales y tirador en l
     assert(Math.abs(panel.x-title.x)<=2);
     assert(Math.abs(panel.width-title.width)<=2);
     assert(await charts.locator('.sim-cad-size-grip').isVisible());
+    assert.deepEqual(await closeStyle(charts.locator('#charts-close')),standard);
     await charts.locator('#charts-close').click();
   }
 });

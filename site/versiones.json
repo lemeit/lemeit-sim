@@ -1745,6 +1745,13 @@
    "resumen": "El logo, los textos y los íconos de la barra Simple se compactan en ventanas de escritorio medianas para conservar una sola fila."
   },
   {
+   "id": "0.61.7",
+   "rama": "online",
+   "fecha": "2026-12-07",
+   "padre": "0.61.6",
+   "resumen": "Explorar proceso, Gráficas y los diálogos y paneles internos comparten contraste y estilo del botón de cierre, sin resaltado rojo."
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
