@@ -4,6 +4,7 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 
 ## En desarrollo
 
+- El logotipo usa los colores de la portada (Σ y «Pro» en óxido, «im» y X en tinta).
 - Equipos y corrientes vuelve a abrir la biblioteca en Simple y el botón de cierre de Explorar proceso es más compacto.
 
 - Cabeceras y cierres coherentes en los diálogos y en Gráficas; Biblioteca local, Configuración y Acerca de se ajustan al contenido, sin control de redimensionado. Créditos y licencias usan el mismo marco, con desplazamiento solo en el texto.
