@@ -1707,6 +1707,13 @@
    "rama": "online",
    "fecha": "2026-12-07",
    "padre": "0.61.0",
+   "resumen": "Acerca de: «Historia de versiones» e «Historial detallado» reemplazan al enlace a la portada, que ahora muestra solo las 5 últimas novedades,…"
+  },
+  {
+   "id": "0.61.2",
+   "rama": "online",
+   "fecha": "2026-12-07",
+   "padre": "0.61.1",
    "resumen": "Se unifican las cabeceras, cierres y acciones en ventanas. Configuración, Biblioteca y Acerca de se ajustan al contenido. Gráficas y Diagnóstico…"
   },
   {

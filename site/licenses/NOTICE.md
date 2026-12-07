@@ -82,3 +82,12 @@ El PDF usa los paquetes de navegador publicados de [jsPDF 4.2.1](https://github.
 y [svg2pdf.js 2.9.0](https://github.com/yWorks/svg2pdf.js/tree/v2.9.0). Los archivos
 UMD están en `vendor/` y se sirven desde el portal. Ver `jsPDF-MIT.txt` y
 `svg2pdf-MIT.txt`. Los encabezados de los paquetes conservan sus avisos de terceros.
+
+## Logotipo de Debian
+
+`assets/debian-openlogo.svg` es el logotipo de uso abierto de Debian, © 1999 Software in the Public Interest, Inc., con licencia CC BY-SA 3.0.
+Fuente: https://www.debian.org/logos/openlogo-nd.svg. Se usa sin cambios para identificar el paquete para Debian. Debian es una marca registrada de SPI.
+
+## Íconos propios
+
+`assets/tecito.svg` y los íconos de plataforma de la portada (ventana de Windows, sin relación con el logotipo de Microsoft) son dibujos propios de SimProX, con la misma licencia del proyecto (GPL-3.0-or-later). «Windows» es una marca registrada de Microsoft y solo se nombra para indicar compatibilidad.
