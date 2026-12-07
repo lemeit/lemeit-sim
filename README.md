@@ -1,6 +1,6 @@
 <img src="site/assets/icon-192.png" alt="Monograma SimProX" width="64">
 
-**Portada:** Portal · revisión 10. Se numera por separado de SimProX Online.
+**Portada:** Portal · revisión 15. Se numera por separado de SimProX Online.
 
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
@@ -15,7 +15,7 @@ Simulador de procesos con interfaz web en español y motor DWSIM. El Ing. Lucian
 SimProX reúne Sim de simulación y Pro de procesos. La X nace de una pregunta: ¿qué pasa si cambio algo en el proceso? La Σ del logotipo se lee como S y recuerda las sumas que hacemos para saber qué entra y qué sale.
 
 El paquete Debian y el comando se llaman `simprox`. El repositorio se llama `lemeit-sim`.
-Sitio y descargas: https://sim.lemeit.ar/portada.html · Identidad SimProX en óxido, crema y tinta cálida.
+Sitio y descargas: https://sim.lemeit.ar/portada.html · [Code signing policy](https://sim.lemeit.ar/portada.html#code-signing-policy) · [Privacidad](https://sim.lemeit.ar/portada.html#privacidad) · Identidad SimProX en óxido, crema y tinta cálida.
 
 Es un piloto, no una réplica completa del editor de DWSIM.
 [Catálogo de objetos](https://sim.lemeit.ar/catalogo.html) · [Hoja de ruta](docs/roadmap.md).

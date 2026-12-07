@@ -88,8 +88,24 @@
             <h3>Actualizar una instalación existente</h3>
             <p>Guardá tu proyecto y cerrá SimProX. Descargá y ejecutá el instalador de la nueva versión con el mismo usuario de Windows. Conservá la carpeta de instalación actual para actualizar esa copia.</p>
           </details>
+          <p class="secondary"><a href="#code-signing-policy" lang="en">Code signing policy</a> · <a href="#privacidad">Política de privacidad</a></p>
         </section>
       </div>
+      <section class="project-section" id="code-signing-policy" aria-labelledby="signing-title">
+        <h2 id="signing-title" lang="en">Code signing policy</h2>
+        <p>El instalador de SimProX Desktop para Windows está sin firma digital. La incorporación de <a href="https://about.signpath.io/">SignPath.io</a> para la firma y de <a href="https://signpath.org/">SignPath Foundation</a> para el certificado está pendiente de aprobación.</p>
+        <p>Luciano Lamaita (<a href="https://github.com/lemeit">@lemeit</a>) mantiene y revisa el código del proyecto y será responsable de aprobar las solicitudes de firma de cada versión.</p>
+        <p>Consultá la <a href="#privacidad-desktop">privacidad de Desktop</a>.</p>
+      </section>
+      <section class="project-section" id="privacidad" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Política de privacidad de SimProX</h2>
+        <h3 id="privacidad-desktop">SimProX Desktop</h3>
+        <p>Desktop puede ejecutar simulaciones sin conexión. El motor incluido procesa los datos del diagrama en la misma computadora y los archivos de proyecto se guardan en la ubicación que elijas. Los enlaces al manual, la wiki y otros sitios abren servicios externos si decidís visitarlos. Esos sitios aplican sus propias políticas de privacidad.</p>
+        <h3>SimProX Online</h3>
+        <p>Online usa datos de acceso, rol y sesión para administrar el ingreso a las clases. Según el tipo de cuenta, registra el nombre o alias y la clase asociada. Usa una cookie para mantener la sesión y un identificador derivado de la dirección IP para limitar intentos de acceso.</p>
+        <p>Cuando guardás un proyecto en línea, el servicio almacena su nombre y contenido asociados a tu cuenta. Al solicitar un cálculo, los datos del diagrama se envían al motor de cálculo seleccionado, que puede ser el motor de respaldo en la nube. La infraestructura web y la base de datos de Online se alojan en <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
+        <p>Para consultas sobre tus datos o para solicitar su acceso, corrección o eliminación, escribí a <a href="mailto:info@lemeit.ar">info@lemeit.ar</a>.</p>
+      </section>
       <section class="project-section" aria-labelledby="motor-title">
         <h2 id="motor-title">Cómo funciona</h2>
         <p>Los cálculos los realiza <a href="https://dwsim.org/">DWSIM</a>, un simulador de procesos químicos de código abierto. A partir de los datos del diagrama, calcula las propiedades de las corrientes y resuelve los balances. SimProX presenta los resultados junto al diagrama para explorar el efecto de distintas condiciones de operación.</p>
@@ -99,6 +115,7 @@
       <section class="project-section" id="novedades" aria-labelledby="news-title">
         <h2 id="news-title">Novedades del proyecto</h2>
         <ul class="releases">
+          <li><time datetime="2026-12-07">7 de diciembre de 2026</time><strong>Portal · Firma y privacidad</strong><p>La portada explica el estado de la firma del instalador de Windows y qué datos maneja cada edición de SimProX.</p></li>
           <li><time datetime="2026-12-06">6 de diciembre de 2026</time><strong>Online 0.61.0 · Modo térmico de los reactores</strong><p>Con el interruptor en Avanzado, los reactores de conversión y de equilibrio se pueden resolver con la temperatura de salida, de forma isotérmica o, en el de conversión, de forma adiabática, y con caída de presión. En modo Simple todo sigue igual.</p></li>
           <li><time datetime="2026-12-06">6 de diciembre de 2026</time><strong>Online 0.60.0 · Modos avanzados en máquinas e intercambiador</strong><p>Con el interruptor en Avanzado, la bomba, el compresor y el expansor se pueden especificar por presión de salida, diferencia de presión, relación de presiones o potencia, y el compresor admite camino politrópico. El intercambiador permite fijar una temperatura de salida, o el área y el coeficiente U, con caídas de presión por lado. En modo Simple todo sigue igual.</p></li>
           <li><time datetime="2026-12-06">6 de diciembre de 2026</time><strong>Online 0.59.1 · Menú más claro y Tecito</strong><p>En modo Simple el menú sigue el orden de trabajo (Archivo y Ejemplos, Agregar, Calcular y resultados) y Ayuda queda aparte, junto al tema. «Acerca de» muestra solo las últimas novedades y enlaza al resto. La taza de Tecito ahora es propia, con los colores de cada tema: «Ayudar a SimProX con un tecito».</p></li>
@@ -130,7 +147,7 @@
       <div class="contact"><a href="mailto:info@lemeit.ar">Contacto</a> · <a href="https://tecito.app/simprox" target="_blank" rel="noopener noreferrer"><span class="tecito-icon" aria-hidden="true"></span>Ayudar a SimProX con un tecito</a></div>
       <a href="https://wiki.lemeit.ar/sim/">Wiki del proyecto</a>
       <a href="/creditos.html">Créditos y licencias</a>
-      <small class="portal-revision muted">Portal · revisión 14</small>
+      <small class="portal-revision muted">Portal · revisión 15</small>
     </footer>
   </div>
 </body>
