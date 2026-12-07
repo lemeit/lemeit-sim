@@ -2030,7 +2030,7 @@
    "rama": "desktop",
    "fecha": "2026-12-07",
    "padre": "0.61.0-alpha.1",
-   "resumen": "Confirmación de cierre con las tres acciones alineadas y «Guardar en biblioteca y cerrar» destacada."
+   "resumen": "Paleta de equipos en Simple con íconos y nombres en filas, y columnas según el ancho disponible."
   },
   {
    "id": "0.54.30-alpha.3",

@@ -1479,6 +1479,13 @@ test('Equipos y corrientes en Simple abre la biblioteca oculta y permite inserta
   await page.getByRole('button',{name:'Equipos y corrientes',exact:true}).click();
   const cooler=equipment.locator('[data-type="Cooler"]');
   await cooler.waitFor();
+  const layout=await cooler.evaluate(button=>{
+    const icon=button.querySelector('svg').getBoundingClientRect();
+    const label=button.querySelector('span').getBoundingClientRect();
+    const card=button.getBoundingClientRect();
+    return icon.right<label.left&&label.right<=card.right&&label.bottom<=card.bottom;
+  });
+  assert(layout,'El símbolo y el nombre entran en el botón sin superponerse');
   const nodes=page.locator('#diagram .node');
   const count=await nodes.count();
   await cooler.click();

@@ -4,6 +4,7 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 
 ## 0.61.0-alpha.2 — 2026-12-07 · Candidata
 
+- Paleta de equipos en Simple con íconos y nombres en filas, y columnas según el ancho disponible.
 - Confirmación de cierre con las tres acciones alineadas y «Guardar en biblioteca y cerrar» destacada.
 
 - Equipos y corrientes vuelve a abrir la biblioteca en Simple y el botón de cierre de Explorar proceso es más compacto.
