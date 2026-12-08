@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 28.** Novedad de Online 0.63.1 sobre la columna rigurosa.
+
 **Portal · revisión 27.** Novedad de Online 0.63.0 sobre la columna shortcut.
 
 **Portal · revisión 26.** Novedad de Online 0.62.2 sobre el bloque Especificación.
@@ -62,6 +64,15 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.63.1 — 2026-12-08
+
+- **Columna de destilación rigurosa** (etapa por etapa), en Simple y Avanzado: una alimentación, destilado (salida 1) y fondo (salida 2), condensador total. Se eligen etapas (4 a 100), etapa de alimentación, especificación del condensador (reflujo L/D o caudal de destilado), del reboiler (caudal de fondo o carga térmica) y presiones de cabeza y fondo.
+- Resultados: cargas del condensador y del reboiler, temperaturas de cabeza y fondo y perfil de temperatura por etapa. No hace falta conectar corrientes de energía.
+- Igual que la shortcut, el gateway (`column.py`) completa las etapas en el XML del flowsheet y lo recarga; no se modifica DWSIM ni el conector MCP.
+- Se rechazan caudales de destilado y de fondo especificados a la vez, y la falta de convergencia se informa en español.
+- Caso 22 · benceno–tolueno (20 etapas), validado con balances de masa y energía y contra el diseño shortcut (`tools/probe_columna_0631.py`).
+- La versión mínima del gateway sube a 0.63.1: hay que actualizar y reiniciar los gateways de Windows y Debian y reconstruir la imagen de la nube.
 
 ## 0.63.0 — 2026-12-08
 

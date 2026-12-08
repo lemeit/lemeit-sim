@@ -21,7 +21,7 @@ const TYPES = {
   Polymerization: {label:'Reactor de polimerización',short:'Polimerización',prefix:'POLY-',w:100,h:100,diagramOnly:true},
   PFR: {label:'Reactor tubular',short:'PFR',prefix:'PFR-',w:140,h:40,diagramOnly:true},
   ShortcutColumn: {label:'Columna shortcut',short:'Shortcut',prefix:'SC-',w:180,h:225},
-  RigorousColumn: {label:'Columna de destilación',short:'Destilación',prefix:'DCOL-',w:180,h:225,diagramOnly:true},
+  RigorousColumn: {label:'Columna de destilación',short:'Destilación',prefix:'DCOL-',w:180,h:225},
   AbsorptionColumn: {label:'Columna de absorción',short:'Absorción',prefix:'ABS-',w:67.5,h:225,diagramOnly:true},
   ReliefValve: {label:'Válvula de seguridad',short:'PSV',prefix:'PSV-',w:80,h:80,diagramOnly:true},
   Adjust: {label:'Ajuste',short:'Ajuste',prefix:'AJ-',w:70,h:70,logic:true},
@@ -599,7 +599,7 @@ function renderInspector(){
   if(n.type==='HeatExchanger')html+=`<p class="inspector-description">Intercambiador de dos corrientes sin mezcla. Puerto 1: caliente, puerto 2: frío. Se especifica únicamente la potencia térmica transferida del caliente al frío (kW); DWSIM calcula ambas temperaturas de salida. El modelo inicial no incluye pérdidas externas ni caídas de presión.</p>${((n.calc_mode||'duty')==='duty'||!isAdvancedView())?field('heat_duty_kW','Calor transferido','kW',n.heat_duty_kW,{min:0.000001}):''}`;
   if(n.type==='HeatExchanger')html+=isAdvancedView()?exchangerAdvanced(n):usesAdvanced(n)?advancedNote():'';
   if(['Pump','Compressor','Expander'].includes(n.type))html+=isAdvancedView()?machineAdvanced(n):usesAdvanced(n)?advancedNote():'';
-  if(n.type==='ShortcutColumn')html+=SimColumn.inspector(n,graph);
+  if(SimColumn.isColumn(n))html+=SimColumn.inspector(n,graph);
   if(n.type==='Adjust'||n.type==='Spec')html+=isAdvancedView()?SimAdjust.inspector(n,graph):advancedNote();
   if(TYPES[n.type].diagramOnly)html+='<p class="inspector-description">Disponible para dibujar y conectar en el PFD. Cálculo sin implementar en SimProx.</p>';
   if(n.type==='Tank'&&SimDynamics.regime(graph)==='dynamic')html+=`<p class="inspector-description">Tanque dinámico: nivel y caudales variables con el tiempo. El estado inicial lo define DWSIM.</p>${field('volume_m3','Volumen útil','m³',n.volume_m3,{min:0.000001})}`;
@@ -651,7 +651,7 @@ function addNode(type,pos){
   if(type==='Pump')Object.assign(node,{outlet_pressure_kPa:500,efficiency_pct:75});
   if(type==='Valve')node.outlet_pressure_kPa=200;
   if(type==='Adjust'||type==='Spec')Object.assign(node,SimAdjust.defaults(type));
-  if(type==='ShortcutColumn')Object.assign(node,SimColumn.defaults(graph.compounds));
+  if(type==='ShortcutColumn'||type==='RigorousColumn')Object.assign(node,SimColumn.defaults(graph.compounds,type));
   if(isReactor(node))Object.assign(node,{outlet_C:500,conversion:50,phase:'Vapor',base_compound:graph.compounds[0],stoichiometry:Object.fromEntries(graph.compounds.map(c=>[c,0]))});
   graph.nodes.push(node);selection={node:node.id};pending=null;changed();renderInspector();notice('');$('diagram').focus({preventScroll:true});
 }
@@ -1174,6 +1174,7 @@ function bindEvents(){
     if(key==='composition_basis'){convertCompositionBase(n,e.target.value);return;}
     if(key==='flow_basis'){convertFlowBase(n,e.target.value);return;}
     if((n.type==='Adjust'||n.type==='Spec')&&['manipulated_node','manipulated_field','controlled_node','controlled_quantity'].includes(key)){n[key]=e.target.value;if(key==='manipulated_node')n.manipulated_field='';if(key==='controlled_node')n.controlled_quantity='';changed();renderInspector();return;}
+    if(SimColumn.isColumn(n)&&SimColumn.STRING_FIELDS.includes(key)){n[key]=e.target.value;if(key==='condenser_spec'||key==='reboiler_spec')n[key.replace('spec','value')]=key==='condenser_spec'?(e.target.value==='reflux_ratio'?2:1):1;changed();renderInspector();return;}
     if(ADVANCED_SELECTS.includes(key)){if(e.target.value==='')delete n[key];else n[key]=e.target.value;changed();renderInspector();return;}
     if(['pressure_drop_kPa','hot_dp_kPa','cold_dp_kPa'].includes(key)&&e.target.value===''){delete n[key];changed();renderInspector();return;}
     if(key==='flash_spec'){n.flash_spec=e.target.value;changed();renderInspector();return;}
@@ -1650,6 +1651,7 @@ function equipmentSpecificationIssues(node){
       if(['Pump','Compressor','Expander'].includes(node.type))requireNumber('efficiency_pct','la eficiencia isentrópica en %',0.01,100);
       break;
     case 'ShortcutColumn':
+    case 'RigorousColumn':
       issues.push(...SimColumn.issues(node,graph.compounds));
       break;
     case 'Tank':
@@ -1693,7 +1695,7 @@ function reviewGraph(){
       // Reflejar las cantidades exigidas por validate_graph() en el gateway.
       // El mezclador admite de una a tres entradas; el resto tiene aridad fija.
       const expectedFeeds=n.type==='HeatExchanger'?2:1;
-      const expectedProducts=['Splitter','Separator','HeatExchanger','ShortcutColumn'].includes(n.type)||isReactor(n)?2:1;
+      const expectedProducts=['Splitter','Separator','HeatExchanger','ShortcutColumn','RigorousColumn'].includes(n.type)||isReactor(n)?2:1;
       if(n.type==='Mixer'){
         if(feeds.length<1||feeds.length>3)issues.push(`${n.name}: conectá entre una y tres alimentaciones de materia.`);
       }else if(feeds.length!==expectedFeeds){
