@@ -54,7 +54,7 @@ Referencias: https://v2.tauri.app/plugin/updater/ ; https://v2.tauri.app/distrib
 
 ## Compilar la misma versión para Windows y Debian
 
-En el PR de Desktop, las tareas **Instalador Desktop para Windows** y **Paquete autónomo Desktop para Debian** compilan la misma revisión. En la primera se genera `simprox-windows-x64`. En la segunda se generan `simprox-debian12-amd64` y `simprox-debian12-amd64-offline`. Los tres se descargan desde **Artifacts** de sus respectivas ejecuciones. Conservá el `.exe`, el `.deb`, el kit `.tar.gz`, sus `.sha256` y los dos ZIP de fuentes. Debian escribe `~alpha.` en lugar de `-alpha.` en el nombre del paquete.
+Al marcar el PR de Desktop como listo para revisión, las tareas **Instalador Desktop para Windows** y **Paquete autónomo Desktop para Debian** compilan la misma revisión. Durante el borrador, ambas tareas de empaquetado quedan en pausa. Si se ejecutan manualmente desde Actions, elegir la misma rama para ambos flujos. En la primera se genera `simprox-windows-x64`. En la segunda se generan `simprox-debian12-amd64` y `simprox-debian12-amd64-offline`. Los tres se descargan desde **Artifacts** de sus respectivas ejecuciones. Conservá el `.exe`, el `.deb`, el kit `.tar.gz`, sus `.sha256` y los dos ZIP de fuentes. Debian escribe `~alpha.` en lugar de `-alpha.` en el nombre del paquete.
 
 Cuando la candidata esté autorizada para publicación, extraé esos tres artefactos en una misma carpeta. En Windows se puede reutilizar el perfil de AWS CLI `simprox-r2` que ya apunta al bucket `sim-desktop-installers`. El script valida la versión y los tres SHA-256 y sube los archivos por la API S3 de R2, con multipart para archivos grandes. Usá `-WhatIf` para revisar los destinos y luego quitá ese argumento para hacer la subida.
 
