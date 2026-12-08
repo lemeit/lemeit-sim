@@ -1759,6 +1759,13 @@
    "resumen": "Bloque lógico «Ajuste» (vista Avanzado): se arrastra al diagrama desde «Bloques lógicos». Varía una variable de entrada (temperatura, presión o…"
   },
   {
+   "id": "0.62.1",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.62.0",
+   "resumen": "En Simple, Equipos y corrientes muestra una lista con el símbolo al lado del nombre cuando el panel tiene poco ancho. Con más espacio, conserva la…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

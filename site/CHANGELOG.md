@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 25.** Novedad de Online 0.62.1 sobre la biblioteca adaptable en Simple.
+
 **Portal · revisión 24.** Novedad de Online 0.62.0 sobre el bloque Ajuste.
 
 **Portal · revisión 23.** Se actualiza la política del instalador de Windows y se indica dónde consultar su SHA-256 (8 de diciembre de 2026).
@@ -56,6 +58,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.62.1 — 2026-12-08
+
+- En Simple, Equipos y corrientes muestra una lista con el símbolo al lado del nombre cuando el panel tiene poco ancho. Con más espacio, conserva la cuadrícula.
 
 ## 0.62.0 — 2026-12-08
 
