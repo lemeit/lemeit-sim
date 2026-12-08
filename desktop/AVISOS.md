@@ -15,7 +15,7 @@ Copyright © Luciano Lamaita y colaboradores. SimProX se distribuye bajo la lice
 ## Windows
 
 - **Python embebido.** El texto de licencia de Python se incluye en `python/LICENSE.txt`.
-- **Microsoft .NET.** El runtime Windows de la publicación autocontenida de DWSIM se redistribuye bajo los [términos de la biblioteca .NET de Microsoft](https://dotnet.microsoft.com/es-es/dotnet_library_license.htm). La licencia y los avisos de terceros del runtime se incluyen en `dotnet/`.
+- **Microsoft .NET.** La publicación autocontenida de DWSIM usa el paquete NuGet del runtime para Windows. En el instalador 0.54.30 alpha 3, [Microsoft.NETCore.App.Runtime.win-x64 10.0.15](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.15) declara MIT. Los paquetes nuevos conservan en `dotnet/` la licencia, los avisos de terceros y la referencia a la versión de NuGet que corresponda.
 - **Microsoft Edge WebView2.** El instalador incluye el redistribuible autónomo para instalar el runtime cuando falta. Los [términos del redistribuible se consultan en la descarga de WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section). Antes de redistribuir, verificar los términos y la aceptación aplicable al componente. WebView2 puede recopilar datos de diagnóstico y utilizar Microsoft Defender SmartScreen. Ver [datos y privacidad de WebView2](https://learn.microsoft.com/es-es/microsoft-edge/webview2/concepts/data-privacy) y la [declaración de privacidad de Microsoft](https://privacy.microsoft.com/privacystatement). Las condiciones de estos runtimes se aplican a sus respectivos componentes.
 
 ## Debian y kit sin conexión
