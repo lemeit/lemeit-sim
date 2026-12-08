@@ -3,7 +3,9 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 25.** Novedad de Online 0.62.1 sobre el bloque Especificación.
+**Portal · revisión 26.** Novedad de Online 0.62.2 sobre el bloque Especificación.
+
+**Portal · revisión 25.** Novedad de Online 0.62.1 sobre la biblioteca adaptable en Simple.
 
 **Portal · revisión 24.** Novedad de Online 0.62.0 sobre el bloque Ajuste.
 
@@ -59,11 +61,15 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
-## 0.62.1 — 2026-12-08
+## 0.62.2 — 2026-12-08
 
 - **Bloque lógico «Especificación»** (vista Avanzado, «Bloques lógicos»): obliga a una variable de entrada (y) a cumplir y = a·x + b, con x leída de otra variable del proceso (corriente o energía de un equipo). Se resuelve con el mismo lazo de secante del Ajuste, con límites y tabla de iteraciones.
 - Comparte el máximo de 4 bloques lógicos por proceso con el Ajuste; dos bloques no pueden variar la misma variable.
-- La versión mínima del gateway sube a 0.62.1: hay que actualizar y reiniciar los gateways y reconstruir la imagen de la nube.
+- La versión mínima del gateway sube a 0.62.2: hay que actualizar y reiniciar los gateways y reconstruir la imagen de la nube.
+
+## 0.62.1 — 2026-12-08
+
+- En Simple, Equipos y corrientes muestra una lista con el símbolo al lado del nombre cuando el panel tiene poco ancho. Con más espacio, conserva la cuadrícula.
 
 ## 0.62.0 — 2026-12-08
 

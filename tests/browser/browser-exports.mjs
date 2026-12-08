@@ -1480,6 +1480,27 @@ test('Equipos y corrientes en Simple abre la biblioteca oculta y permite inserta
   assert(await equipment.getAttribute('hidden')!==null);
 });
 
+test('Equipos y corrientes en Simple adapta las fichas al ancho de la biblioteca',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await page.setViewportSize({width:1280,height:800});
+  await openProject(page,example);
+  await page.getByRole('button',{name:'Equipos y corrientes',exact:true}).click();
+  const palette=page.locator('#palette');
+  const cards=palette.locator('.palette-item');
+  const layout=()=>cards.evaluateAll(items=>items.map(item=>{
+    const card=item.getBoundingClientRect();
+    const label=item.querySelector('span').getBoundingClientRect();
+    return {x:card.x,y:card.y,width:card.width,labelFits:label.right<=card.right && label.bottom<=card.bottom};
+  }));
+  let boxes=await layout();
+  assert.equal(boxes[0].x,boxes[1].x,'La biblioteca angosta usa una columna');
+  assert.ok(boxes[1].y>boxes[0].y && boxes.every(box=>box.labelFits));
+  await page.locator('.sim-cad-workspace').evaluate(workspace=>workspace.style.setProperty('--sim-cad-left','310px'));
+  boxes=await layout();
+  assert.equal(boxes[0].y,boxes[1].y,'La biblioteca ancha usa varias columnas');
+  assert.ok(boxes[1].x>boxes[0].x && boxes.every(box=>box.labelFits));
+});
+
 test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   const picker=page.locator('#workspace-view');
