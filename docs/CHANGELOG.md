@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 23.** Se actualiza la política del instalador de Windows y se indica dónde consultar su SHA-256 (8 de diciembre de 2026).
+
 **Portal · revisión 22.** Novedad de Online 0.61.7 sobre los cierres de ventanas internas.
 
 **Portal · revisión 21.** Novedad de Online 0.61.6 sobre la barra compacta.
