@@ -3,8 +3,8 @@
 import argparse
 import json
 import os
-import shutil
 import re
+import shutil
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -26,7 +26,11 @@ def git(*args):
 
 def desktop_sources(args):
     commit = git("rev-parse", "HEAD")
-    modified = git("status", "--porcelain", "--untracked-files=no")
+    tracked_changes = git("status", "--porcelain", "--untracked-files=no")
+    generated = {LOCKFILE.as_posix(), "desktop/src-tauri/icons/icon.ico"}
+    package_inputs = ("site", "desktop/src-tauri", "desktop/bootstrap")
+    untracked = set(git("ls-files", "--others", "--exclude-standard", "--", *package_inputs).splitlines())
+    modified = tracked_changes or untracked.difference(generated)
     args.notices.mkdir(parents=True, exist_ok=True)
     lockfile = ROOT / LOCKFILE
     if not lockfile.is_file():
