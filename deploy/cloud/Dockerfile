@@ -20,7 +20,7 @@ RUN apt-get update \
  && apt-get purge -y curl && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
 RUN useradd --system --create-home --home-dir /home/sim sim
 WORKDIR /app
-COPY server.py dynamic_tank_mcp.py recycle.py adjust.py column.py package.json ./
+COPY server.py dynamic_tank_mcp.py recycle.py adjust.py column.py reactor.py package.json ./
 COPY site ./site
 COPY deploy/cloud/entrypoint.sh /usr/local/bin/simprox-entrypoint
 RUN chmod 755 /usr/local/bin/simprox-entrypoint

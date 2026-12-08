@@ -35,7 +35,7 @@ install -Dm644 desktop/debian/ar.lemeit.sim.desktop "$stage/usr/share/applicatio
 install -Dm644 desktop/debian/ar.lemeit.sim.desktop.xml "$stage/usr/share/mime/packages/ar.lemeit.sim.desktop.xml"
 install -Dm644 site/assets/favicon.svg "$stage/usr/share/icons/hicolor/scalable/apps/ar.lemeit.sim.desktop.svg"
 install -Dm644 site/assets/icon-512.png "$stage/usr/share/icons/hicolor/512x512/apps/ar.lemeit.sim.desktop.png"
-install -m644 server.py dynamic_tank_mcp.py recycle.py adjust.py column.py package.json "$stage/usr/share/simprox/"
+install -m644 server.py dynamic_tank_mcp.py recycle.py adjust.py column.py reactor.py package.json "$stage/usr/share/simprox/"
 install -Dm644 desktop/dwsim-child.py "$stage/usr/share/simprox/desktop/dwsim-child.py"
 cp -a "$target/engine/opt/dwsim-mcp" "$stage/usr/lib/simprox/dwsim"
 test -x "$stage/usr/lib/simprox/dwsim/dwsim-mcp"

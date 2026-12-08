@@ -1787,6 +1787,13 @@
    "resumen": "Columna de destilación rigurosa (etapa por etapa), en Simple y Avanzado: una alimentación, destilado (salida 1) y fondo (salida 2), condensador…"
   },
   {
+   "id": "0.64.0",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.63.1",
+   "resumen": "Reactores cinéticos CSTR y PFR, en Simple y Avanzado: una alimentación y una salida de materia, reacción irreversible de ley de potencias con…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
