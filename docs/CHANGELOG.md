@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 24.** Novedad de Online 0.62.0 sobre el bloque Ajuste.
+
 **Portal · revisión 23.** Se actualiza la política del instalador de Windows y se indica dónde consultar su SHA-256 (8 de diciembre de 2026).
 
 **Portal · revisión 22.** Novedad de Online 0.61.7 sobre los cierres de ventanas internas.
@@ -54,6 +56,14 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.62.0 — 2026-12-08
+
+- **Bloque lógico «Ajuste»** (vista Avanzado): se arrastra al diagrama desde «Bloques lógicos». Varía una variable de entrada (temperatura, presión o caudal de una alimentación, o el dato principal de calentadores, enfriadores, divisores, válvulas, bombas, compresores, expansores, intercambiadores y reactores) hasta que una variable controlada (temperatura, presión, caudal, fracción de vapor o fracción másica de una corriente, o la energía neta de un equipo) alcance el valor objetivo, dentro de límites y con tolerancia.
+- El gateway resuelve el ajuste con el método de la secante y recalcula el proceso completo con DWSIM en cada iteración (hasta 4 ajustes por proceso, 30 iteraciones y 45 s). Los resultados incluyen la tabla de iteraciones.
+- Verificado con el motor real (`tools/probe_ajuste_062.py`): mezcla a 50 °C, calor de un calentador, fracción de un divisor y presión de una bomba.
+- `adjust.py` se empaqueta con el gateway (Debian, Windows y nube). La versión mínima del gateway sube a 0.62.0: hay que actualizar y reiniciar los gateways y reconstruir la imagen de la nube.
+- El plan de bloques lógicos (Especificación, Fórmula) y de columnas sigue en `docs/inventario-equipos-dwsim.md`.
 
 ## 0.61.7 — 2026-12-07
 

@@ -36,7 +36,7 @@ if (!(Test-Path (Join-Path $engine 'dwsim-mcp.exe'))) { throw 'Falta el binario 
 Copy-Item (Join-Path $engineSource 'LICENSE') (Join-Path $runtime 'dwsim/LICENSE.txt')
 Copy-Item (Join-Path $root 'LICENSE') $runtime
 Copy-Item (Join-Path $root 'desktop/DISTRIBUTION.md') $runtime
-Copy-Item (Join-Path $root 'server.py'), (Join-Path $root 'recycle.py'), (Join-Path $root 'dynamic_tank_mcp.py'), (Join-Path $root 'package.json') $runtime
+Copy-Item (Join-Path $root 'server.py'), (Join-Path $root 'recycle.py'), (Join-Path $root 'adjust.py'), (Join-Path $root 'dynamic_tank_mcp.py'), (Join-Path $root 'package.json') $runtime
 Copy-Item (Join-Path $root 'site') $runtime -Recurse
 
 $python = Join-Path $runtime 'python/python.exe'

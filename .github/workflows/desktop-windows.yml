@@ -8,6 +8,7 @@ on:
       - 'desktop/**'
       - 'server.py'
       - 'recycle.py'
+      - 'adjust.py'
       - 'dynamic_tank_mcp.py'
       - '.github/workflows/desktop-windows.yml'
 
