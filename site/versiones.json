@@ -2047,6 +2047,13 @@
    "resumen": "Resultados dinámicos del Ejemplo 20 en el inspector de Vista Completa."
   },
   {
+   "id": "0.61.0-alpha.4",
+   "rama": "desktop",
+   "fecha": "2026-12-08",
+   "padre": "0.54.30-alpha.3",
+   "resumen": "Gráficas y los diálogos de Desktop comparten las cabeceras y cierres de Online."
+  },
+  {
    "id": "0.54.30-alpha.3",
    "rama": "debian",
    "fecha": "2026-12-01",

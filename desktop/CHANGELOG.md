@@ -2,8 +2,9 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
-## En desarrollo
+## 0.61.0-alpha.4 — 2026-12-08
 
+- Gráficas y los diálogos de Desktop comparten las cabeceras y cierres de Online.
 - Los paquetes generan avisos y referencias de compilación. El kit Debian incorpora el índice de paquetes fuente de sus dependencias.
 
 - El logotipo usa los colores de la portada (Σ y «Pro» en óxido, «im» y X en tinta).

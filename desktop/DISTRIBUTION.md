@@ -51,3 +51,14 @@ Conservar el mismo árbol para retener paquetes y hashes de índices anteriores.
 5. Probar actualización real de dos builds firmados en sistemas limpios antes de abrir canal estable.
 
 Referencias: https://v2.tauri.app/plugin/updater/ ; https://v2.tauri.app/distribute/pipelines/github/ ; https://wiki.debian.org/DebianRepository/UseThirdParty .
+
+## Compilar la misma versión para Windows y Debian
+
+En el PR de Desktop, las tareas **Instalador Desktop para Windows** y **Paquete autónomo Desktop para Debian** compilan la misma revisión. En la primera se genera `simprox-windows-x64`. En la segunda se generan `simprox-debian12-amd64` y `simprox-debian12-amd64-offline`. Los tres se descargan desde **Artifacts** de sus respectivas ejecuciones. Conservá el `.exe`, el `.deb`, el kit `.tar.gz`, sus `.sha256` y los dos ZIP de fuentes. Debian escribe `~alpha.` en lugar de `-alpha.` en el nombre del paquete.
+
+Cuando la candidata esté autorizada para publicación, extraé esos tres artefactos en una misma carpeta. En Windows se puede reutilizar el perfil de AWS CLI `simprox-r2` que ya apunta al bucket `sim-desktop-installers`. El script valida la versión y los tres SHA-256 y sube los archivos por la API S3 de R2, con multipart para archivos grandes. Usá `-WhatIf` para revisar los destinos y luego quitá ese argumento para hacer la subida.
+
+```powershell
+$r2 = Read-Host 'URL del endpoint S3 de Cloudflare'
+pwsh -File desktop/scripts/upload-release-r2.ps1 -Version 0.61.0-alpha.4 -ReleaseDirectory 'C:\Temp\SimProX-release' -Endpoint $r2 -WhatIf
+```

@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 25.** Se registra la candidata Desktop 0.61.0-alpha.4 para Windows y Debian con cabeceras y cierres compartidos con Online (8 de diciembre de 2026).
+
 **Portal · revisión 24.** Descargas enlaza las referencias al código fuente y licencias de Desktop, el índice de fuentes del kit Debian y los avisos de los redistribuibles Windows (8 de diciembre de 2026).
 
 **Portal · revisión 23.** Se actualiza la política del instalador de Windows y se indica dónde consultar su SHA-256 (8 de diciembre de 2026).

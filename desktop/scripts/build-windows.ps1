@@ -62,3 +62,11 @@ try {
 } finally {
     Pop-Location
 }
+
+$bundle = Join-Path $tauri 'target/x86_64-pc-windows-msvc/release/bundle/nsis'
+$name = "SimProX Desktop_${version}_x64-setup.exe"
+$installer = Join-Path $root "desktop/dist/$name"
+New-Item -ItemType Directory -Force (Split-Path $installer) | Out-Null
+Copy-Item -LiteralPath (Join-Path $bundle $name) -Destination $installer -Force
+$hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+Set-Content -LiteralPath "$installer.sha256" -Encoding ascii -Value "$hash  $name"

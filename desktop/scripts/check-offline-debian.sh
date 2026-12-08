@@ -20,6 +20,7 @@ cleanup() {
 trap cleanup EXIT
 python3 - "$root" <<'PY'
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -39,7 +40,9 @@ else:
 assert catalog['engine'] == 'DWSIM 10.2.15'
 assert catalog['compound_count'] > 0
 with urlopen(base + '/', timeout=5) as response:
-    assert b'0.54.30' in response.read()
+    version = subprocess.check_output(['dpkg-query', '-W', '-f=${Version}', 'simprox'], text=True)
+    expected = f'SimProX Desktop · {version.replace("~", "-")}'
+    assert expected in response.read().decode('utf-8')
 case = (root / 'site/examples/mix.json').read_bytes()
 request = Request(base + '/api/simulate', data=case, headers={'Content-Type': 'application/json'})
 with urlopen(request, timeout=50) as response:
