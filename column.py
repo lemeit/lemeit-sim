@@ -1,14 +1,16 @@
-"""Columna de destilación shortcut (0.63): validación, ajuste del XML del flowsheet y lectura de resultados.
+"""Columnas de destilación shortcut (0.63) y rigurosa (0.63.1): validación, ajuste del XML del flowsheet y lectura de resultados.
 
 El conector MCP 10.2.15 no permite indicar los compuestos clave (`m_lightkey`, `m_heavykey`) de la columna
 shortcut de DWSIM. SimProX arma el proceso con el MCP, exporta el XML del flowsheet, completa las
 especificaciones de la columna en ese XML y lo vuelve a cargar con `dwsim_flowsheet_load`. No se modifica
 DWSIM ni el conector. Requiere que el motor corra en la misma máquina que el gateway.
 """
+import copy
 import math
 import os
 import shutil
 import tempfile
+import uuid
 import xml.etree.ElementTree as ET
 
 CONDENSER_TYPES = {'total': 'TotalCond', 'partial': 'PartialCond'}
@@ -20,6 +22,35 @@ class ColumnError(ValueError):
 
 def is_shortcut(node):
     return isinstance(node, dict) and node.get('type') == 'ShortcutColumn'
+
+
+def is_rigorous(node):
+    return isinstance(node, dict) and node.get('type') == 'RigorousColumn'
+
+
+# Especificaciones de la columna rigurosa: (tipo de DWSIM, unidad, límites del valor)
+CONDENSER_SPECS = {'reflux_ratio': ('Stream_Ratio', '', 0.01, 1000), 'distillate_mol_s': ('Product_Molar_Flow_Rate', 'mol/s', 1e-6, 1e7)}
+REBOILER_SPECS = {'bottoms_mol_s': ('Product_Molar_Flow_Rate', 'mol/s', 1e-6, 1e7), 'reboiler_duty_kW': ('Heat_Duty', 'kW', 1e-6, 1e7)}
+MAX_STAGES = 100
+
+
+def validate_rigorous(node):
+    """Campos propios de la columna rigurosa. Etapa 1 = condensador y última = reboiler (convención de DWSIM)."""
+    name = node['name']
+    stages = node.get('stages')
+    if type(stages) is not int or not 4 <= stages <= MAX_STAGES: raise ColumnError(f'{name}: el número de etapas debe ser un entero entre 4 y {MAX_STAGES}.')
+    feed = node.get('feed_stage')
+    if type(feed) is not int or not 2 <= feed <= stages - 1: raise ColumnError(f'{name}: la etapa de alimentación debe estar entre 2 y {stages - 1} (la 1 es el condensador y la {stages}, el reboiler).')
+    cond, reb = node.get('condenser_spec'), node.get('reboiler_spec')
+    if cond not in CONDENSER_SPECS: raise ColumnError(f'{name}: elegí la especificación del condensador.')
+    if reb not in REBOILER_SPECS: raise ColumnError(f'{name}: elegí la especificación del reboiler.')
+    if cond == 'distillate_mol_s' and reb == 'bottoms_mol_s':
+        raise ColumnError(f'{name}: no se pueden fijar a la vez el caudal de destilado y el de fondo (suman la alimentación). Elegí el reflujo o la carga del reboiler.')
+    for key, table, label in (('condenser_value', CONDENSER_SPECS[cond], 'valor de la especificación del condensador'), ('reboiler_value', REBOILER_SPECS[reb], 'valor de la especificación del reboiler')):
+        _number(node.get(key), f'{name}: {label}', table[2], table[3])
+    _number(node.get('condenser_pressure_kPa'), f'{name}: presión del condensador (kPa)', 0.1, 100000)
+    _number(node.get('reboiler_pressure_kPa'), f'{name}: presión del reboiler (kPa)', 0.1, 100000)
+    if node['reboiler_pressure_kPa'] < node['condenser_pressure_kPa']: raise ColumnError(f'{name}: la presión del reboiler no puede ser menor que la del condensador.')
 
 
 def _number(value, label, low, high):
@@ -61,14 +92,78 @@ def patch_xml(xml_text, patches):
     for element in root.iter('SimulationObject'):
         ident = element.findtext('Name')
         if ident not in pending: continue
-        if not (element.findtext('Type') or '').endswith('ShortcutColumn'):
-            raise ColumnError('El motor no informó una columna shortcut donde se esperaba.')
-        for key, value in pending.pop(ident).items():
+        kind = element.findtext('Type') or ''
+        if not (kind.endswith('ShortcutColumn') or kind.endswith('DistillationColumn')):
+            raise ColumnError('El motor no informó una columna donde se esperaba.')
+        patch = pending.pop(ident)
+        if callable(patch):
+            patch(element)
+            continue
+        for key, value in patch.items():
             child = element.find(key)
             if child is None: raise ColumnError(f'El motor no exportó el campo {key} de la columna.')
             child.text = value
     if pending: raise ColumnError('No se encontró la columna en el proceso exportado por el motor.')
     return ET.tostring(root, encoding='unicode')
+
+
+def rigorous_patch(node, stream_ids):
+    """Devuelve la función que completa una columna rigurosa exportada: etapas, alimentación, especificaciones y presiones.
+
+    stream_ids: identificadores de DWSIM de la alimentación, el destilado, el fondo y las corrientes de energía.
+    """
+    stages_total, feed_stage = node['stages'], node['feed_stage']
+    p_top, p_bottom = node['condenser_pressure_kPa'] * 1000, node['reboiler_pressure_kPa'] * 1000
+
+    def apply(element):
+        stage_list = element.find('Stages')
+        existing = list(stage_list)
+        if len(existing) < 3: raise ColumnError('El motor exportó una columna con menos de tres etapas.')
+        top, middle, bottom = existing[0], existing[1], existing[-1]
+        for item in existing: stage_list.remove(item)
+        stage_list.append(top)
+        for number in range(2, stages_total):
+            clone = copy.deepcopy(middle)
+            clone.find('Name').text = f'Stage{number}'
+            clone.find('ID').text = str(uuid.uuid4())
+            stage_list.append(clone)
+        bottom.find('Name').text = f'Stage{stages_total} (Reboiler)'
+        stage_list.append(bottom)
+        stages = list(stage_list)
+        for index, stage in enumerate(stages):
+            stage.find('P').text = repr(p_top + (p_bottom - p_top) * index / (stages_total - 1))
+        for tag, value in (('NumberOfStages', str(stages_total)), ('CondenserType', 'Total_Condenser'), ('ColumnPressureDrop', repr(p_bottom - p_top))):
+            child = element.find(tag)
+            if child is None: raise ColumnError(f'El motor no exportó el campo {tag} de la columna.')
+            child.text = value
+        ids = [stage.findtext('ID') for stage in stages]
+
+        for tag in ('MaterialStreams', 'EnergyStreams'):
+            container = element.find(tag)
+            if container is None: raise ColumnError(f'El motor no exportó {tag} de la columna.')
+            for old in list(container): container.remove(old)
+        def add(tag, key, stage_id, behavior, kind):
+            item = ET.SubElement(element.find(tag), 'Item', {'ID': key})
+            for name, value in (('Type', 'DWSIM.UnitOperations.UnitOperations.StreamInformation'), ('ID', key), ('SideOpID', ''), ('StreamPhase', 'L'),
+                                ('StreamBehavior', behavior), ('StreamType', kind), ('StreamPosition', 'Above'), ('AssociatedStage', stage_id)):
+                ET.SubElement(item, name).text = value
+            ET.SubElement(item, 'Name').text = key
+        add('MaterialStreams', stream_ids['feed'], ids[feed_stage - 1], 'Feed', 'Material')
+        add('MaterialStreams', stream_ids['distillate'], ids[0], 'Distillate', 'Material')
+        add('MaterialStreams', stream_ids['bottoms'], ids[-1], 'BottomsLiquid', 'Material')
+        add('EnergyStreams', stream_ids['condenser'], ids[0], 'Distillate', 'Energy')
+        add('EnergyStreams', stream_ids['reboiler'], ids[-1], 'BottomsLiquid', 'Energy')
+        cond, reb = CONDENSER_SPECS[node['condenser_spec']], REBOILER_SPECS[node['reboiler_spec']]
+        found = set()
+        for spec in element.find('Specs'):
+            ident = spec.get('ID')
+            if ident == 'C': kind, value = cond, node['condenser_value']
+            elif ident == 'R': kind, value = reb, node['reboiler_value']
+            else: continue
+            spec.find('SType').text, spec.find('SpecUnit').text, spec.find('SpecValue').text = kind[0], kind[1], repr(float(value))
+            found.add(ident)
+        if found != {'C', 'R'}: raise ColumnError('El motor no exportó las especificaciones de la columna.')
+    return apply
 
 
 def reload_with_patches(call, close, load, patches):
@@ -95,6 +190,15 @@ def _float(properties, key, label):
     except (KeyError, TypeError, ValueError): raise ColumnError(f'El motor no informó {label} de la columna.')
     if not math.isfinite(value): raise ColumnError(f'El motor devolvió un valor no finito para {label}.')
     return value
+
+
+def read_rigorous(unit, stages):
+    """Cargas (en valor absoluto, kW) y perfil de temperatura por etapa de la columna rigurosa."""
+    props = unit.get('properties', {})
+    profile = [_float(props, f'Stage_Temperature_{i}', f'la temperatura de la etapa {i}') for i in range(1, stages + 1)]
+    return {'condenser_duty_kW': abs(_float(props, 'Condenser Duty', 'la carga del condensador')),
+            'reboiler_duty_kW': abs(_float(props, 'Reboiler Duty', 'la carga del reboiler')),
+            'stage_temperatures_C': profile, 'stages': stages}
 
 
 def read_summary(unit):

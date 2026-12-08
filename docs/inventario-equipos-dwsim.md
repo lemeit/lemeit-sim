@@ -114,6 +114,7 @@ Columnas (shortcut y rigurosa) en 0.63 y reactores cinéticos CSTR/PFR en 0.64: 
 
 | Equipo | Estado | Versión | Notas |
 |---|---|---|---|
+| Columna rigurosa (etapa por etapa) | Hecho | 0.63.1 | Etapas, alimentación y especificaciones vía XML del flowsheet (`column.py`). Caso 22 benceno–tolueno validado. |
 | Columna shortcut (FUG) | Hecho | 0.63.0 | Componentes clave vía XML del flowsheet (`column.py`); sin modificar DWSIM ni el conector MCP. Caso 21 benceno–tolueno validado. |
 | Columna rigurosa | Planificado | 0.63.x | Mismo mecanismo XML (etapas, alimentación por etapa, especificaciones de condensador y reboiler). |
 | CSTR / PFR cinéticos | Planificado | 0.64 | Reacciones cinéticas por XML del flowsheet. |

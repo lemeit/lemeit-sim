@@ -1780,6 +1780,13 @@
    "resumen": "Columna de destilación shortcut (Fenske–Underwood–Gilliland), en Simple y Avanzado: una alimentación, destilado (salida 1) y fondo (salida 2). Se…"
   },
   {
+   "id": "0.63.1",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.63.0",
+   "resumen": "Columna de destilación rigurosa (etapa por etapa), en Simple y Avanzado: una alimentación, destilado (salida 1) y fondo (salida 2), condensador…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
