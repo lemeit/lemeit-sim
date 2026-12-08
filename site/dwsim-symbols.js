@@ -62,6 +62,7 @@ const DwsimSymbols = (() => {
     CSTR: stirred,
     Polymerization: stirred,
     PFR: pfr,
+    ShortcutColumn: distillation,
     RigorousColumn: distillation,
     AbsorptionColumn: absorption,
     // Símbolo propio (no procede de DWSIM): bloque lógico de ajuste.

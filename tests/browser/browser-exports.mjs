@@ -1532,7 +1532,7 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const numeric=page.getByText('Por número',{exact:true});
   await numeric.click();
   const numbers=await numeric.locator('..').locator('button').allTextContents();
-  assert.deepEqual(numbers.map(label=>Number(label.split(' · ')[0])),Array.from({length:20},(_,i)=>i+1));
+  assert.deepEqual(numbers.map(label=>Number(label.split(' · ')[0])),Array.from({length:21},(_,i)=>i+1));
   await page.locator('#examples-menu > summary').click();
   assert.equal(await page.locator('.app-header .command-bar').count(),1);
   assert.match(await page.locator('#simple-add').evaluate(el=>getComputedStyle(el).fontFamily),/BlinkMacSystemFont/);
