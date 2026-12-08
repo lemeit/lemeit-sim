@@ -27,10 +27,9 @@ def git(*args):
 def desktop_sources(args):
     commit = git("rev-parse", "HEAD")
     tracked_changes = git("status", "--porcelain", "--untracked-files=no")
-    generated = {LOCKFILE.as_posix(), "desktop/src-tauri/icons/icon.ico"}
     package_inputs = ("site", "desktop/src-tauri", "desktop/bootstrap")
     untracked = set(git("ls-files", "--others", "--exclude-standard", "--", *package_inputs).splitlines())
-    modified = tracked_changes or untracked.difference(generated)
+    modified = tracked_changes or untracked.difference({LOCKFILE.as_posix()})
     args.notices.mkdir(parents=True, exist_ok=True)
     lockfile = ROOT / LOCKFILE
     if not lockfile.is_file():
@@ -46,6 +45,8 @@ def desktop_sources(args):
             if LOCKFILE.as_posix() not in source.namelist():
                 source.write(lockfile, LOCKFILE.as_posix())
         archive = args.archive.name
+    else:
+        print(archive)
 
     lines = [
         "SimProX Desktop · Fuentes de la compilación",

@@ -27,6 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           package=$(find desktop/dist -name '*.deb' -print)
+          test -f "${package%.deb}-fuentes-simprox.zip"
           legacy=$(mktemp -d)
           mkdir -p "$legacy/package/DEBIAN" "$legacy/package/usr/bin"
           printf '%s\n' 'Package: sim-desktop' 'Version: 0.53.5~alpha.4' 'Architecture: amd64' 'Maintainer: Lemeit <contacto@lemeit.ar>' 'Description: Paquete anterior de prueba' > "$legacy/package/DEBIAN/control"
