@@ -5,7 +5,6 @@ from server import InputError, validate_graph
 
 CATALOG = {"compounds": ["Water"], "models": ["Steam Tables (IAPWS-IF97)"]}
 
-
 def mixer_graph(**adjust):
     nodes = [
         {"id": "h", "type": "MaterialStream", "name": "Caliente", "temperature_C": 90, "pressure_kPa": 200, "mass_flow": 1, "composition": {"Water": 1}},
@@ -19,7 +18,6 @@ def mixer_graph(**adjust):
     edges = [{"from": "h", "to": "m", "toIndex": 0}, {"from": "c", "to": "m", "toIndex": 1}, {"from": "m", "to": "o"}]
     return {"title": "t", "compounds": ["Water"], "model": "Steam Tables (IAPWS-IF97)", "nodes": nodes + [block], "edges": edges}
 
-
 def fake_solve(opened):
     """Balance de energía de agua con cp constante: T = (mh*Th + mc*Tc) / (mh + mc)."""
     by_id = {n["id"]: n for n in opened["nodes"]}
@@ -28,7 +26,6 @@ def fake_solve(opened):
     stream = {"temperature_K": t + 273.15, "pressure_Pa": 200000, "mass_flow_kg_s": mh + mc, "molar_flow_mol_s": 55.5 * (mh + mc),
               "phases": [{"name": "Liquid", "fraction": 1, "compounds": {"Water": {"mass_fraction": 1}}}]}
     return {"streams": {"o": stream}, "equipment": {}, "balances": [{"id": "m", "heat_to_fluid_kW": 0.0}], "elapsed_s": 0.01}
-
 
 class AdjustTests(unittest.TestCase):
     def test_split_keeps_original(self):
@@ -102,6 +99,43 @@ class AdjustTests(unittest.TestCase):
         with self.assertRaisesRegex(AdjustError, "no responde"):
             solve_adjusts(graph, fake_solve)
 
+class SpecTests(unittest.TestCase):
+    def spec_graph(self, **extra):
+        graph = mixer_graph(type="Spec", name="Especificación 1", slope=0.02, intercept=0, min=0.05, max=10, tolerance=1e-8)
+        graph["nodes"][-1].pop("target")
+        graph["nodes"][-1].update(extra)
+        return graph
+
+    def test_dependent_variable_follows_linear_relation(self):
+        result = solve_adjusts(self.spec_graph(), fake_solve)
+        report = result["adjusts"][0]
+        self.assertEqual(report["kind"], "spec")
+        t = result["streams"]["o"]["temperature_K"] - 273.15
+        self.assertAlmostEqual(t, (-0.6 + 7.56 ** 0.5) / 0.04, places=5)
+        self.assertAlmostEqual(report["manipulated"]["value"], 0.02 * t, places=6)
+        self.assertEqual(report["relation"], {"slope": 0.02, "intercept": 0.0})
+
+    def test_spec_requires_slope_and_intercept(self):
+        plain, blocks = split_adjusts(self.spec_graph(slope=None))
+        with self.assertRaisesRegex(AdjustError, "pendiente"):
+            validate_adjusts(plain, blocks)
+        plain, blocks = split_adjusts(self.spec_graph(intercept="x"))
+        with self.assertRaisesRegex(AdjustError, "ordenada"):
+            validate_adjusts(plain, blocks)
+
+    def test_spec_does_not_need_target_and_graph_validates(self):
+        graph = self.spec_graph()
+        plain, blocks = split_adjusts(graph)
+        validate_adjusts(plain, blocks)
+        self.assertEqual(len(plain["nodes"]), 4)
+
+    def test_two_blocks_cannot_drive_same_variable(self):
+        graph = self.spec_graph()
+        twin = dict(graph["nodes"][-1], id="a2", name="Ajuste 2", type="Adjust", target=50)
+        graph["nodes"].append(twin)
+        plain, blocks = split_adjusts(graph)
+        with self.assertRaisesRegex(AdjustError, "misma variable"):
+            validate_adjusts(plain, blocks)
 
 if __name__ == "__main__":
     unittest.main()

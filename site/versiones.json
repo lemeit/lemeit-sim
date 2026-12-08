@@ -1766,6 +1766,13 @@
    "resumen": "En Simple, Equipos y corrientes muestra una lista con el símbolo al lado del nombre cuando el panel tiene poco ancho. Con más espacio, conserva la…"
   },
   {
+   "id": "0.62.2",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.62.1",
+   "resumen": "Bloque lógico «Especificación» (vista Avanzado, «Bloques lógicos»): obliga a una variable de entrada (y) a cumplir y = a·x + b, con x leída de…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

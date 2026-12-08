@@ -66,6 +66,7 @@ const DwsimSymbols = (() => {
     AbsorptionColumn: absorption,
     // Símbolo propio (no procede de DWSIM): bloque lógico de ajuste.
     Adjust: oval(50, 50, 45, 45) + letter(50, 64, 38, 'Aj'),
+    Spec: oval(50, 50, 45, 45) + letter(50, 64, 38, 'Es'),
     ReliefValve: path('M20 100 L50 50 L100 20 V80 L50 50 L80 100 Z') +
       line('M50 50 V20 H0 M10 30 L20 10 M20 30 L30 10 M30 30 L40 10'),
   };

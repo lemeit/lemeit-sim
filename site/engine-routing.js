@@ -3,13 +3,13 @@
 globalThis.SimEngineRouting=(()=>{
   const ENGINES=['windows','debian','cloud']; // La nube es respaldo: en automático se prueba al final.
   function requirements(graph){
-    const types=[...new Set((graph?.nodes||[]).filter(n=>!['CSTR','PFR','Polymerization','RigorousColumn','AbsorptionColumn','ReliefValve','Adjust'].includes(n.type)).map(n=>n.type))];
+    const types=[...new Set((graph?.nodes||[]).filter(n=>!['CSTR','PFR','Polymerization','RigorousColumn','AbsorptionColumn','ReliefValve','Adjust','Spec'].includes(n.type)).map(n=>n.type))];
     const linked=new Map((graph?.nodes||[]).map(n=>[n.id,[]]));
     for(const e of graph?.edges||[])if(linked.has(e.from))linked.get(e.from).push(e.to);
     const active=new Set(),done=new Set();
     function cycle(id){if(active.has(id))return true;if(done.has(id))return false;active.add(id);for(const to of linked.get(id)||[])if(cycle(to))return true;active.delete(id);done.add(id);return false;}
     const recirculation=[...linked.keys()].some(cycle);
-    const adjust=(graph?.nodes||[]).some(n=>n.type==='Adjust');
+    const adjust=(graph?.nodes||[]).some(n=>n.type==='Adjust'||n.type==='Spec');
     return {types,recirculation,adjust};
   }
   function check(status,graph){

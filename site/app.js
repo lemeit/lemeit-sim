@@ -24,10 +24,11 @@ const TYPES = {
   AbsorptionColumn: {label:'Columna de absorción',short:'Absorción',prefix:'ABS-',w:67.5,h:225,diagramOnly:true},
   ReliefValve: {label:'Válvula de seguridad',short:'PSV',prefix:'PSV-',w:80,h:80,diagramOnly:true},
   Adjust: {label:'Ajuste',short:'Ajuste',prefix:'AJ-',w:70,h:70,logic:true},
+  Spec: {label:'Especificación',short:'Espec.',prefix:'ES-',w:70,h:70,logic:true},
 };
 const STREAM_GROUPS=[['Corrientes',['MaterialStream','EnergyStream']]];
 // Los bloques lógicos (0.62) aparecen solo en la vista Avanzado.
-const LOGIC_GROUP=['Bloques lógicos',['Adjust']];
+const LOGIC_GROUP=['Bloques lógicos',['Adjust','Spec']];
 const equipmentGroups=()=>document.body.dataset.workspaceView==='complete'?[...EQUIPMENT_GROUPS,LOGIC_GROUP]:EQUIPMENT_GROUPS;
 const EQUIPMENT_GROUPS=[
   ['Mezcla y división',['Mixer','Splitter']],
@@ -198,6 +199,7 @@ const equipmentPorts = {
   Separator: [[.25,.2],[.5,0,'up'],[.75,5/7]],
   Tank: [[.1,.5],[.9,.5]], // paredes del símbolo SVG (10% y 90%)
   Adjust: [], // bloque lógico: sin puertos
+  Spec: [],
   Expander: [[0,.5],[1,.5],[1,.85,'right']],
   Compressor: [[0,.5],[1,.5],[0,.85,'left']],
   Pump: [[-.05,.5],[1,.125]],
@@ -595,7 +597,7 @@ function renderInspector(){
   if(n.type==='HeatExchanger')html+=`<p class="inspector-description">Intercambiador de dos corrientes sin mezcla. Puerto 1: caliente, puerto 2: frío. Se especifica únicamente la potencia térmica transferida del caliente al frío (kW); DWSIM calcula ambas temperaturas de salida. El modelo inicial no incluye pérdidas externas ni caídas de presión.</p>${((n.calc_mode||'duty')==='duty'||!isAdvancedView())?field('heat_duty_kW','Calor transferido','kW',n.heat_duty_kW,{min:0.000001}):''}`;
   if(n.type==='HeatExchanger')html+=isAdvancedView()?exchangerAdvanced(n):usesAdvanced(n)?advancedNote():'';
   if(['Pump','Compressor','Expander'].includes(n.type))html+=isAdvancedView()?machineAdvanced(n):usesAdvanced(n)?advancedNote():'';
-  if(n.type==='Adjust')html+=isAdvancedView()?SimAdjust.inspector(n,graph):advancedNote();
+  if(n.type==='Adjust'||n.type==='Spec')html+=isAdvancedView()?SimAdjust.inspector(n,graph):advancedNote();
   if(TYPES[n.type].diagramOnly)html+='<p class="inspector-description">Disponible para dibujar y conectar en el PFD. Cálculo sin implementar en SimProx.</p>';
   if(n.type==='Tank'&&SimDynamics.regime(graph)==='dynamic')html+=`<p class="inspector-description">Tanque dinámico: nivel y caudales variables con el tiempo. El estado inicial lo define DWSIM.</p>${field('volume_m3','Volumen útil','m³',n.volume_m3,{min:0.000001})}`;
   if(n.type==='Tank'&&SimDynamics.regime(graph)!=='dynamic')html+=`<button type="button" class="outline-button tank-dynamic-open" data-tank-dynamic="${esc(n.id)}" title="Estudiar el llenado mediante DWSIM real o el modelo didáctico">Dinámica del tanque · nivel y curvas…</button><p class="inspector-description">Tanque de líquido en régimen estacionario. Especificá volumen útil y pérdida de presión. DWSIM calcula el tiempo de residencia V/Q y el estado de salida. No simula nivel, llenado, vaciado ni separación de fases.</p>${field('volume_m3','Volumen útil','m³',n.volume_m3,{min:0.000001})}${field('pressure_drop_kPa','Pérdida de presión','kPa',n.pressure_drop_kPa,{min:0})}${Number.isFinite(result?.equipment[n.id]?.residence_time_s)?`<p class="reading-row">Tiempo de residencia: <strong>${fmt(result.equipment[n.id].residence_time_s/60,3)} min</strong></p>`:''}`;
@@ -645,7 +647,7 @@ function addNode(type,pos){
   if(type==='Compressor')Object.assign(node,{outlet_pressure_kPa:300,efficiency_pct:75});
   if(type==='Pump')Object.assign(node,{outlet_pressure_kPa:500,efficiency_pct:75});
   if(type==='Valve')node.outlet_pressure_kPa=200;
-  if(type==='Adjust')Object.assign(node,SimAdjust.defaults());
+  if(type==='Adjust'||type==='Spec')Object.assign(node,SimAdjust.defaults(type));
   if(isReactor(node))Object.assign(node,{outlet_C:500,conversion:50,phase:'Vapor',base_compound:graph.compounds[0],stoichiometry:Object.fromEntries(graph.compounds.map(c=>[c,0]))});
   graph.nodes.push(node);selection={node:node.id};pending=null;changed();renderInspector();notice('');$('diagram').focus({preventScroll:true});
 }
@@ -869,7 +871,7 @@ async function calculateProject(){
   try{
     const newEquipment=payload.nodes.filter(n=>['Compressor','Expander','Tank'].includes(n.type));
     const hasRecirculation=diagramHasRecirculation(payload);
-    const hasAdjust=payload.nodes.some(n=>n.type==='Adjust');
+    const hasAdjust=payload.nodes.some(n=>n.type==='Adjust'||n.type==='Spec');
     if(newEquipment.length||hasRecirculation||hasAdjust){
       debugEvent('INFO','Verificación de capacidades',{engine:selectedEngine,stage:'preflight',equipment:newEquipment.length,feature:hasRecirculation?'simple_material_recycle':'equipos'});
       const statusResponse=await fetch('/api/status',{headers:engineHeaders(),signal:AbortSignal.timeout(10000)});
@@ -1167,7 +1169,7 @@ function bindEvents(){
     if(key==='fraction_display'){n.fraction_display=e.target.value;changed({physical:false});renderInspector();return;}
     if(key==='composition_basis'){convertCompositionBase(n,e.target.value);return;}
     if(key==='flow_basis'){convertFlowBase(n,e.target.value);return;}
-    if(n.type==='Adjust'&&['manipulated_node','manipulated_field','controlled_node','controlled_quantity'].includes(key)){n[key]=e.target.value;if(key==='manipulated_node')n.manipulated_field='';if(key==='controlled_node')n.controlled_quantity='';changed();renderInspector();return;}
+    if((n.type==='Adjust'||n.type==='Spec')&&['manipulated_node','manipulated_field','controlled_node','controlled_quantity'].includes(key)){n[key]=e.target.value;if(key==='manipulated_node')n.manipulated_field='';if(key==='controlled_node')n.controlled_quantity='';changed();renderInspector();return;}
     if(ADVANCED_SELECTS.includes(key)){if(e.target.value==='')delete n[key];else n[key]=e.target.value;changed();renderInspector();return;}
     if(['pressure_drop_kPa','hot_dp_kPa','cold_dp_kPa'].includes(key)&&e.target.value===''){delete n[key];changed();renderInspector();return;}
     if(key==='flash_spec'){n.flash_spec=e.target.value;changed();renderInspector();return;}
