@@ -13,7 +13,7 @@ SimProX reúne Sim de simulación y Pro de procesos. La X nace de una pregunta: 
 El paquete Debian y el comando se llaman `simprox`. El repositorio se llama `lemeit-sim`.
 [Portada y descargas](https://sim.lemeit.ar/) · [Code signing policy](https://sim.lemeit.ar/firma.html) · [Privacidad](https://sim.lemeit.ar/privacidad.html) · Identidad SimProX en óxido, crema y tinta cálida.
 
-El instalador de Windows se distribuye actualmente sin firma digital. Su SHA-256 está disponible junto a la descarga.
+El instalador de Windows se distribuye actualmente sin firma digital. Su SHA-256 está disponible junto a la descarga. Consultá las [fuentes y avisos de los instaladores](https://sim.lemeit.ar/creditos.html#desktop).
 
 Es un piloto, no una réplica completa del editor de DWSIM.
 [Catálogo de objetos](https://sim.lemeit.ar/catalogo.html) · [Hoja de ruta](docs/roadmap.md).

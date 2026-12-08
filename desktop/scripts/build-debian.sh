@@ -43,8 +43,14 @@ install -m644 site/licenses/DWSIM-GPL-3.txt "$stage/usr/share/doc/simprox/"
 printf 'DWSIM MCP %s\nBinario: %s\nSHA-256: %s\nCódigo fuente: https://github.com/DanWBR/dwsim10/tree/v%s\n' \
     "$engine_version" "$engine_url" "$engine_sha256" "$engine_version" > "$stage/usr/share/doc/simprox/DWSIM-MCP"
 cp -R site "$stage/usr/share/simprox/"
-install -m644 desktop/README.md desktop/DISTRIBUTION.md "$stage/usr/share/doc/simprox/"
-install -m644 LICENSE "$stage/usr/share/doc/simprox/copyright"
+install -m644 desktop/README.md desktop/DISTRIBUTION.md desktop/AVISOS.md "$stage/usr/share/doc/simprox/"
+{
+    printf 'SimProX Desktop — Copyright Luciano Lamaita y colaboradores.\n'
+    printf 'GPL-3.0-or-later. Consultá AVISOS.md y FUENTES.txt para los componentes incluidos.\n\n'
+    cat LICENSE
+} > "$stage/usr/share/doc/simprox/copyright"
+python3 desktop/scripts/packaging-licenses.py dotnet \
+    "$stage/usr/lib/simprox/dwsim/dwsim-mcp.deps.json" "$stage/usr/share/doc/simprox/dotnet"
 cat > "$stage/DEBIAN/control" <<CONTROL
 Package: simprox
 Conflicts: sim-desktop
@@ -62,5 +68,6 @@ CONTROL
 out=${1:-desktop/dist}
 mkdir -p "$out"
 name="simprox_${version}_amd64.deb"
+python3 desktop/scripts/packaging-licenses.py desktop "$stage/usr/share/doc/simprox" "$out/${name%.deb}-fuentes-simprox.zip"
 dpkg-deb --root-owner-group --build "$stage" "$out/$name"
 (cd "$out" && sha256sum "$name" > "$name.sha256")

@@ -12,6 +12,14 @@ Mantener lemeit/lemeit-sim como repositorio fuente único. Compilar desde refere
 
 GitHub Actions: ejecutar pruebas JavaScript, Python y de integración; construir en Windows x64 y en Debian 12 amd64 o entorno compatible. Empaquetar gateway Python, motor DWSIM y recursos bajo sus licencias, sin rutas de desarrollo ni credenciales compartidas. Probar en instalaciones limpias, sin Internet, con Ejemplos 01 y 20, apertura/guardado .sim, actualización desde la versión anterior y cierre de procesos. Generar artefactos, SHA-256, notas, licencias, enlace a fuentes y trazabilidad de versión del motor. Publicar como borrador hasta aprobar las pruebas.
 
+### Fuentes y avisos por compilación
+
+`AVISOS.md` acompaña el instalador, el paquete Debian y el kit. `FUENTES.txt` registra el commit de SimProX y la revisión de DWSIM. El build genera el ZIP de fuentes propias desde un checkout limpio y conserva el `Cargo.lock` usado. Si se compila con cambios locales, el aviso lo indica.
+
+Para publicar una versión, enlazar su ZIP de fuentes junto al binario y su SHA-256. Verificar también las fuentes completas de DWSIM (incluidos los submódulos), las fuentes de las dependencias que correspondan, los avisos de terceros y las condiciones de redistribución de los runtimes. El kit genera `FUENTES-DEBIAN.tsv` a partir de los `.deb` que incorpora. Comprobar que las versiones fuente de ese índice estén accesibles antes de publicar o acompañarlas en el medio físico que se entrega.
+
+La DLL OSLO del motor actual está en revisión. La publicación de nuevos binarios con esa DLL depende de confirmar los permisos para esa copia o de reemplazarla en el motor y validar los cálculos. Los instaladores de desarrollo permiten probar el empaquetado mientras se resuelve esa revisión.
+
 ## Windows
 
 Instalador NSIS .exe inicialmente; MSI opcional para instituciones. Tauri Updater con endpoint HTTPS de metadatos y firma de artefactos. La clave privada queda fuera del repositorio (secreto de CI y respaldo seguro); la pública se incorpora al ejecutable. No confundir firma de actualización con Authenticode/SmartScreen. Revisar certificado de firma de código por separado. No actualizar durante cálculos o con proyecto sin guardar. Mantener canal estable separado de pruebas, y no instalar automáticamente una versión más antigua. No depender de un único latest.json si las releases del portal y Desktop comparten repositorio.
