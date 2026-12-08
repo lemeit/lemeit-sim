@@ -108,13 +108,12 @@ Cada entrega incluye: asignación de propiedades en `server.py` y `validate_grap
 | Aceleración de reciclos (materia/energía) | Planificado | posterior | Wegstein/Broyden sobre el lazo existente. |
 | Controlador PID | Planificado | posterior | Requiere herramientas dinámicas del MCP. |
 
-Columnas (shortcut y rigurosa) en 0.63 y reactores cinéticos CSTR/PFR en 0.64: requieren ampliar el conector MCP (compuestos clave, alimentación por etapa, reacciones cinéticas) con PR a DWSIM y compilación propia.
+Columnas (shortcut y rigurosa, 0.63) y reactores cinéticos CSTR/PFR (0.64) se resolvieron sin ampliar el conector MCP: el gateway exporta el XML del flowsheet, completa los campos que el conector no expone y lo recarga (`column.py`, `reactor.py`).
 
-## Columnas (0.63)
+## Columnas y reactores cinéticos (0.63–0.64)
 
 | Equipo | Estado | Versión | Notas |
 |---|---|---|---|
+| Reactores CSTR y PFR cinéticos | Hecho | 0.64.0 | Ley de potencias con Arrhenius; reacción cinética vía XML del flowsheet (`reactor.py`). Caso 23 validado con soluciones analíticas. |
 | Columna rigurosa (etapa por etapa) | Hecho | 0.63.1 | Etapas, alimentación y especificaciones vía XML del flowsheet (`column.py`). Caso 22 benceno–tolueno validado. |
 | Columna shortcut (FUG) | Hecho | 0.63.0 | Componentes clave vía XML del flowsheet (`column.py`); sin modificar DWSIM ni el conector MCP. Caso 21 benceno–tolueno validado. |
-| Columna rigurosa | Planificado | 0.63.x | Mismo mecanismo XML (etapas, alimentación por etapa, especificaciones de condensador y reboiler). |
-| CSTR / PFR cinéticos | Planificado | 0.64 | Reacciones cinéticas por XML del flowsheet. |

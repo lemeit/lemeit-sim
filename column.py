@@ -166,14 +166,14 @@ def rigorous_patch(node, stream_ids):
     return apply
 
 
-def reload_with_patches(call, close, load, patches):
+def reload_with_patches(call, close, load, patches, patcher=None):
     """Exporta el flowsheet, aplica patches y lo recarga. Devuelve el nuevo identificador de flowsheet.
 
     call(tool, **kw): llamada al motor sobre el flowsheet actual; close(): cierra el actual; load(path): carga y devuelve el id.
     """
     exported = call('dwsim_flowsheet_get_xml')
     if exported.get('truncated'): raise ColumnError('El proceso supera el tamaño de lectura del motor.')
-    patched = patch_xml(exported['xml'], patches)
+    patched = (patcher or patch_xml)(exported['xml'], patches)
     folder = tempfile.mkdtemp(prefix='simprox-col-')
     try:
         path = os.path.join(folder, 'columna.dwxml')

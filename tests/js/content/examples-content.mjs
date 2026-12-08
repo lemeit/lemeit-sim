@@ -159,3 +159,14 @@ test('caso 22 · columna rigurosa: ficha, selector y datos coherentes',()=>{
   assert.equal(column.stages,20);assert.equal(column.feed_stage,10);assert.equal(column.reboiler_spec,'bottoms_mol_s');
   assert.equal(g.edges.filter(e=>e.from===column.id).length,2);
 });
+
+test('caso 23 · reactores cinéticos: ficha, selector y datos coherentes',()=>{
+  const index=read('index.html'),guide=read('ejemplos.html');
+  assert.ok(index.includes('<option value="KineticReactors">'));assert.ok(index.includes('data-example="KineticReactors"'));
+  assert.ok(guide.includes('href="examples/KineticReactors.json"'));assert.ok(guide.includes('id="KineticReactors"'));
+  const g=JSON.parse(read('examples/KineticReactors.json'));
+  assert.equal(g.version,1);assert.equal(g.compounds.length,4);
+  const cstr=g.nodes.find(n=>n.type==='CSTR'),pfr=g.nodes.find(n=>n.type==='PFR');
+  assert.equal(cstr.volume_m3,1);assert.ok(Math.abs(Math.PI/4*pfr.diameter_m**2*pfr.length_m*pfr.tubes-1)<1e-3);
+  assert.equal(cstr.orders['Ethyl acetate'],1);assert.equal(cstr.A,pfr.A);
+});

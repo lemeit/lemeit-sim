@@ -19,6 +19,8 @@ globalThis.SimEngineCompatibility=(()=>{
     ['HeatExchanger','Intercambiador'],
     ['ConversionReactor','Reactor de conversión'],
     ['EquilibriumReactor','Reactor de equilibrio'],
+    ['CSTR','Reactor CSTR cinético'],
+    ['PFR','Reactor PFR cinético'],
     ['simple_material_recycle','Recirculación simple · sin reacción'],
     ['adjust_block','Bloque de ajuste']
   ].map(([type,label])=>Object.freeze({type,label})));

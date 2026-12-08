@@ -3,7 +3,7 @@
 globalThis.SimEngineRouting=(()=>{
   const ENGINES=['windows','debian','cloud']; // La nube es respaldo: en automático se prueba al final.
   function requirements(graph){
-    const types=[...new Set((graph?.nodes||[]).filter(n=>!['CSTR','PFR','Polymerization','AbsorptionColumn','ReliefValve','Adjust','Spec'].includes(n.type)).map(n=>n.type))];
+    const types=[...new Set((graph?.nodes||[]).filter(n=>!['Polymerization','AbsorptionColumn','ReliefValve','Adjust','Spec'].includes(n.type)).map(n=>n.type))];
     const linked=new Map((graph?.nodes||[]).map(n=>[n.id,[]]));
     for(const e of graph?.edges||[])if(linked.has(e.from))linked.get(e.from).push(e.to);
     const active=new Set(),done=new Set();

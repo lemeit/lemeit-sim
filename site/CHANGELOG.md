@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 29.** Novedad de Online 0.64.0 sobre los reactores cinéticos.
+
 **Portal · revisión 28.** Novedad de Online 0.63.1 sobre la columna rigurosa.
 
 **Portal · revisión 27.** Novedad de Online 0.63.0 sobre la columna shortcut.
@@ -64,6 +66,15 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.64.0 — 2026-12-08
+
+- **Reactores cinéticos CSTR y PFR**, en Simple y Avanzado: una alimentación y una salida de materia, reacción irreversible de ley de potencias con Arrhenius, r = A·e^(−Ea/RT)·ΠCᵢ^nᵢ, con C en mol/m³ y r en mol/(m³·s). Se indican estequiometría, reactivo base, fase (líquido o mezcla), órdenes de reacción, A, Ea y el volumen (CSTR) o longitud, diámetro y número de tubos (PFR). Modo térmico: isotérmico, adiabático o temperatura de salida.
+- Resultados: conversión del reactivo base, tiempo de residencia, volumen, calor aportado al fluido y temperatura de salida. No hace falta conectar corrientes de energía.
+- El conector MCP solo crea reacciones de conversión y de equilibrio: el gateway (`reactor.py`) exporta el XML del flowsheet, completa la reacción cinética y el reactor y lo recarga. No se modifica DWSIM ni el conector; el motor debe correr en la misma máquina que el gateway.
+- Los reactores CSTR y PFR que antes solo se dibujaban ahora se calculan; un diagrama antiguo se completa con valores por defecto.
+- Caso 23 · hidrólisis del acetato de etilo en un CSTR y un PFR de 1 m³, validado con las soluciones analíticas X = kτ/(1+kτ) y X = 1 − e^(−kτ), con Arrhenius y con el balance térmico adiabático (`tools/probe_reactores_064.py`).
+- La versión mínima del gateway sube a 0.64.0: hay que actualizar y reiniciar los gateways de Windows y Debian y reconstruir la imagen de la nube.
 
 ## 0.63.1 — 2026-12-08
 

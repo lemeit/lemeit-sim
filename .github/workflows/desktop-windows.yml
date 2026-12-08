@@ -10,6 +10,7 @@ on:
       - 'recycle.py'
       - 'adjust.py'
       - 'column.py'
+      - 'reactor.py'
       - 'dynamic_tank_mcp.py'
       - '.github/workflows/desktop-windows.yml'
 
