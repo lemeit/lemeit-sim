@@ -8,6 +8,7 @@ globalThis.SimContextHelp = (() => {
     Mixer: ['fundamentos-corrientes-balances/', 'Mezclas y balances'],
     Splitter: ['grados-libertad-especificaciones/', 'Grados de libertad y reparto'],
     Adjust: ['grados-libertad-especificaciones/', 'Ajuste: despejar una variable de diseño'],
+    Spec: ['grados-libertad-especificaciones/', 'Especificación: variable dependiente y = a·x + b'],
     Separator: ['equilibrio-fases-flash/', 'Equilibrio de fases y flash'],
     Heater: ['energia-operaciones-termicas/', 'Calentamiento y balance energético'],
     Cooler: ['energia-operaciones-termicas/', 'Enfriamiento y balance energético'],

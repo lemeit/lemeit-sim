@@ -103,7 +103,7 @@ Cada entrega incluye: asignación de propiedades en `server.py` y `validate_grap
 | Bloque | Estado | Versión | Notas |
 |---|---|---|---|
 | Ajuste (Adjust) | Hecho | 0.62.0 | Bloque del diagrama, solo vista Avanzada. Lazo de secante sobre cálculos completos de la puerta (el conector MCP no puede fijar variables de Ajuste de DWSIM). Hasta 4 bloques, 3–30 iteraciones, 45 s. |
-| Especificación (Spec) | Planificado | 0.62.1 | Relación dependiente y = a·x + b con el mismo lazo externo. |
+| Especificación (Spec) | Hecho | 0.62.1 | Relación dependiente y = a·x + b con el mismo lazo externo del Ajuste; comparte el máximo de 4 bloques lógicos. |
 | Fórmula segura | Planificado | 0.62.x | Reemplaza scripts de Python/Excel: expresiones acotadas, sin ejecutar código. |
 | Aceleración de reciclos (materia/energía) | Planificado | posterior | Wegstein/Broyden sobre el lazo existente. |
 | Controlador PID | Planificado | posterior | Requiere herramientas dinámicas del MCP. |

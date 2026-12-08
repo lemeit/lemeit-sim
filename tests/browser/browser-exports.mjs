@@ -641,7 +641,7 @@ test('Puertos visibles sin selección en todos los equipos y rotulados en el fla
  const project=JSON.parse(await load('../../site/examples/FlashDrum.json'));
  project.edges=project.edges.filter(e=>e.to!=='vapor');
  const equipmentTypes=await page.locator('#diagram-add option').evaluateAll(options=>
-   options.map(option=>option.value).filter(type=>type&&!['MaterialStream','EnergyStream','Adjust'].includes(type)));
+   options.map(option=>option.value).filter(type=>type&&!['MaterialStream','EnergyStream','Adjust','Spec'].includes(type)));
  for(const [i,type] of equipmentTypes.entries()){
    if(project.nodes.some(node=>node.type===type))continue;
    project.nodes.push({id:'unit'+i,type,name:type,x:180+(i%6)*210,y:530+Math.floor(i/6)*155});
@@ -1884,4 +1884,5 @@ test('El bloque Ajuste solo se ofrece en la vista Avanzada',async t=>{
  await page.keyboard.press('Alt+Shift+KeyV');
  assert.equal(await page.evaluate(()=>document.body.dataset.workspaceView),'complete');
  assert.equal(await page.locator('#palette [data-type="Adjust"]').count(),1);
+ assert.equal(await page.locator('#palette [data-type="Spec"]').count(),1);
 });
