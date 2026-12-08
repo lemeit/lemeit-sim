@@ -1,0 +1,117 @@
+name: Publicar instaladores Desktop en R2
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Versión Desktop, por ejemplo 0.61.0-alpha.4
+        required: true
+        type: string
+      windows_run:
+        description: ID de la ejecución exitosa de Windows
+        required: true
+        type: string
+      debian_run:
+        description: ID de la ejecución exitosa de Debian
+        required: true
+        type: string
+      publish:
+        description: Subir al bucket público (desmarcado solo verifica)
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: desktop-publish-r2
+
+jobs:
+  publish:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Descargar y verificar los artefactos
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WINDOWS_RUN: ${{ inputs.windows_run }}
+          DEBIAN_RUN: ${{ inputs.debian_run }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          verify_run() {
+            local id="$1" path="$2" result
+            [[ "$id" =~ ^[0-9]+$ ]]
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '
+              select(.conclusion == "success" and .head_repository.full_name == .repository.full_name)
+              | [(.path | split("@")[0]), .head_sha] | @tsv')
+            [[ "$result" == "$path"$'\t'* ]] || {
+              echo "La ejecución $id debe corresponder a $path y haber terminado con éxito." >&2
+              return 1
+            }
+            printf '%s\n' "${result##*$'\t'}"
+          }
+          windows_commit=$(verify_run "$WINDOWS_RUN" .github/workflows/desktop-windows.yml)
+          debian_commit=$(verify_run "$DEBIAN_RUN" .github/workflows/desktop-debian.yml)
+          [[ "$windows_commit" == "$debian_commit" ]] || {
+            echo 'Las ejecuciones de Windows y Debian pertenecen a revisiones distintas.' >&2
+            exit 1
+          }
+          gh run download "$WINDOWS_RUN" --repo "$GITHUB_REPOSITORY" --name simprox-windows-x64 --dir artifacts/windows
+          gh run download "$DEBIAN_RUN" --repo "$GITHUB_REPOSITORY" --name simprox-debian12-amd64 --dir artifacts/debian
+          gh run download "$DEBIAN_RUN" --repo "$GITHUB_REPOSITORY" --name simprox-debian12-amd64-offline --dir artifacts/offline
+          python3 tools/verify-desktop-release.py artifacts desktop-release "$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Subir los archivos verificados a Cloudflare R2
+        if: inputs.publish
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.SIMPROX_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.SIMPROX_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ENDPOINT: ${{ vars.SIMPROX_R2_ENDPOINT }}
+        run: |
+          set -euo pipefail
+          : "${AWS_ACCESS_KEY_ID:?Falta SIMPROX_R2_ACCESS_KEY_ID}"
+          : "${AWS_SECRET_ACCESS_KEY:?Falta SIMPROX_R2_SECRET_ACCESS_KEY}"
+          [[ "$R2_ENDPOINT" =~ ^https://[a-f0-9]{32}\.r2\.cloudflarestorage\.com/?$ ]] || {
+            echo 'SIMPROX_R2_ENDPOINT debe ser la URL S3 de la cuenta.' >&2
+            exit 1
+          }
+          bucket=sim-desktop-installers
+          head_object() {
+            aws s3api head-object --bucket "$bucket" --key "$1" --endpoint-url "$R2_ENDPOINT" \
+              --query '[ContentLength,Metadata.sha256]' --output text
+          }
+          pending=()
+          cd desktop-release
+          while IFS= read -r line; do
+            hash=${line%%  *}
+            file=${line#*  }
+            size=$(stat --format=%s "$file")
+            if current=$(head_object "$file" 2>&1); then
+              [[ "$current" == "$size"$'\t'"$hash" ]] || {
+                echo "Ya existe un objeto distinto o sin SHA-256 registrado: $file." >&2
+                exit 1
+              }
+            elif [[ "$current" == *"(404)"* ]]; then
+              pending+=("$line")
+            else
+              printf '%s\n' "$current" >&2
+              exit 1
+            fi
+          done < r2-sha256.txt
+          for line in "${pending[@]}"; do
+            hash=${line%%  *}
+            file=${line#*  }
+            aws s3 cp "./$file" "s3://$bucket/$file" --endpoint-url "$R2_ENDPOINT" \
+              --metadata "sha256=$hash" --only-show-errors
+            [[ "$(head_object "$file")" == "$(stat --format=%s "$file")"$'\t'"$hash" ]]
+          done
+          printf '\nObjetos verificados en R2: %s\n' "$(wc -l < r2-sha256.txt)" >> "$GITHUB_STEP_SUMMARY"
