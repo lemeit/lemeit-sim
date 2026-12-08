@@ -7,6 +7,7 @@ globalThis.SimEngineCompatibility=(()=>{
     ['Mixer','Mezclador'],
     ['Splitter','Divisor'],
     ['Separator','Separador flash'],
+    ['ShortcutColumn','Columna shortcut'],
     ['Pump','Bomba'],
     ['Compressor','Compresor'],
     ['Expander','Expansor'],

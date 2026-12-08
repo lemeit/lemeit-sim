@@ -1,5 +1,6 @@
 """Puerta local, acotada, entre el editor pedagógico y DWSIM MCP. Python 3.11+."""
 import argparse
+from column import ColumnError, column_values, is_shortcut, read_summary, reload_with_patches, validate_shortcut
 from adjust import AdjustError, is_adjust, solve_adjusts, split_adjusts, validate_adjusts
 from dynamic_tank_mcp import capabilities as dynamic_capabilities, run_tank as run_real_tank, DynamicInputError
 import hmac
@@ -28,7 +29,7 @@ GATEWAY_VERSION = json.loads((ROOT / 'package.json').read_text(encoding='utf-8')
 DESKTOP_CAPABILITIES_LOCK = threading.Lock()
 LOCK = threading.Lock()  # El motor tiene estado global: serializar una simulación completa.
 REACTORS = {'ConversionReactor', 'EquilibriumReactor'}
-KINDS = {'MaterialStream', 'EnergyStream', 'Mixer', 'Splitter', 'Heater', 'Cooler', 'Separator', 'Pump', 'Compressor', 'Expander', 'Tank', 'Valve', 'HeatExchanger'} | REACTORS
+KINDS = {'MaterialStream', 'EnergyStream', 'Mixer', 'Splitter', 'Heater', 'Cooler', 'Separator', 'Pump', 'Compressor', 'Expander', 'Tank', 'Valve', 'HeatExchanger', 'ShortcutColumn'} | REACTORS
 MODELS = ['Steam Tables (IAPWS-IF97)', "Raoult's Law", 'NRTL', 'Peng-Robinson (PR)', 'Soave-Redlich-Kwong (SRK)', 'UNIQUAC', 'UNIFAC', 'Modified UNIFAC (Dortmund)', 'Modified UNIFAC (NIST)', 'Wilson', 'Peng-Robinson 1978 (PR78)', 'Peng-Robinson / Lee-Kesler (PR/LK)', 'Lee-Kesler-Plöcker', 'Chao-Seader', 'Grayson-Streed', 'CoolProp', 'Seawater IAPWS-08', 'PC-SAFT (with Association Support) (.NET Code)']
 
 
@@ -272,7 +273,7 @@ def ports(kind):
         return {'in': ('material', 1), 'out': ('material', 1)}
     if kind == 'EnergyStream':
         return {'in': ('energy', 1), 'out': ('energy', 1)}
-    result = {'in': ('material', 3 if kind == 'Mixer' else 2 if kind == 'HeatExchanger' else 1), 'out': ('material', 2 if kind in ('Splitter', 'Separator', 'HeatExchanger') or kind in REACTORS else 1)}
+    result = {'in': ('material', 3 if kind == 'Mixer' else 2 if kind == 'HeatExchanger' else 1), 'out': ('material', 2 if kind in ('Splitter', 'Separator', 'HeatExchanger', 'ShortcutColumn') or kind in REACTORS else 1)}
     if kind in ('Heater', 'Compressor'): result['energy-in'] = ('energy', 1)
     if kind in ('Cooler', 'Expander'): result['energy-out'] = ('energy', 1)
     # La bomba con presión prescrita calcula su trabajo; no requiere corriente de energía.
@@ -405,6 +406,11 @@ def validate_graph(graph, catalog):
                 if node.get('flow_dir', 'counter') not in ('counter', 'co'): raise InputError(f'{name}: sentido del flujo inválido.')
                 for key, label in (('hot_dp_kPa', 'lado caliente'), ('cold_dp_kPa', 'lado frío')):
                     if node.get(key) is not None: number(node[key], f'{name}: caída de presión del {label} (kPa)', 0, 1000000)
+            if kind == 'ShortcutColumn':
+                if len(ins) != 1 or len(outs) != 2:
+                    raise InputError(f'{name}: conectá una alimentación, el destilado (salida 1) y el fondo (salida 2).')
+                try: validate_shortcut(node, compounds)
+                except ColumnError as error: raise InputError(str(error)) from error
             if kind == 'Mixer' and node.get('pressure_mode') is not None and node['pressure_mode'] not in MIXER_PRESSURE:
                 raise InputError(f'{name}: presión de salida del mezclador inválida.')
             if kind == 'Separator' and (len(ins) != 1 or len(outs) != 2):
@@ -594,12 +600,44 @@ def simulate(engine, graph):
                 else: props.update({'ReactorOperationMode': 'OutletTemperature', 'OutletTemperature': node['outlet_C'] + 273.15})
                 if node.get('pressure_drop_kPa'): props['DeltaP'] = node['pressure_drop_kPa'] * 1000
             if props: call('dwsim_unitop_set', name=node['name'], properties=props)
+        columns = [n for n in graph['nodes'] if is_shortcut(n)]
+        if columns:
+            # La columna exige corrientes de energía conectadas: se crean internas (condensador y reboiler).
+            for node in columns:
+                call('dwsim_stream_add_energy', name=f"{node['name']} · condensador")
+                call('dwsim_stream_add_energy', name=f"{node['name']} · reboiler")
+                call('dwsim_unitop_connect', unitop=node['name'], energy_product=f"{node['name']} · condensador")
+                call('dwsim_unitop_connect', unitop=node['name'], energy_feed=f"{node['name']} · reboiler")
+            ids = {o['name']: o['id'] for o in call('dwsim_flowsheet_list_objects')['objects']}
+            patches = {ids[n['name']]: column_values(n) for n in columns}
+            def load(path):
+                try: return engine.call('dwsim_flowsheet_load', filepath=path)['flowsheet_id']
+                except InputError as error: raise InputError('El motor no pudo cargar la columna: ' + str(error)) from error
+            def close_current(): engine.call('dwsim_flowsheet_close', flowsheet_id=fid)
+            try: fid = reload_with_patches(call, close_current, load, patches)
+            except ColumnError as error: raise InputError(str(error)) from error
         solved = call('dwsim_solve_run', timeout_s=30)
-        if not solved.get('ok'): raise InputError('DWSIM no resolvió el proceso: ' + '; '.join(str(e) for e in solved.get('errors', [])))
+        if not solved.get('ok'):
+            text = '; '.join(str(e) for e in solved.get('errors', []))
+            reflux = re.search(r'(\S+): Defined Reflux Ratio \(([\d.eE+-]+)\) lower than calculated minimum \(([\d.eE+-]+)\)', text)
+            if reflux:
+                raise InputError(f'{reflux.group(1)}: la relación de reflujo ({float(reflux.group(2)):g}) debe superar la mínima, Rmín = {float(reflux.group(3)):.4g}.')
+            raise InputError('DWSIM no resolvió el proceso: ' + text)
         streams, equipment = {}, {}
         for node in graph['nodes']:
             if node['type'] == 'MaterialStream': streams[node['id']] = call('dwsim_stream_get_results', name=node['name'])
             elif not node['type'].endswith('Stream'): equipment[node['id']] = call('dwsim_unitop_get_results', name=node['name'])
+        for node in columns:
+            unit = equipment[node['id']]
+            if not unit.get('calculated') or unit.get('error'):
+                raise InputError(node['name'] + ': la columna no terminó de calcularse. ' + str(unit.get('error') or ''))
+            try: unit['shortcut'] = read_summary(unit)
+            except ColumnError as error: raise InputError(node['name'] + ': ' + str(error)) from error
+            summary = unit['shortcut']
+            if min(summary['min_reflux'], summary['min_stages'], summary['stages'], summary['feed_stage']) <= 0:
+                raise InputError(f"{node['name']}: el resultado no es físico. Revisá los componentes clave: el clave ligero debe ser el más volátil y el pesado el menos volátil de los dos.")
+            if node['reflux_ratio'] <= unit['shortcut']['min_reflux']:
+                raise InputError(f"{node['name']}: la relación de reflujo ({node['reflux_ratio']:g}) debe superar la mínima, Rmín = {unit['shortcut']['min_reflux']:.4g}.")
         for node in graph['nodes']:
             if node['type'] != 'Tank': continue
             feed = streams[next(e['from'] for e in graph['edges'] if e['to'] == node['id'] and by_id[e['from']]['type'] == 'MaterialStream')]

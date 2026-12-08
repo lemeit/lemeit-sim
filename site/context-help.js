@@ -22,6 +22,7 @@ globalThis.SimContextHelp = (() => {
     CSTR: ['reactores-estequiometria/', 'Reacciones y estequiometría'],
     Polymerization: ['reactores-estequiometria/', 'Reacciones y estequiometría'],
     PFR: ['reactores-estequiometria/', 'Reacciones y estequiometría'],
+    ShortcutColumn: ['destilacion-etapas-equilibrio/', 'Columna shortcut: Fenske, Underwood y Gilliland'],
     RigorousColumn: ['equilibrio-fases-flash/', 'Equilibrio de fases'],
     AbsorptionColumn: ['equilibrio-fases-flash/', 'Equilibrio de fases'],
     ReliefValve: ['diagramas-conexiones/', 'Diagramas y conexiones'],

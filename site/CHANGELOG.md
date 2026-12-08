@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 27.** Novedad de Online 0.63.0 sobre la columna shortcut.
+
 **Portal · revisión 26.** Novedad de Online 0.62.2 sobre el bloque Especificación.
 
 **Portal · revisión 25.** Novedad de Online 0.62.1 sobre la biblioteca adaptable en Simple.
@@ -60,6 +62,15 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.63.0 — 2026-12-08
+
+- **Columna de destilación shortcut** (Fenske–Underwood–Gilliland), en Simple y Avanzado: una alimentación, destilado (salida 1) y fondo (salida 2). Se eligen los componentes clave ligero y pesado, las fracciones molares deseadas, el reflujo L/D, las presiones y el tipo de condensador.
+- Resultados: reflujo mínimo, etapas mínimas y teóricas, etapa óptima de alimentación y cargas del condensador y del reboiler. No hace falta conectar corrientes de energía.
+- El conector MCP no permite indicar los componentes clave: el gateway (`column.py`) exporta el XML del flowsheet, completa la columna y lo recarga con `dwsim_flowsheet_load`. No se modifica DWSIM ni el conector; el motor debe correr en la misma máquina que el gateway.
+- Un reflujo menor que el mínimo o componentes clave invertidos se rechazan con un mensaje claro.
+- Caso 21 · benceno–tolueno, validado con balances molar y de energía, Fenske con presiones de vapor de Antoine y la correlación de Gilliland (`tools/probe_columna_063.py`).
+- La versión mínima del gateway sube a 0.63.0: hay que actualizar y reiniciar los gateways de Windows y Debian y reconstruir la imagen de la nube.
 
 ## 0.62.2 — 2026-12-08
 

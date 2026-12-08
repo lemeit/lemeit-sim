@@ -1773,6 +1773,13 @@
    "resumen": "Bloque lógico «Especificación» (vista Avanzado, «Bloques lógicos»): obliga a una variable de entrada (y) a cumplir y = a·x + b, con x leída de…"
   },
   {
+   "id": "0.63.0",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.62.2",
+   "resumen": "Columna de destilación shortcut (Fenske–Underwood–Gilliland), en Simple y Avanzado: una alimentación, destilado (salida 1) y fondo (salida 2). Se…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
