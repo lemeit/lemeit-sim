@@ -1,5 +1,6 @@
 """Puerta local, acotada, entre el editor pedagógico y DWSIM MCP. Python 3.11+."""
 import argparse
+from adjust import AdjustError, is_adjust, solve_adjusts, split_adjusts, validate_adjusts
 from dynamic_tank_mcp import capabilities as dynamic_capabilities, run_tank as run_real_tank, DynamicInputError
 import hmac
 import json
@@ -293,6 +294,19 @@ MIXER_PRESSURE = {'average': 'Average', 'maximum': 'Maximum', 'minimum': 'Minimu
 
 def validate_graph(graph, catalog):
     if not isinstance(graph, dict): raise InputError('El archivo debe contener un proceso.')
+    # Los bloques lógicos «Ajuste» (0.62) no son equipos: se validan aparte contra el proceso físico.
+    graph, adjust_blocks = split_adjusts(graph)
+    if adjust_blocks:
+        by_id = validate_graph(graph, catalog)
+        names = {n.get('name') for n in graph['nodes']}
+        for block in adjust_blocks:
+            name = block.get('name')
+            if not isinstance(block.get('id'), str) or block['id'] in by_id or not isinstance(name, str) or not name.strip() or len(name) > 45 or name in names or any(ord(c) < 32 for c in name):
+                raise InputError('Cada bloque de ajuste necesita un identificador y un nombre únicos de hasta 45 caracteres.')
+            names.add(name)
+        try: validate_adjusts(graph, adjust_blocks)
+        except AdjustError as error: raise InputError(str(error)) from error
+        return by_id
     nodes, edges = graph.get('nodes'), graph.get('edges')
     if not isinstance(nodes, list) or not 2 <= len(nodes) <= 30: raise InputError('Usá entre 2 y 30 objetos.')
     if not isinstance(edges, list) or len(edges) > 60: raise InputError('Lista de conexiones inválida.')
@@ -454,6 +468,9 @@ def validate_graph(graph, catalog):
 def simulate(engine, graph):
     catalog = engine.get_catalog()
     by_id = validate_graph(graph, catalog)
+    if any(is_adjust(n) for n in graph['nodes']):
+        try: return solve_adjusts(graph, lambda opened: simulate(engine, opened))
+        except AdjustError as error: raise InputError(str(error)) from error
     recycle_shape = simple_recycle_shape(graph)
     if recycle_shape:
         try:
@@ -688,7 +705,7 @@ def gateway_status():
         'uptime_s': max(0, int(time.time() - GATEWAY_STARTED_AT)),
         'state': 'busy' if LOCK.locked() else 'ready',
         'supported_equipment': sorted(KINDS),
-        'supported_features': ['simple_material_recycle'],
+        'supported_features': ['simple_material_recycle', 'adjust_block'],
     }
 
 

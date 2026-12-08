@@ -97,3 +97,15 @@ Cada entrega incluye: asignación de propiedades en `server.py` y `validate_grap
 - Interruptor **Simple | Avanzado** en la cabecera (desde 0.58.1). Ambas opciones siempre visibles; la activa va rellena.
 - En modo avanzado, el inspector de cada equipo suma secciones plegables con los parámetros anteriores. En modo simple se ve exactamente lo de hoy.
 - Si un proyecto usa un parámetro avanzado y se pasa a modo simple, el cálculo sigue usando ese valor y el inspector muestra una nota «Este equipo usa opciones avanzadas».
+
+## Bloques lógicos (hoja de ruta acordada)
+
+| Bloque | Estado | Versión | Notas |
+|---|---|---|---|
+| Ajuste (Adjust) | Hecho | 0.62.0 | Bloque del diagrama, solo vista Avanzada. Lazo de secante sobre cálculos completos de la puerta (el conector MCP no puede fijar variables de Ajuste de DWSIM). Hasta 4 bloques, 3–30 iteraciones, 45 s. |
+| Especificación (Spec) | Planificado | 0.62.1 | Relación dependiente y = a·x + b con el mismo lazo externo. |
+| Fórmula segura | Planificado | 0.62.x | Reemplaza scripts de Python/Excel: expresiones acotadas, sin ejecutar código. |
+| Aceleración de reciclos (materia/energía) | Planificado | posterior | Wegstein/Broyden sobre el lazo existente. |
+| Controlador PID | Planificado | posterior | Requiere herramientas dinámicas del MCP. |
+
+Columnas (shortcut y rigurosa) en 0.63 y reactores cinéticos CSTR/PFR en 0.64: requieren ampliar el conector MCP (compuestos clave, alimentación por etapa, reacciones cinéticas) con PR a DWSIM y compilación propia.

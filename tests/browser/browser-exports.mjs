@@ -641,7 +641,7 @@ test('Puertos visibles sin selección en todos los equipos y rotulados en el fla
  const project=JSON.parse(await load('../../site/examples/FlashDrum.json'));
  project.edges=project.edges.filter(e=>e.to!=='vapor');
  const equipmentTypes=await page.locator('#diagram-add option').evaluateAll(options=>
-   options.map(option=>option.value).filter(type=>type&&!['MaterialStream','EnergyStream'].includes(type)));
+   options.map(option=>option.value).filter(type=>type&&!['MaterialStream','EnergyStream','Adjust'].includes(type)));
  for(const [i,type] of equipmentTypes.entries()){
    if(project.nodes.some(node=>node.type===type))continue;
    project.nodes.push({id:'unit'+i,type,name:type,x:180+(i%6)*210,y:530+Math.floor(i/6)*155});
@@ -769,7 +769,7 @@ test('La barra abre los menús completos y permite insertar equipos y corrientes
    return icon.right<label.left&&label.top>=icon.top&&label.bottom<=icon.bottom;
  }));
  assert.deepEqual(await equipment.locator('.menu-section-label').allTextContents(),
-   ['Mezcla y división','Separación y almacenamiento','Presión y transporte','Intercambio térmico','Reacción']);
+   ['Mezcla y división','Separación y almacenamiento','Presión y transporte','Intercambio térmico','Reacción','Bloques lógicos']);
  assert.deepEqual(await equipment.locator('[data-insert-type]').evaluateAll(items=>items.map(item=>item.dataset.insertType)),
    await page.locator('#palette [data-type]:not([data-type$="Stream"])').evaluateAll(items=>items.map(item=>item.dataset.type)));
  await equipment.getByRole('button',{name:'Separador flash',exact:true}).click();
@@ -1873,4 +1873,15 @@ test('Inspector avanzado de reactores: modo térmico y caída de presión',async
   assert.equal(await page.locator('#inspector option[value="adiabatic"]').count(),0,'El equilibrio no ofrece adiabático');
   await page.locator('#inspector select[data-field="thermal_mode"]').selectOption('temperature');
   assert.equal(await page.locator('#inspector [data-field="outlet_C"]').count(),1);
+});
+
+test('El bloque Ajuste solo se ofrece en la vista Avanzada',async t=>{
+ const page=await browserPage(t);
+ await openProject(page,example);
+ await page.keyboard.press('Alt+Shift+KeyV');
+ assert.equal(await page.evaluate(()=>document.body.dataset.workspaceView),'simple');
+ assert.equal(await page.locator('#palette [data-type="Adjust"]').count(),0);
+ await page.keyboard.press('Alt+Shift+KeyV');
+ assert.equal(await page.evaluate(()=>document.body.dataset.workspaceView),'complete');
+ assert.equal(await page.locator('#palette [data-type="Adjust"]').count(),1);
 });
