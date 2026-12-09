@@ -228,8 +228,8 @@ function basePortList(n){
     return [{side:'in',index:0,x:g.a.x-n.x,y:g.a.y-n.y,medium},{side:'out',index:0,x:g.b.x-n.x,y:g.b.y-n.y,medium}];
   }
   const inputs=inputCount[n.type]??1, energy=energyPortSide[n.type];
-  // El condensador parcial agrega la salida 3 (vapor de cabeza) en la parte alta de la columna, sobre el tubo de cabeza.
-  const ports=n.type==='RigorousColumn'&&n.condenser_type==='partial'?[...equipmentPorts[n.type],[.204,0,'up']]:equipmentPorts[n.type];
+  // El condensador parcial agrega la salida 3 (vapor de cabeza) en el codo del tubo de cabeza, antes del condensador, y sale hacia la derecha.
+  const ports=n.type==='RigorousColumn'&&n.condenser_type==='partial'?[...equipmentPorts[n.type],[.756,0,'right']]:equipmentPorts[n.type];
   return ports.map(([x,y,direction],i)=>{
     const isEnergy=energy&&i===ports.length-1;
     const side=isEnergy?energy:i<inputs?'in':'out';
