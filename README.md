@@ -552,51 +552,7 @@ Como alumno, usá **Guardar en nube** en la barra y retomá el trabajo desde **M
 
 [Revisión de los 20 ejemplos](docs/auditoria-ejemplos.md).
 
-## Versión y estado (historial anterior)
-
-**0.32.0 — Cuadrícula y edición de corrientes**. Mostrar cuadrícula y ajustar posiciones a pasos de 20 unidades de manera independiente; Shift restringe el movimiento horizontal o vertical. El trazado penaliza retrocesos y segmentos diminutos, y Diagnóstico y actividad incorpora un botón para copiar el texto. No afecta motores ni exportaciones.
-
-**0.31.0 — Resultados completos y rótulos únicos**. Exportar resultados reúne corrientes, balances, componentes y datos: Excel por pestañas o CSV como tabla única (sección, registro, objeto, campo, valor). Exportaciones parciales disponibles en el diálogo. Cada equipo muestra un solo rótulo; el tipo permanece en Propiedades.
-
-**0.28.5 — Recorridos exteriores y llamadas compactas**. El recorrido evalúa alternativas ortogonales fuera de los equipos, respetando codos manuales válidos. Las llamadas reducen su línea horizontal y la separación inicial. No modifica conexiones ni cálculos.
-
-**0.28.1 — Llamadas solo para valores**. Los nombres y tipos son rótulos simples. Las llamadas instrumentales se reservan para temperatura, presión y caudal; no se dibujan cuando no hay valores para mostrar.
-
-**0.28.0 — Llamadas en el diagrama**. Nombres, tipos y valores se agrupan en referencias instrumentales con línea fina quebrada y flecha abierta hacia su corriente o equipo. Acompañan el movimiento y el cambio de tamaño; Ajustar diagrama incluye los textos.
-
-**0.27.1 — Corrientes más claras**. Energía con línea de trazos en el listado y el diagrama DWSIM, también al seleccionar. El ajuste del recorrido usa un pequeño cuadrado visible solo en la corriente seleccionada; se conservan conexiones y arrastre.
-
-**0.27.0 — Símbolos de DWSIM en el PFD.** Las columnas, el CSTR, los reactores tubular y de polimerización y la válvula de seguridad se pueden dibujar y conectar. Sus cálculos todavía no están disponibles en SimProX.
-
-**0.26.2 — Identificación técnica de los motores**. Estado de motores muestra Windows 11 Home Single Language 25H2 y GNU/Linux Debian (versión pendiente de confirmar), con características declaradas del equipo principal. Estos datos descriptivos no indican disponibilidad ni se obtienen mediante detección remota. El selector conserva Motor principal y Motor alternativo; las guías siguen centradas en el uso del simulador.
-
-**0.22.1 — Selección por contorno**, integrado. El rectángulo no tiene relleno y mantiene visible el diagrama durante la selección.
-
-**0.22.0 — Explorador de ejemplos**, integrado. El acceso Ejemplos abre una biblioteca con búsqueda y filtros temáticos; cada caso permite abrir el proyecto o consultar directamente su resolución. Conserva los trece ejercicios, la guía completa y la confirmación antes de reemplazar el proyecto. Incluye selección múltiple por rectángulo, Ctrl+A y Shift+clic, con movimiento conjunto que conserva conexiones.
-
-**0.21.4 — Tipografía uniforme en el inspector**, 16/11/2026. Ajuste visual de los desplegables, sin alterar las condiciones del proceso.
-
-**0.21.3 — Biblioteca y Supr**, 16/11/2026. Drag-and-drop por puntero compatible con Firefox, foco explícito del diagrama para eliminar objetos y conexiones con Supr/Retroceso.
-
-**0.21.2 — Arrastre y eliminación en el diagrama**, 16/11/2026. Soltar objetos de la biblioteca para agregarlos; arrastrar una selección fuera del lienzo para retirarla con sus conexiones; Supr y Retroceso respetando campos editables.
-
-**0.21.1 — Controles de acoplamiento compactos**, 16/11/2026. Cabeceras reducidas, agarre discreto y selector de ubicación reducido a un icono con las mismas opciones.
-
-**0.21.0 — Paneles estilo CAD**, 16/11/2026. Ventanas movibles con franja de agarre, vista previa y acople a los cuatro bordes, redimensionamiento, posiciones recordadas y mejor separación de números de panel.
-
-**0.20.1 — Paneles flotantes: arrastre y tamaño**, 16/11/2026. Movimiento libre por cabecera y redimensionamiento desde los bordes y esquinas; limpieza del menú Ver.
-
-**0.20.0 — Paneles flexibles y manual en la wiki**, 16/11/2026. Biblioteca, propiedades y resultados pueden flotar y regresar a su sitio; biblioteca y propiedades cambian de lado. La ayuda operativa canónica está en https://wiki.lemeit.ar/sim/manual-de-uso/.
-
-**0.19.1 — Actividad guiada integrada**, 16/11/2026. El Ejemplo 13 se abre como único caso del menú y permite iniciar la actividad desde el inspector del intercambiador.
-
-**0.19.0 — Ejemplo 13 guiado**, 16/11/2026. El menú Ejemplos ofrece una actividad para predecir las temperaturas del intercambiador, calcular con el motor seleccionado y comparar las predicciones con resultados vigentes y balances. No calcula de forma autónoma ni modifica DWSIM.
-
-**0.18.0 — Ayuda contextual desde el inspector**, 16/11/2026. Los equipos y corrientes enlazan al capítulo correspondiente de la wiki de SimProX sin transmitir datos del proyecto. El menú Ayuda lleva al índice de 16 capítulos. No altera el cálculo DWSIM ni los motores.
-
-**0.17.5 — Revisión previa de especificaciones**, 16/11/2026. El diagnóstico del proyecto indica parámetros de operaciones ausentes o fuera de rango antes de solicitar un cálculo. No modifica las ecuaciones, los motores ni el contrato del gateway. [Grados de libertad y especificaciones en la wiki](https://wiki.lemeit.ar/sim/grados-libertad-especificaciones/).
-
-**0.17.3 — Ingreso desde enlaces directos**, 16/11/2026. Abrir una página protegida sin sesión muestra el ingreso con un aviso amigable y vuelve a esa página después de validar el acceso. Se mantienen permisos y respuestas de API; sin cambios en cálculos ni motores.
+## Versiones
 
 La versión del portal es independiente de **DWSIM 10.2.15**. La versión efectivamente cargada se consulta en **Ayuda → Acerca de**. Los cambios anteriores están en el [historial completo](docs/CHANGELOG.md).
 
