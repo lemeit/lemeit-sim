@@ -159,3 +159,23 @@ npm run deploy:check
 - [Conectar un Worker existente](https://developers.cloudflare.com/workers/ci-cd/builds/)
 - [Comandos y configuración del build](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
 - [Conservar variables, secretos y rutas](https://developers.cloudflare.com/workers/wrangler/configuration/)
+
+## Subir los instaladores Desktop a R2 desde GitHub Actions
+
+El flujo **Publicar instaladores Desktop en R2** es manual. GitHub lo habilita cuando el archivo `.github/workflows/desktop-publish-r2.yml` está en la rama predeterminada. La subida usa la API compatible con S3 y evita el límite de tamaño del panel de R2.
+
+### Configurar el acceso una vez
+
+1. En Cloudflare R2, crear una credencial S3 con permiso **Object Read & Write** limitado al bucket `sim-desktop-installers`.
+2. En GitHub, abrir **Settings → Secrets and variables → Actions**. En **Secrets**, guardar el Access Key ID como `SIMPROX_R2_ACCESS_KEY_ID` y el Secret Access Key como `SIMPROX_R2_SECRET_ACCESS_KEY`.
+3. En **Variables**, guardar la URL **S3 API** que muestra Cloudflare como `SIMPROX_R2_ENDPOINT`. El formato es `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`.
+
+### Usar el flujo
+
+1. En **Actions**, abrir las ejecuciones exitosas de Windows y Debian de la versión aprobada. Las dos deben pertenecer a la misma revisión. El ID es el número al final de cada URL `/actions/runs/…`.
+2. Abrir **Publicar instaladores Desktop en R2 → Run workflow** y seleccionar la rama predeterminada. Completar `version`, `windows_run` y `debian_run`. Con **Subir al bucket público** desmarcado, la ejecución valida los artefactos sin credenciales de R2.
+3. Revisar el resumen de la validación. Para subirlos, repetir la ejecución con los mismos datos y marcar **Subir al bucket público**.
+
+El flujo comprueba los hashes, la versión y el commit grabado en ambos ZIP de fuentes. También coteja el `.deb` y las fuentes del kit con los archivos independientes. Sube ocho archivos al bucket y verifica tamaño y hash registrado en los metadatos de R2. Si un objeto existente coincide, se omite. Si la clave existe con contenido distinto o sin metadato SHA‑256, la ejecución se detiene.
+
+La transferencia coloca los archivos en el bucket público de `packages.lemeit.ar`. Ejecutarla después de aprobar los instaladores, incluidas sus fuentes y avisos. El flujo trabaja con artefactos compilados y no crea etiquetas ni publicaciones en GitHub Releases.
