@@ -3,9 +3,19 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 25.** Se registra la candidata Desktop 0.61.0-alpha.4 para Windows y Debian con cabeceras y cierres compartidos con Online (8 de diciembre de 2026).
+**Portal · revisión 30.** Se registra la candidata Desktop 0.61.0-alpha.4 con las novedades de Online 0.64.0 y se enlazan las fuentes y los avisos de los instaladores.
 
-**Portal · revisión 24.** Descargas enlaza las referencias al código fuente y licencias de Desktop, el índice de fuentes del kit Debian y los avisos de los redistribuibles Windows (8 de diciembre de 2026).
+**Portal · revisión 29.** Novedad de Online 0.64.0 sobre los reactores cinéticos.
+
+**Portal · revisión 28.** Novedad de Online 0.63.1 sobre la columna rigurosa.
+
+**Portal · revisión 27.** Novedad de Online 0.63.0 sobre la columna shortcut.
+
+**Portal · revisión 26.** Novedad de Online 0.62.2 sobre el bloque Especificación.
+
+**Portal · revisión 25.** Novedad de Online 0.62.1 sobre la biblioteca adaptable en Simple.
+
+**Portal · revisión 24.** Novedad de Online 0.62.0 sobre el bloque Ajuste.
 
 **Portal · revisión 23.** Se actualiza la política del instalador de Windows y se indica dónde consultar su SHA-256 (8 de diciembre de 2026).
 
@@ -58,6 +68,51 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.64.0 — 2026-12-08
+
+- **Reactores cinéticos CSTR y PFR**, en Simple y Avanzado: una alimentación y una salida de materia, reacción irreversible de ley de potencias con Arrhenius, r = A·e^(−Ea/RT)·ΠCᵢ^nᵢ, con C en mol/m³ y r en mol/(m³·s). Se indican estequiometría, reactivo base, fase (líquido o mezcla), órdenes de reacción, A, Ea y el volumen (CSTR) o longitud, diámetro y número de tubos (PFR). Modo térmico: isotérmico, adiabático o temperatura de salida.
+- Resultados: conversión del reactivo base, tiempo de residencia, volumen, calor aportado al fluido y temperatura de salida. No hace falta conectar corrientes de energía.
+- El conector MCP solo crea reacciones de conversión y de equilibrio: el gateway (`reactor.py`) exporta el XML del flowsheet, completa la reacción cinética y el reactor y lo recarga. No se modifica DWSIM ni el conector; el motor debe correr en la misma máquina que el gateway.
+- Los reactores CSTR y PFR que antes solo se dibujaban ahora se calculan; un diagrama antiguo se completa con valores por defecto.
+- Caso 23 · hidrólisis del acetato de etilo en un CSTR y un PFR de 1 m³, validado con las soluciones analíticas X = kτ/(1+kτ) y X = 1 − e^(−kτ), con Arrhenius y con el balance térmico adiabático (`tools/probe_reactores_064.py`).
+- La versión mínima del gateway sube a 0.64.0: hay que actualizar y reiniciar los gateways de Windows y Debian y reconstruir la imagen de la nube.
+
+## 0.63.1 — 2026-12-08
+
+- **Columna de destilación rigurosa** (etapa por etapa), en Simple y Avanzado: una alimentación, destilado (salida 1) y fondo (salida 2), condensador total. Se eligen etapas (4 a 100), etapa de alimentación, especificación del condensador (reflujo L/D o caudal de destilado), del reboiler (caudal de fondo o carga térmica) y presiones de cabeza y fondo.
+- Resultados: cargas del condensador y del reboiler, temperaturas de cabeza y fondo y perfil de temperatura por etapa. No hace falta conectar corrientes de energía.
+- Igual que la shortcut, el gateway (`column.py`) completa las etapas en el XML del flowsheet y lo recarga; no se modifica DWSIM ni el conector MCP.
+- Se rechazan caudales de destilado y de fondo especificados a la vez, y la falta de convergencia se informa en español.
+- Caso 22 · benceno–tolueno (20 etapas), validado con balances de masa y energía y contra el diseño shortcut (`tools/probe_columna_0631.py`).
+- La versión mínima del gateway sube a 0.63.1: hay que actualizar y reiniciar los gateways de Windows y Debian y reconstruir la imagen de la nube.
+
+## 0.63.0 — 2026-12-08
+
+- **Columna de destilación shortcut** (Fenske–Underwood–Gilliland), en Simple y Avanzado: una alimentación, destilado (salida 1) y fondo (salida 2). Se eligen los componentes clave ligero y pesado, las fracciones molares deseadas, el reflujo L/D, las presiones y el tipo de condensador.
+- Resultados: reflujo mínimo, etapas mínimas y teóricas, etapa óptima de alimentación y cargas del condensador y del reboiler. No hace falta conectar corrientes de energía.
+- El conector MCP no permite indicar los componentes clave: el gateway (`column.py`) exporta el XML del flowsheet, completa la columna y lo recarga con `dwsim_flowsheet_load`. No se modifica DWSIM ni el conector; el motor debe correr en la misma máquina que el gateway.
+- Un reflujo menor que el mínimo o componentes clave invertidos se rechazan con un mensaje claro.
+- Caso 21 · benceno–tolueno, validado con balances molar y de energía, Fenske con presiones de vapor de Antoine y la correlación de Gilliland (`tools/probe_columna_063.py`).
+- La versión mínima del gateway sube a 0.63.0: hay que actualizar y reiniciar los gateways de Windows y Debian y reconstruir la imagen de la nube.
+
+## 0.62.2 — 2026-12-08
+
+- **Bloque lógico «Especificación»** (vista Avanzado, «Bloques lógicos»): obliga a una variable de entrada (y) a cumplir y = a·x + b, con x leída de otra variable del proceso (corriente o energía de un equipo). Se resuelve con el mismo lazo de secante del Ajuste, con límites y tabla de iteraciones.
+- Comparte el máximo de 4 bloques lógicos por proceso con el Ajuste; dos bloques no pueden variar la misma variable.
+- La versión mínima del gateway sube a 0.62.2: hay que actualizar y reiniciar los gateways y reconstruir la imagen de la nube.
+
+## 0.62.1 — 2026-12-08
+
+- En Simple, Equipos y corrientes muestra una lista con el símbolo al lado del nombre cuando el panel tiene poco ancho. Con más espacio, conserva la cuadrícula.
+
+## 0.62.0 — 2026-12-08
+
+- **Bloque lógico «Ajuste»** (vista Avanzado): se arrastra al diagrama desde «Bloques lógicos». Varía una variable de entrada (temperatura, presión o caudal de una alimentación, o el dato principal de calentadores, enfriadores, divisores, válvulas, bombas, compresores, expansores, intercambiadores y reactores) hasta que una variable controlada (temperatura, presión, caudal, fracción de vapor o fracción másica de una corriente, o la energía neta de un equipo) alcance el valor objetivo, dentro de límites y con tolerancia.
+- El gateway resuelve el ajuste con el método de la secante y recalcula el proceso completo con DWSIM en cada iteración (hasta 4 ajustes por proceso, 30 iteraciones y 45 s). Los resultados incluyen la tabla de iteraciones.
+- Verificado con el motor real (`tools/probe_ajuste_062.py`): mezcla a 50 °C, calor de un calentador, fracción de un divisor y presión de una bomba.
+- `adjust.py` se empaqueta con el gateway (Debian, Windows y nube). La versión mínima del gateway sube a 0.62.0: hay que actualizar y reiniciar los gateways y reconstruir la imagen de la nube.
+- El plan de bloques lógicos (Especificación, Fórmula) y de columnas sigue en `docs/inventario-equipos-dwsim.md`.
 
 ## 0.61.7 — 2026-12-07
 

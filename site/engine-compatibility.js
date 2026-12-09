@@ -7,6 +7,8 @@ globalThis.SimEngineCompatibility=(()=>{
     ['Mixer','Mezclador'],
     ['Splitter','Divisor'],
     ['Separator','Separador flash'],
+    ['ShortcutColumn','Columna shortcut'],
+    ['RigorousColumn','Columna de destilación'],
     ['Pump','Bomba'],
     ['Compressor','Compresor'],
     ['Expander','Expansor'],
@@ -17,7 +19,10 @@ globalThis.SimEngineCompatibility=(()=>{
     ['HeatExchanger','Intercambiador'],
     ['ConversionReactor','Reactor de conversión'],
     ['EquilibriumReactor','Reactor de equilibrio'],
-    ['simple_material_recycle','Recirculación simple · sin reacción']
+    ['CSTR','Reactor CSTR cinético'],
+    ['PFR','Reactor PFR cinético'],
+    ['simple_material_recycle','Recirculación simple · sin reacción'],
+    ['adjust_block','Bloque de ajuste']
   ].map(([type,label])=>Object.freeze({type,label})));
   const validVersion=value=>typeof value==='string'&&/^\d+\.\d+\.\d+$/.test(value);
   function compareVersions(gateway,portal){
@@ -28,7 +33,7 @@ globalThis.SimEngineCompatibility=(()=>{
   }
   function capability(status,type){
     if(!status||!Array.isArray(status.supported_equipment))return 'unknown';
-    const capabilities=type==='simple_material_recycle'?(status.supported_features||[]):status.supported_equipment;
+    const capabilities=['simple_material_recycle','adjust_block'].includes(type)?(status.supported_features||[]):status.supported_equipment;
     return Array.isArray(capabilities)&&capabilities.includes(type)?'supported':'unsupported';
   }
   function comparison(windows,debian){

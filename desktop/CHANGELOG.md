@@ -4,6 +4,7 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 
 ## 0.61.0-alpha.4 — 2026-12-08
 
+- Incorpora el editor y el gateway 0.64.0: Ajuste y Especificación, columnas shortcut y rigurosa, reactores cinéticos CSTR y PFR y ejemplos 21 a 23. La biblioteca de equipos se adapta al ancho del panel.
 - Gráficas y los diálogos de Desktop comparten las cabeceras y cierres de Online.
 - Los paquetes generan avisos y referencias de compilación. El kit Debian incorpora el índice de paquetes fuente de sus dependencias.
 

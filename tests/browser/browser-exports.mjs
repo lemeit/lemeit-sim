@@ -641,7 +641,7 @@ test('Puertos visibles sin selección en todos los equipos y rotulados en el fla
  const project=JSON.parse(await load('../../site/examples/FlashDrum.json'));
  project.edges=project.edges.filter(e=>e.to!=='vapor');
  const equipmentTypes=await page.locator('#diagram-add option').evaluateAll(options=>
-   options.map(option=>option.value).filter(type=>type&&!['MaterialStream','EnergyStream'].includes(type)));
+   options.map(option=>option.value).filter(type=>type&&!['MaterialStream','EnergyStream','Adjust','Spec'].includes(type)));
  for(const [i,type] of equipmentTypes.entries()){
    if(project.nodes.some(node=>node.type===type))continue;
    project.nodes.push({id:'unit'+i,type,name:type,x:180+(i%6)*210,y:530+Math.floor(i/6)*155});
@@ -769,7 +769,7 @@ test('La barra abre los menús completos y permite insertar equipos y corrientes
    return icon.right<label.left&&label.top>=icon.top&&label.bottom<=icon.bottom;
  }));
  assert.deepEqual(await equipment.locator('.menu-section-label').allTextContents(),
-   ['Mezcla y división','Separación y almacenamiento','Presión y transporte','Intercambio térmico','Reacción']);
+   ['Mezcla y división','Separación y almacenamiento','Presión y transporte','Intercambio térmico','Reacción','Bloques lógicos']);
  assert.deepEqual(await equipment.locator('[data-insert-type]').evaluateAll(items=>items.map(item=>item.dataset.insertType)),
    await page.locator('#palette [data-type]:not([data-type$="Stream"])').evaluateAll(items=>items.map(item=>item.dataset.type)));
  await equipment.getByRole('button',{name:'Separador flash',exact:true}).click();
@@ -1480,6 +1480,27 @@ test('Equipos y corrientes en Simple abre la biblioteca oculta y permite inserta
   assert(await equipment.getAttribute('hidden')!==null);
 });
 
+test('Equipos y corrientes en Simple adapta las fichas al ancho de la biblioteca',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await page.setViewportSize({width:1280,height:800});
+  await openProject(page,example);
+  await page.getByRole('button',{name:'Equipos y corrientes',exact:true}).click();
+  const palette=page.locator('#palette');
+  const cards=palette.locator('.palette-item');
+  const layout=()=>cards.evaluateAll(items=>items.map(item=>{
+    const card=item.getBoundingClientRect();
+    const label=item.querySelector('span').getBoundingClientRect();
+    return {x:card.x,y:card.y,width:card.width,labelFits:label.right<=card.right && label.bottom<=card.bottom};
+  }));
+  let boxes=await layout();
+  assert.equal(boxes[0].x,boxes[1].x,'La biblioteca angosta usa una columna');
+  assert.ok(boxes[1].y>boxes[0].y && boxes.every(box=>box.labelFits));
+  await page.locator('.sim-cad-workspace').evaluate(workspace=>workspace.style.setProperty('--sim-cad-left','310px'));
+  boxes=await layout();
+  assert.equal(boxes[0].y,boxes[1].y,'La biblioteca ancha usa varias columnas');
+  assert.ok(boxes[1].x>boxes[0].x && boxes.every(box=>box.labelFits));
+});
+
 test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   const picker=page.locator('#workspace-view');
@@ -1511,7 +1532,7 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const numeric=page.getByText('Por número',{exact:true});
   await numeric.click();
   const numbers=await numeric.locator('..').locator('button').allTextContents();
-  assert.deepEqual(numbers.map(label=>Number(label.split(' · ')[0])),Array.from({length:20},(_,i)=>i+1));
+  assert.deepEqual(numbers.map(label=>Number(label.split(' · ')[0])),Array.from({length:23},(_,i)=>i+1));
   await page.locator('#examples-menu > summary').click();
   assert.equal(await page.locator('.app-header .command-bar').count(),1);
   assert.match(await page.locator('#simple-add').evaluate(el=>getComputedStyle(el).fontFamily),/BlinkMacSystemFont/);
@@ -1896,4 +1917,16 @@ test('Inspector avanzado de reactores: modo térmico y caída de presión',async
   assert.equal(await page.locator('#inspector option[value="adiabatic"]').count(),0,'El equilibrio no ofrece adiabático');
   await page.locator('#inspector select[data-field="thermal_mode"]').selectOption('temperature');
   assert.equal(await page.locator('#inspector [data-field="outlet_C"]').count(),1);
+});
+
+test('El bloque Ajuste solo se ofrece en la vista Avanzada',async t=>{
+ const page=await browserPage(t);
+ await openProject(page,example);
+ await page.keyboard.press('Alt+Shift+KeyV');
+ assert.equal(await page.evaluate(()=>document.body.dataset.workspaceView),'simple');
+ assert.equal(await page.locator('#palette [data-type="Adjust"]').count(),0);
+ await page.keyboard.press('Alt+Shift+KeyV');
+ assert.equal(await page.evaluate(()=>document.body.dataset.workspaceView),'complete');
+ assert.equal(await page.locator('#palette [data-type="Adjust"]').count(),1);
+ assert.equal(await page.locator('#palette [data-type="Spec"]').count(),1);
 });

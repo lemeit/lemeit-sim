@@ -1,5 +1,8 @@
 """Puerta local, acotada, entre el editor pedagógico y DWSIM MCP. Python 3.11+."""
 import argparse
+from column import ColumnError, column_values, is_rigorous, is_shortcut, read_rigorous, read_summary, reload_with_patches, rigorous_patch, validate_rigorous, validate_shortcut
+from reactor import KINETIC_TYPES, ReactorError, apply_patches, is_kinetic, reaction_patch, read_kinetic, reactor_patch, validate_kinetic
+from adjust import AdjustError, is_adjust, solve_adjusts, split_adjusts, validate_adjusts
 from dynamic_tank_mcp import capabilities as dynamic_capabilities, run_tank as run_real_tank, DynamicInputError
 import hmac
 import json
@@ -27,7 +30,8 @@ GATEWAY_VERSION = json.loads((ROOT / 'package.json').read_text(encoding='utf-8')
 DESKTOP_CAPABILITIES_LOCK = threading.Lock()
 LOCK = threading.Lock()  # El motor tiene estado global: serializar una simulación completa.
 REACTORS = {'ConversionReactor', 'EquilibriumReactor'}
-KINDS = {'MaterialStream', 'EnergyStream', 'Mixer', 'Splitter', 'Heater', 'Cooler', 'Separator', 'Pump', 'Compressor', 'Expander', 'Tank', 'Valve', 'HeatExchanger'} | REACTORS
+REACTIVE = REACTORS | set(KINETIC_TYPES)
+KINDS = {'MaterialStream', 'EnergyStream', 'Mixer', 'Splitter', 'Heater', 'Cooler', 'Separator', 'Pump', 'Compressor', 'Expander', 'Tank', 'Valve', 'HeatExchanger', 'ShortcutColumn', 'RigorousColumn'} | REACTIVE
 MODELS = ['Steam Tables (IAPWS-IF97)', "Raoult's Law", 'NRTL', 'Peng-Robinson (PR)', 'Soave-Redlich-Kwong (SRK)', 'UNIQUAC', 'UNIFAC', 'Modified UNIFAC (Dortmund)', 'Modified UNIFAC (NIST)', 'Wilson', 'Peng-Robinson 1978 (PR78)', 'Peng-Robinson / Lee-Kesler (PR/LK)', 'Lee-Kesler-Plöcker', 'Chao-Seader', 'Grayson-Streed', 'CoolProp', 'Seawater IAPWS-08', 'PC-SAFT (with Association Support) (.NET Code)']
 
 
@@ -271,7 +275,7 @@ def ports(kind):
         return {'in': ('material', 1), 'out': ('material', 1)}
     if kind == 'EnergyStream':
         return {'in': ('energy', 1), 'out': ('energy', 1)}
-    result = {'in': ('material', 3 if kind == 'Mixer' else 2 if kind == 'HeatExchanger' else 1), 'out': ('material', 2 if kind in ('Splitter', 'Separator', 'HeatExchanger') or kind in REACTORS else 1)}
+    result = {'in': ('material', 3 if kind == 'Mixer' else 2 if kind == 'HeatExchanger' else 1), 'out': ('material', 2 if kind in ('Splitter', 'Separator', 'HeatExchanger', 'ShortcutColumn', 'RigorousColumn') or kind in REACTORS else 1)}
     if kind in ('Heater', 'Compressor'): result['energy-in'] = ('energy', 1)
     if kind in ('Cooler', 'Expander'): result['energy-out'] = ('energy', 1)
     # La bomba con presión prescrita calcula su trabajo; no requiere corriente de energía.
@@ -293,6 +297,19 @@ MIXER_PRESSURE = {'average': 'Average', 'maximum': 'Maximum', 'minimum': 'Minimu
 
 def validate_graph(graph, catalog):
     if not isinstance(graph, dict): raise InputError('El archivo debe contener un proceso.')
+    # Los bloques lógicos «Ajuste» (0.62) no son equipos: se validan aparte contra el proceso físico.
+    graph, adjust_blocks = split_adjusts(graph)
+    if adjust_blocks:
+        by_id = validate_graph(graph, catalog)
+        names = {n.get('name') for n in graph['nodes']}
+        for block in adjust_blocks:
+            name = block.get('name')
+            if not isinstance(block.get('id'), str) or block['id'] in by_id or not isinstance(name, str) or not name.strip() or len(name) > 45 or name in names or any(ord(c) < 32 for c in name):
+                raise InputError('Cada bloque de ajuste necesita un identificador y un nombre únicos de hasta 45 caracteres.')
+            names.add(name)
+        try: validate_adjusts(graph, adjust_blocks)
+        except AdjustError as error: raise InputError(str(error)) from error
+        return by_id
     nodes, edges = graph.get('nodes'), graph.get('edges')
     if not isinstance(nodes, list) or not 2 <= len(nodes) <= 30: raise InputError('Usá entre 2 y 30 objetos.')
     if not isinstance(edges, list) or len(edges) > 60: raise InputError('Lista de conexiones inválida.')
@@ -391,6 +408,16 @@ def validate_graph(graph, catalog):
                 if node.get('flow_dir', 'counter') not in ('counter', 'co'): raise InputError(f'{name}: sentido del flujo inválido.')
                 for key, label in (('hot_dp_kPa', 'lado caliente'), ('cold_dp_kPa', 'lado frío')):
                     if node.get(key) is not None: number(node[key], f'{name}: caída de presión del {label} (kPa)', 0, 1000000)
+            if kind == 'ShortcutColumn':
+                if len(ins) != 1 or len(outs) != 2:
+                    raise InputError(f'{name}: conectá una alimentación, el destilado (salida 1) y el fondo (salida 2).')
+                try: validate_shortcut(node, compounds)
+                except ColumnError as error: raise InputError(str(error)) from error
+            if kind == 'RigorousColumn':
+                if len(ins) != 1 or len(outs) != 2:
+                    raise InputError(f'{name}: conectá una alimentación, el destilado (salida 1) y el fondo (salida 2).')
+                try: validate_rigorous(node)
+                except ColumnError as error: raise InputError(str(error)) from error
             if kind == 'Mixer' and node.get('pressure_mode') is not None and node['pressure_mode'] not in MIXER_PRESSURE:
                 raise InputError(f'{name}: presión de salida del mezclador inválida.')
             if kind == 'Separator' and (len(ins) != 1 or len(outs) != 2):
@@ -433,8 +460,10 @@ def validate_graph(graph, catalog):
                 elif mode == 'delta_t': number(node.get('delta_t_K'), name + ': variación de temperatura (K)', 0.000001, 3000)
                 else: number(node.get('outlet_vf'), name + ': fracción de vapor de salida', 0, 1)
                 if node.get('pressure_drop_kPa') is not None: number(node['pressure_drop_kPa'], name + ': caída de presión (kPa)', 0, 1000000)
-            if kind in REACTORS:
-                if len(outs) != 2: raise InputError(f'{name}: conectá las salidas de vapor (1) y líquido (2).')
+            if kind in REACTIVE:
+                if kind in KINETIC_TYPES:
+                    if len(ins) != 1 or len(outs) != 1: raise InputError(f'{name}: conectá una alimentación y una salida de materia.')
+                elif len(outs) != 2: raise InputError(f'{name}: conectá las salidas de vapor (1) y líquido (2).')
                 stoich = node.get('stoichiometry')
                 if not isinstance(stoich, dict) or set(stoich) - set(compounds): raise InputError(f'{name}: estequiometría inválida.')
                 for value in stoich.values(): number(value, 'Coeficiente estequiométrico', -100, 100)
@@ -442,6 +471,9 @@ def validate_graph(graph, catalog):
                     raise InputError(f'{name}: usá coeficientes negativos para reactivos y positivos para productos.')
                 if stoich.get(node.get('base_compound'), 0) >= 0: raise InputError(f'{name}: el compuesto base debe ser un reactivo.')
                 if node.get('phase') not in ('Vapor', 'Liquid', 'Mixture'): raise InputError('Seleccioná una fase de reacción.')
+                if kind in KINETIC_TYPES:
+                    try: validate_kinetic(node, name, compounds)
+                    except ReactorError as error: raise InputError(str(error)) from error
                 rmode = node.get('thermal_mode', 'temperature')
                 if rmode not in REACTOR_MODES: raise InputError(f'{name}: modo térmico del reactor inválido.')
                 if rmode == 'adiabatic' and kind == 'EquilibriumReactor': raise InputError(f'{name}: el reactor de equilibrio no admite modo adiabático en esta versión; usá temperatura de salida o isotérmico.')
@@ -454,6 +486,9 @@ def validate_graph(graph, catalog):
 def simulate(engine, graph):
     catalog = engine.get_catalog()
     by_id = validate_graph(graph, catalog)
+    if any(is_adjust(n) for n in graph['nodes']):
+        try: return solve_adjusts(graph, lambda opened: simulate(engine, opened))
+        except AdjustError as error: raise InputError(str(error)) from error
     recycle_shape = simple_recycle_shape(graph)
     if recycle_shape:
         try:
@@ -475,10 +510,11 @@ def simulate(engine, graph):
             if any(not math.isfinite(molecular_weights.get(c, 0)) or molecular_weights.get(c, 0) <= 0 for c in graph['compounds']):
                 raise InputError('DWSIM no informó una masa molar válida para todos los compuestos.')
         for node in graph['nodes']:
-            if node['type'] in REACTORS:
+            if node['type'] in REACTIVE:
                 kw = {'name': node['id'] + '-reaction', 'stoichiometry': {c:v for c,v in node['stoichiometry'].items() if v},
                       'base_compound': node['base_compound'], 'phase': node['phase'], 'reaction_set': node['id'] + '-set'}
-                if node['type'] == 'ConversionReactor':
+                if node['type'] in KINETIC_TYPES: call('dwsim_reaction_add_conversion', conversion='50', **kw)
+                elif node['type'] == 'ConversionReactor':
                     call('dwsim_reaction_add_conversion', conversion=str(node['conversion']), **kw)
                 else: call('dwsim_reaction_add_equilibrium', basis='fugacity', **kw)
         for node in graph['nodes']:
@@ -503,7 +539,7 @@ def simulate(engine, graph):
                     prop, key, mode = ('PROP_MS_7', 'enthalpy_kJ_kg', 'Pressure_and_Enthalpy') if spec == 'PH' else ('PROP_MS_8', 'entropy_kJ_kgK', 'Pressure_and_Entropy')
                     call('dwsim_unitop_set', name=node['name'], properties={'SpecType': mode, prop: node[key]})
             elif kind == 'EnergyStream': call('dwsim_stream_add_energy', name=node['name'])
-            else: call('dwsim_unitop_add', type='Vessel' if kind == 'Separator' else kind, name=node['name'])
+            else: call('dwsim_unitop_add', type='Vessel' if kind == 'Separator' else 'DistillationColumn' if kind == 'RigorousColumn' else kind, name=node['name'])
         for edge in graph['edges']:
             a, b = by_id[edge['from']], by_id[edge['to']]
             if a['type'].endswith('Stream'):
@@ -523,7 +559,7 @@ def simulate(engine, graph):
                 elif mode == 'vapor_fraction': props = {'CalcMode': 'OutletVaporFraction', 'OutletVaporFraction': node['outlet_vf']}
                 else: props = {'CalcMode': 'OutletTemperature', 'OutletTemperature': node['outlet_C'] + 273.15}
                 # DeltaP del conector está en Pa (verificado con tools/probe_servicios_059.py).
-                if node.get('pressure_drop_kPa'): props['DeltaP'] = node['pressure_drop_kPa'] * 1000
+                if node.get('pressure_drop_kPa') and node['type'] not in KINETIC_TYPES: props['DeltaP'] = node['pressure_drop_kPa'] * 1000
             if node['type'] == 'Splitter':
                 mode = node.get('split_mode', 'ratio')
                 if mode == 'mass_flow': props = {'OperationMode': 'StreamMassFlowSpec', 'StreamFlowSpec': node['outlet1_mass_kg_s']}
@@ -569,7 +605,7 @@ def simulate(engine, graph):
                 elif mode == 'kv': props = {'CalcMode': 'Kv_Liquid', 'Kv': node['kv'], 'OpeningPct': node['opening_pct']}
                 # PROP_VA_2 está en bar en el adaptador MCP (verificado con tools/probe_servicios_059.py).
                 else: props = {'CalcMode': 'OutletPressure', 'PROP_VA_2': node['outlet_pressure_kPa'] / 100}
-            if node['type'] in REACTORS:
+            if node['type'] in REACTIVE:
                 rmode = node.get('thermal_mode', 'temperature')
                 props = {'ReactionSetID': node['id'] + '-set'}
                 if rmode == 'adiabatic': props['ReactorOperationMode'] = 'Adiabatic'
@@ -577,12 +613,78 @@ def simulate(engine, graph):
                 else: props.update({'ReactorOperationMode': 'OutletTemperature', 'OutletTemperature': node['outlet_C'] + 273.15})
                 if node.get('pressure_drop_kPa'): props['DeltaP'] = node['pressure_drop_kPa'] * 1000
             if props: call('dwsim_unitop_set', name=node['name'], properties=props)
+        columns = [n for n in graph['nodes'] if is_shortcut(n) or is_rigorous(n)]
+        kinetics = [n for n in graph['nodes'] if is_kinetic(n)]
+        if columns or kinetics:
+            # Los reactores cinéticos también exigen una corriente de energía: se crea interna.
+            for node in kinetics:
+                call('dwsim_stream_add_energy', name=f"{node['name']} · energía")
+                call('dwsim_unitop_connect', unitop=node['name'], energy_feed=f"{node['name']} · energía")
+            # La columna exige corrientes de energía conectadas: se crean internas (condensador y reboiler).
+            for node in columns:
+                call('dwsim_stream_add_energy', name=f"{node['name']} · condensador")
+                call('dwsim_stream_add_energy', name=f"{node['name']} · reboiler")
+                call('dwsim_unitop_connect', unitop=node['name'], energy_product=f"{node['name']} · condensador")
+                call('dwsim_unitop_connect', unitop=node['name'], energy_feed=f"{node['name']} · reboiler")
+            ids = {o['name']: o['id'] for o in call('dwsim_flowsheet_list_objects')['objects']}
+            def stream_name(node, edge_key, index=None):
+                edge = next(e for e in graph['edges'] if e[edge_key] == node['id'] and (index is None or e.get('fromIndex', 0) == index))
+                return by_id[edge['to' if edge_key == 'from' else 'from']]['name']
+            patches = {}
+            for n in columns:
+                if is_shortcut(n): patches[ids[n['name']]] = column_values(n)
+                else:
+                    patches[ids[n['name']]] = rigorous_patch(n, {
+                        'feed': ids[stream_name(n, 'to')], 'distillate': ids[stream_name(n, 'from', 0)], 'bottoms': ids[stream_name(n, 'from', 1)],
+                        'condenser': ids[f"{n['name']} · condensador"], 'reboiler': ids[f"{n['name']} · reboiler"]})
+            def load(path):
+                try: return engine.call('dwsim_flowsheet_load', filepath=path)['flowsheet_id']
+                except InputError as error: raise InputError('El motor no pudo cargar la columna: ' + str(error)) from error
+            def close_current(): engine.call('dwsim_flowsheet_close', flowsheet_id=fid)
+            for n in kinetics:
+                patches[ids[n['name']]] = reactor_patch(n)
+                patches['reaction:' + n['id'] + '-reaction'] = reaction_patch(n)
+            try: fid = reload_with_patches(call, close_current, load, patches, apply_patches)
+            except (ColumnError, ReactorError) as error: raise InputError(str(error)) from error
         solved = call('dwsim_solve_run', timeout_s=30)
-        if not solved.get('ok'): raise InputError('DWSIM no resolvió el proceso: ' + '; '.join(str(e) for e in solved.get('errors', [])))
+        if not solved.get('ok'):
+            text = '; '.join(str(e) for e in solved.get('errors', []))
+            reflux = re.search(r'(\S+): Defined Reflux Ratio \(([\d.eE+-]+)\) lower than calculated minimum \(([\d.eE+-]+)\)', text)
+            if reflux:
+                raise InputError(f'{reflux.group(1)}: la relación de reflujo ({float(reflux.group(2)):g}) debe superar la mínima, Rmín = {float(reflux.group(3)):.4g}.')
+            stuck = re.search(r'(\S+): Could not converge to a valid solution', text)
+            if kinetics and any(k['name'] in text for k in kinetics):
+                raise InputError('El reactor cinético no convergió. Revisá el volumen, los órdenes de reacción, A y Ea: una reacción muy rápida o con órdenes negativos puede no tener solución.')
+            if stuck:
+                raise InputError(f'{stuck.group(1)}: la columna no convergió. Revisá las especificaciones: por ejemplo, un caudal de fondo o de destilado mayor que la alimentación, un reflujo muy bajo o muy pocas etapas.')
+            raise InputError('DWSIM no resolvió el proceso: ' + text)
         streams, equipment = {}, {}
         for node in graph['nodes']:
             if node['type'] == 'MaterialStream': streams[node['id']] = call('dwsim_stream_get_results', name=node['name'])
             elif not node['type'].endswith('Stream'): equipment[node['id']] = call('dwsim_unitop_get_results', name=node['name'])
+        for node in columns:
+            unit = equipment[node['id']]
+            if not unit.get('calculated') or unit.get('error'):
+                raise InputError(node['name'] + ': la columna no terminó de calcularse. ' + str(unit.get('error') or ''))
+            if is_rigorous(node):
+                try: unit['rigorous'] = read_rigorous(unit, node['stages'])
+                except ColumnError as error: raise InputError(node['name'] + ': ' + str(error)) from error
+                continue
+            try: unit['shortcut'] = read_summary(unit)
+            except ColumnError as error: raise InputError(node['name'] + ': ' + str(error)) from error
+            summary = unit['shortcut']
+            if min(summary['min_reflux'], summary['min_stages'], summary['stages'], summary['feed_stage']) <= 0:
+                raise InputError(f"{node['name']}: el resultado no es físico. Revisá los componentes clave: el clave ligero debe ser el más volátil y el pesado el menos volátil de los dos.")
+            if node['reflux_ratio'] <= unit['shortcut']['min_reflux']:
+                raise InputError(f"{node['name']}: la relación de reflujo ({node['reflux_ratio']:g}) debe superar la mínima, Rmín = {unit['shortcut']['min_reflux']:.4g}.")
+        for node in kinetics:
+            unit = equipment[node['id']]
+            if not unit.get('calculated') or unit.get('error'):
+                raise InputError(node['name'] + ': el reactor no terminó de calcularse. ' + str(unit.get('error') or ''))
+            feed = streams[next(e['from'] for e in graph['edges'] if e['to'] == node['id'])]
+            product = streams[next(e['to'] for e in graph['edges'] if e['from'] == node['id'])]
+            try: unit['kinetic'] = read_kinetic(unit, node, feed, product)
+            except ReactorError as error: raise InputError(node['name'] + ': ' + str(error)) from error
         for node in graph['nodes']:
             if node['type'] != 'Tank': continue
             feed = streams[next(e['from'] for e in graph['edges'] if e['to'] == node['id'] and by_id[e['from']]['type'] == 'MaterialStream')]
@@ -642,7 +744,7 @@ def simulate(engine, graph):
                     raise InputError(f"{node['name']}: el motor no conservó la especificación {spec}. Revisá el modelo y el estado solicitado.")
         def h(ident): return streams[ident]['phases'][0]['enthalpy_kJ_kg']
         reactor_heat = {}
-        if any(n['type'] in REACTORS for n in graph['nodes']):
+        if any(n['type'] in REACTIVE for n in graph['nodes']):
             exported = call('dwsim_flowsheet_get_xml')
             if exported.get('truncated'): raise InputError('El proceso químico supera el tamaño de lectura del motor.')
             xml = ET.fromstring(exported['xml'])
@@ -660,7 +762,7 @@ def simulate(engine, graph):
             mass_in = sum(streams[i]['mass_flow_kg_s'] for i in ins)
             mass_out = sum(streams[i]['mass_flow_kg_s'] for i in outs)
             heat = sum(streams[i]['mass_flow_kg_s'] * h(i) for i in outs) - sum(streams[i]['mass_flow_kg_s'] * h(i) for i in ins)
-            if node['type'] in REACTORS:
+            if node['type'] in REACTIVE:
                 if node['name'] not in reactor_heat: raise RuntimeError('No se pudo leer la potencia térmica del reactor en el motor.')
                 heat = reactor_heat[node['name']]
             components = {}
@@ -671,7 +773,7 @@ def simulate(engine, graph):
                 components[compound] = {'in_kg_s': cin, 'out_kg_s': cout, 'residual_kg_s': cin - cout}
             checks.append({'id': node['id'], 'name': node['name'], 'mass_in': mass_in, 'mass_out': mass_out,
                            'mass_residual': mass_in - mass_out, 'heat_to_fluid_kW': heat, 'components': components,
-                           'reactive':node['type'] in REACTORS, 'energy_kind':'shaft' if node['type'] in ('Pump', 'Compressor', 'Expander') else 'heat'})
+                           'reactive':node['type'] in REACTIVE, 'energy_kind':'shaft' if node['type'] in ('Pump', 'Compressor', 'Expander') else 'heat'})
         return {'streams': streams, 'equipment': equipment, 'balances': checks,
                 'elapsed_s': round(time.monotonic() - started, 2), 'engine': catalog['engine'], 'model': graph['model']}
     finally:
@@ -688,7 +790,7 @@ def gateway_status():
         'uptime_s': max(0, int(time.time() - GATEWAY_STARTED_AT)),
         'state': 'busy' if LOCK.locked() else 'ready',
         'supported_equipment': sorted(KINDS),
-        'supported_features': ['simple_material_recycle'],
+        'supported_features': ['simple_material_recycle', 'adjust_block'],
     }
 
 

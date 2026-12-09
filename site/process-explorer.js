@@ -10,7 +10,7 @@ const SimProcessExplorer=(()=>{
   }).replace(/[eE]([+-]?\d+)/g,(_,exponent)=>' × 10'+String(Number(exponent)).replace(/[-0-9]/g,ch=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[ch]))+(unit?' '+unit:''):'—';
   const isStream=n=>n.type==='MaterialStream'||n.type==='EnergyStream';
   function order(graph){
-    const nodes=graph.nodes.filter(n=>!n.diagramOnly);
+    const nodes=graph.nodes.filter(n=>!n.diagramOnly&&!['Adjust','Spec'].includes(n.type));
     const byId=new Map(nodes.map((node,i)=>[node.id,{node,i}]));
     const indegree=new Map(nodes.map(n=>[n.id,0])),adj=new Map(nodes.map(n=>[n.id,new Set()]));
     for(const e of graph.edges){

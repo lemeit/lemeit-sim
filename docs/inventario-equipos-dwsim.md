@@ -97,3 +97,23 @@ Cada entrega incluye: asignación de propiedades en `server.py` y `validate_grap
 - Interruptor **Simple | Avanzado** en la cabecera (desde 0.58.1). Ambas opciones siempre visibles; la activa va rellena.
 - En modo avanzado, el inspector de cada equipo suma secciones plegables con los parámetros anteriores. En modo simple se ve exactamente lo de hoy.
 - Si un proyecto usa un parámetro avanzado y se pasa a modo simple, el cálculo sigue usando ese valor y el inspector muestra una nota «Este equipo usa opciones avanzadas».
+
+## Bloques lógicos (hoja de ruta acordada)
+
+| Bloque | Estado | Versión | Notas |
+|---|---|---|---|
+| Ajuste (Adjust) | Hecho | 0.62.0 | Bloque del diagrama, solo vista Avanzada. Lazo de secante sobre cálculos completos de la puerta (el conector MCP no puede fijar variables de Ajuste de DWSIM). Hasta 4 bloques, 3–30 iteraciones, 45 s. |
+| Especificación (Spec) | Hecho | 0.62.2 | Relación dependiente y = a·x + b con el mismo lazo externo del Ajuste; comparte el máximo de 4 bloques lógicos. |
+| Fórmula segura | Planificado | 0.62.x | Reemplaza scripts de Python/Excel: expresiones acotadas, sin ejecutar código. |
+| Aceleración de reciclos (materia/energía) | Planificado | posterior | Wegstein/Broyden sobre el lazo existente. |
+| Controlador PID | Planificado | posterior | Requiere herramientas dinámicas del MCP. |
+
+Columnas (shortcut y rigurosa, 0.63) y reactores cinéticos CSTR/PFR (0.64) se resolvieron sin ampliar el conector MCP: el gateway exporta el XML del flowsheet, completa los campos que el conector no expone y lo recarga (`column.py`, `reactor.py`).
+
+## Columnas y reactores cinéticos (0.63–0.64)
+
+| Equipo | Estado | Versión | Notas |
+|---|---|---|---|
+| Reactores CSTR y PFR cinéticos | Hecho | 0.64.0 | Ley de potencias con Arrhenius; reacción cinética vía XML del flowsheet (`reactor.py`). Caso 23 validado con soluciones analíticas. |
+| Columna rigurosa (etapa por etapa) | Hecho | 0.63.1 | Etapas, alimentación y especificaciones vía XML del flowsheet (`column.py`). Caso 22 benceno–tolueno validado. |
+| Columna shortcut (FUG) | Hecho | 0.63.0 | Componentes clave vía XML del flowsheet (`column.py`); sin modificar DWSIM ni el conector MCP. Caso 21 benceno–tolueno validado. |
