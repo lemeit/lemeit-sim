@@ -210,7 +210,8 @@ const equipmentPorts = {
   Cooler: [[0,.5],[1,.5],[.5,1,'down']],
   ConversionReactor: [[.11,.5],[.89,.17],[.89,.83]],
   EquilibriumReactor: [[.11,.5],[.89,.17],[.89,.83]],
-  CSTR: [[.1,.5],[.9,.5]], // el recipiente ocupa del 10 % al 90 % del dibujo
+  // CSTR: la alimentación entra por la tapa (arriba) y el producto sale por la pared, en la parte baja.
+  CSTR: [[.3,.013,'up'],[.9,.75]],
   Polymerization: [[.1,.5],[.9,.5],[.5,0,'up']],
   PFR: [[0,.5],[1,.5]],
   ShortcutColumn: [[.0625,.26],[1,.3],[1,.98]],
@@ -394,8 +395,9 @@ function calloutGeometry(n,g=isStream(n)?streamGeometry(n):null,exportRoutes=nul
   // Los equipos anclan el globo en el borde de su símbolo y lo buscan fuera de él.
   const own=g?null:{w:TYPES[n.type].w*symbolScale(n),h:TYPES[n.type].h*symbolScale(n)};
   // Columnas: el globo de Qc/Qr apunta al símbolo del condensador (óvalo en 75 %, 17,5 % del dibujo).
-  const columnAnchor=n.type==='RigorousColumn'||n.type==='ShortcutColumn';
-  const anchors=own?(columnAnchor?[[.816,.122]]:[[.5,0],[.5,1],[1,.5],[0,.5]]).map(([a,b])=>({x:own.w*a,y:own.h*b})):[anchor];
+  // Anclas sobre el símbolo (fracción del dibujo): condensador de las columnas, hombro del CSTR y lomo del PFR.
+  const symbolAnchors={RigorousColumn:[[.816,.122]],ShortcutColumn:[[.816,.122]],CSTR:[[.82,.16]],PFR:[[.5,.02]]};
+  const anchors=own?(symbolAnchors[n.type]||[[.5,0],[.5,1],[1,.5],[0,.5]]).map(([a,b])=>({x:own.w*a,y:own.h*b})):[anchor];
   const compText=compositionLine(n,result?.streams?.[n.id],isFeed(n)),width=Math.max(145,Math.ceil(compText.length*5.6)),extra=compText?13:0,dx=g?0:n.x,dy=g?0:n.y;
   const viewport={left:viewX-dx,top:viewY-dy,right:viewX+1000/zoom-dx,bottom:viewY+520/zoom-dy};
   const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
