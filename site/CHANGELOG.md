@@ -3,7 +3,7 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 33.** Se anuncian los cambios de arranque y del diagrama de Online 0.65.3.
+**Portal · revisión 33.** Se registra la candidata Desktop 0.61.0-alpha.5 con la guía actualizada y las novedades de Online 0.65.3 (arranque, lecturas del diagrama, reactores y carpeta de intercambio en Debian). Descargas enlaza las fuentes y los avisos de los instaladores.
 
 **Portal · revisión 32.** Se anuncia la corrección del tirador de las ventanas.
 

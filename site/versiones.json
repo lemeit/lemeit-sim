@@ -2117,6 +2117,20 @@
    "resumen": "Resultados dinámicos del Ejemplo 20 en el inspector de Vista Completa."
   },
   {
+   "id": "0.61.0-alpha.4",
+   "rama": "desktop",
+   "fecha": "2026-12-08",
+   "padre": "0.54.30-alpha.3",
+   "resumen": "Incorpora el editor 0.65.2 y el gateway compatible con 0.65.0: Ajuste y Especificación, columnas shortcut y rigurosa, reactores cinéticos CSTR y…"
+  },
+  {
+   "id": "0.61.0-alpha.5",
+   "rama": "desktop",
+   "fecha": "2026-12-09",
+   "padre": "0.61.0-alpha.4",
+   "resumen": "Incorpora el editor 0.65.3: los puertos del CSTR tocan el recipiente, con la alimentación por la tapa y el producto por la pared baja; los globos…"
+  },
+  {
    "id": "0.54.30-alpha.3",
    "rama": "debian",
    "fecha": "2026-12-01",
