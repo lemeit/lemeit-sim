@@ -210,8 +210,8 @@ const equipmentPorts = {
   Cooler: [[0,.5],[1,.5],[.5,1,'down']],
   ConversionReactor: [[.11,.5],[.89,.17],[.89,.83]],
   EquilibriumReactor: [[.11,.5],[.89,.17],[.89,.83]],
-  CSTR: [[0,.5],[1,.5]],
-  Polymerization: [[0,.5],[1,.5],[.5,0,'up']],
+  CSTR: [[.1,.5],[.9,.5]], // el recipiente ocupa del 10 % al 90 % del dibujo
+  Polymerization: [[.1,.5],[.9,.5],[.5,0,'up']],
   PFR: [[0,.5],[1,.5]],
   ShortcutColumn: [[.0625,.26],[1,.3],[1,.98]],
   RigorousColumn: [[.0625,.26],[1,.3],[1,.98]],
