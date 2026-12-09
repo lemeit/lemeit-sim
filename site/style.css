@@ -1037,6 +1037,8 @@ body.diagram-focus .command-bar{flex-shrink:0}
 #diagnostics-content li{margin:8px 0;font-size:12px}#diagnostics-content time{font-size:10px;color:var(--spx-text-dim)}
 #server-details dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px}#server-details dd{margin:0;overflow-wrap:anywhere}.settings-check{display:flex;gap:8px;font-size:12px}
 body.results-window .app-header,body.results-window .command-bar,body.results-window .workspace,body.results-window footer,body.results-window #notice{display:none}
+/* La ventana de resultados no lleva el pie: `.sim-shell footer.site-footer` tiene más especificidad que la regla anterior y lo dejaba visible, con los textos del motor superpuestos. */
+body.results-window footer.site-footer,body.results-window .sim-shell footer.site-footer{display:none!important}
 body.results-window main{padding:0;height:100dvh;display:flex}
 body.results-window #results-panel{display:block;flex:1;height:auto;max-height:none;margin:0;border:0;border-radius:0}
 body.results-window .results-resizer{display:none}
@@ -2743,3 +2745,5 @@ footer #session-banner #admin-nav-link { white-space: nowrap; text-decoration: u
 body[data-session-role="admin"] footer #cloud-user-label { display: none; }
 
 #process-explorer-next svg{pointer-events:none}
+
+.equipment-reading{font-size:11px;font-weight:600;fill:#9B3D00;pointer-events:none}

@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![SimProX Online 0.64.0](https://img.shields.io/badge/online-0.64.0-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
+[![SimProX Online 0.65.0](https://img.shields.io/badge/online-0.65.0-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -44,10 +44,10 @@ Los proyectos guardados y la vista Simple no cambian: los modos avanzados son ca
 
 | | SimProX Online | SimProX Desktop |
 | --- | --- | --- |
-| Acceso | [sim.lemeit.ar](https://sim.lemeit.ar) | Aplicación nativa Tauri 2, en desarrollo |
+| Acceso | [sim.lemeit.ar/online](https://sim.lemeit.ar/online) (el simulador; [sim.lemeit.ar](https://sim.lemeit.ar) es la portada y las descargas) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.64.0 | Paquete publicado: 0.54.30-alpha.3 (Debian y Windows). |
+| Estado | SimProX Online 0.65.0 | Paquete publicado: 0.54.30-alpha.3 (Debian y Windows). |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
@@ -79,6 +79,7 @@ El despliegue conserva memoria, límites, secretos y variables ya configurados; 
 | 0.63.0 | Columna shortcut (Fenske–Underwood–Gilliland) | 21 |
 | 0.63.1 | Columna rigurosa etapa por etapa | 22 |
 | 0.64.0 | Reactores CSTR y PFR cinéticos (ley de potencias con Arrhenius) | 23 |
+| 0.65.0 | Columna rigurosa con condensador parcial, eficiencia de etapa y subenfriamiento; conversión y cargas en el diagrama; perfil de temperatura en Gráficas | 22 |
 
 Las columnas y los reactores cinéticos completan datos en el XML del flowsheet de DWSIM (`column.py`, `reactor.py`), por lo que el motor debe correr en la misma máquina que el gateway. La documentación didáctica está en la [wiki de SimProX](https://wiki.lemeit.ar/sim/).
 
@@ -533,7 +534,8 @@ Las comprobaciones de acceso y de interfaz no equivalen a una nueva validación 
 
 ## Accesos del proyecto
 
-- [SimProX](https://sim.lemeit.ar/): aplicación y versión visible en Ayuda → Acerca de.
+- [SimProX Online](https://sim.lemeit.ar/online): el simulador; la versión se ve en Ayuda → Acerca de.
+- [Portada y descargas](https://sim.lemeit.ar/): presentación, acceso, Desktop y documentos.
 - [Ejemplos](https://sim.lemeit.ar/ejemplos.html) y [catálogo](https://sim.lemeit.ar/catalogo.html).
 - [Ficha en Profe Lamaita](https://profe.lemeit.ar/projects/sim/).
 - [Wiki de proyectos](https://wiki.lemeit.ar/sim/).

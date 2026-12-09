@@ -114,6 +114,7 @@ Columnas (shortcut y rigurosa, 0.63) y reactores cinéticos CSTR/PFR (0.64) se r
 
 | Equipo | Estado | Versión | Notas |
 |---|---|---|---|
+| Columna rigurosa: condensador parcial, eficiencia y subenfriamiento | Hecho | 0.65.0 | Salida 3 de vapor de cabeza con condensador parcial; eficiencia de Murphree y subenfriamiento (`column.py`). |
 | Reactores CSTR y PFR cinéticos | Hecho | 0.64.0 | Ley de potencias con Arrhenius; reacción cinética vía XML del flowsheet (`reactor.py`). Caso 23 validado con soluciones analíticas. |
 | Columna rigurosa (etapa por etapa) | Hecho | 0.63.1 | Etapas, alimentación y especificaciones vía XML del flowsheet (`column.py`). Caso 22 benceno–tolueno validado. |
 | Columna shortcut (FUG) | Hecho | 0.63.0 | Componentes clave vía XML del flowsheet (`column.py`); sin modificar DWSIM ni el conector MCP. Caso 21 benceno–tolueno validado. |

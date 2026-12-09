@@ -16,7 +16,7 @@ const SimColumn = (() => {
 
   function defaults(compounds, type = 'ShortcutColumn') {
     if (type === 'RigorousColumn') return {stages: 20, feed_stage: 10, condenser_spec: 'reflux_ratio', condenser_value: 2, reboiler_spec: 'bottoms_mol_s', reboiler_value: 1,
-      condenser_pressure_kPa: 101.325, reboiler_pressure_kPa: 101.325};
+      condenser_pressure_kPa: 101.325, reboiler_pressure_kPa: 101.325, condenser_type: 'total', efficiency: 1, subcooling_C: 0, vapor_flow_mol_s: 0};
     return {light_key: compounds[0] || '', heavy_key: compounds[1] || '', lk_in_bottoms: 0.01, hk_in_distillate: 0.01, reflux_ratio: 2,
       condenser_pressure_kPa: 101.325, reboiler_pressure_kPa: 101.325, condenser_type: 'total'};
   }
@@ -29,13 +29,19 @@ const SimColumn = (() => {
   function rigorousInspector(node) {
     const specOptions = table => Object.entries(table).map(([key, [label, unit]]) => [key, label + (unit ? ' · ' + unit : '')]);
     const cond = CONDENSER_SPECS[node.condenser_spec] || CONDENSER_SPECS.reflux_ratio, reb = REBOILER_SPECS[node.reboiler_spec] || REBOILER_SPECS.bottoms_mol_s;
-    let html = '<p class="inspector-description">Columna etapa por etapa: DWSIM resuelve balances de materia y energía y equilibrio líquido–vapor en cada etapa. Vos fijás la columna y dos especificaciones; el motor calcula la separación que se obtiene. Salida 1: destilado · salida 2: fondo. Condensador total.</p>';
+    let html = '<p class="inspector-description">Columna etapa por etapa: DWSIM resuelve balances de materia y energía y equilibrio líquido–vapor en cada etapa. Vos fijás la columna y dos especificaciones; el motor calcula la separación que se obtiene. Salida 1: destilado · salida 2: fondo · salida 3 (solo con condensador parcial): vapor de cabeza.</p>';
     html += '<p class="inspector-section">ETAPAS</p>';
     html += field('stages', 'Número de etapas (con condensador y reboiler)', '', node.stages, {min: 4}) + field('feed_stage', 'Etapa de alimentación (2 = primera bandeja)', '', node.feed_stage, {min: 2});
     html += '<p class="inspector-section">ESPECIFICACIÓN DEL CONDENSADOR</p>';
     html += selectField('condenser_spec', 'Se fija', specOptions(CONDENSER_SPECS), node.condenser_spec || 'reflux_ratio') + field('condenser_value', cond[0], cond[1], node.condenser_value, {min: cond[2]});
     html += '<p class="inspector-section">ESPECIFICACIÓN DEL REBOILER</p>';
     html += selectField('reboiler_spec', 'Se fija', specOptions(REBOILER_SPECS), node.reboiler_spec || 'bottoms_mol_s') + field('reboiler_value', reb[0], reb[1], node.reboiler_value, {min: reb[2]});
+    const partial = node.condenser_type === 'partial';
+    html += '<p class="inspector-section">CONDENSADOR Y EFICIENCIA</p>';
+    html += selectField('condenser_type', 'Condensador', [['total', 'Total'], ['partial', 'Parcial (con salida de vapor)']], node.condenser_type || 'total');
+    html += partial ? field('vapor_flow_mol_s', 'Caudal molar de vapor de cabeza (salida 3)', 'mol/s', node.vapor_flow_mol_s ?? 0, {min: 0})
+      : field('subcooling_C', 'Subenfriamiento del destilado', '°C', node.subcooling_C ?? 0, {min: 0});
+    html += field('efficiency', 'Eficiencia de etapa (Murphree, 0–1)', '', node.efficiency ?? 1, {min: 0.05});
     html += '<p class="inspector-section">PRESIONES</p>';
     html += field('condenser_pressure_kPa', 'Presión del condensador', 'kPa', node.condenser_pressure_kPa, {min: 0.1}) + field('reboiler_pressure_kPa', 'Presión del reboiler', 'kPa', node.reboiler_pressure_kPa, {min: 0.1});
     html += '<p class="mini">La presión varía linealmente entre ambos extremos. No se pueden fijar a la vez los caudales de destilado y de fondo. Las cargas térmicas se informan en los resultados.</p>';
@@ -74,6 +80,10 @@ const SimColumn = (() => {
     if (!valid(node.condenser_pressure_kPa, 0.1, 100000)) out.push('especificá la presión del condensador en kPa.');
     if (!valid(node.reboiler_pressure_kPa, 0.1, 100000)) out.push('especificá la presión del reboiler en kPa.');
     else if (node.reboiler_pressure_kPa < node.condenser_pressure_kPa) out.push('la presión del reboiler no puede ser menor que la del condensador.');
+    if (!['total', 'partial'].includes(node.condenser_type || 'total')) out.push('el tipo de condensador es inválido.');
+    if (!valid(node.efficiency ?? 1, 0.05, 1)) out.push('la eficiencia de etapa debe estar entre 0,05 y 1.');
+    if (node.condenser_type === 'partial') { if (!valid(node.vapor_flow_mol_s ?? 0, 0, 1e7)) out.push('especificá el caudal molar de vapor de cabeza (mol/s, 0 o más).'); }
+    else if (!valid(node.subcooling_C ?? 0, 0, 100)) out.push('el subenfriamiento debe estar entre 0 y 100 °C.');
     return out;
   }
 

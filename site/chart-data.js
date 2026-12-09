@@ -22,6 +22,14 @@ globalThis.SimChartData=(()=>{
   const components=(result.balances||[]).flatMap(b=>Object.entries(b.components||{}).map(([c,v])=>({label:name(b.id)+' · '+c,massIn:v.in_kg_s,massOut:v.out_kg_s,residual:v.residual_kg_s}))).map((p,i)=>({...p,index:i+1}));
   const bc=[...common,column('massIn','Entrada','kg/s'),column('massOut','Salida','kg/s'),column('residual','Residuo o consumo neto','kg/s')];
   const datasets=[table(streams,sc,'Corrientes',source,'Cada punto es una corriente, no un instante. Caudal volumétrico derivado de masa/densidad.',true),table(balances,[...bc,column('energy','Energía neta al fluido','kW')],'Balances',source,'Cada punto es un equipo; la energía neta no equivale a potencia intercambiada en un intercambiador.',true),table(components,bc,'Componentes',source,'Cada punto es un par equipo/componente. En reacción, el residuo puede representar consumo o generación.',true)];
+  // Perfil de temperatura etapa por etapa de cada columna rigurosa (etapa 1 = condensador).
+  for(const node of graph.nodes||[]){
+   const t=result.equipment?.[node.id]?.rigorous?.stage_temperatures_C;
+   if(!Array.isArray(t)||!t.length)continue;
+   const profile=table(t.map((v,i)=>({index:i+1,label:'Etapa '+(i+1)+(i===0?' (condensador)':i===t.length-1?' (reboiler)':i===node.feed_stage-1?' (alimentación)':''),stage:i+1,stageT:v})),[column('stage','Etapa'),column('stageT','Temperatura','°C')],'Perfil de temperatura · '+node.name,source,'Cada punto es una etapa de equilibrio; la etapa 1 es el condensador y la última el reboiler.');
+   profile.defaultX='stage';profile.defaultY='stageT';
+   datasets.push(profile);
+  }
   if(streams.length===2&&graph.nodes.some(n=>n.type==='Compressor'||n.type==='Expander')){
    const states=datasets[0];
    states.labelPoints=true;
