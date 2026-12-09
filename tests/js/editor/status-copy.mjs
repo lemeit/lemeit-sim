@@ -51,15 +51,16 @@ test('lee pares dt/dd en texto plano',()=>{
   assert.equal(copier.rows(dl),'Versión: 0.57.2\nEstado: Disponible');
   assert.equal(copier.rows(null),'');
 });
-test('cada ventana tiene un único ícono de copiar, igual al del diagnóstico, y sin botones de texto',()=>{
+test('el copiar de cada ventana es un botón de texto junto a las acciones, nunca un ícono en la barra de título',()=>{
   for(const page of ['index.html','admin.html']){
     const html=readFileSync(new URL('../../../site/'+page,import.meta.url),'utf8');
     assert.ok(html.indexOf('status-copy.js')>-1&&html.indexOf('status-copy.js')<html.indexOf('engines-monitor.js'),page);
-    assert.match(html,/<button id="services-copy" type="button" class="dialog-copy" aria-label="Copiar estado"/);
-    assert.ok(!/Copiar registro|>Copiar estado</.test(html),page);
+    assert.match(html,/<button id="services-copy" type="button" class="portal-button"[^>]*>Copiar estado<\/button>/);
+    assert.ok(!/class="dialog-copy"/.test(html),page);
   }
   const index=readFileSync(new URL('../../../site/index.html',import.meta.url),'utf8');
-  assert.match(index,/<button id="server-copy" type="button" class="dialog-copy"/);
+  assert.match(index,/<button id="server-copy" type="button" class="outline-button"[^>]*>Copiar estado<\/button>/);
+  assert.match(index,/<button type="button" id="diagnostics-copy" class="outline-button"[^>]*>Copiar consola<\/button>/);
   assert.ok(!index.includes('server-copy-log'));
   assert.match(index,/<option value="cloud">/);
 });
