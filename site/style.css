@@ -2751,7 +2751,7 @@ body[data-session-role="admin"] footer #cloud-user-label { display: none; }
 
 #process-explorer-next svg{pointer-events:none}
 
-.equipment-reading{font-size:11px;font-weight:600;fill:#9B3D00;pointer-events:none}
+
 
 /* Hasta aplicar tema y modo, la interfaz queda oculta; si el script no corre, se muestra a los 2,5 s. */
 html[data-boot-guard]:not([data-ready]) body{visibility:hidden;animation:boot-reveal 0s linear 2.5s forwards}
