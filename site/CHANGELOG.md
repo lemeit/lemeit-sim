@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 33.** Se anuncian los cambios de arranque y del diagrama de Online 0.65.3.
+
 **Portal · revisión 32.** Se anuncia la corrección del tirador de las ventanas.
 
 **Portal · revisión 31.** Se anuncia la guía de ejercicios con índice completo y navegación fija.
@@ -72,6 +74,12 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.65.3 — 2026-12-09
+
+- El editor aparece con el tema y la vista aplicados al recargar.
+- Qc y Qr de las columnas y la conversión X de los reactores cinéticos se muestran en globos con línea guía.
+- El puerto de vapor del condensador parcial se dibuja en la cabeza de la columna rigurosa.
 
 ## 0.65.2 — 2026-12-09
 
