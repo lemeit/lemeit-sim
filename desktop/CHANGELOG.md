@@ -2,6 +2,13 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.61.0-alpha.5 — 2026-12-09
+
+- Incorpora el editor 0.65.3: los puertos del CSTR tocan el recipiente, con la alimentación por la tapa y el producto por la pared baja; los globos de resultado de equipos salen del borde del símbolo y apuntan al equipo; la salida de vapor del condensador parcial parte del codo del tubo de cabeza; el inspector de Vista Simple usa una escala armónica.
+- El botón de copiar deja la barra de título del Diagnóstico y de los estados de motores: pasa a la zona de acciones.
+- El cuadro de cierre con cambios sin guardar toma el estilo de los demás diálogos de Desktop y alinea sus acciones.
+- El gateway admite una carpeta de intercambio con el motor (`--exchange-dir`) para Debian con servicios aislados.
+
 ## 0.61.0-alpha.4 — 2026-12-08
 
 - Incorpora el editor 0.65.2 y el gateway compatible con 0.65.0: Ajuste y Especificación, columnas shortcut y rigurosa, reactores cinéticos CSTR y PFR y ejemplos 21 a 23. La biblioteca de equipos se adapta al ancho del panel.

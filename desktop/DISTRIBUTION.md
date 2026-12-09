@@ -60,5 +60,5 @@ Cuando la candidata esté autorizada para publicación, extraé esos tres artefa
 
 ```powershell
 $r2 = Read-Host 'URL del endpoint S3 de Cloudflare'
-pwsh -File desktop/scripts/upload-release-r2.ps1 -Version 0.61.0-alpha.4 -ReleaseDirectory 'C:\Temp\SimProX-release' -Endpoint $r2 -WhatIf
+pwsh -File desktop/scripts/upload-release-r2.ps1 -Version 0.61.0-alpha.5 -ReleaseDirectory 'C:\Temp\SimProX-release' -Endpoint $r2 -WhatIf
 ```

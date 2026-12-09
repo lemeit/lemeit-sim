@@ -210,8 +210,9 @@ const equipmentPorts = {
   Cooler: [[0,.5],[1,.5],[.5,1,'down']],
   ConversionReactor: [[.11,.5],[.89,.17],[.89,.83]],
   EquilibriumReactor: [[.11,.5],[.89,.17],[.89,.83]],
-  CSTR: [[0,.5],[1,.5]],
-  Polymerization: [[0,.5],[1,.5],[.5,0,'up']],
+  // CSTR: la alimentación entra por la tapa (arriba) y el producto sale por la pared, en la parte baja.
+  CSTR: [[.3,.013,'up'],[.9,.75]],
+  Polymerization: [[.1,.5],[.9,.5],[.5,0,'up']],
   PFR: [[0,.5],[1,.5]],
   ShortcutColumn: [[.0625,.26],[1,.3],[1,.98]],
   RigorousColumn: [[.0625,.26],[1,.3],[1,.98]],
@@ -228,8 +229,8 @@ function basePortList(n){
     return [{side:'in',index:0,x:g.a.x-n.x,y:g.a.y-n.y,medium},{side:'out',index:0,x:g.b.x-n.x,y:g.b.y-n.y,medium}];
   }
   const inputs=inputCount[n.type]??1, energy=energyPortSide[n.type];
-  // El condensador parcial agrega la salida 3 (vapor de cabeza) en la parte alta de la columna, sobre el tubo de cabeza.
-  const ports=n.type==='RigorousColumn'&&n.condenser_type==='partial'?[...equipmentPorts[n.type],[.204,0,'up']]:equipmentPorts[n.type];
+  // El condensador parcial agrega la salida 3 (vapor de cabeza) en el codo del tubo de cabeza, antes del condensador, y sale hacia la derecha.
+  const ports=n.type==='RigorousColumn'&&n.condenser_type==='partial'?[...equipmentPorts[n.type],[.75,.02,'right']]:equipmentPorts[n.type];
   return ports.map(([x,y,direction],i)=>{
     const isEnergy=energy&&i===ports.length-1;
     const side=isEnergy?energy:i<inputs?'in':'out';
@@ -391,10 +392,17 @@ function calloutGeometry(n,g=isStream(n)?streamGeometry(n):null,exportRoutes=nul
     anchor=g.arrowAnchor??(longest.a?{x:(longest.a.x+longest.b.x)/2,y:(longest.a.y+longest.b.y)/2}:g.a);
     tangent=g.arrowDirection??tangent;
   }else{const t=TYPES[n.type],scale=symbolScale(n);anchor={x:t.w*scale*.8,y:t.h*scale*.2};}
+  // Los equipos anclan el globo en el borde de su símbolo y lo buscan fuera de él.
+  const own=g?null:{w:TYPES[n.type].w*symbolScale(n),h:TYPES[n.type].h*symbolScale(n)};
+  // Columnas: el globo de Qc/Qr apunta al símbolo del condensador (óvalo en 75 %, 17,5 % del dibujo).
+  // Anclas sobre el símbolo (fracción del dibujo): condensador de las columnas, hombro del CSTR y lomo del PFR.
+  const symbolAnchors={RigorousColumn:[[.816,.122]],ShortcutColumn:[[.816,.122]],CSTR:[[.82,.16]],PFR:[[.5,.02]]};
+  const anchors=own?(symbolAnchors[n.type]||[[.5,0],[.5,1],[1,.5],[0,.5]]).map(([a,b])=>({x:own.w*a,y:own.h*b})):[anchor];
   const compText=compositionLine(n,result?.streams?.[n.id],isFeed(n)),width=Math.max(145,Math.ceil(compText.length*5.6)),extra=compText?13:0,dx=g?0:n.x,dy=g?0:n.y;
   const viewport={left:viewX-dx,top:viewY-dy,right:viewX+1000/zoom-dx,bottom:viewY+520/zoom-dy};
   const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
   const obstacles=[];
+  if(own){obstacles.push({left:-4,right:own.w+4,top:-4,bottom:own.h+4,weight:30});obstacles.push({left:own.w/2-45,right:own.w/2+45,top:own.h+4,bottom:own.h+26,weight:12});}
   for(const other of graph.nodes){
     if(other.id===n.id)continue;
     if(isStream(other)){
@@ -404,21 +412,22 @@ function calloutGeometry(n,g=isStream(n)?streamGeometry(n):null,exportRoutes=nul
   }
   // Examinar ambos lados y alturas: el resultado depende del espacio real del lienzo.
   let best;
-  for(const distance of [20,40,80])for(const side of [1,-1])for(const vertical of [-1,1]){
-    const elbow={x:anchor.x+side*18,y:anchor.y+vertical*distance},end=elbow.x+side*width;
+  for(const anch of anchors)for(const distance of [20,40,80,120])for(const side of [1,-1])for(const vertical of [-1,1]){
+    const elbow={x:anch.x+side*18,y:anch.y+vertical*distance},end=elbow.x+side*width;
     const x=Math.min(elbow.x,end)+6,y=elbow.y-8;
     const box={left:x-4,right:x+width,top:y-14-extra,bottom:y+5};
     const area=(box.right-box.left)*(box.bottom-box.top);
     let score=(exportRoutes?0:(area-overlap(box,viewport))*20)+(distance-20)*2;
     // Al cambiar el sentido u orientación del tramo, girar hacia su zona exterior.
-    const preferredSide=Math.abs(tangent.y)>Math.abs(tangent.x)?(tangent.y>0?1:-1):(tangent.x>=0?1:-1);
-    const preferredVertical=Math.abs(tangent.y)>Math.abs(tangent.x)?(tangent.y>0?-1:1):-1;
+    let preferredSide=Math.abs(tangent.y)>Math.abs(tangent.x)?(tangent.y>0?1:-1):(tangent.x>=0?1:-1);
+    let preferredVertical=Math.abs(tangent.y)>Math.abs(tangent.x)?(tangent.y>0?-1:1):-1;
+    if(own){preferredSide=anch.x>=own.w?1:anch.x<=0?-1:side;preferredVertical=anch.y<=0?-1:anch.y>=own.h?1:vertical;}
     score+=(side===preferredSide?0:20)+(vertical===preferredVertical?0:80);
     for(const obstacle of obstacles)score+=overlap(box,obstacle)*obstacle.weight;
     // Favorecer el interior del área visible y evitar el rótulo simple sobre la corriente.
-    if(vertical<0)score+=overlap(box,{left:anchor.x-90,right:anchor.x+90,top:anchor.y-28,bottom:anchor.y-6})*4;
+    if(vertical<0&&!own)score+=overlap(box,{left:anch.x-90,right:anch.x+90,top:anch.y-28,bottom:anch.y-6})*4;
     if(!exportRoutes)score+=Math.abs((box.left+box.right)/2-(viewport.left+viewport.right)/2)*.01;
-    const candidate={x,y,width,anchor,side,vertical,score,line:`M${anchor.x} ${anchor.y} L${elbow.x} ${elbow.y} H${end}`};
+    const candidate={x,y,width,anchor:anch,side,vertical,score,line:`M${anch.x} ${anch.y} L${elbow.x} ${elbow.y} H${end}`};
     if(!best||score<best.score)best=candidate;
   }
   return best;
@@ -1890,7 +1899,7 @@ function bindWorkspaceTools(){
   monitorTimer=setInterval(()=>{if(!busy&&$('monitor-auto').checked&&!document.hidden)checkEngine({silent:true});},30000);connectionPaintTimer=setInterval(()=>{if(!document.hidden)paintConnection();},1000);
   $('diagnostics-filter').onchange=renderDiagnosticLog;
   $('diagnostics-clear').onclick=()=>{diagnosticEvents.length=0;renderDiagnosticLog();$('diagnostics-copy-status').textContent='Eventos locales limpiados';};
-  $('diagnostics-copy').onclick=async()=>{const button=$('diagnostics-copy'),status=$('diagnostics-copy-status'),content=diagnosticReport();try{if(!navigator.clipboard?.writeText)throw Error('Clipboard API no disponible');await navigator.clipboard.writeText(content);status.textContent='Copiado';button.title='Diagnóstico copiado';}catch{status.textContent='No se pudo copiar. Usá Descargar diagnóstico.';button.title='Copiar diagnóstico';}};
+  $('diagnostics-copy').onclick=async()=>{const button=$('diagnostics-copy'),status=$('diagnostics-copy-status'),content=diagnosticReport();try{if(!navigator.clipboard?.writeText)throw Error('Clipboard API no disponible');await navigator.clipboard.writeText(content);status.textContent='Copiado';button.textContent='Copiado ✓';}catch{status.textContent='No se pudo copiar. Usá Exportar reporte JSON.';button.textContent='No se pudo copiar';}clearTimeout(button._copyTimer);button._copyTimer=setTimeout(()=>{button.textContent='Copiar consola';},1800);};
   $('diagnostics-download').onclick=()=>downloadLocal('sim-diagnostico.json',diagnosticReport(),'application/json;charset=utf-8');
   try{const p=JSON.parse(localStorage.getItem('simprox-ui')||'{}');if(Object.hasOwn(SimproxStreams.systems,p.units)){unitSystem=p.units;SimproxStreams.setSystem(unitSystem);}if(Number.isInteger(p.digits)&&p.digits>=0&&p.digits<=8)resultDigits=p.digits;document.body.classList.toggle('hide-canvas-hints',p.hints===false);showCompositionLabels=p.composition===true;}catch{}
   $('settings-button').onclick=()=>{$('settings-unit-system').value=unitSystem;$('settings-digits').value=resultDigits;$('settings-hints').checked=!document.body.classList.contains('hide-canvas-hints');$('settings-composition').checked=showCompositionLabels;$('settings-dialog').showModal();closeMenus();};

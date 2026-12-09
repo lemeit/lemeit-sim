@@ -53,6 +53,10 @@ python3 -m unittest tests.python.gateway.test_server.ValidationTests tests.pytho
 python3 server.py --mcp-token-file "$HOME/.config/lemeit-sim/mcp-token" --port 5910
 ```
 
+Para columnas y reactores cinéticos, el gateway necesita una carpeta compartida con el motor
+(`--exchange-dir`): en Debian ambos servicios tienen `PrivateTmp=yes` y no comparten `/tmp`.
+Pasos y permisos (`ReadWritePaths`) en [operación local](operacion-local.md#carpeta-de-intercambio-con-el-motor-columnas-y-reactores-cinéticos).
+
 La ruta del token es un ejemplo: usar la de la instalación real. Protegerlo con
 permisos de lectura limitados; nunca mostrar su contenido ni subirlo a Git.
 No se necesita volver a extraer ni regenerar credenciales para comprobar conexión.

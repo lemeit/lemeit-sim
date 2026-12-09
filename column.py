@@ -177,18 +177,23 @@ def rigorous_patch(node, stream_ids):
     return apply
 
 
-def reload_with_patches(call, close, load, patches, patcher=None):
+def reload_with_patches(call, close, load, patches, patcher=None, exchange_dir=None):
     """Exporta el flowsheet, aplica patches y lo recarga. Devuelve el nuevo identificador de flowsheet.
 
     call(tool, **kw): llamada al motor sobre el flowsheet actual; close(): cierra el actual; load(path): carga y devuelve el id.
+    exchange_dir: carpeta compartida con el motor cuando este no ve el /tmp del gateway (Debian con PrivateTmp).
     """
     exported = call('dwsim_flowsheet_get_xml')
     if exported.get('truncated'): raise ColumnError('El proceso supera el tamaño de lectura del motor.')
     patched = (patcher or patch_xml)(exported['xml'], patches)
-    folder = tempfile.mkdtemp(prefix='simprox-col-')
+    folder = tempfile.mkdtemp(prefix='simprox-col-', dir=exchange_dir or None)
     try:
         path = os.path.join(folder, 'columna.dwxml')
         with open(path, 'w', encoding='utf-8') as handle: handle.write(patched)
+        if exchange_dir:
+            # El motor corre como otro usuario (Debian): necesita poder entrar a la carpeta y leer el archivo.
+            os.chmod(folder, 0o755)
+            os.chmod(path, 0o644)
         new_id = load(path)
     finally:
         shutil.rmtree(folder, ignore_errors=True)
