@@ -8,6 +8,7 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 - El botón de copiar deja la barra de título del Diagnóstico y de los estados de motores: pasa a la zona de acciones.
 - El cuadro de cierre con cambios sin guardar toma el estilo de los demás diálogos de Desktop y alinea sus acciones.
 - El gateway admite una carpeta de intercambio con el motor (`--exchange-dir`) para Debian con servicios aislados.
+- El lanzador de Debian incorpora un modo de compatibilidad gráfica opcional para los equipos donde WebKitGTK deja puntos blancos en diálogos y menús (issue #238). Está desactivado por defecto.
 
 ## 0.61.0-alpha.4 — 2026-12-08
 

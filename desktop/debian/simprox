@@ -1,3 +1,14 @@
 #!/bin/sh
 set -eu
-exec /usr/lib/simprox/simprox "$@"
+# Modo de compatibilidad gráfica (opcional) para equipos donde la composición acelerada de WebKitGTK
+# deja puntos blancos en diálogos y menús (issue #238). Por defecto no cambia nada.
+#   SIMPROX_COMPAT_GRAFICOS=1   lo activa para esta ejecución
+#   SIMPROX_COMPAT_GRAFICOS=0   lo desactiva aunque exista el archivo
+#   ~/.config/simprox/compat-graficos   si existe, lo activa siempre para ese usuario (también desde el menú)
+config="${XDG_CONFIG_HOME:-$HOME/.config}/simprox/compat-graficos"
+modo="${SIMPROX_COMPAT_GRAFICOS:-}"
+if [ "$modo" = 1 ] || { [ -z "$modo" ] && [ -e "$config" ]; }; then
+    # Respeta un valor que el usuario ya haya fijado a mano.
+    export WEBKIT_DISABLE_COMPOSITING_MODE="${WEBKIT_DISABLE_COMPOSITING_MODE:-1}"
+fi
+exec "${SIMPROX_BIN:-/usr/lib/simprox/simprox}" "$@"

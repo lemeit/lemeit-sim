@@ -21,6 +21,23 @@ El paquete `simprox_0.54.30~alpha.3_amd64.deb` incluye el editor, el gateway Pyt
 sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./simprox_0.54.30~alpha.3_amd64.deb
 ```
 
+### Modo de compatibilidad gráfica (opcional)
+
+En algunos equipos la composición acelerada de WebKitGTK deja puntos blancos en movimiento al abrir diálogos y menús. Online se ve bien en esos mismos equipos. Para esos casos el lanzador `/usr/bin/simprox` admite un modo de compatibilidad que desactiva esa composición (`WEBKIT_DISABLE_COMPOSITING_MODE=1`). Viene desactivado: no cambia nada si no se pide.
+
+```bash
+# Activarlo para siempre, también al abrir desde el menú de aplicaciones
+mkdir -p ~/.config/simprox && touch ~/.config/simprox/compat-graficos
+
+# Probarlo una sola vez desde la terminal
+SIMPROX_COMPAT_GRAFICOS=1 simprox
+
+# Volver al modo normal
+rm ~/.config/simprox/compat-graficos
+```
+
+`SIMPROX_COMPAT_GRAFICOS=0` lo desactiva en una ejecución aunque exista el archivo. Si el usuario ya fijó `WEBKIT_DISABLE_COMPOSITING_MODE`, se respeta ese valor. Equipo donde apareció el síntoma: Debian 12, sesión X11, GPU Intel Core Processor Integrated Graphics Controller (rev 02). Falta compararlo con otros equipos Linux.
+
 Para una instalación sin conexión con dependencias faltantes, copiar el kit `simprox_0.54.30~alpha.3-debian12-amd64-offline.tar.gz` y su SHA-256. El kit está preparado para Debian 12 amd64. Si existen bibliotecas instaladas más recientes, APT verifica su compatibilidad antes de aplicar cambios.
 
 ```bash
