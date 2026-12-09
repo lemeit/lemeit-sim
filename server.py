@@ -647,7 +647,7 @@ def simulate(engine, graph):
             for n in kinetics:
                 patches[ids[n['name']]] = reactor_patch(n)
                 patches['reaction:' + n['id'] + '-reaction'] = reaction_patch(n)
-            try: fid = reload_with_patches(call, close_current, load, patches, apply_patches)
+            try: fid = reload_with_patches(call, close_current, load, patches, apply_patches, EXCHANGE_DIR)
             except (ColumnError, ReactorError) as error: raise InputError(str(error)) from error
         solved = call('dwsim_solve_run', timeout_s=30)
         if not solved.get('ok'):
@@ -926,12 +926,16 @@ class Handler(SimpleHTTPRequestHandler):
             return True
 
 
+EXCHANGE_DIR = None  # carpeta compartida con el motor (--exchange-dir); None usa el directorio temporal del sistema
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--engine-root', help='Carpeta del motor Windows con local-token.txt')
     parser.add_argument('--mcp-token-file', help='Token privado para el servicio MCP HTTP de Debian')
     parser.add_argument('--mcp-url', default='http://127.0.0.1:5901/mcp', help='URL del MCP HTTP local de Debian')
     parser.add_argument('--port', type=int, default=5910)
+    parser.add_argument('--exchange-dir', default=None, help='Carpeta donde el gateway deja archivos para que los cargue el motor, si este no ve su /tmp (Debian con PrivateTmp)')
     parser.add_argument('--public-origin', default=None, help='Origen HTTPS autorizado, por ejemplo https://sim.lemeit.ar')
     parser.add_argument('--origin-key-file', default=None, help='Archivo privado para autenticar al Worker de Cloudflare')
     parser.add_argument('--desktop', action='store_true', help='Modo local de desarrollo sin servicios cloud')
@@ -960,6 +964,10 @@ if __name__ == '__main__':
     public_hosts = tuple(h for h in (args.public_host or '').split(',') if h)
     if args.public_host and not (args.bind != '127.0.0.1' and public_hosts and all(re.fullmatch(r'[a-z0-9]([a-z0-9.-]*[a-z0-9])?', h) for h in public_hosts)):
         parser.error('--public-host exige --bind y nombres de host válidos separados por comas.')
+    if args.exchange_dir:
+        if not (Path(args.exchange_dir).is_absolute() and Path(args.exchange_dir).is_dir() and os.access(args.exchange_dir, os.W_OK)):
+            parser.error('--exchange-dir debe ser una carpeta absoluta existente con permiso de escritura.')
+        EXCHANGE_DIR = args.exchange_dir
     server = BoundedServer((args.bind, args.port), partial(Handler, directory=str(ROOT / 'site')),
                            queue_size=args.queue_size, queue_wait_s=args.queue_wait,
                            max_per_minute=args.max_per_minute, max_per_hour=args.max_per_hour)
