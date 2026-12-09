@@ -1869,7 +1869,7 @@ footer #session-banner #session-role{font:600 10px/1.4 var(--spx-font-sans);colo
 #diagnostics-dialog .diagnostics-console-header>label>select{
   flex:0 1 auto;width:auto;min-width:135px;max-width:200px;box-sizing:border-box;
 }
-#diagnostics-dialog .diagnostics-console-header>#diagnostics-clear{
+#diagnostics-dialog .diagnostics-console-header>:is(#diagnostics-clear,#diagnostics-copy){
   flex:0 0 auto;margin:0;white-space:nowrap;
 }
 #diagnostics-dialog .diagnostics-console{width:100%;max-width:100%;min-width:0;}
