@@ -54,6 +54,7 @@ test('Guía: índice completo y navegación fija en pantallas anchas y angostas'
   const reader=guide.locator('.guide-reader');
   const pager=guide.locator('.guide-pager');
   const search=guide.getByRole('searchbox',{name:'Buscar ejercicio'});
+  await index.getByRole("link").first().waitFor();
   assert.equal(await index.getByRole('link').count(),23);
   assert.equal(await guide.getByRole('button',{name:'Redimensionar ventana'}).count(),0);
   for(const size of [{width:1280,height:800},{width:390,height:680}]){
@@ -1752,6 +1753,35 @@ test('Desktop Simple reserva espacio para los menús debajo del título de venta
     await page.locator('#examples-menu > summary').click();
     assert(await page.getByText('Por número',{exact:true}).isVisible());
     await page.locator('#examples-menu > summary').click();
+  }
+});
+
+test('El tirador de los diálogos compartidos no tapa contenido ni acciones',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  const dialogs=page.locator('dialog.sim-dialog-resizable');
+  assert.ok(await dialogs.count()>0);
+  for(const viewport of [{width:1280,height:800},{width:390,height:680}]){
+    await page.setViewportSize(viewport);
+    for(const dialog of await dialogs.all()){
+      await dialog.evaluate(node=>node.showModal());
+      const grip=dialog.getByRole('button',{name:'Redimensionar ventana'});
+      for(const key of [null,'ArrowDown']){
+        if(key)await grip.press(key);
+        const {id,overlaps}=await grip.evaluate(handle=>{
+          const dialog=handle.closest('dialog');
+          const grip=handle.getBoundingClientRect();
+          const overlaps=[...dialog.children].some(child=>{
+            if(child===handle)return false;
+            const rect=child.getBoundingClientRect();
+            return rect.width>0 && rect.height>0 && rect.bottom>grip.top+1 &&
+              rect.top<grip.bottom && rect.right>grip.left && rect.left<grip.right;
+          });
+          return {id:dialog.id,overlaps};
+        });
+        assert.equal(overlaps,false,id+' a '+viewport.width+' px');
+      }
+      await dialog.evaluate(node=>node.close());
+    }
   }
 });
 
