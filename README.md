@@ -383,6 +383,8 @@ Cuando una versión cambia `server.py` (por ejemplo, al sumar columnas o reactor
 | Windows y Debian | Actualizar el código del gateway (`git pull` o paquete nuevo) y reiniciar el servicio, según las secciones de ejecución local más abajo. |
 | Nube (Cloud Run) | Reconstruir y volver a desplegar la imagen: el código del gateway va dentro de la imagen y no se actualiza solo. |
 
+**Debian, una sola vez:** las columnas y los reactores cinéticos necesitan una carpeta compartida entre el gateway y el motor (`--exchange-dir`), porque ambos servicios tienen su propio `/tmp`. Sin ella, esos cálculos fallan en Debian con HTTP 422 (`DirectoryNotFoundException`). Los ejemplos 22 y 23 completaron el cálculo en Windows, en la nube y en Debian el 09/12/2026. Pasos en [operación local](docs/operacion-local.md#carpeta-de-intercambio-con-el-motor-columnas-y-reactores-cinéticos).
+
 Cloud Run, desde Cloud Shell (proyecto `simprox`, región `us-central1`, servicio `simprox-motor`):
 
 ```bash
