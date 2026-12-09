@@ -33,6 +33,8 @@ Requiere cuenta de Google Cloud con facturación habilitada (el uso previsto cab
 
 ## Actualizar la imagen de la nube
 
+Valores de este despliegue: proyecto `simprox`, región `us-central1`, servicio `simprox-motor`, repositorio de imágenes `us-central1-docker.pkg.dev/simprox/simprox/motor`. Si `gcloud services enable` informa que falta la facturación, hay que vincular una cuenta de facturación al proyecto antes de seguir (Cloud Run, Artifact Registry y Cloud Build la exigen aunque el uso previsto quede en el nivel gratuito).
+
 La imagen lleva el código del gateway (`server.py`) de la versión con la que se construyó. Hay que reconstruirla y volver a desplegarla **solo** cuando cambie el gateway (el Estado de motores avisa si su versión es anterior a la mínima compatible, `data-gateway-min-version`). Desde Cloud Shell:
 
 ```bash
