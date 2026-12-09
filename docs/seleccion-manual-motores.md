@@ -60,7 +60,7 @@ No se necesita volver a extraer ni regenerar credenciales para comprobar conexi�
 En modo local se abre `http://127.0.0.1:5910`. El selector puede decir Windows
 porque la API local atiende directamente el backend iniciado: esto no prueba el
 enrutamiento entre dos destinos en Cloudflare. La selección remota se comprueba
-en `https://sim.lemeit.ar`.
+en `https://sim.lemeit.ar/online`.
 
 Para publicación, el gateway se ejecuta además con `--public-origin` y
 `--origin-key-file`. Este archivo contiene la clave del origen Debian, distinta

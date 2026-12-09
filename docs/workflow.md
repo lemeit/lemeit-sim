@@ -260,7 +260,7 @@ manual antigua deja de forzar la dirección de la flecha.
 
 ## Instalar SimProx · 0.4.0
 
-Abrir sim.lemeit.ar en un navegador compatible. Usar el icono de instalación de
+Abrir sim.lemeit.ar/online en un navegador compatible. Usar el icono de instalación de
 la barra de direcciones o la opción de instalar del menú del navegador. Si el
 navegador emite beforeinstallprompt, también aparece Ayuda → Instalar SimProx.
 No se muestra un botón sin acción cuando el navegador no ofrece instalación.

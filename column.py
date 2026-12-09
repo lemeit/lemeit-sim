@@ -48,6 +48,10 @@ def validate_rigorous(node):
         raise ColumnError(f'{name}: no se pueden fijar a la vez el caudal de destilado y el de fondo (suman la alimentación). Elegí el reflujo o la carga del reboiler.')
     for key, table, label in (('condenser_value', CONDENSER_SPECS[cond], 'valor de la especificación del condensador'), ('reboiler_value', REBOILER_SPECS[reb], 'valor de la especificación del reboiler')):
         _number(node.get(key), f'{name}: {label}', table[2], table[3])
+    if node.get('condenser_type', 'total') not in ('total', 'partial'): raise ColumnError(f'{name}: el tipo de condensador es inválido.')
+    _number(node.get('efficiency', 1), f'{name}: eficiencia de etapa', 0.05, 1)
+    if node.get('condenser_type') == 'partial': _number(node.get('vapor_flow_mol_s', 0), f'{name}: caudal de vapor de cabeza (mol/s)', 0, 1e7)
+    else: _number(node.get('subcooling_C', 0), f'{name}: subenfriamiento (°C)', 0, 100)
     _number(node.get('condenser_pressure_kPa'), f'{name}: presión del condensador (kPa)', 0.1, 100000)
     _number(node.get('reboiler_pressure_kPa'), f'{name}: presión del reboiler (kPa)', 0.1, 100000)
     if node['reboiler_pressure_kPa'] < node['condenser_pressure_kPa']: raise ColumnError(f'{name}: la presión del reboiler no puede ser menor que la del condensador.')
@@ -113,6 +117,8 @@ def rigorous_patch(node, stream_ids):
     stream_ids: identificadores de DWSIM de la alimentación, el destilado, el fondo y las corrientes de energía.
     """
     stages_total, feed_stage = node['stages'], node['feed_stage']
+    partial = node.get('condenser_type') == 'partial'
+    efficiency, subcooling = float(node.get('efficiency', 1)), float(node.get('subcooling_C', 0))
     p_top, p_bottom = node['condenser_pressure_kPa'] * 1000, node['reboiler_pressure_kPa'] * 1000
 
     def apply(element):
@@ -132,7 +138,11 @@ def rigorous_patch(node, stream_ids):
         stages = list(stage_list)
         for index, stage in enumerate(stages):
             stage.find('P').text = repr(p_top + (p_bottom - p_top) * index / (stages_total - 1))
-        for tag, value in (('NumberOfStages', str(stages_total)), ('CondenserType', 'Total_Condenser'), ('ColumnPressureDrop', repr(p_bottom - p_top))):
+            # La eficiencia de Murphree se aplica a las etapas intermedias; condensador y reboiler son etapas de equilibrio.
+            stage.find('Efficiency').text = repr(efficiency if 0 < index < stages_total - 1 else 1.0)
+        for tag, value in (('NumberOfStages', str(stages_total)), ('CondenserType', 'Partial_Condenser' if partial else 'Total_Condenser'), ('ColumnPressureDrop', repr(p_bottom - p_top)),
+                           ('TotalCondenserSubcoolingDeltaT', repr(0.0 if partial else subcooling)),
+                           ('VaporFlowRate', repr(float(node.get('vapor_flow_mol_s', 0))) if partial else '0')):
             child = element.find(tag)
             if child is None: raise ColumnError(f'El motor no exportó el campo {tag} de la columna.')
             child.text = value
@@ -142,14 +152,15 @@ def rigorous_patch(node, stream_ids):
             container = element.find(tag)
             if container is None: raise ColumnError(f'El motor no exportó {tag} de la columna.')
             for old in list(container): container.remove(old)
-        def add(tag, key, stage_id, behavior, kind):
+        def add(tag, key, stage_id, behavior, kind, phase='L'):
             item = ET.SubElement(element.find(tag), 'Item', {'ID': key})
-            for name, value in (('Type', 'DWSIM.UnitOperations.UnitOperations.StreamInformation'), ('ID', key), ('SideOpID', ''), ('StreamPhase', 'L'),
+            for name, value in (('Type', 'DWSIM.UnitOperations.UnitOperations.StreamInformation'), ('ID', key), ('SideOpID', ''), ('StreamPhase', phase),
                                 ('StreamBehavior', behavior), ('StreamType', kind), ('StreamPosition', 'Above'), ('AssociatedStage', stage_id)):
                 ET.SubElement(item, name).text = value
             ET.SubElement(item, 'Name').text = key
         add('MaterialStreams', stream_ids['feed'], ids[feed_stage - 1], 'Feed', 'Material')
         add('MaterialStreams', stream_ids['distillate'], ids[0], 'Distillate', 'Material')
+        if partial: add('MaterialStreams', stream_ids['vapor'], ids[0], 'OverheadVapor', 'Material', 'V')
         add('MaterialStreams', stream_ids['bottoms'], ids[-1], 'BottomsLiquid', 'Material')
         add('EnergyStreams', stream_ids['condenser'], ids[0], 'Distillate', 'Energy')
         add('EnergyStreams', stream_ids['reboiler'], ids[-1], 'BottomsLiquid', 'Energy')

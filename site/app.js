@@ -228,7 +228,8 @@ function basePortList(n){
     return [{side:'in',index:0,x:g.a.x-n.x,y:g.a.y-n.y,medium},{side:'out',index:0,x:g.b.x-n.x,y:g.b.y-n.y,medium}];
   }
   const inputs=inputCount[n.type]??1, energy=energyPortSide[n.type];
-  const ports=equipmentPorts[n.type];
+  // El condensador parcial agrega la salida 3 (vapor de cabeza) en la parte alta del lado derecho.
+  const ports=n.type==='RigorousColumn'&&n.condenser_type==='partial'?[...equipmentPorts[n.type],[1,.08]]:equipmentPorts[n.type];
   return ports.map(([x,y,direction],i)=>{
     const isEnergy=energy&&i===ports.length-1;
     const side=isEnergy?energy:i<inputs?'in':'out';
@@ -428,6 +429,10 @@ function renderCallout(n,g,r,feed,exportRoutes){
   let html=`<text class="${g?'stream-label':'equipment-label'}" text-anchor="middle" x="${x}" y="${y}">${esc(n.name)}</text>`;
 
   const unspecified=!r&&feed&&SimproxStreams.missing(n,graph.compounds).length>0,reading=unspecified?'sin especificar':r?`${shown('temperature_C',r.temperature_K-273.15,n,2)} · ${shown('pressure_kPa',r.pressure_Pa/1000,n,2)} · ${shown('mass_flow',r.mass_flow_kg_s,n)}`:feed&&(n.flash_spec||'TP')==='TP'&&(n.flow_basis||'mass')==='mass'?`${shown('temperature_C',n.temperature_C,n,1)} · ${shown('pressure_kPa',n.pressure_kPa,n,2)} · ${shown('mass_flow',n.mass_flow,n)}`:'';
+  // Resultado clave bajo el nombre del equipo: conversión de los reactores cinéticos y cargas de las columnas.
+  const eq=!g&&resultValidity==='valid'?result?.equipment?.[n.id]:null,fmt=(v,d=1)=>Number(v).toLocaleString('es-AR',{maximumFractionDigits:d});
+  const tag=!eq?'':Number.isFinite(eq.kinetic?.conversion)?`X = ${fmt(eq.kinetic.conversion*100)} %`:Number.isFinite(eq.rigorous?.condenser_duty_kW)?`Qc ${fmt(eq.rigorous.condenser_duty_kW,0)} · Qr ${fmt(eq.rigorous.reboiler_duty_kW,0)} kW`:Number.isFinite(eq.shortcut?.condenser_duty_kW)?`Qc ${fmt(eq.shortcut.condenser_duty_kW,0)} · Qr ${fmt(eq.shortcut.reboiler_duty_kW,0)} kW`:'';
+  if(tag)html+=`<text class="equipment-reading" text-anchor="middle" x="${x}" y="${y+15}">${tag}</text>`;
   const composition=compositionLine(n,r,feed);
   if(reading||composition){
     const c=calloutGeometry(n,g,exportRoutes);
@@ -1176,7 +1181,7 @@ function bindEvents(){
     if(key==='composition_basis'){convertCompositionBase(n,e.target.value);return;}
     if(key==='flow_basis'){convertFlowBase(n,e.target.value);return;}
     if((n.type==='Adjust'||n.type==='Spec')&&['manipulated_node','manipulated_field','controlled_node','controlled_quantity'].includes(key)){n[key]=e.target.value;if(key==='manipulated_node')n.manipulated_field='';if(key==='controlled_node')n.controlled_quantity='';changed();renderInspector();return;}
-    if(SimColumn.isColumn(n)&&SimColumn.STRING_FIELDS.includes(key)){n[key]=e.target.value;if(key==='condenser_spec'||key==='reboiler_spec')n[key.replace('spec','value')]=key==='condenser_spec'?(e.target.value==='reflux_ratio'?2:1):1;changed();renderInspector();return;}
+    if(SimColumn.isColumn(n)&&SimColumn.STRING_FIELDS.includes(key)){n[key]=e.target.value;if(key==='condenser_type'&&n.type==='RigorousColumn'&&n[key]==='total')graph.edges=graph.edges.filter(x=>!(x.from===n.id&&(x.fromIndex||0)===2));if(key==='condenser_spec'||key==='reboiler_spec')n[key.replace('spec','value')]=key==='condenser_spec'?(e.target.value==='reflux_ratio'?2:1):1;changed();renderInspector();return;}
     if(ADVANCED_SELECTS.includes(key)){if(e.target.value==='')delete n[key];else n[key]=e.target.value;changed();renderInspector();return;}
     if(['pressure_drop_kPa','hot_dp_kPa','cold_dp_kPa'].includes(key)&&e.target.value===''){delete n[key];changed();renderInspector();return;}
     if(key==='flash_spec'){n.flash_spec=e.target.value;changed();renderInspector();return;}
@@ -1701,7 +1706,7 @@ function reviewGraph(){
       // Reflejar las cantidades exigidas por validate_graph() en el gateway.
       // El mezclador admite de una a tres entradas; el resto tiene aridad fija.
       const expectedFeeds=n.type==='HeatExchanger'?2:1;
-      const expectedProducts=['Splitter','Separator','HeatExchanger','ShortcutColumn','RigorousColumn'].includes(n.type)||isReactor(n)?2:1;
+      const expectedProducts=n.type==='RigorousColumn'&&n.condenser_type==='partial'?3:['Splitter','Separator','HeatExchanger','ShortcutColumn','RigorousColumn'].includes(n.type)||isReactor(n)?2:1;
       if(n.type==='Mixer'){
         if(feeds.length<1||feeds.length>3)issues.push(`${n.name}: conectá entre una y tres alimentaciones de materia.`);
       }else if(feeds.length!==expectedFeeds){

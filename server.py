@@ -275,7 +275,7 @@ def ports(kind):
         return {'in': ('material', 1), 'out': ('material', 1)}
     if kind == 'EnergyStream':
         return {'in': ('energy', 1), 'out': ('energy', 1)}
-    result = {'in': ('material', 3 if kind == 'Mixer' else 2 if kind == 'HeatExchanger' else 1), 'out': ('material', 2 if kind in ('Splitter', 'Separator', 'HeatExchanger', 'ShortcutColumn', 'RigorousColumn') or kind in REACTORS else 1)}
+    result = {'in': ('material', 3 if kind == 'Mixer' else 2 if kind == 'HeatExchanger' else 1), 'out': ('material', 3 if kind == 'RigorousColumn' else 2 if kind in ('Splitter', 'Separator', 'HeatExchanger', 'ShortcutColumn') or kind in REACTORS else 1)}
     if kind in ('Heater', 'Compressor'): result['energy-in'] = ('energy', 1)
     if kind in ('Cooler', 'Expander'): result['energy-out'] = ('energy', 1)
     # La bomba con presión prescrita calcula su trabajo; no requiere corriente de energía.
@@ -414,8 +414,10 @@ def validate_graph(graph, catalog):
                 try: validate_shortcut(node, compounds)
                 except ColumnError as error: raise InputError(str(error)) from error
             if kind == 'RigorousColumn':
-                if len(ins) != 1 or len(outs) != 2:
-                    raise InputError(f'{name}: conectá una alimentación, el destilado (salida 1) y el fondo (salida 2).')
+                partial = node.get('condenser_type') == 'partial'
+                used = sorted(e.get('fromIndex', 0) for e in outs)
+                if len(ins) != 1 or used != ([0, 1, 2] if partial else [0, 1]):
+                    raise InputError(f'{name}: conectá una alimentación, el destilado (salida 1) y el fondo (salida 2)' + (' y el vapor de cabeza (salida 3, condensador parcial).' if partial else '.'))
                 try: validate_rigorous(node)
                 except ColumnError as error: raise InputError(str(error)) from error
             if kind == 'Mixer' and node.get('pressure_mode') is not None and node['pressure_mode'] not in MIXER_PRESSURE:
@@ -636,6 +638,7 @@ def simulate(engine, graph):
                 else:
                     patches[ids[n['name']]] = rigorous_patch(n, {
                         'feed': ids[stream_name(n, 'to')], 'distillate': ids[stream_name(n, 'from', 0)], 'bottoms': ids[stream_name(n, 'from', 1)],
+                        'vapor': ids[stream_name(n, 'from', 2)] if n.get('condenser_type') == 'partial' else None,
                         'condenser': ids[f"{n['name']} · condensador"], 'reboiler': ids[f"{n['name']} · reboiler"]})
             def load(path):
                 try: return engine.call('dwsim_flowsheet_load', filepath=path)['flowsheet_id']

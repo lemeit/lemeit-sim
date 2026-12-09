@@ -102,14 +102,14 @@ def rigorous_graph(**kw):
 
 
 def stage(name):
-    return f"<Stage><Name>{name}</Name><ID>id-{name}</ID><P>101325</P></Stage>"
+    return f"<Stage><Name>{name}</Name><ID>id-{name}</ID><P>101325</P><Efficiency>1</Efficiency></Stage>"
 
 
 RIGOROUS_XML = ("<Root><SimulationObject><Name>col-1</Name><Type>DWSIM.UnitOperations.UnitOperations.DistillationColumn</Type><NumberOfStages>12</NumberOfStages>"
-                "<CondenserType>Total_Condenser</CondenserType><ColumnPressureDrop>0</ColumnPressureDrop><Stages>" + stage("Stage1 (Condenser)") + stage("Stage2") + stage("Stage3") + stage("Stage12 (Reboiler)") + "</Stages>"
+                "<CondenserType>Total_Condenser</CondenserType><ColumnPressureDrop>0</ColumnPressureDrop><TotalCondenserSubcoolingDeltaT>0</TotalCondenserSubcoolingDeltaT><VaporFlowRate>0</VaporFlowRate><Stages>" + stage("Stage1 (Condenser)") + stage("Stage2") + stage("Stage3") + stage("Stage12 (Reboiler)") + "</Stages>"
                 "<MaterialStreams /><EnergyStreams /><Specs><Spec ID=\"C\"><SpecUnit /><SpecValue>5</SpecValue><SType>Stream_Ratio</SType></Spec>"
                 "<Spec ID=\"R\"><SpecUnit>mol/s</SpecUnit><SpecValue>0</SpecValue><SType>Product_Molar_Flow_Rate</SType></Spec></Specs></SimulationObject></Root>")
-IDS = {"feed": "F-id", "distillate": "D-id", "bottoms": "B-id", "condenser": "QC-id", "reboiler": "QR-id"}
+IDS = {"feed": "F-id", "distillate": "D-id", "bottoms": "B-id", "vapor": "V-id", "condenser": "QC-id", "reboiler": "QR-id"}
 
 
 class RigorousTests(unittest.TestCase):
@@ -133,6 +133,31 @@ class RigorousTests(unittest.TestCase):
     def test_needs_one_feed_and_two_products(self):
         g = rigorous_graph(); g["edges"].pop()
         with self.assertRaisesRegex(InputError, "destilado"): validate_graph(g, CATALOG)
+
+    def test_efficiency_subcooling_and_partial_condenser(self):
+        def build(**kw):
+            root = ET.fromstring(patch_xml(RIGOROUS_XML, {"col-1": rigorous_patch(rigorous(stages=6, feed_stage=3, **kw), IDS)}))
+            return root.find("SimulationObject")
+        total = build(efficiency=0.7, subcooling_C=8)
+        self.assertEqual([float(s.findtext("Efficiency")) for s in total.find("Stages")], [1.0, 0.7, 0.7, 0.7, 0.7, 1.0])
+        self.assertEqual(float(total.findtext("TotalCondenserSubcoolingDeltaT")), 8.0)
+        self.assertEqual(total.findtext("CondenserType"), "Total_Condenser")
+        self.assertEqual({i.get("ID") for i in total.find("MaterialStreams")}, {"F-id", "D-id", "B-id"})
+        partial = build(condenser_type="partial", vapor_flow_mol_s=1.5, subcooling_C=8)
+        self.assertEqual(partial.findtext("CondenserType"), "Partial_Condenser")
+        self.assertEqual(float(partial.findtext("VaporFlowRate")), 1.5)
+        self.assertEqual(float(partial.findtext("TotalCondenserSubcoolingDeltaT")), 0.0)
+        material = {i.get("ID"): i for i in partial.find("MaterialStreams")}
+        self.assertEqual(material["V-id"].findtext("StreamBehavior"), "OverheadVapor")
+        self.assertEqual(material["D-id"].findtext("StreamBehavior"), "Distillate")
+
+    def test_partial_condenser_needs_vapor_output_and_valid_fields(self):
+        with self.assertRaisesRegex(InputError, "salida 3"): validate_graph(rigorous_graph(condenser_type="partial", vapor_flow_mol_s=1), CATALOG)
+        g = rigorous_graph(condenser_type="partial", vapor_flow_mol_s=1)
+        g["nodes"].append({"id": "v", "type": "MaterialStream", "name": "V"}); g["edges"].append({"from": "c", "to": "v", "fromIndex": 2})
+        validate_graph(g, CATALOG)
+        for kw in ({"efficiency": 0}, {"efficiency": 1.5}, {"subcooling_C": -1}, {"condenser_type": "otro"}):
+            with self.assertRaises(InputError): validate_graph(rigorous_graph(**kw), CATALOG)
 
     def test_patch_builds_stages_streams_and_specs(self):
         root = ET.fromstring(patch_xml(RIGOROUS_XML, {"col-1": rigorous_patch(rigorous(stages=6, feed_stage=3, condenser_pressure_kPa=100, reboiler_pressure_kPa=120), IDS)}))
