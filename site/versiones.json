@@ -1808,6 +1808,13 @@
    "resumen": "La guía incluye los casos 21 a 23 en el índice, actualiza sus referencias y mantiene visibles la búsqueda y la navegación al desplazarse."
   },
   {
+   "id": "0.65.2",
+   "rama": "online",
+   "fecha": "2026-12-09",
+   "padre": "0.65.1",
+   "resumen": "El tirador de tamaño ocupa una fila propia debajo del contenido y de los botones en los diálogos redimensionables."
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
@@ -2107,7 +2114,7 @@
    "rama": "desktop",
    "fecha": "2026-12-08",
    "padre": "0.54.30-alpha.3",
-   "resumen": "Incorpora el editor 0.65.1 y el gateway compatible con 0.65.0: Ajuste y Especificación, columnas shortcut y rigurosa, reactores cinéticos CSTR y…"
+   "resumen": "Incorpora el editor 0.65.2 y el gateway compatible con 0.65.0: Ajuste y Especificación, columnas shortcut y rigurosa, reactores cinéticos CSTR y…"
   },
   {
    "id": "0.54.30-alpha.3",

@@ -3,7 +3,9 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 32.** Se registra la candidata Desktop 0.61.0-alpha.4 con la guía actualizada y las novedades de Online 0.65.1. Descargas enlaza las fuentes y los avisos de los instaladores.
+**Portal · revisión 33.** Se registra la candidata Desktop 0.61.0-alpha.4 con la guía actualizada y las novedades de Online 0.65.2. Descargas enlaza las fuentes y los avisos de los instaladores.
+
+**Portal · revisión 32.** Se anuncia la corrección del tirador de las ventanas.
 
 **Portal · revisión 31.** Se anuncia la guía de ejercicios con índice completo y navegación fija.
 
@@ -72,6 +74,10 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.65.2 — 2026-12-09
+
+- El tirador de tamaño ocupa una fila propia debajo del contenido y de los botones en los diálogos redimensionables.
 
 ## 0.65.1 — 2026-12-08
 
