@@ -2,7 +2,21 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
-## En desarrollo
+## 0.61.0-alpha.5 — 2026-12-09
+
+- Incorpora el editor 0.65.3: los puertos del CSTR tocan el recipiente, con la alimentación por la tapa y el producto por la pared baja; los globos de resultado de equipos salen del borde del símbolo y apuntan al equipo; la salida de vapor del condensador parcial parte del codo del tubo de cabeza; el inspector de Vista Simple usa una escala armónica.
+- El botón de copiar deja la barra de título del Diagnóstico y de los estados de motores: pasa a la zona de acciones.
+- El cuadro de cierre con cambios sin guardar toma el estilo de los demás diálogos de Desktop y alinea sus acciones.
+- El gateway admite una carpeta de intercambio con el motor (`--exchange-dir`) para Debian con servicios aislados.
+
+## 0.61.0-alpha.4 — 2026-12-08
+
+- Incorpora el editor 0.65.2 y el gateway compatible con 0.65.0: Ajuste y Especificación, columnas shortcut y rigurosa, reactores cinéticos CSTR y PFR y ejemplos 21 a 23. La biblioteca de equipos se adapta al ancho del panel.
+- Actualiza la guía de ejercicios, con 23 casos en el índice y navegación fija. La historia de versiones queda en el portal.
+- El editor arranca con el tema y la vista aplicados. Las cargas de las columnas y la conversión de los reactores aparecen en globos con línea guía. La salida de vapor del condensador parcial se dibuja en la cabeza.
+- El tirador de tamaño queda debajo del contenido y de los botones de los diálogos.
+- Gráficas y los diálogos de Desktop comparten las cabeceras y cierres de Online.
+- Los paquetes generan avisos y referencias de compilación. El kit Debian incorpora el índice de paquetes fuente de sus dependencias.
 
 - El logotipo usa los colores de la portada (Σ y «Pro» en óxido, «im» y X en tinta).
 - Equipos y corrientes vuelve a abrir la biblioteca en Simple y el botón de cierre de Explorar proceso es más compacto.

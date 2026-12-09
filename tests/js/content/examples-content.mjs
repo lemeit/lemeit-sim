@@ -18,6 +18,15 @@ test('menú, selector y guía incluyen los trece ejemplos en orden',()=>{
   for(let i=5;i<projects.length;i++)assert.ok(guide.includes(`id="${projects[i]}"`));
 });
 
+test('el índice enlaza todos los ejercicios en orden',()=>{
+  const guide=read('ejemplos.html');
+  const index=guide.match(/<nav class="exercise-index"[^>]*>(.*?)<\/nav>/s)[1];
+  const links=[...index.matchAll(/href="#([^"]+)"/g)].map(match=>match[1]);
+  const sections=[...guide.matchAll(/<section id="([^"]+)"><details/g)].map(match=>match[1]);
+  assert.deepEqual(links,sections);
+  assert.deepEqual(links.slice(-3),['ShortcutColumn','RigorousColumn','KineticReactors']);
+});
+
 test('caso 06 utiliza operaciones admitidas y conexiones únicas',()=>{
   const g=JSON.parse(read('examples/MulticomponentBalance.json'));
   assert.equal(g.version,1);assert.equal(g.model,'NRTL');
@@ -136,4 +145,37 @@ test('caso 13 intercambiador con dos entradas, dos salidas y resultados térmico
  assert.match(guide,/id="HeatExchangerWater"/);
  assert.match(guide,/0,00000033 kW/);
  assert.ok(catalog.includes('<td>HeatExchanger</td><td>Disponible · 0.12.0'));
+});
+
+test('caso 21 · columna shortcut: ficha, selector y datos coherentes',()=>{
+  const index=read('index.html'),guide=read('ejemplos.html');
+  assert.ok(index.includes('<option value="ShortcutColumn">'));assert.ok(index.includes('data-example="ShortcutColumn"'));
+  assert.ok(guide.includes('href="examples/ShortcutColumn.json"'));assert.ok(guide.includes('id="ShortcutColumn"'));
+  const g=JSON.parse(read('examples/ShortcutColumn.json'));
+  assert.equal(g.version,1);assert.deepEqual(g.compounds,['Benzene','Toluene']);
+  const column=g.nodes.find(n=>n.type==='ShortcutColumn');
+  assert.equal(column.light_key,'Benzene');assert.equal(column.heavy_key,'Toluene');
+  assert.equal(g.edges.filter(e=>e.from===column.id).length,2);
+});
+
+test('caso 22 · columna rigurosa: ficha, selector y datos coherentes',()=>{
+  const index=read('index.html'),guide=read('ejemplos.html');
+  assert.ok(index.includes('<option value="RigorousColumn">'));assert.ok(index.includes('data-example="RigorousColumn"'));
+  assert.ok(guide.includes('href="examples/RigorousColumn.json"'));assert.ok(guide.includes('id="RigorousColumn"'));
+  const g=JSON.parse(read('examples/RigorousColumn.json'));
+  assert.equal(g.version,1);assert.deepEqual(g.compounds,['Benzene','Toluene']);
+  const column=g.nodes.find(n=>n.type==='RigorousColumn');
+  assert.equal(column.stages,20);assert.equal(column.feed_stage,10);assert.equal(column.reboiler_spec,'bottoms_mol_s');
+  assert.equal(g.edges.filter(e=>e.from===column.id).length,2);
+});
+
+test('caso 23 · reactores cinéticos: ficha, selector y datos coherentes',()=>{
+  const index=read('index.html'),guide=read('ejemplos.html');
+  assert.ok(index.includes('<option value="KineticReactors">'));assert.ok(index.includes('data-example="KineticReactors"'));
+  assert.ok(guide.includes('href="examples/KineticReactors.json"'));assert.ok(guide.includes('id="KineticReactors"'));
+  const g=JSON.parse(read('examples/KineticReactors.json'));
+  assert.equal(g.version,1);assert.equal(g.compounds.length,4);
+  const cstr=g.nodes.find(n=>n.type==='CSTR'),pfr=g.nodes.find(n=>n.type==='PFR');
+  assert.equal(cstr.volume_m3,1);assert.ok(Math.abs(Math.PI/4*pfr.diameter_m**2*pfr.length_m*pfr.tubes-1)<1e-3);
+  assert.equal(cstr.orders['Ethyl acetate'],1);assert.equal(cstr.A,pfr.A);
 });

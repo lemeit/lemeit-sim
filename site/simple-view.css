@@ -100,7 +100,7 @@ body[data-workspace-view="simple"] .equipment-panel {
   container: equipment-library / inline-size;
 }
 body[data-workspace-view="simple"] #palette {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 136px),1fr));gap:6px;
 }
 body[data-workspace-view="simple"] #palette .palette-group {
   grid-column:1/-1;margin:8px 0 0;
@@ -322,3 +322,12 @@ body[data-workspace-view="simple"] .header-actions #help-menu{margin-inline-star
   }
   body[data-workspace-view="simple"] .app-header #workspace-view .mode-option { padding-inline: 7px; }
 }
+
+/* Modo simple: el inspector escala todo con la misma proporción del modo avanzado
+   (sección 9→11, etiqueta 10→13, ayuda 11→13, controles 12→15), con controles de igual altura. */
+body[data-workspace-view="simple"] #inspector .inspector-section{font-size:11px;letter-spacing:1.2px}
+body[data-workspace-view="simple"] #inspector :is(.field-label,label){font-size:13px}
+body[data-workspace-view="simple"] #inspector :is(.mini,.hint,p.mini){font-size:13px;line-height:1.5}
+body[data-workspace-view="simple"] #inspector :is(input,select){font-size:15px;min-height:38px;box-sizing:border-box}
+body[data-workspace-view="simple"] #inspector select option{font-size:15px}
+body[data-workspace-view="simple"] #inspector .numeric-control>input[type="number"]{min-height:36px}

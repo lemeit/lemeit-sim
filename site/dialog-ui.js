@@ -6,7 +6,7 @@
   if(heading&&!dialog.hasAttribute('data-fixed-dialog')){
    const clamp=(n,min,max)=>Math.max(min,Math.min(n,Math.max(min,max)));
    const bounds=()=>({w:window.innerWidth,h:window.innerHeight});
-   const grip=document.createElement('button');grip.type='button';grip.className='sim-dialog-size';grip.textContent='◢';grip.title='Redimensionar ventana';grip.setAttribute('aria-label','Redimensionar ventana');dialog.append(grip);
+   const grip=document.createElement('button');grip.type='button';grip.className='sim-dialog-size';grip.textContent='◢';grip.title='Redimensionar ventana';grip.setAttribute('aria-label','Redimensionar ventana');dialog.classList.add('sim-dialog-resizable');dialog.append(grip);
    let gesture=null;
    const apply=(x,y,w,h)=>{const b=bounds();w=clamp(w,Math.min(300,b.w-16),b.w-16);h=clamp(h,Math.min(180,b.h-16),b.h-16);dialog.classList.add('sim-dialog-positioned');Object.assign(dialog.style,{left:clamp(x,8,b.w-w-8)+'px',top:clamp(y,8,b.h-h-8)+'px',width:w+'px',height:h+'px'});};
    const begin=(e,mode)=>{if(!dialog.open||e.button!==0||gesture||(mode==='move'&&e.target.closest('button,a,input,select,textarea')))return;const r=dialog.getBoundingClientRect();gesture={id:e.pointerId,x:e.clientX,y:e.clientY,r,mode,target:e.currentTarget};e.preventDefault();e.stopPropagation();apply(r.left,r.top,r.width,r.height);e.currentTarget.setPointerCapture(e.pointerId);};

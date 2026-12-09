@@ -17,21 +17,23 @@ const TYPES = {
   Cooler: {label:'Enfriador',short:'Enfriador',icon:'cooler',prefix:'E',w:80,h:80},
   ConversionReactor: {label:'Reactor de conversión',short:'Conversión',icon:'reactor_conversion',prefix:'R',w:100,h:100},
   EquilibriumReactor: {label:'Reactor de equilibrio',short:'Equilibrio',icon:'reactor_equilibrium',prefix:'R',w:100,h:100},
-  CSTR: {label:'Reactor de tanque agitado',short:'CSTR',prefix:'CSTR-',w:100,h:100,diagramOnly:true},
+  CSTR: {label:'Reactor de tanque agitado (cinético)',short:'CSTR',prefix:'CSTR-',w:100,h:100},
   Polymerization: {label:'Reactor de polimerización',short:'Polimerización',prefix:'POLY-',w:100,h:100,diagramOnly:true},
-  PFR: {label:'Reactor tubular',short:'PFR',prefix:'PFR-',w:140,h:40,diagramOnly:true},
-  RigorousColumn: {label:'Columna de destilación',short:'Destilación',prefix:'DCOL-',w:180,h:225,diagramOnly:true},
+  PFR: {label:'Reactor tubular (cinético)',short:'PFR',prefix:'PFR-',w:140,h:40},
+  ShortcutColumn: {label:'Columna shortcut',short:'Shortcut',prefix:'SC-',w:180,h:225},
+  RigorousColumn: {label:'Columna de destilación',short:'Destilación',prefix:'DCOL-',w:180,h:225},
   AbsorptionColumn: {label:'Columna de absorción',short:'Absorción',prefix:'ABS-',w:67.5,h:225,diagramOnly:true},
   ReliefValve: {label:'Válvula de seguridad',short:'PSV',prefix:'PSV-',w:80,h:80,diagramOnly:true},
   Adjust: {label:'Ajuste',short:'Ajuste',prefix:'AJ-',w:70,h:70,logic:true},
+  Spec: {label:'Especificación',short:'Espec.',prefix:'ES-',w:70,h:70,logic:true},
 };
 const STREAM_GROUPS=[['Corrientes',['MaterialStream','EnergyStream']]];
 // Los bloques lógicos (0.62) aparecen solo en la vista Avanzado.
-const LOGIC_GROUP=['Bloques lógicos',['Adjust']];
+const LOGIC_GROUP=['Bloques lógicos',['Adjust','Spec']];
 const equipmentGroups=()=>document.body.dataset.workspaceView==='complete'?[...EQUIPMENT_GROUPS,LOGIC_GROUP]:EQUIPMENT_GROUPS;
 const EQUIPMENT_GROUPS=[
   ['Mezcla y división',['Mixer','Splitter']],
-  ['Separación y almacenamiento',['Separator','RigorousColumn','AbsorptionColumn','Tank']],
+  ['Separación y almacenamiento',['Separator','ShortcutColumn','RigorousColumn','AbsorptionColumn','Tank']],
   ['Presión y transporte',['Pump','Compressor','Expander','Valve','ReliefValve']],
   ['Intercambio térmico',['HeatExchanger','Heater','Cooler']],
   ['Reacción',['ConversionReactor','EquilibriumReactor','CSTR','PFR','Polymerization']]
@@ -198,6 +200,7 @@ const equipmentPorts = {
   Separator: [[.25,.2],[.5,0,'up'],[.75,5/7]],
   Tank: [[.1,.5],[.9,.5]], // paredes del símbolo SVG (10% y 90%)
   Adjust: [], // bloque lógico: sin puertos
+  Spec: [],
   Expander: [[0,.5],[1,.5],[1,.85,'right']],
   Compressor: [[0,.5],[1,.5],[0,.85,'left']],
   Pump: [[-.05,.5],[1,.125]],
@@ -207,9 +210,11 @@ const equipmentPorts = {
   Cooler: [[0,.5],[1,.5],[.5,1,'down']],
   ConversionReactor: [[.11,.5],[.89,.17],[.89,.83]],
   EquilibriumReactor: [[.11,.5],[.89,.17],[.89,.83]],
-  CSTR: [[0,.5],[1,.5],[.5,0,'up']],
-  Polymerization: [[0,.5],[1,.5],[.5,0,'up']],
-  PFR: [[0,.5],[1,.5],[.75,0,'up']],
+  // CSTR: la alimentación entra por la tapa (arriba) y el producto sale por la pared, en la parte baja.
+  CSTR: [[.3,.013,'up'],[.9,.75]],
+  Polymerization: [[.1,.5],[.9,.5],[.5,0,'up']],
+  PFR: [[0,.5],[1,.5]],
+  ShortcutColumn: [[.0625,.26],[1,.3],[1,.98]],
   RigorousColumn: [[.0625,.26],[1,.3],[1,.98]],
   AbsorptionColumn: [[.0625,.5],[1,.02],[1,.98]],
   ReliefValve: [[.5,1,'down'],[1,.5]],
@@ -224,7 +229,8 @@ function basePortList(n){
     return [{side:'in',index:0,x:g.a.x-n.x,y:g.a.y-n.y,medium},{side:'out',index:0,x:g.b.x-n.x,y:g.b.y-n.y,medium}];
   }
   const inputs=inputCount[n.type]??1, energy=energyPortSide[n.type];
-  const ports=equipmentPorts[n.type];
+  // El condensador parcial agrega la salida 3 (vapor de cabeza) en el codo del tubo de cabeza, antes del condensador, y sale hacia la derecha.
+  const ports=n.type==='RigorousColumn'&&n.condenser_type==='partial'?[...equipmentPorts[n.type],[.75,.02,'right']]:equipmentPorts[n.type];
   return ports.map(([x,y,direction],i)=>{
     const isEnergy=energy&&i===ports.length-1;
     const side=isEnergy?energy:i<inputs?'in':'out';
@@ -386,10 +392,17 @@ function calloutGeometry(n,g=isStream(n)?streamGeometry(n):null,exportRoutes=nul
     anchor=g.arrowAnchor??(longest.a?{x:(longest.a.x+longest.b.x)/2,y:(longest.a.y+longest.b.y)/2}:g.a);
     tangent=g.arrowDirection??tangent;
   }else{const t=TYPES[n.type],scale=symbolScale(n);anchor={x:t.w*scale*.8,y:t.h*scale*.2};}
+  // Los equipos anclan el globo en el borde de su símbolo y lo buscan fuera de él.
+  const own=g?null:{w:TYPES[n.type].w*symbolScale(n),h:TYPES[n.type].h*symbolScale(n)};
+  // Columnas: el globo de Qc/Qr apunta al símbolo del condensador (óvalo en 75 %, 17,5 % del dibujo).
+  // Anclas sobre el símbolo (fracción del dibujo): condensador de las columnas, hombro del CSTR y lomo del PFR.
+  const symbolAnchors={RigorousColumn:[[.816,.122]],ShortcutColumn:[[.816,.122]],CSTR:[[.82,.16]],PFR:[[.5,.02]]};
+  const anchors=own?(symbolAnchors[n.type]||[[.5,0],[.5,1],[1,.5],[0,.5]]).map(([a,b])=>({x:own.w*a,y:own.h*b})):[anchor];
   const compText=compositionLine(n,result?.streams?.[n.id],isFeed(n)),width=Math.max(145,Math.ceil(compText.length*5.6)),extra=compText?13:0,dx=g?0:n.x,dy=g?0:n.y;
   const viewport={left:viewX-dx,top:viewY-dy,right:viewX+1000/zoom-dx,bottom:viewY+520/zoom-dy};
   const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
   const obstacles=[];
+  if(own){obstacles.push({left:-4,right:own.w+4,top:-4,bottom:own.h+4,weight:30});obstacles.push({left:own.w/2-45,right:own.w/2+45,top:own.h+4,bottom:own.h+26,weight:12});}
   for(const other of graph.nodes){
     if(other.id===n.id)continue;
     if(isStream(other)){
@@ -399,21 +412,22 @@ function calloutGeometry(n,g=isStream(n)?streamGeometry(n):null,exportRoutes=nul
   }
   // Examinar ambos lados y alturas: el resultado depende del espacio real del lienzo.
   let best;
-  for(const distance of [20,40,80])for(const side of [1,-1])for(const vertical of [-1,1]){
-    const elbow={x:anchor.x+side*18,y:anchor.y+vertical*distance},end=elbow.x+side*width;
+  for(const anch of anchors)for(const distance of [20,40,80,120])for(const side of [1,-1])for(const vertical of [-1,1]){
+    const elbow={x:anch.x+side*18,y:anch.y+vertical*distance},end=elbow.x+side*width;
     const x=Math.min(elbow.x,end)+6,y=elbow.y-8;
     const box={left:x-4,right:x+width,top:y-14-extra,bottom:y+5};
     const area=(box.right-box.left)*(box.bottom-box.top);
     let score=(exportRoutes?0:(area-overlap(box,viewport))*20)+(distance-20)*2;
     // Al cambiar el sentido u orientación del tramo, girar hacia su zona exterior.
-    const preferredSide=Math.abs(tangent.y)>Math.abs(tangent.x)?(tangent.y>0?1:-1):(tangent.x>=0?1:-1);
-    const preferredVertical=Math.abs(tangent.y)>Math.abs(tangent.x)?(tangent.y>0?-1:1):-1;
+    let preferredSide=Math.abs(tangent.y)>Math.abs(tangent.x)?(tangent.y>0?1:-1):(tangent.x>=0?1:-1);
+    let preferredVertical=Math.abs(tangent.y)>Math.abs(tangent.x)?(tangent.y>0?-1:1):-1;
+    if(own){preferredSide=anch.x>=own.w?1:anch.x<=0?-1:side;preferredVertical=anch.y<=0?-1:anch.y>=own.h?1:vertical;}
     score+=(side===preferredSide?0:20)+(vertical===preferredVertical?0:80);
     for(const obstacle of obstacles)score+=overlap(box,obstacle)*obstacle.weight;
     // Favorecer el interior del área visible y evitar el rótulo simple sobre la corriente.
-    if(vertical<0)score+=overlap(box,{left:anchor.x-90,right:anchor.x+90,top:anchor.y-28,bottom:anchor.y-6})*4;
+    if(vertical<0&&!own)score+=overlap(box,{left:anch.x-90,right:anch.x+90,top:anch.y-28,bottom:anch.y-6})*4;
     if(!exportRoutes)score+=Math.abs((box.left+box.right)/2-(viewport.left+viewport.right)/2)*.01;
-    const candidate={x,y,width,anchor,side,vertical,score,line:`M${anchor.x} ${anchor.y} L${elbow.x} ${elbow.y} H${end}`};
+    const candidate={x,y,width,anchor:anch,side,vertical,score,line:`M${anch.x} ${anch.y} L${elbow.x} ${elbow.y} H${end}`};
     if(!best||score<best.score)best=candidate;
   }
   return best;
@@ -423,7 +437,11 @@ function renderCallout(n,g,r,feed,exportRoutes){
   const x=g?g.label.x:equipmentLabelX(n),y=g?g.label.y:t.h*scale+20;
   let html=`<text class="${g?'stream-label':'equipment-label'}" text-anchor="middle" x="${x}" y="${y}">${esc(n.name)}</text>`;
 
-  const unspecified=!r&&feed&&SimproxStreams.missing(n,graph.compounds).length>0,reading=unspecified?'sin especificar':r?`${shown('temperature_C',r.temperature_K-273.15,n,2)} · ${shown('pressure_kPa',r.pressure_Pa/1000,n,2)} · ${shown('mass_flow',r.mass_flow_kg_s,n)}`:feed&&(n.flash_spec||'TP')==='TP'&&(n.flow_basis||'mass')==='mass'?`${shown('temperature_C',n.temperature_C,n,1)} · ${shown('pressure_kPa',n.pressure_kPa,n,2)} · ${shown('mass_flow',n.mass_flow,n)}`:'';
+  let unspecified=!r&&feed&&SimproxStreams.missing(n,graph.compounds).length>0,reading=unspecified?'sin especificar':r?`${shown('temperature_C',r.temperature_K-273.15,n,2)} · ${shown('pressure_kPa',r.pressure_Pa/1000,n,2)} · ${shown('mass_flow',r.mass_flow_kg_s,n)}`:feed&&(n.flash_spec||'TP')==='TP'&&(n.flow_basis||'mass')==='mass'?`${shown('temperature_C',n.temperature_C,n,1)} · ${shown('pressure_kPa',n.pressure_kPa,n,2)} · ${shown('mass_flow',n.mass_flow,n)}`:'';
+  // Resultado clave bajo el nombre del equipo: conversión de los reactores cinéticos y cargas de las columnas.
+  const eq=!g&&resultValidity==='valid'?result?.equipment?.[n.id]:null,fmt=(v,d=1)=>Number(v).toLocaleString('es-AR',{maximumFractionDigits:d});
+  const tag=!eq?'':Number.isFinite(eq.kinetic?.conversion)?`X = ${fmt(eq.kinetic.conversion*100)} %`:Number.isFinite(eq.rigorous?.condenser_duty_kW)?`Qc ${fmt(eq.rigorous.condenser_duty_kW,0)} · Qr ${fmt(eq.rigorous.reboiler_duty_kW,0)} kW`:Number.isFinite(eq.shortcut?.condenser_duty_kW)?`Qc ${fmt(eq.shortcut.condenser_duty_kW,0)} · Qr ${fmt(eq.shortcut.reboiler_duty_kW,0)} kW`:'';
+  if(!reading&&tag)reading=tag;
   const composition=compositionLine(n,r,feed);
   if(reading||composition){
     const c=calloutGeometry(n,g,exportRoutes);
@@ -445,7 +463,7 @@ function diagramMarkup(nodes=graph.nodes,exporting=false){
     html+=renderCallout(n,g,r,feed,exportRoutes);
     for(const raw of portList(n)){
       const p=isStream(n)?{...raw,x:raw.x+n.x,y:raw.y+n.y}:raw;
-      const label=`${p.side.endsWith('in')?'Entrada':'Salida'} ${p.medium==='energy'?'de energía':p.index+1}${n.type==='HeatExchanger'?(p.index===0?' · lado caliente':' · lado frío'):(isReactor(n)||n.type==='Separator')&&p.side==='out'?(p.index===0?' · vapor':' · líquido'):''}`;
+      const label=`${p.side.endsWith('in')?'Entrada':'Salida'} ${p.medium==='energy'?'de energía':p.index+1}${n.type==='HeatExchanger'?(p.index===0?' · lado caliente':' · lado frío'):(isReactor(n)||n.type==='Separator')&&p.side==='out'?(p.index===0?' · vapor':' · líquido'):n.type==='ShortcutColumn'&&p.side==='out'?(p.index===0?' · destilado':' · fondo'):''}`;
       const connected=graph.edges.some(e=>p.side.endsWith('in')?e.to===n.id&&(e.toPort||'in')===p.side&&(e.toIndex||0)===p.index:e.from===n.id&&(e.fromPort||'out')===p.side&&(e.fromIndex||0)===p.index);
       if(exporting){
         if(!connected&&!isStream(n))html+=`<circle class="port export-port ${p.medium==='energy'?'energy':''}" cx="${p.x}" cy="${p.y}" r="3"><title>${label}</title></circle>`;
@@ -595,7 +613,9 @@ function renderInspector(){
   if(n.type==='HeatExchanger')html+=`<p class="inspector-description">Intercambiador de dos corrientes sin mezcla. Puerto 1: caliente, puerto 2: frío. Se especifica únicamente la potencia térmica transferida del caliente al frío (kW); DWSIM calcula ambas temperaturas de salida. El modelo inicial no incluye pérdidas externas ni caídas de presión.</p>${((n.calc_mode||'duty')==='duty'||!isAdvancedView())?field('heat_duty_kW','Calor transferido','kW',n.heat_duty_kW,{min:0.000001}):''}`;
   if(n.type==='HeatExchanger')html+=isAdvancedView()?exchangerAdvanced(n):usesAdvanced(n)?advancedNote():'';
   if(['Pump','Compressor','Expander'].includes(n.type))html+=isAdvancedView()?machineAdvanced(n):usesAdvanced(n)?advancedNote():'';
-  if(n.type==='Adjust')html+=isAdvancedView()?SimAdjust.inspector(n,graph):advancedNote();
+  if(SimColumn.isColumn(n))html+=SimColumn.inspector(n,graph);
+  if(SimKinetic.isKinetic(n))html+=SimKinetic.inspector(n,graph);
+  if(n.type==='Adjust'||n.type==='Spec')html+=isAdvancedView()?SimAdjust.inspector(n,graph):advancedNote();
   if(TYPES[n.type].diagramOnly)html+='<p class="inspector-description">Disponible para dibujar y conectar en el PFD. Cálculo sin implementar en SimProx.</p>';
   if(n.type==='Tank'&&SimDynamics.regime(graph)==='dynamic')html+=`<p class="inspector-description">Tanque dinámico: nivel y caudales variables con el tiempo. El estado inicial lo define DWSIM.</p>${field('volume_m3','Volumen útil','m³',n.volume_m3,{min:0.000001})}`;
   if(n.type==='Tank'&&SimDynamics.regime(graph)!=='dynamic')html+=`<button type="button" class="outline-button tank-dynamic-open" data-tank-dynamic="${esc(n.id)}" title="Estudiar el llenado mediante DWSIM real o el modelo didáctico">Dinámica del tanque · nivel y curvas…</button><p class="inspector-description">Tanque de líquido en régimen estacionario. Especificá volumen útil y pérdida de presión. DWSIM calcula el tiempo de residencia V/Q y el estado de salida. No simula nivel, llenado, vaciado ni separación de fases.</p>${field('volume_m3','Volumen útil','m³',n.volume_m3,{min:0.000001})}${field('pressure_drop_kPa','Pérdida de presión','kPa',n.pressure_drop_kPa,{min:0})}${Number.isFinite(result?.equipment[n.id]?.residence_time_s)?`<p class="reading-row">Tiempo de residencia: <strong>${fmt(result.equipment[n.id].residence_time_s/60,3)} min</strong></p>`:''}`;
@@ -645,7 +665,9 @@ function addNode(type,pos){
   if(type==='Compressor')Object.assign(node,{outlet_pressure_kPa:300,efficiency_pct:75});
   if(type==='Pump')Object.assign(node,{outlet_pressure_kPa:500,efficiency_pct:75});
   if(type==='Valve')node.outlet_pressure_kPa=200;
-  if(type==='Adjust')Object.assign(node,SimAdjust.defaults());
+  if(type==='Adjust'||type==='Spec')Object.assign(node,SimAdjust.defaults(type));
+  if(type==='ShortcutColumn'||type==='RigorousColumn')Object.assign(node,SimColumn.defaults(graph.compounds,type));
+  if(type==='CSTR'||type==='PFR')Object.assign(node,SimKinetic.defaults(graph.compounds,type));
   if(isReactor(node))Object.assign(node,{outlet_C:500,conversion:50,phase:'Vapor',base_compound:graph.compounds[0],stoichiometry:Object.fromEntries(graph.compounds.map(c=>[c,0]))});
   graph.nodes.push(node);selection={node:node.id};pending=null;changed();renderInspector();notice('');$('diagram').focus({preventScroll:true});
 }
@@ -804,7 +826,7 @@ function renderResults(){
     </article>`;
   }).join('');
   const recycleNote=result.recycle?`<p class="results-note"><strong>Recirculación estacionaria:</strong> ${esc(result.recycle.iterations)} iteraciones · residuo del caudal de retorno: ${shown('mass_flow',result.recycle.mass_residual_kg_s,null,9)} · residuo de temperatura: ${fmt(result.recycle.temperature_residual_K,4)} K · residuo de presión: ${fmt(result.recycle.pressure_residual_kPa,4)} kPa. El método usa una alimentación virtual de corte, que no forma parte del proyecto.</p>`:'';
-  $('results').innerHTML=`<section class="balance-grid" data-results-content="balances">${balances||'<p class="results-note">Sin balances de equipos.</p>'}${recycleNote}${SimAdjust.resultsHtml(result)}
+  $('results').innerHTML=`<section class="balance-grid" data-results-content="balances">${balances||'<p class="results-note">Sin balances de equipos.</p>'}${SimColumn.resultsHtml(graph,result)}${SimKinetic.resultsHtml(graph,result)}${recycleNote}${SimAdjust.resultsHtml(result)}
     <p class="results-note">Régimen estacionario. El trabajo de eje negativo indica potencia producida.</p></section>
     <section class="stream-results" data-results-content="streams">${(streamCards+energyCards)||'<p class="results-note">Sin corrientes calculadas.</p>'}</section>`;
   selectResultsView(resultsView);
@@ -869,7 +891,7 @@ async function calculateProject(){
   try{
     const newEquipment=payload.nodes.filter(n=>['Compressor','Expander','Tank'].includes(n.type));
     const hasRecirculation=diagramHasRecirculation(payload);
-    const hasAdjust=payload.nodes.some(n=>n.type==='Adjust');
+    const hasAdjust=payload.nodes.some(n=>n.type==='Adjust'||n.type==='Spec');
     if(newEquipment.length||hasRecirculation||hasAdjust){
       debugEvent('INFO','Verificación de capacidades',{engine:selectedEngine,stage:'preflight',equipment:newEquipment.length,feature:hasRecirculation?'simple_material_recycle':'equipos'});
       const statusResponse=await fetch('/api/status',{headers:engineHeaders(),signal:AbortSignal.timeout(10000)});
@@ -916,7 +938,7 @@ function updateCompound(name,remove){
   if(remove&&graph.compounds.length===1)return notice('El proceso necesita al menos un compuesto.',true);
   if(!remove&&graph.compounds.length>=8)return notice('Podés seleccionar hasta 8 compuestos.',true);
   graph.compounds=remove?graph.compounds.filter(c=>c!==name):[...graph.compounds,name];
-  for(const r of graph.nodes.filter(isReactor)){r.stoichiometry??={};if(remove)delete r.stoichiometry[name];else r.stoichiometry[name]=0;}
+  for(const r of graph.nodes.filter(n=>isReactor(n)||SimKinetic.isKinetic(n))){r.stoichiometry??={};if(remove)delete r.stoichiometry[name];else r.stoichiometry[name]=0;if(SimKinetic.isKinetic(r)){r.orders??={};if(remove)delete r.orders[name];else r.orders[name]=0;}}
   for(const n of graph.nodes.filter(n=>n.type==='MaterialStream')){
     if(!n.composition)n.composition=Object.fromEntries(graph.compounds.map((c,i)=>[c,i===0?1:0]));
     if(remove)delete n.composition[name];else n.composition[name]=0;
@@ -1157,7 +1179,7 @@ function bindEvents(){
     if(key==='scale'){const value=Number(e.target.value);if(Number.isFinite(value)&&value>=50&&value<=300){n.scale=value/100;changed({physical:false});}return;}
     if(key==='name'){const value=e.target.value.trim();if(value&&!graph.nodes.some(other=>other!==n&&other.name===value)){n.name=value;changed({physical:false});if(result)renderResults();}return;}
     const value=Number(e.target.value);if(!Number.isFinite(value))return;
-    if(key.startsWith('fraction:')){n.composition??={};n.composition[key.slice(9)]=value/(n.fraction_display==='percent'?100:1);}else if(key.startsWith('stoich:')){n.stoichiometry??={};n.stoichiometry[key.slice(7)]=value;}else n[key]=value;
+    if(key.startsWith('fraction:')){n.composition??={};n.composition[key.slice(9)]=value/(n.fraction_display==='percent'?100:1);}else if(key.startsWith('stoich:')){n.stoichiometry??={};n.stoichiometry[key.slice(7)]=value;}else if(key.startsWith('order:')){n.orders??={};n.orders[key.slice(6)]=value;}else n[key]=value;
     changed();
   });
   $('inspector').addEventListener('change',e=>{
@@ -1167,14 +1189,15 @@ function bindEvents(){
     if(key==='fraction_display'){n.fraction_display=e.target.value;changed({physical:false});renderInspector();return;}
     if(key==='composition_basis'){convertCompositionBase(n,e.target.value);return;}
     if(key==='flow_basis'){convertFlowBase(n,e.target.value);return;}
-    if(n.type==='Adjust'&&['manipulated_node','manipulated_field','controlled_node','controlled_quantity'].includes(key)){n[key]=e.target.value;if(key==='manipulated_node')n.manipulated_field='';if(key==='controlled_node')n.controlled_quantity='';changed();renderInspector();return;}
+    if((n.type==='Adjust'||n.type==='Spec')&&['manipulated_node','manipulated_field','controlled_node','controlled_quantity'].includes(key)){n[key]=e.target.value;if(key==='manipulated_node')n.manipulated_field='';if(key==='controlled_node')n.controlled_quantity='';changed();renderInspector();return;}
+    if(SimColumn.isColumn(n)&&SimColumn.STRING_FIELDS.includes(key)){n[key]=e.target.value;if(key==='condenser_type'&&n.type==='RigorousColumn'&&n[key]==='total')graph.edges=graph.edges.filter(x=>!(x.from===n.id&&(x.fromIndex||0)===2));if(key==='condenser_spec'||key==='reboiler_spec')n[key.replace('spec','value')]=key==='condenser_spec'?(e.target.value==='reflux_ratio'?2:1):1;changed();renderInspector();return;}
     if(ADVANCED_SELECTS.includes(key)){if(e.target.value==='')delete n[key];else n[key]=e.target.value;changed();renderInspector();return;}
     if(['pressure_drop_kPa','hot_dp_kPa','cold_dp_kPa'].includes(key)&&e.target.value===''){delete n[key];changed();renderInspector();return;}
     if(key==='flash_spec'){n.flash_spec=e.target.value;changed();renderInspector();return;}
     if(key==='scale'){const value=Number(e.target.value);if(Number.isFinite(value)&&value>=50&&value<=300){n.scale=value/100;changed({physical:false});}else notice('El tamaño gráfico debe estar entre 50 y 300 %.',true);renderInspector();return;}
     if(['base_compound','phase','reactor-type'].includes(key)){if(key==='reactor-type'){n.type=e.target.value;if(n.type==='EquilibriumReactor'&&n.thermal_mode==='adiabatic')delete n.thermal_mode;}else n[key]=e.target.value;changed();renderInspector();return;}
     if(key==='name'){const value=e.target.value.trim();if(!value||graph.nodes.some(other=>other!==n&&other.name===value)){notice('Usá un nombre único y no vacío.',true);renderInspector();return;}n.name=value;changed({physical:false});if(result)renderResults();}
-    else{const value=Number(e.target.value);if(e.target.value===''||!Number.isFinite(value)){notice('Ingresá un valor numérico.',true);renderInspector();return;}if(key.startsWith('fraction:')){n.composition??={};n.composition[key.slice(9)]=value/(n.fraction_display==='percent'?100:1);}else if(key.startsWith('stoich:')){n.stoichiometry??={};n.stoichiometry[key.slice(7)]=value;}else n[key]=value;changed();}
+    else{const value=Number(e.target.value);if(e.target.value===''||!Number.isFinite(value)){notice('Ingresá un valor numérico.',true);renderInspector();return;}if(key.startsWith('fraction:')){n.composition??={};n.composition[key.slice(9)]=value/(n.fraction_display==='percent'?100:1);}else if(key.startsWith('stoich:')){n.stoichiometry??={};n.stoichiometry[key.slice(7)]=value;}else if(key.startsWith('order:')){n.orders??={};n.orders[key.slice(6)]=value;}else n[key]=value;changed();}
     renderInspector();
   });
   document.addEventListener('simprox-view',()=>{renderPalette();if(!busy)renderInspector();});
@@ -1643,6 +1666,14 @@ function equipmentSpecificationIssues(node){
       else requireNumber('outlet_pressure_kPa','la presión absoluta de salida en kPa',0.001,1000000);
       if(['Pump','Compressor','Expander'].includes(node.type))requireNumber('efficiency_pct','la eficiencia isentrópica en %',0.01,100);
       break;
+    case 'ShortcutColumn':
+    case 'RigorousColumn':
+      issues.push(...SimColumn.issues(node,graph.compounds));
+      break;
+    case 'CSTR':
+    case 'PFR':
+      issues.push(...SimKinetic.issues(node,graph.compounds));
+      break;
     case 'Tank':
       requireNumber('volume_m3','el volumen útil en m³',0.000001,1000000);
       requireNumber('pressure_drop_kPa','la pérdida de presión en kPa',0,1000000);
@@ -1684,7 +1715,7 @@ function reviewGraph(){
       // Reflejar las cantidades exigidas por validate_graph() en el gateway.
       // El mezclador admite de una a tres entradas; el resto tiene aridad fija.
       const expectedFeeds=n.type==='HeatExchanger'?2:1;
-      const expectedProducts=['Splitter','Separator','HeatExchanger'].includes(n.type)||isReactor(n)?2:1;
+      const expectedProducts=n.type==='RigorousColumn'&&n.condenser_type==='partial'?3:['Splitter','Separator','HeatExchanger','ShortcutColumn','RigorousColumn'].includes(n.type)||isReactor(n)?2:1;
       if(n.type==='Mixer'){
         if(feeds.length<1||feeds.length>3)issues.push(`${n.name}: conectá entre una y tres alimentaciones de materia.`);
       }else if(feeds.length!==expectedFeeds){
@@ -1868,7 +1899,7 @@ function bindWorkspaceTools(){
   monitorTimer=setInterval(()=>{if(!busy&&$('monitor-auto').checked&&!document.hidden)checkEngine({silent:true});},30000);connectionPaintTimer=setInterval(()=>{if(!document.hidden)paintConnection();},1000);
   $('diagnostics-filter').onchange=renderDiagnosticLog;
   $('diagnostics-clear').onclick=()=>{diagnosticEvents.length=0;renderDiagnosticLog();$('diagnostics-copy-status').textContent='Eventos locales limpiados';};
-  $('diagnostics-copy').onclick=async()=>{const button=$('diagnostics-copy'),status=$('diagnostics-copy-status'),content=diagnosticReport();try{if(!navigator.clipboard?.writeText)throw Error('Clipboard API no disponible');await navigator.clipboard.writeText(content);status.textContent='Copiado';button.title='Diagnóstico copiado';}catch{status.textContent='No se pudo copiar. Usá Descargar diagnóstico.';button.title='Copiar diagnóstico';}};
+  $('diagnostics-copy').onclick=async()=>{const button=$('diagnostics-copy'),status=$('diagnostics-copy-status'),content=diagnosticReport();try{if(!navigator.clipboard?.writeText)throw Error('Clipboard API no disponible');await navigator.clipboard.writeText(content);status.textContent='Copiado';button.textContent='Copiado ✓';}catch{status.textContent='No se pudo copiar. Usá Exportar reporte JSON.';button.textContent='No se pudo copiar';}clearTimeout(button._copyTimer);button._copyTimer=setTimeout(()=>{button.textContent='Copiar consola';},1800);};
   $('diagnostics-download').onclick=()=>downloadLocal('sim-diagnostico.json',diagnosticReport(),'application/json;charset=utf-8');
   try{const p=JSON.parse(localStorage.getItem('simprox-ui')||'{}');if(Object.hasOwn(SimproxStreams.systems,p.units)){unitSystem=p.units;SimproxStreams.setSystem(unitSystem);}if(Number.isInteger(p.digits)&&p.digits>=0&&p.digits<=8)resultDigits=p.digits;document.body.classList.toggle('hide-canvas-hints',p.hints===false);showCompositionLabels=p.composition===true;}catch{}
   $('settings-button').onclick=()=>{$('settings-unit-system').value=unitSystem;$('settings-digits').value=resultDigits;$('settings-hints').checked=!document.body.classList.contains('hide-canvas-hints');$('settings-composition').checked=showCompositionLabels;$('settings-dialog').showModal();closeMenus();};

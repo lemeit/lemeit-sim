@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "title": "23 · Reactores CSTR y PFR cinéticos",
+  "compounds": [
+    "Water",
+    "Ethanol",
+    "Acetic acid",
+    "Ethyl acetate"
+  ],
+  "model": "NRTL",
+  "nodes": [
+    {
+      "id": "fc",
+      "type": "MaterialStream",
+      "name": "F1 · Alimentación al CSTR",
+      "temperature_C": 50,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+        "Water": 0.9,
+        "Ethyl acetate": 0.1,
+        "Ethanol": 0,
+        "Acetic acid": 0
+      },
+      "composition_basis": "mass",
+      "x": 60,
+      "y": 70
+    },
+    {
+      "id": "cstr",
+      "type": "CSTR",
+      "name": "R-101 · CSTR",
+      "stoichiometry": {
+        "Ethyl acetate": -1,
+        "Water": -1,
+        "Ethanol": 1,
+        "Acetic acid": 1
+      },
+      "base_compound": "Ethyl acetate",
+      "phase": "Liquid",
+      "orders": {
+        "Ethyl acetate": 1,
+        "Water": 0,
+        "Ethanol": 0,
+        "Acetic acid": 0
+      },
+      "A": 0.001,
+      "Ea_kJ_mol": 0,
+      "thermal_mode": "isothermal",
+      "outlet_C": 50,
+      "volume_m3": 1,
+      "x": 330,
+      "y": 70
+    },
+    {
+      "id": "pc",
+      "type": "MaterialStream",
+      "name": "P1 · Salida del CSTR",
+      "x": 620,
+      "y": 70
+    },
+    {
+      "id": "fp",
+      "type": "MaterialStream",
+      "name": "F2 · Alimentación al PFR",
+      "temperature_C": 50,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+        "Water": 0.9,
+        "Ethyl acetate": 0.1,
+        "Ethanol": 0,
+        "Acetic acid": 0
+      },
+      "composition_basis": "mass",
+      "x": 60,
+      "y": 270
+    },
+    {
+      "id": "pfr",
+      "type": "PFR",
+      "name": "R-102 · PFR",
+      "stoichiometry": {
+        "Ethyl acetate": -1,
+        "Water": -1,
+        "Ethanol": 1,
+        "Acetic acid": 1
+      },
+      "base_compound": "Ethyl acetate",
+      "phase": "Liquid",
+      "orders": {
+        "Ethyl acetate": 1,
+        "Water": 0,
+        "Ethanol": 0,
+        "Acetic acid": 0
+      },
+      "A": 0.001,
+      "Ea_kJ_mol": 0,
+      "thermal_mode": "isothermal",
+      "outlet_C": 50,
+      "length_m": 5.093,
+      "diameter_m": 0.5,
+      "tubes": 1,
+      "x": 330,
+      "y": 270
+    },
+    {
+      "id": "pp",
+      "type": "MaterialStream",
+      "name": "P2 · Salida del PFR",
+      "x": 620,
+      "y": 270
+    }
+  ],
+  "edges": [
+    {
+      "from": "fc",
+      "to": "cstr",
+      "fromPort": "out",
+      "toPort": "in"
+    },
+    {
+      "from": "cstr",
+      "to": "pc",
+      "fromPort": "out",
+      "toPort": "in"
+    },
+    {
+      "from": "fp",
+      "to": "pfr",
+      "fromPort": "out",
+      "toPort": "in"
+    },
+    {
+      "from": "pfr",
+      "to": "pp",
+      "fromPort": "out",
+      "toPort": "in"
+    }
+  ]
+}

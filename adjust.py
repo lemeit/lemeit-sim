@@ -1,4 +1,7 @@
-"""Bloque lógico «Ajuste» (0.62): varía una variable de entrada hasta que otra alcance un valor objetivo.
+"""Bloques lógicos «Ajuste» (0.62) y «Especificación» (0.62.1).
+
+Ajuste: varía una variable de entrada hasta que otra alcance un valor objetivo.
+Especificación: obliga a una variable dependiente a cumplir y = a·x + b, con x leída de otra variable.
 
 DWSIM tiene un bloque Adjust, pero el conector MCP 10.2.15 no permite indicar qué variable
 manipula ni cuál controla. SimProX resuelve el ajuste con un lazo de secante acotado que
@@ -91,8 +94,11 @@ CONTROLLED_STREAM = {
 CONTROLLED_EQUIPMENT = {'energy_to_fluid_kW': ('Energía neta al fluido', 'kW')}
 
 
+LOGIC_TYPES = ('Adjust', 'Spec')
+
+
 def is_adjust(node):
-    return isinstance(node, dict) and node.get('type') == 'Adjust'
+    return isinstance(node, dict) and node.get('type') in LOGIC_TYPES
 
 
 def split_adjusts(graph):
@@ -119,7 +125,8 @@ def validate_adjusts(plain, adjusts):
     seen_manipulated = set()
     compounds = plain.get('compounds', [])
     for block in adjusts:
-        name = block.get('name') or 'Ajuste'
+        spec = block.get('type') == 'Spec'
+        name = block.get('name') or ('Especificación' if spec else 'Ajuste')
         manipulated = by_id.get(block.get('manipulated_node'))
         controlled = by_id.get(block.get('controlled_node'))
         if not manipulated: raise AdjustError(f'{name}: elegí el objeto cuya variable se ajusta.')
@@ -139,7 +146,11 @@ def validate_adjusts(plain, adjusts):
         else: valid = quantity in CONTROLLED_EQUIPMENT
         if not valid: raise AdjustError(f'{name}: la variable controlada no corresponde a {controlled["name"]}.')
         if manipulated is controlled and field and quantity == field: raise AdjustError(f'{name}: la variable ajustada no puede ser la controlada.')
-        target = _finite(block.get('target'), f'{name}: valor objetivo')
+        if spec:
+            _finite(block.get('slope'), f'{name}: pendiente a')
+            _finite(block.get('intercept'), f'{name}: ordenada b')
+        else:
+            _finite(block.get('target'), f'{name}: valor objetivo')
         low = _finite(block.get('min'), f'{name}: mínimo')
         high = _finite(block.get('max'), f'{name}: máximo')
         if not low < high: raise AdjustError(f'{name}: el mínimo debe ser menor que el máximo.')
@@ -148,7 +159,7 @@ def validate_adjusts(plain, adjusts):
         iterations = block.get('max_iterations', 20)
         if type(iterations) is not int or not 3 <= iterations <= ADJUST_MAX_ITERATIONS:
             raise AdjustError(f'{name}: las iteraciones deben estar entre 3 y {ADJUST_MAX_ITERATIONS}.')
-        del target, low, high, tolerance
+        del low, high, tolerance
 
 
 def read_controlled(result, node, quantity):
@@ -172,7 +183,10 @@ def read_controlled(result, node, quantity):
 
 
 def _solve_block(block, graph, node, controlled, solve_open, deadline):
-    field, target = block['manipulated_field'], float(block['target'])
+    field = block['manipulated_field']
+    spec = block.get('type') == 'Spec'
+    target = 0.0 if spec else float(block['target'])
+    slope, intercept = (float(block['slope']), float(block['intercept'])) if spec else (0.0, 0.0)
     low, high = float(block['min']), float(block['max'])
     tolerance = float(block.get('tolerance', 1e-3))
     max_iterations = int(block.get('max_iterations', 20))
@@ -186,8 +200,9 @@ def _solve_block(block, graph, node, controlled, solve_open, deadline):
         result = solve_open(trial)
         last_result.clear(); last_result.update(result)
         y = read_controlled(result, controlled, block['controlled_quantity'])
-        history.append({'iteration': len(history) + 1, 'value': x, 'controlled': y, 'error': y - target})
-        return y - target
+        error = x - (slope * y + intercept) if spec else y - target
+        history.append({'iteration': len(history) + 1, 'value': x, 'controlled': y, 'error': error})
+        return error
 
     current = node.get(field)
     start = _finite(current, f'{block["name"]}: el valor inicial de {FIELD_LABELS[field][0]}', -math.inf, math.inf)
@@ -211,11 +226,13 @@ def _solve_block(block, graph, node, controlled, solve_open, deadline):
     if abs(f1) > tolerance:
         raise AdjustError(f'{block["name"]}: no convergió en {max_iterations} iteraciones (error final {f1:.4g}).')
     label, unit = FIELD_LABELS[field]
-    report = {'id': block['id'], 'name': block['name'], 'converged': True, 'iterations': len(history), 'tolerance': tolerance,
+    final_y = history[-1]['controlled']
+    report = {'id': block['id'], 'name': block['name'], 'kind': 'spec' if spec else 'adjust', 'converged': True, 'iterations': len(history), 'tolerance': tolerance,
               'manipulated': {'node': node['id'], 'name': node['name'], 'field': field, 'label': label, 'unit': unit, 'start': start, 'value': x1},
               'controlled': {'node': controlled['id'], 'name': controlled['name'], 'quantity': block['controlled_quantity'],
-                             'target': target, 'value': target + f1},
+                             'target': slope * final_y + intercept if spec else target, 'value': final_y if spec else target + f1},
               'history': history}
+    if spec: report['relation'] = {'slope': slope, 'intercept': intercept}
     return report, dict(last_result)
 
 

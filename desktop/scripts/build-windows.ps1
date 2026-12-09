@@ -35,20 +35,38 @@ dotnet publish (Join-Path $engineSource 'tools/DWSIM.MCPServer/DWSIM.MCPServer.c
 if (!(Test-Path (Join-Path $engine 'dwsim-mcp.exe'))) { throw 'Falta el binario DWSIM MCP.' }
 Copy-Item (Join-Path $engineSource 'LICENSE') (Join-Path $runtime 'dwsim/LICENSE.txt')
 Copy-Item (Join-Path $root 'LICENSE') $runtime
-Copy-Item (Join-Path $root 'desktop/DISTRIBUTION.md') $runtime
-Copy-Item (Join-Path $root 'server.py'), (Join-Path $root 'recycle.py'), (Join-Path $root 'adjust.py'), (Join-Path $root 'dynamic_tank_mcp.py'), (Join-Path $root 'package.json') $runtime
+Copy-Item (Join-Path $root 'desktop/DISTRIBUTION.md'), (Join-Path $root 'desktop/AVISOS.md') $runtime
+Copy-Item (Join-Path $root 'server.py'), (Join-Path $root 'recycle.py'), (Join-Path $root 'adjust.py'), (Join-Path $root 'column.py'), (Join-Path $root 'reactor.py'), (Join-Path $root 'dynamic_tank_mcp.py'), (Join-Path $root 'package.json') $runtime
 Copy-Item (Join-Path $root 'site') $runtime -Recurse
 
 $python = Join-Path $runtime 'python/python.exe'
+& $python (Join-Path $PSScriptRoot 'packaging-licenses.py') dotnet (Join-Path $engine 'dwsim-mcp.deps.json') (Join-Path $runtime 'dotnet')
 & $python (Join-Path $PSScriptRoot 'check-windows-runtime.py') $runtime
 if (!$BuildInstaller) { return }
 
 $tauri = Join-Path $root 'desktop/src-tauri'
 New-Item -ItemType Directory -Force (Join-Path $tauri 'icons') | Out-Null
 Copy-Item (Join-Path $root 'site/favicon.ico') (Join-Path $tauri 'icons/icon.ico') -Force
+$manifest = Join-Path $tauri 'Cargo.toml'
+$cargoLock = Join-Path $tauri 'Cargo.lock'
+if (!(Test-Path $cargoLock)) {
+    cargo generate-lockfile --manifest-path $manifest
+}
+$version = (Select-String -Path $manifest -Pattern '^version = "([^"]+)"').Matches[0].Groups[1].Value
+$sourceZip = Join-Path $root "desktop/dist/simprox_${version}_win-x64-fuentes-simprox.zip"
+& $python (Join-Path $PSScriptRoot 'packaging-licenses.py') desktop $runtime $sourceZip
+
 Push-Location (Join-Path $root 'desktop')
 try {
-    npm exec --yes --package=@tauri-apps/cli@2.13.0 -- tauri build --target x86_64-pc-windows-msvc --config src-tauri/installer-windows.json
+    npm exec --yes --package=@tauri-apps/cli@2.13.0 -- tauri build --target x86_64-pc-windows-msvc --config src-tauri/installer-windows.json -- --locked
 } finally {
     Pop-Location
 }
+
+$bundle = Join-Path $tauri 'target/x86_64-pc-windows-msvc/release/bundle/nsis'
+$name = "SimProX Desktop_${version}_x64-setup.exe"
+$installer = Join-Path $root "desktop/dist/$name"
+New-Item -ItemType Directory -Force (Split-Path $installer) | Out-Null
+Copy-Item -LiteralPath (Join-Path $bundle $name) -Destination $installer -Force
+$hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+Set-Content -LiteralPath "$installer.sha256" -Encoding ascii -Value "$hash  $name"

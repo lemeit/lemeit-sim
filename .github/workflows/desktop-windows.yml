@@ -1,14 +1,17 @@
-name: Prueba del runtime Desktop en Windows
+name: Instalador Desktop para Windows
 
 on:
   workflow_dispatch:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     paths:
       - 'desktop/**'
       - 'server.py'
       - 'recycle.py'
       - 'adjust.py'
+      - 'column.py'
+      - 'reactor.py'
       - 'dynamic_tank_mcp.py'
       - '.github/workflows/desktop-windows.yml'
 
@@ -17,6 +20,7 @@ permissions:
 
 jobs:
   windows:
+    if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
@@ -24,6 +28,19 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Probar el runtime desde PowerShell
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Compilar y preparar el instalador NSIS
         shell: pwsh
-        run: ./desktop/scripts/build-windows.ps1
+        run: |
+          rustup target add x86_64-pc-windows-msvc
+          ./desktop/scripts/build-windows.ps1 -BuildInstaller
+          if (!(Get-ChildItem desktop/dist -Filter '*-fuentes-simprox.zip')) {
+            throw 'Falta el archivo de fuentes correspondiente.'
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simprox-windows-x64
+          path: desktop/dist/
+          if-no-files-found: error

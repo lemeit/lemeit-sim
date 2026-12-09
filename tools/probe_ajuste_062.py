@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sonda real del bloque Ajuste (0.62) con el motor DWSIM MCP local.
+"""Sonda real de los bloques Ajuste (0.62) y Especificación (0.62.1) con el motor DWSIM MCP local.
 
 Uso: python3 tools/probe_ajuste_062.py --token-file RUTA_AL_TOKEN [--url http://127.0.0.1:5901/mcp]
 """
@@ -40,6 +40,10 @@ def cases():
            adjust(manipulated_node='b', manipulated_field='outlet_pressure_kPa', controlled_node='b', controlled_quantity='energy_to_fluid_kW', target=0.2, min=210, max=3000)],
            edges=[{'from': 'f', 'to': 'b'}, {'from': 'b', 'to': 'o'}]),
            lambda r: abs(r['balances'][0]['heat_to_fluid_kW'] - 0.2) < 1e-3)
+    yield ('Especificación: caudal frío = 0,02 · T de la mezcla', dict(WATER, nodes=[stream('h', 'Caliente', temperature_C=90), stream('c', 'Fria'), {'id': 'm', 'type': 'Mixer', 'name': 'M'}, {'id': 'o', 'type': 'MaterialStream', 'name': 'O'},
+           adjust(id='s1', type='Spec', name='Especificación 1', manipulated_node='c', manipulated_field='mass_flow', controlled_node='o', controlled_quantity='temperature_C', slope=0.02, intercept=0, min=0.05, max=10, tolerance=1e-6)],
+           edges=[{'from': 'h', 'to': 'm', 'toIndex': 0}, {'from': 'c', 'to': 'm', 'toIndex': 1}, {'from': 'm', 'to': 'o'}]),
+           lambda r: abs(r['adjusts'][0]['manipulated']['value'] - 0.02 * (r['streams']['o']['temperature_K'] - 273.15)) < 1e-4 and abs(r['streams']['o']['temperature_K'] - 273.15 - 53.74) < 0.5)
 
 
 def main():

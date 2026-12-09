@@ -1037,6 +1037,8 @@ body.diagram-focus .command-bar{flex-shrink:0}
 #diagnostics-content li{margin:8px 0;font-size:12px}#diagnostics-content time{font-size:10px;color:var(--spx-text-dim)}
 #server-details dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px}#server-details dd{margin:0;overflow-wrap:anywhere}.settings-check{display:flex;gap:8px;font-size:12px}
 body.results-window .app-header,body.results-window .command-bar,body.results-window .workspace,body.results-window footer,body.results-window #notice{display:none}
+/* La ventana de resultados no lleva el pie: `.sim-shell footer.site-footer` tiene más especificidad que la regla anterior y lo dejaba visible, con los textos del motor superpuestos. */
+body.results-window footer.site-footer,body.results-window .sim-shell footer.site-footer{display:none!important}
 body.results-window main{padding:0;height:100dvh;display:flex}
 body.results-window #results-panel{display:block;flex:1;height:auto;max-height:none;margin:0;border:0;border-radius:0}
 body.results-window .results-resizer{display:none}
@@ -1187,7 +1189,7 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
 #server-dialog .monitor-help{font-size:10px;color:var(--spx-text-dim);margin:10px 0}
 #server-dialog .monitor-help summary{cursor:pointer}
 #server-dialog .monitor-help p{font-size:10px;line-height:1.5}
-#server-dialog #server-refresh{margin-top:8px}
+#server-dialog #server-refresh,#server-dialog #server-copy{margin-top:8px}#server-dialog #server-copy{margin-left:8px}
 #about-dialog .about-credits{padding:11px 12px;background:var(--spx-surface-2);border-left:2px solid var(--spx-accent);font-size:11px;line-height:1.65}
 #about-dialog .about-credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:540px){#server-dialog #server-details dl{grid-template-columns:1fr 1.2fr;gap:6px 8px;font-size:10px}}
@@ -1315,7 +1317,7 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
 #units-dialog .field{margin:10px 0 5px}#units-dialog .stream-tabs [aria-selected=true]{border-color:var(--spx-accent);color:var(--spx-accent);background:var(--spx-accent-dim)}
 @media(max-width:540px){.mixture-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px}.mixture-row .field:first-child{grid-column:1/-1}.converter-grid{grid-template-columns:1fr}#units-dialog .stream-tabs{flex-wrap:wrap}}
 
-#guide-dialog{width:min(1440px,96vw);max-width:96vw;height:92dvh;max-height:92dvh}#guide-dialog>form{height:100%;max-height:calc(92dvh - 2px)}#guide-dialog .dialog-body{padding:0;overflow:hidden;scrollbar-gutter:auto;display:flex}#guide-host{width:100%;height:100%;flex:1;min-height:0;overflow:hidden}#guide-dialog .guide-back{margin-left:auto;font-size:11px;padding:3px 8px;min-height:24px;white-space:nowrap}
+#guide-dialog{width:min(1440px,96vw);max-width:96vw;height:92dvh;max-height:92dvh}.sim-shell #guide-dialog[data-fixed-dialog]>form{height:100%;max-height:none}#guide-dialog .dialog-body{padding:0;overflow:hidden;scrollbar-gutter:auto;display:flex}#guide-host{width:100%;flex:1;min-height:0;overflow:hidden}#guide-dialog .guide-back{margin-left:auto;font-size:11px;padding:3px 8px;min-height:24px;white-space:nowrap}
 @media(max-width:540px){#guide-dialog .dialog-heading h2{font-size:10px}#guide-dialog .guide-back{font-size:10px;padding:3px 5px}}
 
 /* 0.9.1: el foco permanece dentro del campo, separado de su etiqueta. */
@@ -1867,7 +1869,7 @@ footer #session-banner #session-role{font:600 10px/1.4 var(--spx-font-sans);colo
 #diagnostics-dialog .diagnostics-console-header>label>select{
   flex:0 1 auto;width:auto;min-width:135px;max-width:200px;box-sizing:border-box;
 }
-#diagnostics-dialog .diagnostics-console-header>#diagnostics-clear{
+#diagnostics-dialog .diagnostics-console-header>:is(#diagnostics-clear,#diagnostics-copy){
   flex:0 0 auto;margin:0;white-space:nowrap;
 }
 #diagnostics-dialog .diagnostics-console{width:100%;max-width:100%;min-width:0;}
@@ -2544,7 +2546,12 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 :root[data-theme=dark] .sim-shell dialog :is(.calculate-button,.primary-button):disabled{background:var(--spx-surface-2);color:var(--spx-text-dim);border:1px solid var(--spx-border);opacity:1}
 .sim-shell dialog .sim-dialog-drag{cursor:move;touch-action:none;user-select:none}.sim-shell dialog .sim-dialog-drag :is(button,input,select,a){cursor:pointer}
 .sim-shell dialog.sim-dialog-positioned[open]{position:fixed!important;right:auto!important;bottom:auto!important;margin:0!important;max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;overflow:auto!important;transform:none!important;resize:none!important}
-.sim-shell dialog.sim-dialog-positioned[open]>form{max-height:none!important;min-height:0}.sim-shell dialog[open]>.sim-dialog-size{position:sticky;display:block;bottom:0;margin:0 0 0 auto;width:24px;height:24px;padding:0;color:var(--spx-text);background:var(--spx-surface-2);border:1px solid var(--spx-border);cursor:nwse-resize;touch-action:none;z-index:4}
+/* Keep the resize control in its own row, outside the scrollable content. */
+.sim-shell dialog.sim-dialog-resizable[open]{display:flex;flex-direction:column}
+.sim-shell dialog.sim-dialog-resizable[open]>form{min-height:0;overflow:auto}
+.sim-shell dialog.sim-dialog-resizable[open]>.dialog-heading{flex-shrink:0}
+.sim-shell dialog.sim-dialog-positioned[open]>form{max-height:none!important}
+.sim-shell dialog[open]>.sim-dialog-size{display:block;flex:none;align-self:flex-end;margin:auto 0 0;width:24px;height:24px;padding:0;color:var(--spx-text);background:var(--spx-surface-2);border:1px solid var(--spx-border);cursor:nwse-resize;touch-action:none}
 #process-explorer-panel.explorer-expanded[data-sim-cad-mode=float]{inset:var(--explorer-top,110px) 16px var(--explorer-bottom,35px)!important;width:auto!important;height:auto!important;z-index:890!important}
 #process-explorer-panel.explorer-expanded .explorer-top{flex-shrink:0;min-height:38px}#process-explorer-panel.explorer-expanded .explorer-scroll{min-height:0}
 
@@ -2743,3 +2750,10 @@ footer #session-banner #admin-nav-link { white-space: nowrap; text-decoration: u
 body[data-session-role="admin"] footer #cloud-user-label { display: none; }
 
 #process-explorer-next svg{pointer-events:none}
+
+
+
+/* Hasta aplicar tema y modo, la interfaz queda oculta; si el script no corre, se muestra a los 2,5 s. */
+html[data-boot-guard]:not([data-ready]) body{visibility:hidden;animation:boot-reveal 0s linear 2.5s forwards}
+@keyframes boot-reveal{to{visibility:visible}}
+.services-toolbar #refresh{margin-right:auto}

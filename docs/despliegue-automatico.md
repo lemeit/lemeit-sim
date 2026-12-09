@@ -63,7 +63,7 @@ Además de las claves de origen, el Worker requiere `SIM_SESSION_SECRET` (aleato
 3. Revisar los checks y fusionar en main. Si se quiere impedir fusiones con checks
    fallidos, configurar aparte una regla de rama que exija el job verificar.
 4. Workers Builds ejecuta pruebas JS y build; solo publica si ambos pasan.
-5. En Builds comprobar Success y el commit desplegado. Recargar sim.lemeit.ar y
+5. En Builds comprobar Success y el commit desplegado. Recargar sim.lemeit.ar/online y
    revisar Ayuda → Acerca de. Comparar siempre con la versión del commit desplegado (`package.json`).
 6. Si hay un fallo, abrir el registro del build; no volver a copiar secretos.
 

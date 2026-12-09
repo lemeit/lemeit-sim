@@ -26,8 +26,10 @@ test('deniega cálculos sin configuración de acceso',async()=>{
  const r=await workerHandle(new Request('https://sim.lemeit.ar/api/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}),{});
  assert.equal(r.status,503);
 });
-test('la raíz y las políticas son públicas con o sin sesión',async()=>{
- for(const [route,asset] of [['/','/portada.html'],['/firma.html','/firma.html'],['/privacidad.html','/privacidad.html']]){
+test('la portada, las políticas y el índice de fuentes son públicos con o sin sesión',async()=>{
+ const routes=new Map([['/','/portada.html']]);
+ for(const asset of ['/firma.html','/privacidad.html','/creditos.html','/licenses/fuentes-debian-0.54.30-alpha.3.tsv'])routes.set(asset,asset);
+ for(const [route,asset] of routes){
   const request=new Request('https://sim.lemeit.ar'+route);
   const assets={[asset]:{type:'text/html',data:btoa(asset)}};
   for(const serve of [workerHandle,handle]){

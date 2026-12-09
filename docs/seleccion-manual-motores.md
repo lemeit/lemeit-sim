@@ -53,6 +53,10 @@ python3 -m unittest tests.python.gateway.test_server.ValidationTests tests.pytho
 python3 server.py --mcp-token-file "$HOME/.config/lemeit-sim/mcp-token" --port 5910
 ```
 
+Para columnas y reactores cinéticos, el gateway necesita una carpeta compartida con el motor
+(`--exchange-dir`): en Debian ambos servicios tienen `PrivateTmp=yes` y no comparten `/tmp`.
+Pasos y permisos (`ReadWritePaths`) en [operación local](operacion-local.md#carpeta-de-intercambio-con-el-motor-columnas-y-reactores-cinéticos).
+
 La ruta del token es un ejemplo: usar la de la instalación real. Protegerlo con
 permisos de lectura limitados; nunca mostrar su contenido ni subirlo a Git.
 No se necesita volver a extraer ni regenerar credenciales para comprobar conexión.
@@ -60,7 +64,7 @@ No se necesita volver a extraer ni regenerar credenciales para comprobar conexi�
 En modo local se abre `http://127.0.0.1:5910`. El selector puede decir Windows
 porque la API local atiende directamente el backend iniciado: esto no prueba el
 enrutamiento entre dos destinos en Cloudflare. La selección remota se comprueba
-en `https://sim.lemeit.ar`.
+en `https://sim.lemeit.ar/online`.
 
 Para publicación, el gateway se ejecuta además con `--public-origin` y
 `--origin-key-file`. Este archivo contiene la clave del origen Debian, distinta

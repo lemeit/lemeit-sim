@@ -1766,6 +1766,62 @@
    "resumen": "En Simple, Equipos y corrientes muestra una lista con el símbolo al lado del nombre cuando el panel tiene poco ancho. Con más espacio, conserva la…"
   },
   {
+   "id": "0.62.2",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.62.1",
+   "resumen": "Bloque lógico «Especificación» (vista Avanzado, «Bloques lógicos»): obliga a una variable de entrada (y) a cumplir y = a·x + b, con x leída de…"
+  },
+  {
+   "id": "0.63.0",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.62.2",
+   "resumen": "Columna de destilación shortcut (Fenske–Underwood–Gilliland), en Simple y Avanzado: una alimentación, destilado (salida 1) y fondo (salida 2). Se…"
+  },
+  {
+   "id": "0.63.1",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.63.0",
+   "resumen": "Columna de destilación rigurosa (etapa por etapa), en Simple y Avanzado: una alimentación, destilado (salida 1) y fondo (salida 2), condensador…"
+  },
+  {
+   "id": "0.64.0",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.63.1",
+   "resumen": "Reactores cinéticos CSTR y PFR, en Simple y Avanzado: una alimentación y una salida de materia, reacción irreversible de ley de potencias con…"
+  },
+  {
+   "id": "0.65.0",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.64.0",
+   "resumen": "Columna rigurosa: nuevo condensador parcial con tercera salida de vapor de cabeza y caudal de vapor configurable (el destilado líquido es el…"
+  },
+  {
+   "id": "0.65.1",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.65.0",
+   "resumen": "La guía incluye los casos 21 a 23 en el índice, actualiza sus referencias y mantiene visibles la búsqueda y la navegación al desplazarse."
+  },
+  {
+   "id": "0.65.2",
+   "rama": "online",
+   "fecha": "2026-12-09",
+   "padre": "0.65.1",
+   "resumen": "El tirador de tamaño ocupa una fila propia debajo del contenido y de los botones en los diálogos redimensionables."
+  },
+  {
+   "id": "0.65.3",
+   "rama": "online",
+   "fecha": "2026-12-09",
+   "padre": "0.65.2",
+   "resumen": "El editor aparece con el tema y la vista aplicados al recargar."
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
@@ -2059,6 +2115,20 @@
    "fecha": "2026-12-01",
    "padre": "0.54.30-alpha.2",
    "resumen": "Resultados dinámicos del Ejemplo 20 en el inspector de Vista Completa."
+  },
+  {
+   "id": "0.61.0-alpha.4",
+   "rama": "desktop",
+   "fecha": "2026-12-08",
+   "padre": "0.54.30-alpha.3",
+   "resumen": "Incorpora el editor 0.65.2 y el gateway compatible con 0.65.0: Ajuste y Especificación, columnas shortcut y rigurosa, reactores cinéticos CSTR y…"
+  },
+  {
+   "id": "0.61.0-alpha.5",
+   "rama": "desktop",
+   "fecha": "2026-12-09",
+   "padre": "0.61.0-alpha.4",
+   "resumen": "Incorpora el editor 0.65.3: los puertos del CSTR tocan el recipiente, con la alimentación por la tapa y el producto por la pared baja; los globos…"
   },
   {
    "id": "0.54.30-alpha.3",

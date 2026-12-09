@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "title": "22 · Columna rigurosa benceno–tolueno",
+  "compounds": [
+    "Benzene",
+    "Toluene"
+  ],
+  "model": "Peng-Robinson (PR)",
+  "nodes": [
+    {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F · Alimentación",
+      "temperature_C": 80,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+        "Benzene": 0.5,
+        "Toluene": 0.5
+      },
+      "composition_basis": "molar",
+      "x": 70,
+      "y": 215
+    },
+    {
+      "id": "col",
+      "type": "RigorousColumn",
+      "name": "T-101",
+      "stages": 20,
+      "feed_stage": 10,
+      "condenser_spec": "reflux_ratio",
+      "condenser_value": 2,
+      "reboiler_spec": "bottoms_mol_s",
+      "reboiler_value": 5.8737,
+      "condenser_pressure_kPa": 101.325,
+      "reboiler_pressure_kPa": 101.325,
+      "x": 380,
+      "y": 60
+    },
+    {
+      "id": "dist",
+      "type": "MaterialStream",
+      "name": "D · Destilado",
+      "x": 700,
+      "y": 92.5
+    },
+    {
+      "id": "bott",
+      "type": "MaterialStream",
+      "name": "B · Fondo",
+      "x": 700,
+      "y": 330
+    }
+  ],
+  "edges": [
+    {
+      "from": "feed",
+      "to": "col",
+      "fromPort": "out",
+      "toPort": "in",
+      "toIndex": 0
+    },
+    {
+      "from": "col",
+      "to": "dist",
+      "fromPort": "out",
+      "toPort": "in",
+      "fromIndex": 0
+    },
+    {
+      "from": "col",
+      "to": "bott",
+      "fromPort": "out",
+      "toPort": "in",
+      "fromIndex": 1
+    }
+  ]
+}

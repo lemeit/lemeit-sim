@@ -43,6 +43,46 @@ async function browserPage(t, simulationResult=result,setup,view='complete'){
   return page;
 }
 
+test('Guía: índice completo y navegación fija en pantallas anchas y angostas',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await page.setViewportSize({width:1280,height:800});
+  await page.locator('#examples-menu > summary').click();
+  await page.locator('#examples-browser-button').click();
+  await page.locator('#examples-guide-link').click();
+  const guide=page.locator('#guide-dialog');
+  const index=guide.locator('.exercise-index');
+  const reader=guide.locator('.guide-reader');
+  const pager=guide.locator('.guide-pager');
+  const search=guide.getByRole('searchbox',{name:'Buscar ejercicio'});
+  await index.getByRole("link").first().waitFor();
+  assert.equal(await index.getByRole('link').count(),23);
+  assert.equal(await guide.getByRole('button',{name:'Redimensionar ventana'}).count(),0);
+  for(const size of [{width:1280,height:800},{width:390,height:680}]){
+    await page.setViewportSize(size);
+    const before=await pager.boundingBox();
+    await index.getByRole('link',{name:/22 · Columna rigurosa/}).click();
+    assert.match(await guide.locator('#guide-current').textContent(),/^22 ·/);
+    await guide.locator('#guide-next').click();
+    assert.match(await guide.locator('#guide-current').textContent(),/^23 ·/);
+    assert.equal(await guide.locator('#guide-next').getAttribute('aria-disabled'),'true');
+    assert.ok(await reader.evaluate(node=>node.scrollTop>0));
+    assert.deepEqual(await pager.boundingBox(),before);
+    const searchBox=await search.boundingBox();
+    assert.ok(searchBox && searchBox.y>=0 && searchBox.y+searchBox.height<=size.height);
+  }
+  await search.fill('21');
+  assert.equal(await index.getByRole('link').count(),1);
+  assert.match(await guide.locator('#guide-current').textContent(),/^21 ·/);
+  await guide.getByRole('button',{name:'Cerrar guía',exact:true}).click();
+  assert.equal(await guide.isVisible(),false);
+  await page.setViewportSize({width:1280,height:800});
+  await page.reload({waitUntil:'networkidle'});
+  await page.locator('#help-menu > summary').click();
+  assert.equal(await page.locator('#help-menu').getByRole('link',{name:'Historia de versiones'}).count(),0);
+  await page.locator('#about-button').click();
+  assert.equal(await page.locator('#about-dialog [data-online-version]').textContent(),'SimProX Online · '+onlineVersion);
+});
+
 test('Portada: se pueden copiar ambos bloques de instalación',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   const url=new URL('/portada.html',page.url());
@@ -641,7 +681,7 @@ test('Puertos visibles sin selección en todos los equipos y rotulados en el fla
  const project=JSON.parse(await load('../../site/examples/FlashDrum.json'));
  project.edges=project.edges.filter(e=>e.to!=='vapor');
  const equipmentTypes=await page.locator('#diagram-add option').evaluateAll(options=>
-   options.map(option=>option.value).filter(type=>type&&!['MaterialStream','EnergyStream','Adjust'].includes(type)));
+   options.map(option=>option.value).filter(type=>type&&!['MaterialStream','EnergyStream','Adjust','Spec'].includes(type)));
  for(const [i,type] of equipmentTypes.entries()){
    if(project.nodes.some(node=>node.type===type))continue;
    project.nodes.push({id:'unit'+i,type,name:type,x:180+(i%6)*210,y:530+Math.floor(i/6)*155});
@@ -1532,7 +1572,7 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const numeric=page.getByText('Por número',{exact:true});
   await numeric.click();
   const numbers=await numeric.locator('..').locator('button').allTextContents();
-  assert.deepEqual(numbers.map(label=>Number(label.split(' · ')[0])),Array.from({length:20},(_,i)=>i+1));
+  assert.deepEqual(numbers.map(label=>Number(label.split(' · ')[0])),Array.from({length:23},(_,i)=>i+1));
   await page.locator('#examples-menu > summary').click();
   assert.equal(await page.locator('.app-header .command-bar').count(),1);
   assert.match(await page.locator('#simple-add').evaluate(el=>getComputedStyle(el).fontFamily),/BlinkMacSystemFont/);
@@ -1716,7 +1756,37 @@ test('Desktop Simple reserva espacio para los menús debajo del título de venta
   }
 });
 
+test('El tirador de los diálogos compartidos no tapa contenido ni acciones',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  const dialogs=page.locator('dialog.sim-dialog-resizable');
+  assert.ok(await dialogs.count()>0);
+  for(const viewport of [{width:1280,height:800},{width:390,height:680}]){
+    await page.setViewportSize(viewport);
+    for(const dialog of await dialogs.all()){
+      await dialog.evaluate(node=>node.showModal());
+      const grip=dialog.getByRole('button',{name:'Redimensionar ventana'});
+      for(const key of [null,'ArrowDown']){
+        if(key)await grip.press(key);
+        const {id,overlaps}=await grip.evaluate(handle=>{
+          const dialog=handle.closest('dialog');
+          const grip=handle.getBoundingClientRect();
+          const overlaps=[...dialog.children].some(child=>{
+            if(child===handle)return false;
+            const rect=child.getBoundingClientRect();
+            return rect.width>0 && rect.height>0 && rect.bottom>grip.top+1 &&
+              rect.top<grip.bottom && rect.right>grip.left && rect.left<grip.right;
+          });
+          return {id:dialog.id,overlaps};
+        });
+        assert.equal(overlaps,false,id+' a '+viewport.width+' px');
+      }
+      await dialog.evaluate(node=>node.close());
+    }
+  }
+});
+
 test('Online y Desktop: diálogos compactos, acciones principales y tirador en la esquina',async t=>{
+  const headers=[];
   for(const desktop of [false,true]){
     const page=await browserPage(t,result,desktop?async page=>{
       await page.route('**/desktop-mode.js',route=>route.fulfill({
@@ -1730,6 +1800,19 @@ test('Online y Desktop: diálogos compactos, acciones principales y tirador en l
       assert.equal(await dialog.locator('.sim-dialog-size').count(),0);
       await dialog.locator('.dialog-heading .dialog-close').click();
     }
+    const headerStyle=async header=>header.evaluate(node=>{
+      const close=node.querySelector('.dialog-close,#charts-close');
+      const frame=node.getBoundingClientRect();
+      const button=close.getBoundingClientRect();
+      return {
+        background:getComputedStyle(node).backgroundColor,
+        height:frame.height,
+        closeWidth:button.width,
+        closeHeight:button.height,
+        insetRight:frame.right-button.right,
+        insetBottom:frame.bottom-button.bottom,
+      };
+    });
     const closeStyle=async button=>{
       const read=()=>button.evaluate(node=>{
         const style=getComputedStyle(node);
@@ -1744,6 +1827,7 @@ test('Online y Desktop: diálogos compactos, acciones principales y tirador en l
     const settings=page.locator('#settings-dialog');
     await settings.evaluate(dialog=>dialog.showModal());
     const standard=await closeStyle(settings.locator('.dialog-close'));
+    const modalHeader=await headerStyle(settings.locator('.dialog-heading'));
     assert.notEqual(standard.normal[0],standard.hover[0]);
     await settings.locator('.dialog-close').click();
     await openProject(page,example);
@@ -1791,8 +1875,16 @@ test('Online y Desktop: diálogos compactos, acciones principales y tirador en l
     const chartHandle=await chartGrip.boundingBox();
     assert(chartBody.y+chartBody.height<=chartHandle.y,'El tirador queda debajo del área de scroll');
     assert.deepEqual(await closeStyle(charts.locator('#charts-close')),standard);
+    const chartHeader=await headerStyle(charts.locator('.panel-heading'));
+    for(const header of [modalHeader,chartHeader]){
+      assert.equal(header.closeWidth,32);
+      assert.equal(header.closeHeight,32);
+      assert.ok(header.insetRight>=4 && header.insetBottom>=2);
+    }
+    headers.push({modalHeader,chartHeader});
     await charts.locator('#charts-close').click();
   }
+  assert.deepEqual(headers[1],headers[0]);
 });
 
 test('La composición se puede mostrar en las etiquetas de corriente',async t=>{
@@ -1854,7 +1946,7 @@ test('Modo Simple: Ayuda queda junto al tema, Acerca de lista 5 novedades y hay 
   assert.match(await tea.innerText(),/Ayudar a SimProX con un tecito/);
   assert.equal(await tea.locator('.tecito-icon').count(),1);
   assert.equal(await page.locator('#about-dialog h3:has-text("Últimas novedades") + ul > li').count(),5);
-  assert.equal(await page.locator('#about-dialog .about-more a[href="/historia.html"]').count(),1);
+  assert.equal(await page.locator('#help-menu a[href="/historia.html"], #about-dialog a[href="/historia.html"]').count(),0);
 });
 
 test('Inspector avanzado de máquinas e intercambiador: modos, campos y vuelta a Simple',async t=>{
@@ -1905,4 +1997,5 @@ test('El bloque Ajuste solo se ofrece en la vista Avanzada',async t=>{
  await page.keyboard.press('Alt+Shift+KeyV');
  assert.equal(await page.evaluate(()=>document.body.dataset.workspaceView),'complete');
  assert.equal(await page.locator('#palette [data-type="Adjust"]').count(),1);
+ assert.equal(await page.locator('#palette [data-type="Spec"]').count(),1);
 });

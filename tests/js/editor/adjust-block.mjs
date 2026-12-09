@@ -43,3 +43,17 @@ test('la tabla de iteraciones muestra valor inicial, final y errores',()=>{
  assert.match(html,/Ajuste 1/);assert.match(html,/2 iteraciones/);assert.match(html,/Temperatura/);assert.equal((html.match(/<tr>/g)||[]).length,3);
  assert.equal(A.resultsHtml({}),'');
 });
+
+test('la especificación pide pendiente y ordenada en lugar de objetivo',()=>{
+ const g=graph(),block={id:'s',type:'Spec',name:'Espec 1',...A.defaults('Spec'),manipulated_node:'f',manipulated_field:'mass_flow',controlled_node:'o',controlled_quantity:'temperature_C'};g.nodes.push(block);
+ assert.equal(A.missing(g),'');
+ block.slope=null;assert.match(A.missing(g),/pendiente/);
+ block.slope=0.02;block.intercept=undefined;assert.match(A.missing(g),/ordenada/);
+ block.intercept=0;assert.equal(A.missing(g),'');
+ assert.equal(A.isBlock(block),true);
+ assert.deepEqual(plain(A.manipulable(block,g)),[]);
+});
+test('el resultado de una especificación muestra la relación',()=>{
+ const html=A.resultsHtml({adjusts:[{kind:'spec',name:'Espec 1',iterations:3,relation:{slope:0.02,intercept:0},manipulated:{name:'F',label:'Caudal másico',unit:'kg/s',start:1,value:1.07},controlled:{name:'O',quantity:'temperature_C',target:1.07,value:53.7},history:[{iteration:1,value:1,controlled:55,error:-0.1}]}]});
+ assert.match(html,/y = 0,02·x \+ 0/);assert.match(html,/Espec 1/);
+});
