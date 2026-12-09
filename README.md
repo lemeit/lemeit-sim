@@ -514,35 +514,6 @@ El acceso por clases, el panel privado, flash, bomba, válvula, compresor adiab�
 
 Ver [alcance actual y prioridades](docs/roadmap.md) y [catálogo](site/catalogo.html).
 
-## Licencias
-
-Integración y símbolos DWSIM: GPL-3.0-or-later; ver LICENSE y
-[atribuciones](site/licenses/NOTICE.md). Componentes lemeit-design: MIT.
-El pie de dos colores y el control de tema se adaptaron del sitio tex.lemeit.ar.
-No se incorporan componentes exclusivos de Patreon. Esta integración no es una
-edición oficial de DWSIM.
-
-## Documentación y verificación
-
-- [Índice de documentación](docs/README.md): recorridos para alumnos, administración y operación técnica.
-- [Guía de trabajo](docs/workflow.md), [administración de clases](docs/administracion-clases.md) y [acceso y seguridad](docs/acceso-clases-admin.md).
-- [Operación local](docs/operacion-local.md), [selección Windows/Debian](docs/seleccion-manual-motores.md) y [publicación](docs/despliegue-automatico.md).
-- [Historial](docs/CHANGELOG.md), [comprobaciones realizadas](CHECKS.md), [ejemplos validados](docs/ejemplos-validados.md) e informes por versión.
-- [Wiki en español](https://wiki.lemeit.ar/sim/) y [English documentation](https://wiki.lemeit.ar/en/sim/).
-
-Las comprobaciones de acceso y de interfaz no equivalen a una nueva validación de DWSIM. Los informes de casos reales conservan fecha, motor y tolerancias; no se afirma validación experimental ni prueba de carga simultánea del alumnado.
-
-## Accesos del proyecto
-
-- [SimProX Online](https://sim.lemeit.ar/online): el simulador; la versión se ve en Ayuda → Acerca de.
-- [Portada y descargas](https://sim.lemeit.ar/): presentación, acceso, Desktop y documentos.
-- [Ejemplos](https://sim.lemeit.ar/ejemplos.html) y [catálogo](https://sim.lemeit.ar/catalogo.html).
-- [Ficha en Profe Lamaita](https://profe.lemeit.ar/projects/sim/).
-- [Wiki de proyectos](https://wiki.lemeit.ar/sim/).
-- [Portal Lemeit](https://lemeit.ar/#sim).
-
-La aplicación conserva su identidad propia negro/blanco/rojo. La portada y las fichas aplican el diseño del portal que las contiene. SimProX no es Bestiario · Seres Térmicos, cuyo recorrido está en Profe Lamaita y cuya documentación vive en `lemeit/simus`. Las fichas externas son presentaciones del proyecto; el estado operativo y las guías vigentes se mantienen en este repositorio y la wiki.
-
 ## Herramientas de unidades · 0.9.0
 
 En Herramientas → Configuración se elige el sistema de presentación. Los campos
@@ -628,3 +599,32 @@ En Vista Simple, una barra reúne navegación y acciones con tipografía Design 
 La portada toma la versión candidata de Desktop de Cargo.toml. Si packages.lemeit.ar sirve el .deb, el kit sin conexión y sus dos archivos SHA-256, la portada actualiza el rótulo, los enlaces y los comandos sin otro cambio web. Si la publicación está incompleta, conserva el paquete de respaldo.
 
 - [Roadmap de actividades en SimProX Online](docs/roadmap-actividades.md)
+
+## Licencias
+
+Integración y símbolos DWSIM: GPL-3.0-or-later; ver LICENSE y
+[atribuciones](site/licenses/NOTICE.md). Componentes lemeit-design: MIT.
+El pie de dos colores y el control de tema se adaptaron del sitio tex.lemeit.ar.
+No se incorporan componentes exclusivos de Patreon. Esta integración no es una
+edición oficial de DWSIM.
+
+## Documentación y verificación
+
+- [Índice de documentación](docs/README.md): recorridos para alumnos, administración y operación técnica.
+- [Guía de trabajo](docs/workflow.md), [administración de clases](docs/administracion-clases.md) y [acceso y seguridad](docs/acceso-clases-admin.md).
+- [Operación local](docs/operacion-local.md), [selección Windows/Debian](docs/seleccion-manual-motores.md) y [publicación](docs/despliegue-automatico.md).
+- [Historial](docs/CHANGELOG.md), [comprobaciones realizadas](CHECKS.md), [ejemplos validados](docs/ejemplos-validados.md) e informes por versión.
+- [Wiki en español](https://wiki.lemeit.ar/sim/) y [English documentation](https://wiki.lemeit.ar/en/sim/).
+
+Las comprobaciones de acceso y de interfaz no equivalen a una nueva validación de DWSIM. Los informes de casos reales conservan fecha, motor y tolerancias; no se afirma validación experimental ni prueba de carga simultánea del alumnado.
+
+## Accesos del proyecto
+
+- [SimProX Online](https://sim.lemeit.ar/online): el simulador; la versión se ve en Ayuda → Acerca de.
+- [Portada y descargas](https://sim.lemeit.ar/): presentación, acceso, Desktop y documentos.
+- [Ejemplos](https://sim.lemeit.ar/ejemplos.html) y [catálogo](https://sim.lemeit.ar/catalogo.html).
+- [Ficha en Profe Lamaita](https://profe.lemeit.ar/projects/sim/).
+- [Wiki de proyectos](https://wiki.lemeit.ar/sim/).
+- [Portal Lemeit](https://lemeit.ar/#sim).
+
+La aplicación conserva su identidad propia negro/blanco/rojo. La portada y las fichas aplican el diseño del portal que las contiene. SimProX no es Bestiario · Seres Térmicos, cuyo recorrido está en Profe Lamaita y cuya documentación vive en `lemeit/simus`. Las fichas externas son presentaciones del proyecto; el estado operativo y las guías vigentes se mantienen en este repositorio y la wiki.
