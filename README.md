@@ -51,205 +51,6 @@ Los proyectos guardados y la vista Simple no cambian: los modos avanzados son ca
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
-### Actualizar los motores cuando sube la versión mínima del gateway
-
-Cuando una versión cambia `server.py` (por ejemplo, al sumar columnas o reactores), sube `data-gateway-min-version` y hay que actualizar **los tres motores**. El Estado de motores (Ayuda) muestra la versión de cada gateway y los equipos que reconoce.
-
-| Motor | Cómo se actualiza |
-| --- | --- |
-| Windows y Debian | Actualizar el código del gateway (`git pull` o paquete nuevo) y reiniciar el servicio, según las secciones de ejecución local más abajo. |
-| Nube (Cloud Run) | Reconstruir y volver a desplegar la imagen: el código del gateway va dentro de la imagen y no se actualiza solo. |
-
-Cloud Run, desde Cloud Shell (proyecto `simprox`, región `us-central1`, servicio `simprox-motor`):
-
-```bash
-gcloud config set project simprox
-cd ~/lemeit-sim 2>/dev/null && git pull || { git clone https://github.com/lemeit/lemeit-sim.git ~/lemeit-sim && cd ~/lemeit-sim; }
-gcloud builds submit --config deploy/cloud/cloudbuild.yaml --substitutions=_IMAGE=us-central1-docker.pkg.dev/simprox/simprox/motor .
-gcloud run deploy simprox-motor --image us-central1-docker.pkg.dev/simprox/simprox/motor --region us-central1
-```
-
-El despliegue conserva memoria, límites, secretos y variables ya configurados; no hay que repetirlos. Para comprobarlo, abrir Ayuda → Estado de motores y tocar «Comprobar nube»: debe figurar «Disponible», con la versión del gateway igual o posterior a la mínima y los equipos nuevos en «Equipos reconocidos». Luego calcular un ejemplo con el modo «Fijar respaldo · Nube». La instalación inicial (facturación, Artifact Registry, secreto de origen y variables del Worker) está en [docs/motor-nube-respaldo.md](docs/motor-nube-respaldo.md).
-
-### Equipos de cálculo por versión (gateway mínimo)
-
-| Versión | Equipos y bloques nuevos | Ejemplo |
-| --- | --- | --- |
-| 0.62 | Bloques lógicos Ajuste y Especificación | — |
-| 0.63.0 | Columna shortcut (Fenske–Underwood–Gilliland) | 21 |
-| 0.63.1 | Columna rigurosa etapa por etapa | 22 |
-| 0.64.0 | Reactores CSTR y PFR cinéticos (ley de potencias con Arrhenius) | 23 |
-| 0.65.0 | Columna rigurosa con condensador parcial, eficiencia de etapa y subenfriamiento; conversión y cargas en el diagrama; perfil de temperatura en Gráficas | 22 |
-
-Las columnas y los reactores cinéticos completan datos en el XML del flowsheet de DWSIM (`column.py`, `reactor.py`), por lo que el motor debe correr en la misma máquina que el gateway. La documentación didáctica está en la [wiki de SimProX](https://wiki.lemeit.ar/sim/).
-
-El portal usa un único ingreso por usuario y clave. Cada clase tiene un usuario corto editable que se comparte con su clave. El panel de administración permite cambiar el nombre visible sin cambiar ese usuario. Antes de publicar 0.54.11, aplicar `migrations/0005_class_usernames.sql` a la base D1 de acceso.
-
-
-En Desktop, **Archivo → Guardar…** abre el selector del sistema. La ruta del archivo aparece al terminar. En Online, **Guardar en nube** conserva el proyecto por alumno y **Descargar copia JSON** crea un archivo portable. [Guía Desktop](desktop/README.md) · [Guía de trabajo](docs/workflow.md).
-
-El panel inicial de resultados muestra los balances generales de materia por componente y energía con fracciones, subíndices y términos que se ajustan al ancho disponible.
-
-El [paquete Debian](desktop/README.md#instalación-en-debian-12-amd64) incluye el editor, el gateway y el motor DWSIM MCP. El kit de instalación sin conexión reúne también las dependencias del sistema.
-
-Desktop y Online comparten el editor, el código científico y el formato de proyectos. Desktop añade el marco de ventana y los diálogos de archivo del sistema. Los artefactos del paquete autónomo se preparan y se verifican en el flujo Debian antes de publicarlos.
-
-[Desarrollo de Desktop](desktop/README.md) · [Historial de Desktop](desktop/CHANGELOG.md) · [PR #167](https://github.com/lemeit/lemeit-sim/pull/167).
-
-## Ejemplo 20 · Tanque dinámico con dos válvulas
-
-Simulación temporal real mediante el adaptador DWSIM del circuito de agua a 25 °C. Abrir el Ejemplo 20, seleccionar el régimen dinámico y pulsar Calcular; Gráficas presenta la evolución del nivel.
-
-| Magnitud | Referencia comprobada en Online |
-| --- | --- |
-| Duración | 600 s |
-| Paso temporal | 5 s |
-| Muestras | 121 |
-| Alimentación | 10 kg/s |
-| Nivel final | ≈ 0,333 m |
-| Descarga final | ≈ 10 kg/s |
-
-La integración también finalizó correctamente en el prototipo Desktop Debian (6,832 s según diagnóstico del 26/11/2026). El registro confirma la finalización, no contiene las 121 muestras ni permite comprobar nuevamente el cierre numérico. Se trata de una comprobación numérica, no experimental. El adaptador no integra cualquier topología dinámica; el explorador paso a paso dinámico permanece pendiente en ambas modalidades.
-
-[Guía del Ejemplo 20](docs/ejemplo-20-tanque-dinamico-dwsim.md) · [Gráficas científicas](docs/graficas-cientificas.md).
-
-## Ejercicios 18 y 19 · Recirculación
-
-Adaptaciones didácticas del [tutorial oficial de DWSIM](https://dwsim.org/tutorials/en/intermediate/04-recycle-loops.html): lazo Mixer–Splitter con 70/30 y 50/50; balances de masa analíticos y archivos SimProX disponibles en la guía. No incluyen el Heater a 350 K ni el bloque lógico Recycle nativo (todavía en pruebas), y requieren gateway con `simple_material_recycle`. Sin validación física completada en ambos motores.
-
-## Interfaz · 0.53.5
-
-Archivo, Proyecto, Simulación, Diagrama, Vista y Herramientas tienen el mismo orden en Online y Desktop. Los grupos pasan a otra fila automáticamente cuando hace falta espacio. Los paneles de trabajo se ajustan desde sus cabeceras y el menú Ver.
-
-## Versión publicada · 0.53.3
-
-**Revalidación Debian (26/11):** Ejemplo 20 y Gráficas vuelven a funcionar tras actualizar el gateway desde 0.47.5. Un estado HTTP 200 no garantiza soporte dinámico; consultar `/api/dynamics/capabilities` y [recuperación](docs/operacion-local.md).
-
-- Régimen estacionario o dinámico guardado por proyecto. Ejemplo 20 abre en Dinámico: pulsar Calcular integra DWSIM y abre Gráficas con tiempo y nivel.
-- Desde **Ver → Gráficas** podés configurar un subtítulo y ajustar color, representación y grosor por curva. En **Administración → Operación y recuperación** podés copiar comandos o descargar el manual HTML.
-- Gráficas flotantes y acoplables, dos curvas con eje derecho automático si las unidades difieren, escalas independientes, paleta fija y leyenda según representación. SVG, PNG, JPG y CSV; referencias del proyecto configurables.
-- Ejemplo 20 comprobado en ambos motores: 121 muestras durante 600 s, paso 5 s, nivel final ≈0,333 m y descarga ≈10 kg/s. Consistencia numérica, no validación experimental.
-- El adaptador dinámico admite solamente el circuito de agua a 25 °C con tanque y dos válvulas; no integra cualquier PFD. Sin reemplazo silencioso por modelo didáctico.
-- Portal y gateway tienen versiones independientes. Consultar Ayuda → Acerca de y el monitor administrativo. La publicación efectiva se verifica por separado.
-
-Como alumno, usá **Guardar en nube** en la barra y retomá el trabajo desde **Mis proyectos en la nube**. Después del primer guardado, los cambios se guardan automáticamente. El proyecto conserva el diagrama, el formato de Gráficas y la última corrida válida. Podés abrir sus resultados directamente y exportar datos, tablas e imágenes para un informe. Desde Administración podés consultar la biblioteca por clase y descargar una copia JSON del proyecto abierto.
-
-[Manual de uso](https://wiki.lemeit.ar/sim/manual-de-uso/) · [Guía de gráficas](docs/graficas-cientificas.md) · [Ejemplo 20](docs/ejemplo-20-tanque-dinamico-dwsim.md) · [Manual de recuperación](docs/operacion-local.md) · [Organización y mantenimiento](docs/mantenimiento.md).
-
-[Revisión de los 20 ejemplos](docs/auditoria-ejemplos.md).
-
-## Versión y estado (historial anterior)
-
-**0.32.0 — Cuadrícula y edición de corrientes**. Mostrar cuadrícula y ajustar posiciones a pasos de 20 unidades de manera independiente; Shift restringe el movimiento horizontal o vertical. El trazado penaliza retrocesos y segmentos diminutos, y Diagnóstico y actividad incorpora un botón para copiar el texto. No afecta motores ni exportaciones.
-
-**0.31.0 — Resultados completos y rótulos únicos**. Exportar resultados reúne corrientes, balances, componentes y datos: Excel por pestañas o CSV como tabla única (sección, registro, objeto, campo, valor). Exportaciones parciales disponibles en el diálogo. Cada equipo muestra un solo rótulo; el tipo permanece en Propiedades.
-
-**0.28.5 — Recorridos exteriores y llamadas compactas**. El recorrido evalúa alternativas ortogonales fuera de los equipos, respetando codos manuales válidos. Las llamadas reducen su línea horizontal y la separación inicial. No modifica conexiones ni cálculos.
-
-**0.28.1 — Llamadas solo para valores**. Los nombres y tipos son rótulos simples. Las llamadas instrumentales se reservan para temperatura, presión y caudal; no se dibujan cuando no hay valores para mostrar.
-
-**0.28.0 — Llamadas en el diagrama**. Nombres, tipos y valores se agrupan en referencias instrumentales con línea fina quebrada y flecha abierta hacia su corriente o equipo. Acompañan el movimiento y el cambio de tamaño; Ajustar diagrama incluye los textos.
-
-**0.27.1 — Corrientes más claras**. Energía con línea de trazos en el listado y el diagrama DWSIM, también al seleccionar. El ajuste del recorrido usa un pequeño cuadrado visible solo en la corriente seleccionada; se conservan conexiones y arrastre.
-
-**0.27.0 — Símbolos de DWSIM en el PFD.** Las columnas, el CSTR, los reactores tubular y de polimerización y la válvula de seguridad se pueden dibujar y conectar. Sus cálculos todavía no están disponibles en SimProX.
-
-**0.26.2 — Identificación técnica de los motores**. Estado de motores muestra Windows 11 Home Single Language 25H2 y GNU/Linux Debian (versión pendiente de confirmar), con características declaradas del equipo principal. Estos datos descriptivos no indican disponibilidad ni se obtienen mediante detección remota. El selector conserva Motor principal y Motor alternativo; las guías siguen centradas en el uso del simulador.
-
-**0.22.1 — Selección por contorno**, integrado. El rectángulo no tiene relleno y mantiene visible el diagrama durante la selección.
-
-**0.22.0 — Explorador de ejemplos**, integrado. El acceso Ejemplos abre una biblioteca con búsqueda y filtros temáticos; cada caso permite abrir el proyecto o consultar directamente su resolución. Conserva los trece ejercicios, la guía completa y la confirmación antes de reemplazar el proyecto. Incluye selección múltiple por rectángulo, Ctrl+A y Shift+clic, con movimiento conjunto que conserva conexiones.
-
-**0.21.4 — Tipografía uniforme en el inspector**, 16/11/2026. Ajuste visual de los desplegables, sin alterar las condiciones del proceso.
-
-**0.21.3 — Biblioteca y Supr**, 16/11/2026. Drag-and-drop por puntero compatible con Firefox, foco explícito del diagrama para eliminar objetos y conexiones con Supr/Retroceso.
-
-**0.21.2 — Arrastre y eliminación en el diagrama**, 16/11/2026. Soltar objetos de la biblioteca para agregarlos; arrastrar una selección fuera del lienzo para retirarla con sus conexiones; Supr y Retroceso respetando campos editables.
-
-**0.21.1 — Controles de acoplamiento compactos**, 16/11/2026. Cabeceras reducidas, agarre discreto y selector de ubicación reducido a un icono con las mismas opciones.
-
-**0.21.0 — Paneles estilo CAD**, 16/11/2026. Ventanas movibles con franja de agarre, vista previa y acople a los cuatro bordes, redimensionamiento, posiciones recordadas y mejor separación de números de panel.
-
-**0.20.1 — Paneles flotantes: arrastre y tamaño**, 16/11/2026. Movimiento libre por cabecera y redimensionamiento desde los bordes y esquinas; limpieza del menú Ver.
-
-**0.20.0 — Paneles flexibles y manual en la wiki**, 16/11/2026. Biblioteca, propiedades y resultados pueden flotar y regresar a su sitio; biblioteca y propiedades cambian de lado. La ayuda operativa canónica está en https://wiki.lemeit.ar/sim/manual-de-uso/.
-
-**0.19.1 — Actividad guiada integrada**, 16/11/2026. El Ejemplo 13 se abre como único caso del menú y permite iniciar la actividad desde el inspector del intercambiador.
-
-**0.19.0 — Ejemplo 13 guiado**, 16/11/2026. El menú Ejemplos ofrece una actividad para predecir las temperaturas del intercambiador, calcular con el motor seleccionado y comparar las predicciones con resultados vigentes y balances. No calcula de forma autónoma ni modifica DWSIM.
-
-**0.18.0 — Ayuda contextual desde el inspector**, 16/11/2026. Los equipos y corrientes enlazan al capítulo correspondiente de la wiki de SimProX sin transmitir datos del proyecto. El menú Ayuda lleva al índice de 16 capítulos. No altera el cálculo DWSIM ni los motores.
-
-**0.17.5 — Revisión previa de especificaciones**, 16/11/2026. El diagnóstico del proyecto indica parámetros de operaciones ausentes o fuera de rango antes de solicitar un cálculo. No modifica las ecuaciones, los motores ni el contrato del gateway. [Grados de libertad y especificaciones en la wiki](https://wiki.lemeit.ar/sim/grados-libertad-especificaciones/).
-
-**0.17.3 — Ingreso desde enlaces directos**, 16/11/2026. Abrir una página protegida sin sesión muestra el ingreso con un aviso amigable y vuelve a esa página después de validar el acceso. Se mantienen permisos y respuestas de API; sin cambios en cálculos ni motores.
-
-La versión del portal es independiente de **DWSIM 10.2.15**. La versión efectivamente cargada se consulta en **Ayuda → Acerca de**. Los cambios anteriores están en el [historial completo](docs/CHANGELOG.md).
-
-## Ingreso y administración
-
-- **Ingreso único:** abrir [SimProX](https://sim.lemeit.ar/acceso.html) e ingresar usuario y clave. El servidor determina el rol: alumno (con cuenta individual o con el acceso del curso, más alias y clave personal), docente o administración general (usuario `admin` por defecto).
-- **Administración y docentes:** el panel separa **Cursos** y **Docentes**. Permite crear cursos con vigencia, copiar y renovar códigos, dar de alta alumnos, armar grupos de trabajo y asignar cursos a docentes. Los docentes ven **Mis clases**.
-- El pie muestra rol, nombre del curso, tiempo restante del alumnado y **Salir**. El administrador no muestra contador. La sesión de alumno dura hasta 4 horas o hasta el vencimiento/desactivación de la clase, lo que ocurra primero; la administrativa dura hasta 8 horas.
-- Los códigos creados desde 0.17.0 quedan disponibles para el administrador mientras estén activos. Los anteriores siguen funcionando, pero no pueden recuperarse si no se conservaron.
-- **Herramientas → Estado de motores** es un monitor de consulta. **Administración de clases** es un acceso privado protegido en servidor. No hay inicio, parada ni reinicio remoto de motores.
-- Para cambiar de rol, cerrar la sesión actual. Elegir una opción en el formulario no concede permisos sin validar su credencial.
-
-[Guía para administrar clases](docs/administracion-clases.md) · [Plan de roles docentes y equipos](docs/roles-docentes.md) · [Acceso y seguridad](docs/acceso-clases-admin.md) · [Índice de documentación](docs/README.md).
-
-## Biblioteca de ejemplos · referencias iniciales 01–13
-
-Desde Ejemplos se abre cada caso con sus condiciones y una consigna breve. Son
-modelos calculados, no mediciones experimentales. La [guía](docs/ejemplos-validados.md)
-permite descargar el JSON de SimProX y el DWXML equivalente para DWSIM.
-
-| Caso | Qué permite estudiar | Referencia calculada |
-| --- | --- | --- |
-| Mezcla de agua | Conservación de masa y entalpía; 1 kg/s a 20 °C + 1 kg/s a 80 °C | 2 kg/s a 50.021387 °C |
-| Calentamiento | Calor requerido para 1 kg/s de 20 a 60 °C | +167.209679 kW |
-| Enfriamiento | Calor retirado de 1 kg/s de 80 a 30 °C | −209.157884 kW |
-| División | Distribución 70/30 de 1 kg/s | 0.7 y 0.3 kg/s |
-| Agua–etanol · NRTL | Balance por componente, mezcla no ideal y fases | 2 kg/s a 51.671926 °C; 55/45 % másico |
-| 06 · Balance multicomponente · NRTL | Dos mezcladores, divisor y sistema matricial 2×2 | S1: 2 kg/s; P1: 1,2 kg/s; P2: 1,3 kg/s |
-| 07 · Reactor de conversión | Formación de agua con conversión del 50 % | Agua: 0,500007399250 kg/kg; Q: −6836,902074 kW |
-| 08 · Reactor de equilibrio | Síntesis de amoníaco | Amoníaco: 0,311687291752 kg/kg; Q: −999,736216 kW |
-| 09 · Red térmica ternaria | Mezcla, reparto 65/35, calentamiento, enfriamiento y recombinación | 2 kg/s a 51,158773 °C; Q neto +150,936145 kW |
-| 10 · Amoníaco con bypass | Equilibrio químico, acondicionamiento térmico y dilución | NH₃: 0,339948981 kg/s; P1: 69,240653 °C |
-| 11 · Separador flash | Equilibrio vapor–líquido agua–etanol con NRTL | Referencia Debian y residuos documentados en [el informe](docs/flash-0.10.0.md) |
-| 12 · Bomba y válvula | Presión de descarga, eficiencia y estrangulamiento de agua | 101,325 → 500 → 200 kPa; comprobación Debian |
-| 13 · Intercambiador de calor | Dos corrientes de agua sin mezcla | 40 kW; referencia contrastada Windows–Debian en 0.14.0 |
-
-
-Los casos 01–05 se recalcularon con el motor de SimProX y la API oficial del DWSIM
-Open Source 10.2.15.0 instalado. Coincidieron las propiedades comprobadas dentro
-de las tolerancias documentadas; el [informe](docs/validation/examples-0.5.0.json)
-conserva los valores sin redondear. Mezclado de agua y calentamiento se ejecutaron
-también en la interfaz de escritorio. No se afirma validación experimental ni
-comparación con un modelo físico independiente: ambas rutas usan DWSIM.
-
-Los casos 06–08 se calcularon con Windows el 12/11/2026, sin comparación separada
-con la API de escritorio. El 06 coincide con los balances analíticos; los reactores
-se documentan con sus resultados reales. Ver [alcance e informe](docs/validacion-windows-0.7.0.md).
-
-Para repetir la comparación de 01–05, ver [procedimiento y requisitos](docs/ejemplos-validados.md#repetir-la-comparación).
-
-## Flujo de trabajo
-
-Después de validar el acceso, la aplicación abre sin proyecto activo y sin cargar una simulación de ejemplo.
-Archivo → Nuevo proyecto solicita nombre, componentes y modelo de propiedades;
-crea un diagrama vacío. Después se agregan corrientes y equipos desde la biblioteca,
-se conectan sus puertos y se especifican sus condiciones en el inspector.
-Archivo → Abrir proyecto importa JSON. La copia del último proyecto se recupera
-solo por una acción explícita, no al entrar. Los ejercicios están en el menú
-Ejemplos; nunca se abren por defecto. Ver [guía de trabajo](docs/workflow.md).
-
-Si el motor no responde, un catálogo de nombres/modelos tomado de DWSIM permite
-preparar archivos sin calcular. No contiene propiedades físicas ni resultados.
-
-## Selección automática de motores
-
-SimProX elige antes de cada cálculo un gateway disponible y compatible con las operaciones del diagrama. Los administradores pueden fijar Windows o Debian. Nunca se reenvía automáticamente un POST incierto: si se pierde el gateway después del envío, se prepara el alternativo para el próximo intento.
-
 ## Disponible
 
 Corrientes de materia y energía; mezclador, divisor de dos salidas, calentador y
@@ -347,6 +148,184 @@ los últimos 40 eventos de esa vista y se pierden al recargar. No muestra CPU,
 procesos, terminal ni registros privados de la PC. El diagnóstico ofrece el error
 original y sugerencias orientativas, que no prueban su causa.
 
+### Equipos de cálculo por versión (gateway mínimo)
+
+| Versión | Equipos y bloques nuevos | Ejemplo |
+| --- | --- | --- |
+| 0.62 | Bloques lógicos Ajuste y Especificación | — |
+| 0.63.0 | Columna shortcut (Fenske–Underwood–Gilliland) | 21 |
+| 0.63.1 | Columna rigurosa etapa por etapa | 22 |
+| 0.64.0 | Reactores CSTR y PFR cinéticos (ley de potencias con Arrhenius) | 23 |
+| 0.65.0 | Columna rigurosa con condensador parcial, eficiencia de etapa y subenfriamiento; conversión y cargas en el diagrama; perfil de temperatura en Gráficas | 22 |
+
+Las columnas y los reactores cinéticos completan datos en el XML del flowsheet de DWSIM (`column.py`, `reactor.py`), por lo que el motor debe correr en la misma máquina que el gateway. La documentación didáctica está en la [wiki de SimProX](https://wiki.lemeit.ar/sim/).
+
+El portal usa un único ingreso por usuario y clave. Cada clase tiene un usuario corto editable que se comparte con su clave. El panel de administración permite cambiar el nombre visible sin cambiar ese usuario. Antes de publicar 0.54.11, aplicar `migrations/0005_class_usernames.sql` a la base D1 de acceso.
+
+
+En Desktop, **Archivo → Guardar…** abre el selector del sistema. La ruta del archivo aparece al terminar. En Online, **Guardar en nube** conserva el proyecto por alumno y **Descargar copia JSON** crea un archivo portable. [Guía Desktop](desktop/README.md) · [Guía de trabajo](docs/workflow.md).
+
+El panel inicial de resultados muestra los balances generales de materia por componente y energía con fracciones, subíndices y términos que se ajustan al ancho disponible.
+
+El [paquete Debian](desktop/README.md#instalación-en-debian-12-amd64) incluye el editor, el gateway y el motor DWSIM MCP. El kit de instalación sin conexión reúne también las dependencias del sistema.
+
+Desktop y Online comparten el editor, el código científico y el formato de proyectos. Desktop añade el marco de ventana y los diálogos de archivo del sistema. Los artefactos del paquete autónomo se preparan y se verifican en el flujo Debian antes de publicarlos.
+
+[Desarrollo de Desktop](desktop/README.md) · [Historial de Desktop](desktop/CHANGELOG.md) · [PR #167](https://github.com/lemeit/lemeit-sim/pull/167).
+
+## Ingreso y administración
+
+- **Ingreso único:** abrir [SimProX](https://sim.lemeit.ar/acceso.html) e ingresar usuario y clave. El servidor determina el rol: alumno (con cuenta individual o con el acceso del curso, más alias y clave personal), docente o administración general (usuario `admin` por defecto).
+- **Administración y docentes:** el panel separa **Cursos** y **Docentes**. Permite crear cursos con vigencia, copiar y renovar códigos, dar de alta alumnos, armar grupos de trabajo y asignar cursos a docentes. Los docentes ven **Mis clases**.
+- El pie muestra rol, nombre del curso, tiempo restante del alumnado y **Salir**. El administrador no muestra contador. La sesión de alumno dura hasta 4 horas o hasta el vencimiento/desactivación de la clase, lo que ocurra primero; la administrativa dura hasta 8 horas.
+- Los códigos creados desde 0.17.0 quedan disponibles para el administrador mientras estén activos. Los anteriores siguen funcionando, pero no pueden recuperarse si no se conservaron.
+- **Herramientas → Estado de motores** es un monitor de consulta. **Administración de clases** es un acceso privado protegido en servidor. No hay inicio, parada ni reinicio remoto de motores.
+- Para cambiar de rol, cerrar la sesión actual. Elegir una opción en el formulario no concede permisos sin validar su credencial.
+
+[Guía para administrar clases](docs/administracion-clases.md) · [Plan de roles docentes y equipos](docs/roles-docentes.md) · [Acceso y seguridad](docs/acceso-clases-admin.md) · [Índice de documentación](docs/README.md).
+
+## Flujo de trabajo
+
+Después de validar el acceso, la aplicación abre sin proyecto activo y sin cargar una simulación de ejemplo.
+Archivo → Nuevo proyecto solicita nombre, componentes y modelo de propiedades;
+crea un diagrama vacío. Después se agregan corrientes y equipos desde la biblioteca,
+se conectan sus puertos y se especifican sus condiciones en el inspector.
+Archivo → Abrir proyecto importa JSON. La copia del último proyecto se recupera
+solo por una acción explícita, no al entrar. Los ejercicios están en el menú
+Ejemplos; nunca se abren por defecto. Ver [guía de trabajo](docs/workflow.md).
+
+Si el motor no responde, un catálogo de nombres/modelos tomado de DWSIM permite
+preparar archivos sin calcular. No contiene propiedades físicas ni resultados.
+
+## Biblioteca de ejemplos · referencias iniciales 01–13
+
+Desde Ejemplos se abre cada caso con sus condiciones y una consigna breve. Son
+modelos calculados, no mediciones experimentales. La [guía](docs/ejemplos-validados.md)
+permite descargar el JSON de SimProX y el DWXML equivalente para DWSIM.
+
+| Caso | Qué permite estudiar | Referencia calculada |
+| --- | --- | --- |
+| Mezcla de agua | Conservación de masa y entalpía; 1 kg/s a 20 °C + 1 kg/s a 80 °C | 2 kg/s a 50.021387 °C |
+| Calentamiento | Calor requerido para 1 kg/s de 20 a 60 °C | +167.209679 kW |
+| Enfriamiento | Calor retirado de 1 kg/s de 80 a 30 °C | −209.157884 kW |
+| División | Distribución 70/30 de 1 kg/s | 0.7 y 0.3 kg/s |
+| Agua–etanol · NRTL | Balance por componente, mezcla no ideal y fases | 2 kg/s a 51.671926 °C; 55/45 % másico |
+| 06 · Balance multicomponente · NRTL | Dos mezcladores, divisor y sistema matricial 2×2 | S1: 2 kg/s; P1: 1,2 kg/s; P2: 1,3 kg/s |
+| 07 · Reactor de conversión | Formación de agua con conversión del 50 % | Agua: 0,500007399250 kg/kg; Q: −6836,902074 kW |
+| 08 · Reactor de equilibrio | Síntesis de amoníaco | Amoníaco: 0,311687291752 kg/kg; Q: −999,736216 kW |
+| 09 · Red térmica ternaria | Mezcla, reparto 65/35, calentamiento, enfriamiento y recombinación | 2 kg/s a 51,158773 °C; Q neto +150,936145 kW |
+| 10 · Amoníaco con bypass | Equilibrio químico, acondicionamiento térmico y dilución | NH₃: 0,339948981 kg/s; P1: 69,240653 °C |
+| 11 · Separador flash | Equilibrio vapor–líquido agua–etanol con NRTL | Referencia Debian y residuos documentados en [el informe](docs/flash-0.10.0.md) |
+| 12 · Bomba y válvula | Presión de descarga, eficiencia y estrangulamiento de agua | 101,325 → 500 → 200 kPa; comprobación Debian |
+| 13 · Intercambiador de calor | Dos corrientes de agua sin mezcla | 40 kW; referencia contrastada Windows–Debian en 0.14.0 |
+
+
+Los casos 01–05 se recalcularon con el motor de SimProX y la API oficial del DWSIM
+Open Source 10.2.15.0 instalado. Coincidieron las propiedades comprobadas dentro
+de las tolerancias documentadas; el [informe](docs/validation/examples-0.5.0.json)
+conserva los valores sin redondear. Mezclado de agua y calentamiento se ejecutaron
+también en la interfaz de escritorio. No se afirma validación experimental ni
+comparación con un modelo físico independiente: ambas rutas usan DWSIM.
+
+Los casos 06–08 se calcularon con Windows el 12/11/2026, sin comparación separada
+con la API de escritorio. El 06 coincide con los balances analíticos; los reactores
+se documentan con sus resultados reales. Ver [alcance e informe](docs/validacion-windows-0.7.0.md).
+
+Para repetir la comparación de 01–05, ver [procedimiento y requisitos](docs/ejemplos-validados.md#repetir-la-comparación).
+
+## Ejercicios 18 y 19 · Recirculación
+
+Adaptaciones didácticas del [tutorial oficial de DWSIM](https://dwsim.org/tutorials/en/intermediate/04-recycle-loops.html): lazo Mixer–Splitter con 70/30 y 50/50; balances de masa analíticos y archivos SimProX disponibles en la guía. No incluyen el Heater a 350 K ni el bloque lógico Recycle nativo (todavía en pruebas), y requieren gateway con `simple_material_recycle`. Sin validación física completada en ambos motores.
+
+## Ejemplo 20 · Tanque dinámico con dos válvulas
+
+Simulación temporal real mediante el adaptador DWSIM del circuito de agua a 25 °C. Abrir el Ejemplo 20, seleccionar el régimen dinámico y pulsar Calcular; Gráficas presenta la evolución del nivel.
+
+| Magnitud | Referencia comprobada en Online |
+| --- | --- |
+| Duración | 600 s |
+| Paso temporal | 5 s |
+| Muestras | 121 |
+| Alimentación | 10 kg/s |
+| Nivel final | ≈ 0,333 m |
+| Descarga final | ≈ 10 kg/s |
+
+La integración también finalizó correctamente en el prototipo Desktop Debian (6,832 s según diagnóstico del 26/11/2026). El registro confirma la finalización, no contiene las 121 muestras ni permite comprobar nuevamente el cierre numérico. Se trata de una comprobación numérica, no experimental. El adaptador no integra cualquier topología dinámica; el explorador paso a paso dinámico permanece pendiente en ambas modalidades.
+
+[Guía del Ejemplo 20](docs/ejemplo-20-tanque-dinamico-dwsim.md) · [Gráficas científicas](docs/graficas-cientificas.md).
+
+## Herramientas de unidades · 0.9.0
+
+En Herramientas → Configuración se elige el sistema de presentación. Los campos
+conservan la posibilidad de seleccionar unidades particulares. La presión del
+proceso es siempre absoluta; psi en una corriente significa psia.
+Herramientas → Calculadora funciona sin consultar el motor: usa un catálogo
+estático exportado de DWSIM para masas molares. Convierte dimensiones SI y
+anglosajonas, distingue temperatura de diferencia de temperatura, y permite
+fracciones másicas/molares, caudales y presiones parciales. La concentración por
+p/(RT) solo se muestra si se solicita una estimación de gas ideal.
+CSV/Excel mantienen las unidades canónicas que declaran sus cabeceras.
+
+### Rótulo técnico y reporte PDF
+
+La barra junto a Guardar ofrece iconos de nube para abrir la biblioteca y guardar; muestra el alias del alumno y su clase. «Rótulo…» permite completar alumno, ID, materia, grupo, institución, docente, lámina y revisión; el título y enunciado se toman del proyecto. En Exportar diagrama se puede incluir el rótulo en SVG, PNG o PDF, y agregar una hoja de balances al PDF después de calcular. Editar estos datos no invalida el resultado físico.
+
+### Archivo y presentación de láminas (0.47.4)
+
+Archivo distingue Proyecto, Mis proyectos (nube), Exportar y presentar, y Copias en esta computadora. «Guardar en la nube» conserva el proyecto del alumno; «Descargar copia del proyecto (.json)» genera un respaldo local. «Reporte PDF · diagrama y balances» abre directamente el formulario de lámina, con tamaño A4, A3 u Oficio, márgenes, orientación, vista previa, rótulo opcional compacto en la esquina inferior derecha y tablas opcionales de equipos, corrientes, balances y componentes. Los resultados numéricos requieren un cálculo vigente; la tabla de equipos puede exportarse sin calcular.
+
+### Una sola lámina de reporte (0.47.4)
+
+El reporte PDF distribuye diagrama, tablas seleccionadas y rótulo dentro de una única hoja A4, A3 u Oficio. La orientación automática analiza la proporción del diagrama, o se puede forzar horizontal/vertical. La vista previa muestra el resultado completo. Si demasiadas tablas impedirían una presentación legible, la exportación pide reducir la selección en lugar de generar hojas adicionales o cortar datos.
+
+### Cambiar de alumno (0.47.4)
+
+Desde Archivo → Abrir biblioteca en la nube, «Cambiar alumno…» libera la identidad de alumno sin cerrar el acceso a la clase. Luego se puede iniciar sesión con otro alias o registrar una identidad nueva. Antes de cambiar, guardar el proyecto actual: el cambio cierra el proyecto abierto y elimina el borrador del navegador para evitar mezclar trabajos entre usuarios. Los proyectos ya guardados en D1 se conservan.
+
+### Ajustes de legibilidad en reportes A4 (0.47.4)
+
+Los reportes priorizan el espacio del diagrama y reducen los altos de tablas. Las celdas miden su texto para no invadir márgenes; números prácticamente cero se muestran con ≈ 0 por legibilidad, sin modificar los valores almacenados en los resultados ni exportados en Excel o CSV. Si un reporte es demasiado grande, SimProX ofrece reducir tablas o elegir un papel mayor.
+
+### Ficha integral del proyecto (0.47.4)
+
+La barra de SimProX ofrece «Editar proyecto…» y el menú Proyecto da acceso a «Editar ficha y actividad…» o «Preparar reporte PDF…». En la ficha se integran tres pestañas: Actividad (enunciado, consignas, observaciones), Anotaciones del diagrama y Datos del informe (autor, ID, clase, institución y rótulo). Un solo «Guardar cambios» persiste estos metadatos no físicos junto con el proyecto; «Cancelar» descarta los cambios pendientes. «Preparar reporte PDF…» guarda esos datos y abre el mismo generador de reportes que se utiliza en Archivo. No modifica el motor ni la estructura de proyectos cloud.
+
+### Enunciado, consignas y observaciones en el reporte (0.47.4)
+
+Al preparar un Reporte PDF, la opción «Incluir actividad: enunciado, consignas y observaciones» aparece activada por defecto. SimProX toma el contenido guardado en Editar proyecto → Actividad e incluye esas tres secciones en la propia lámina si pueden leerse claramente. Si son demasiado extensas, mantiene el diagrama y las tablas en la primera hoja y agrega el texto íntegro en un anexo paginado. La vista previa informa cuándo habrá anexos. No se alteran los resultados físicos ni los datos guardados en la nube.
+
+### Edición de anotaciones sobre el diagrama (0.47.4)
+
+Con un proyecto abierto, elegí «Texto» en la barra y hacé clic en una posición del diagrama para insertar una anotación. Doble clic sobre una nota existente permite modificarla directamente. Ctrl+Enter confirma, Esc cancela, arrastrar mueve, Supr elimina la nota seleccionada. Editar proyecto → Anotaciones sigue permitiendo administrar todos los textos en conjunto. Estos cambios no alteran las condiciones físicas ni invalidan los resultados.
+
+### Estado y cuota de simulaciones (0.47.4)
+
+El botón Calcular presenta una luz de estado: neutra antes del primer cálculo, animada mientras DWSIM resuelve, verde cuando el cálculo terminó bien, roja si hubo error y de advertencia si los resultados quedaron desactualizados. Los resultados vigentes siguen indicándose al pie del diagrama. Para las clases se permiten hasta 12 solicitudes de cálculo por minuto por sesión (antes 4), manteniendo la limitación de seguridad del servidor.
+
+### Explorar resultados paso a paso (0.47.4)
+
+El botón Calcular vuelve a mostrar el símbolo triangular ▶, y una luz separada expresa el estado del cálculo. Una vez que DWSIM devuelve resultados vigentes, «Explorar proceso…» permite recorrer corrientes y equipos conectados mediante Anterior/Siguiente; el editor destaca cada elemento y muestra valores reales de las corrientes y balances. El recorrido es didáctico y no ejecuta unidades individualmente ni genera nuevas solicitudes de cálculo; en procesos con reciclo se informa expresamente que las iteraciones internas del motor no se representan. Ante cambios físicos o recálculo el explorador se cierra.
+
+### Puntos de conexión
+
+Los puertos de los equipos quedan marcados. Los puertos libres se dibujan con un borde más fuerte y los ocupados se atenúan. En el separador flash se rotulan Alimentación, Vapor y Líquido.
+
+### Desplazar el lienzo
+
+Mantené presionada la barra espaciadora y arrastrá con clic para mover la vista con el trackpad. Con mouse también podés arrastrar con la rueda presionada o con Alt y el botón izquierdo. «Ajustar» encuadra el diagrama.
+
+### Ecuaciones y balances en el explorador
+
+Usá «Anterior» y «Siguiente» en la parte superior del explorador para cambiar de etapa. En cada equipo, «Ecuaciones y balances» interpreta el resultado vigente de DWSIM. Muestra entradas, salidas y diferencias por componente, distingue el consumo o generación por reacción y explica las tolerancias de cierre. Los datos faltantes se indican de forma explícita.
+
+### Barra de herramientas y paneles
+
+La barra agrupa Archivo, Proyecto, Diagrama, Simulación y Vista. Las opciones completas están en los menús; Texto se inserta desde Diagrama y los datos del rótulo se editan desde Proyecto. La distribución inicial muestra balances y corrientes a la derecha. Abajo figuran el modelo, la duración del último cálculo disponible y su estado. En Ver podés mostrar, ocultar, separar o restablecer paneles.
+
+El panel de resultados ofrece dos vistas, Balances y Corrientes. Abrí una corriente para consultar sus propiedades. Los controles de posición, flotación, ventana separada y cierre están juntos en el encabezado del panel.
+
+El tanque identifica Equipos y la flecha de materia identifica Corrientes. Los selectores de la barra y la paleta lateral comparten símbolos y categorías. Las flechas de cada grupo abren su menú completo. Herramientas, Ayuda y Ejemplos también se pueden abrir desde la barra.
+
 ## Instalar como aplicación · 0.4.0
 
 En Chrome y Edge compatibles, SimProX puede ofrecer instalación desde el icono de la
@@ -364,6 +343,10 @@ ni versiones antiguas de los archivos de la aplicación. El guardado de proyecto
 JSON y la recuperación local del navegador siguen disponibles al recuperar conexión.
 La instalación definitiva debe comprobarse en un navegador compatible sobre el
 sitio HTTPS publicado; el navegador integrado de Codex puede no ofrecerla.
+
+## Selección automática de motores
+
+SimProX elige antes de cada cálculo un gateway disponible y compatible con las operaciones del diagrama. Los administradores pueden fijar Windows o Debian. Nunca se reenvía automáticamente un POST incierto: si se pierde el gateway después del envío, se prepara el alternativo para el próximo intento.
 
 ## Dos motores de cálculo · selección automática o fijada
 
@@ -388,6 +371,26 @@ los ejemplos online en ambos motores.
 
 [Configuración y operación de ambos motores](docs/seleccion-manual-motores.md).
 La instalación PWA no instala ninguno de estos motores en la PC del alumno.
+
+### Actualizar los motores cuando sube la versión mínima del gateway
+
+Cuando una versión cambia `server.py` (por ejemplo, al sumar columnas o reactores), sube `data-gateway-min-version` y hay que actualizar **los tres motores**. El Estado de motores (Ayuda) muestra la versión de cada gateway y los equipos que reconoce.
+
+| Motor | Cómo se actualiza |
+| --- | --- |
+| Windows y Debian | Actualizar el código del gateway (`git pull` o paquete nuevo) y reiniciar el servicio, según las secciones de ejecución local más abajo. |
+| Nube (Cloud Run) | Reconstruir y volver a desplegar la imagen: el código del gateway va dentro de la imagen y no se actualiza solo. |
+
+Cloud Run, desde Cloud Shell (proyecto `simprox`, región `us-central1`, servicio `simprox-motor`):
+
+```bash
+gcloud config set project simprox
+cd ~/lemeit-sim 2>/dev/null && git pull || { git clone https://github.com/lemeit/lemeit-sim.git ~/lemeit-sim && cd ~/lemeit-sim; }
+gcloud builds submit --config deploy/cloud/cloudbuild.yaml --substitutions=_IMAGE=us-central1-docker.pkg.dev/simprox/simprox/motor .
+gcloud run deploy simprox-motor --image us-central1-docker.pkg.dev/simprox/simprox/motor --region us-central1
+```
+
+El despliegue conserva memoria, límites, secretos y variables ya configurados; no hay que repetirlos. Para comprobarlo, abrir Ayuda → Estado de motores y tocar «Comprobar nube»: debe figurar «Disponible», con la versión del gateway igual o posterior a la mínima y los equipos nuevos en «Equipos reconocidos». Luego calcular un ejemplo con el modo «Fijar respaldo · Nube». La instalación inicial (facturación, Artifact Registry, secreto de origen y variables del Worker) está en [docs/motor-nube-respaldo.md](docs/motor-nube-respaldo.md).
 
 ## Ejecución local en Windows
 
@@ -514,6 +517,89 @@ El acceso por clases, el panel privado, flash, bomba, válvula, compresor adiab�
 
 Ver [alcance actual y prioridades](docs/roadmap.md) y [catálogo](site/catalogo.html).
 
+## Recuperación rápida
+
+Administración → Operación y recuperación contiene comandos de Windows/Debian y una copia HTML para consulta local. Gateway Windows online 5911; Debian 5910. Consultar `/api/status` y `/api/dynamics/capabilities`. Ver [manual completo](docs/operacion-local.md). No detener durante cálculos ni borrar `.local/runtime`.
+
+Componentes de la interfaz: **Alt + Mayús + V** y el botón Simple/Completa alternan las vistas; **Ejemplos → Por número** muestra el listado completo en orden. En Gráficas, **Editar gráfica** abre títulos, ejes, colores y segunda serie.
+
+En Vista Simple, arrastrá el borde izquierdo de **Explorar proceso** para ajustar el ancho del panel. En celular aparece debajo del diagrama.
+
+En Vista Simple, una barra reúne navegación y acciones con tipografía Design Lemeit y botones con iconos. Gráficas abre en una ventana flotante y Agregar muestra una cuadrícula de símbolos. La dinámica y los diagramas de estados de compresión o expansión abren su gráfica al terminar el cálculo.
+
+La portada toma la versión candidata de Desktop de Cargo.toml. Si packages.lemeit.ar sirve el .deb, el kit sin conexión y sus dos archivos SHA-256, la portada actualiza el rótulo, los enlaces y los comandos sin otro cambio web. Si la publicación está incompleta, conserva el paquete de respaldo.
+
+- [Roadmap de actividades en SimProX Online](docs/roadmap-actividades.md)
+
+## Interfaz · 0.53.5
+
+Archivo, Proyecto, Simulación, Diagrama, Vista y Herramientas tienen el mismo orden en Online y Desktop. Los grupos pasan a otra fila automáticamente cuando hace falta espacio. Los paneles de trabajo se ajustan desde sus cabeceras y el menú Ver.
+
+## Versión publicada · 0.53.3
+
+**Revalidación Debian (26/11):** Ejemplo 20 y Gráficas vuelven a funcionar tras actualizar el gateway desde 0.47.5. Un estado HTTP 200 no garantiza soporte dinámico; consultar `/api/dynamics/capabilities` y [recuperación](docs/operacion-local.md).
+
+- Régimen estacionario o dinámico guardado por proyecto. Ejemplo 20 abre en Dinámico: pulsar Calcular integra DWSIM y abre Gráficas con tiempo y nivel.
+- Desde **Ver → Gráficas** podés configurar un subtítulo y ajustar color, representación y grosor por curva. En **Administración → Operación y recuperación** podés copiar comandos o descargar el manual HTML.
+- Gráficas flotantes y acoplables, dos curvas con eje derecho automático si las unidades difieren, escalas independientes, paleta fija y leyenda según representación. SVG, PNG, JPG y CSV; referencias del proyecto configurables.
+- Ejemplo 20 comprobado en ambos motores: 121 muestras durante 600 s, paso 5 s, nivel final ≈0,333 m y descarga ≈10 kg/s. Consistencia numérica, no validación experimental.
+- El adaptador dinámico admite solamente el circuito de agua a 25 °C con tanque y dos válvulas; no integra cualquier PFD. Sin reemplazo silencioso por modelo didáctico.
+- Portal y gateway tienen versiones independientes. Consultar Ayuda → Acerca de y el monitor administrativo. La publicación efectiva se verifica por separado.
+
+Como alumno, usá **Guardar en nube** en la barra y retomá el trabajo desde **Mis proyectos en la nube**. Después del primer guardado, los cambios se guardan automáticamente. El proyecto conserva el diagrama, el formato de Gráficas y la última corrida válida. Podés abrir sus resultados directamente y exportar datos, tablas e imágenes para un informe. Desde Administración podés consultar la biblioteca por clase y descargar una copia JSON del proyecto abierto.
+
+[Manual de uso](https://wiki.lemeit.ar/sim/manual-de-uso/) · [Guía de gráficas](docs/graficas-cientificas.md) · [Ejemplo 20](docs/ejemplo-20-tanque-dinamico-dwsim.md) · [Manual de recuperación](docs/operacion-local.md) · [Organización y mantenimiento](docs/mantenimiento.md).
+
+[Revisión de los 20 ejemplos](docs/auditoria-ejemplos.md).
+
+## Versión y estado (historial anterior)
+
+**0.32.0 — Cuadrícula y edición de corrientes**. Mostrar cuadrícula y ajustar posiciones a pasos de 20 unidades de manera independiente; Shift restringe el movimiento horizontal o vertical. El trazado penaliza retrocesos y segmentos diminutos, y Diagnóstico y actividad incorpora un botón para copiar el texto. No afecta motores ni exportaciones.
+
+**0.31.0 — Resultados completos y rótulos únicos**. Exportar resultados reúne corrientes, balances, componentes y datos: Excel por pestañas o CSV como tabla única (sección, registro, objeto, campo, valor). Exportaciones parciales disponibles en el diálogo. Cada equipo muestra un solo rótulo; el tipo permanece en Propiedades.
+
+**0.28.5 — Recorridos exteriores y llamadas compactas**. El recorrido evalúa alternativas ortogonales fuera de los equipos, respetando codos manuales válidos. Las llamadas reducen su línea horizontal y la separación inicial. No modifica conexiones ni cálculos.
+
+**0.28.1 — Llamadas solo para valores**. Los nombres y tipos son rótulos simples. Las llamadas instrumentales se reservan para temperatura, presión y caudal; no se dibujan cuando no hay valores para mostrar.
+
+**0.28.0 — Llamadas en el diagrama**. Nombres, tipos y valores se agrupan en referencias instrumentales con línea fina quebrada y flecha abierta hacia su corriente o equipo. Acompañan el movimiento y el cambio de tamaño; Ajustar diagrama incluye los textos.
+
+**0.27.1 — Corrientes más claras**. Energía con línea de trazos en el listado y el diagrama DWSIM, también al seleccionar. El ajuste del recorrido usa un pequeño cuadrado visible solo en la corriente seleccionada; se conservan conexiones y arrastre.
+
+**0.27.0 — Símbolos de DWSIM en el PFD.** Las columnas, el CSTR, los reactores tubular y de polimerización y la válvula de seguridad se pueden dibujar y conectar. Sus cálculos todavía no están disponibles en SimProX.
+
+**0.26.2 — Identificación técnica de los motores**. Estado de motores muestra Windows 11 Home Single Language 25H2 y GNU/Linux Debian (versión pendiente de confirmar), con características declaradas del equipo principal. Estos datos descriptivos no indican disponibilidad ni se obtienen mediante detección remota. El selector conserva Motor principal y Motor alternativo; las guías siguen centradas en el uso del simulador.
+
+**0.22.1 — Selección por contorno**, integrado. El rectángulo no tiene relleno y mantiene visible el diagrama durante la selección.
+
+**0.22.0 — Explorador de ejemplos**, integrado. El acceso Ejemplos abre una biblioteca con búsqueda y filtros temáticos; cada caso permite abrir el proyecto o consultar directamente su resolución. Conserva los trece ejercicios, la guía completa y la confirmación antes de reemplazar el proyecto. Incluye selección múltiple por rectángulo, Ctrl+A y Shift+clic, con movimiento conjunto que conserva conexiones.
+
+**0.21.4 — Tipografía uniforme en el inspector**, 16/11/2026. Ajuste visual de los desplegables, sin alterar las condiciones del proceso.
+
+**0.21.3 — Biblioteca y Supr**, 16/11/2026. Drag-and-drop por puntero compatible con Firefox, foco explícito del diagrama para eliminar objetos y conexiones con Supr/Retroceso.
+
+**0.21.2 — Arrastre y eliminación en el diagrama**, 16/11/2026. Soltar objetos de la biblioteca para agregarlos; arrastrar una selección fuera del lienzo para retirarla con sus conexiones; Supr y Retroceso respetando campos editables.
+
+**0.21.1 — Controles de acoplamiento compactos**, 16/11/2026. Cabeceras reducidas, agarre discreto y selector de ubicación reducido a un icono con las mismas opciones.
+
+**0.21.0 — Paneles estilo CAD**, 16/11/2026. Ventanas movibles con franja de agarre, vista previa y acople a los cuatro bordes, redimensionamiento, posiciones recordadas y mejor separación de números de panel.
+
+**0.20.1 — Paneles flotantes: arrastre y tamaño**, 16/11/2026. Movimiento libre por cabecera y redimensionamiento desde los bordes y esquinas; limpieza del menú Ver.
+
+**0.20.0 — Paneles flexibles y manual en la wiki**, 16/11/2026. Biblioteca, propiedades y resultados pueden flotar y regresar a su sitio; biblioteca y propiedades cambian de lado. La ayuda operativa canónica está en https://wiki.lemeit.ar/sim/manual-de-uso/.
+
+**0.19.1 — Actividad guiada integrada**, 16/11/2026. El Ejemplo 13 se abre como único caso del menú y permite iniciar la actividad desde el inspector del intercambiador.
+
+**0.19.0 — Ejemplo 13 guiado**, 16/11/2026. El menú Ejemplos ofrece una actividad para predecir las temperaturas del intercambiador, calcular con el motor seleccionado y comparar las predicciones con resultados vigentes y balances. No calcula de forma autónoma ni modifica DWSIM.
+
+**0.18.0 — Ayuda contextual desde el inspector**, 16/11/2026. Los equipos y corrientes enlazan al capítulo correspondiente de la wiki de SimProX sin transmitir datos del proyecto. El menú Ayuda lleva al índice de 16 capítulos. No altera el cálculo DWSIM ni los motores.
+
+**0.17.5 — Revisión previa de especificaciones**, 16/11/2026. El diagnóstico del proyecto indica parámetros de operaciones ausentes o fuera de rango antes de solicitar un cálculo. No modifica las ecuaciones, los motores ni el contrato del gateway. [Grados de libertad y especificaciones en la wiki](https://wiki.lemeit.ar/sim/grados-libertad-especificaciones/).
+
+**0.17.3 — Ingreso desde enlaces directos**, 16/11/2026. Abrir una página protegida sin sesión muestra el ingreso con un aviso amigable y vuelve a esa página después de validar el acceso. Se mantienen permisos y respuestas de API; sin cambios en cálculos ni motores.
+
+La versión del portal es independiente de **DWSIM 10.2.15**. La versión efectivamente cargada se consulta en **Ayuda → Acerca de**. Los cambios anteriores están en el [historial completo](docs/CHANGELOG.md).
+
 ## Licencias
 
 Integración y símbolos DWSIM: GPL-3.0-or-later; ver LICENSE y
@@ -542,89 +628,3 @@ Las comprobaciones de acceso y de interfaz no equivalen a una nueva validación 
 - [Portal Lemeit](https://lemeit.ar/#sim).
 
 La aplicación conserva su identidad propia negro/blanco/rojo. La portada y las fichas aplican el diseño del portal que las contiene. SimProX no es Bestiario · Seres Térmicos, cuyo recorrido está en Profe Lamaita y cuya documentación vive en `lemeit/simus`. Las fichas externas son presentaciones del proyecto; el estado operativo y las guías vigentes se mantienen en este repositorio y la wiki.
-
-## Herramientas de unidades · 0.9.0
-
-En Herramientas → Configuración se elige el sistema de presentación. Los campos
-conservan la posibilidad de seleccionar unidades particulares. La presión del
-proceso es siempre absoluta; psi en una corriente significa psia.
-Herramientas → Calculadora funciona sin consultar el motor: usa un catálogo
-estático exportado de DWSIM para masas molares. Convierte dimensiones SI y
-anglosajonas, distingue temperatura de diferencia de temperatura, y permite
-fracciones másicas/molares, caudales y presiones parciales. La concentración por
-p/(RT) solo se muestra si se solicita una estimación de gas ideal.
-CSV/Excel mantienen las unidades canónicas que declaran sus cabeceras.
-
-### Rótulo técnico y reporte PDF
-
-La barra junto a Guardar ofrece iconos de nube para abrir la biblioteca y guardar; muestra el alias del alumno y su clase. «Rótulo…» permite completar alumno, ID, materia, grupo, institución, docente, lámina y revisión; el título y enunciado se toman del proyecto. En Exportar diagrama se puede incluir el rótulo en SVG, PNG o PDF, y agregar una hoja de balances al PDF después de calcular. Editar estos datos no invalida el resultado físico.
-
-### Archivo y presentación de láminas (0.47.4)
-
-Archivo distingue Proyecto, Mis proyectos (nube), Exportar y presentar, y Copias en esta computadora. «Guardar en la nube» conserva el proyecto del alumno; «Descargar copia del proyecto (.json)» genera un respaldo local. «Reporte PDF · diagrama y balances» abre directamente el formulario de lámina, con tamaño A4, A3 u Oficio, márgenes, orientación, vista previa, rótulo opcional compacto en la esquina inferior derecha y tablas opcionales de equipos, corrientes, balances y componentes. Los resultados numéricos requieren un cálculo vigente; la tabla de equipos puede exportarse sin calcular.
-
-### Una sola lámina de reporte (0.47.4)
-
-El reporte PDF distribuye diagrama, tablas seleccionadas y rótulo dentro de una única hoja A4, A3 u Oficio. La orientación automática analiza la proporción del diagrama, o se puede forzar horizontal/vertical. La vista previa muestra el resultado completo. Si demasiadas tablas impedirían una presentación legible, la exportación pide reducir la selección en lugar de generar hojas adicionales o cortar datos.
-
-### Cambiar de alumno (0.47.4)
-
-Desde Archivo → Abrir biblioteca en la nube, «Cambiar alumno…» libera la identidad de alumno sin cerrar el acceso a la clase. Luego se puede iniciar sesión con otro alias o registrar una identidad nueva. Antes de cambiar, guardar el proyecto actual: el cambio cierra el proyecto abierto y elimina el borrador del navegador para evitar mezclar trabajos entre usuarios. Los proyectos ya guardados en D1 se conservan.
-
-### Ajustes de legibilidad en reportes A4 (0.47.4)
-
-Los reportes priorizan el espacio del diagrama y reducen los altos de tablas. Las celdas miden su texto para no invadir márgenes; números prácticamente cero se muestran con ≈ 0 por legibilidad, sin modificar los valores almacenados en los resultados ni exportados en Excel o CSV. Si un reporte es demasiado grande, SimProX ofrece reducir tablas o elegir un papel mayor.
-
-### Ficha integral del proyecto (0.47.4)
-
-La barra de SimProX ofrece «Editar proyecto…» y el menú Proyecto da acceso a «Editar ficha y actividad…» o «Preparar reporte PDF…». En la ficha se integran tres pestañas: Actividad (enunciado, consignas, observaciones), Anotaciones del diagrama y Datos del informe (autor, ID, clase, institución y rótulo). Un solo «Guardar cambios» persiste estos metadatos no físicos junto con el proyecto; «Cancelar» descarta los cambios pendientes. «Preparar reporte PDF…» guarda esos datos y abre el mismo generador de reportes que se utiliza en Archivo. No modifica el motor ni la estructura de proyectos cloud.
-
-### Enunciado, consignas y observaciones en el reporte (0.47.4)
-
-Al preparar un Reporte PDF, la opción «Incluir actividad: enunciado, consignas y observaciones» aparece activada por defecto. SimProX toma el contenido guardado en Editar proyecto → Actividad e incluye esas tres secciones en la propia lámina si pueden leerse claramente. Si son demasiado extensas, mantiene el diagrama y las tablas en la primera hoja y agrega el texto íntegro en un anexo paginado. La vista previa informa cuándo habrá anexos. No se alteran los resultados físicos ni los datos guardados en la nube.
-
-### Edición de anotaciones sobre el diagrama (0.47.4)
-
-Con un proyecto abierto, elegí «Texto» en la barra y hacé clic en una posición del diagrama para insertar una anotación. Doble clic sobre una nota existente permite modificarla directamente. Ctrl+Enter confirma, Esc cancela, arrastrar mueve, Supr elimina la nota seleccionada. Editar proyecto → Anotaciones sigue permitiendo administrar todos los textos en conjunto. Estos cambios no alteran las condiciones físicas ni invalidan los resultados.
-
-### Estado y cuota de simulaciones (0.47.4)
-
-El botón Calcular presenta una luz de estado: neutra antes del primer cálculo, animada mientras DWSIM resuelve, verde cuando el cálculo terminó bien, roja si hubo error y de advertencia si los resultados quedaron desactualizados. Los resultados vigentes siguen indicándose al pie del diagrama. Para las clases se permiten hasta 12 solicitudes de cálculo por minuto por sesión (antes 4), manteniendo la limitación de seguridad del servidor.
-
-### Explorar resultados paso a paso (0.47.4)
-
-El botón Calcular vuelve a mostrar el símbolo triangular ▶, y una luz separada expresa el estado del cálculo. Una vez que DWSIM devuelve resultados vigentes, «Explorar proceso…» permite recorrer corrientes y equipos conectados mediante Anterior/Siguiente; el editor destaca cada elemento y muestra valores reales de las corrientes y balances. El recorrido es didáctico y no ejecuta unidades individualmente ni genera nuevas solicitudes de cálculo; en procesos con reciclo se informa expresamente que las iteraciones internas del motor no se representan. Ante cambios físicos o recálculo el explorador se cierra.
-
-### Puntos de conexión
-
-Los puertos de los equipos quedan marcados. Los puertos libres se dibujan con un borde más fuerte y los ocupados se atenúan. En el separador flash se rotulan Alimentación, Vapor y Líquido.
-
-### Desplazar el lienzo
-
-Mantené presionada la barra espaciadora y arrastrá con clic para mover la vista con el trackpad. Con mouse también podés arrastrar con la rueda presionada o con Alt y el botón izquierdo. «Ajustar» encuadra el diagrama.
-
-### Ecuaciones y balances en el explorador
-
-Usá «Anterior» y «Siguiente» en la parte superior del explorador para cambiar de etapa. En cada equipo, «Ecuaciones y balances» interpreta el resultado vigente de DWSIM. Muestra entradas, salidas y diferencias por componente, distingue el consumo o generación por reacción y explica las tolerancias de cierre. Los datos faltantes se indican de forma explícita.
-
-### Barra de herramientas y paneles
-
-La barra agrupa Archivo, Proyecto, Diagrama, Simulación y Vista. Las opciones completas están en los menús; Texto se inserta desde Diagrama y los datos del rótulo se editan desde Proyecto. La distribución inicial muestra balances y corrientes a la derecha. Abajo figuran el modelo, la duración del último cálculo disponible y su estado. En Ver podés mostrar, ocultar, separar o restablecer paneles.
-
-El panel de resultados ofrece dos vistas, Balances y Corrientes. Abrí una corriente para consultar sus propiedades. Los controles de posición, flotación, ventana separada y cierre están juntos en el encabezado del panel.
-
-El tanque identifica Equipos y la flecha de materia identifica Corrientes. Los selectores de la barra y la paleta lateral comparten símbolos y categorías. Las flechas de cada grupo abren su menú completo. Herramientas, Ayuda y Ejemplos también se pueden abrir desde la barra.
-
-## Recuperación rápida
-
-Administración → Operación y recuperación contiene comandos de Windows/Debian y una copia HTML para consulta local. Gateway Windows online 5911; Debian 5910. Consultar `/api/status` y `/api/dynamics/capabilities`. Ver [manual completo](docs/operacion-local.md). No detener durante cálculos ni borrar `.local/runtime`.
-
-Componentes de la interfaz: **Alt + Mayús + V** y el botón Simple/Completa alternan las vistas; **Ejemplos → Por número** muestra el listado completo en orden. En Gráficas, **Editar gráfica** abre títulos, ejes, colores y segunda serie.
-
-En Vista Simple, arrastrá el borde izquierdo de **Explorar proceso** para ajustar el ancho del panel. En celular aparece debajo del diagrama.
-
-En Vista Simple, una barra reúne navegación y acciones con tipografía Design Lemeit y botones con iconos. Gráficas abre en una ventana flotante y Agregar muestra una cuadrícula de símbolos. La dinámica y los diagramas de estados de compresión o expansión abren su gráfica al terminar el cálculo.
-
-La portada toma la versión candidata de Desktop de Cargo.toml. Si packages.lemeit.ar sirve el .deb, el kit sin conexión y sus dos archivos SHA-256, la portada actualiza el rótulo, los enlaces y los comandos sin otro cambio web. Si la publicación está incompleta, conserva el paquete de respaldo.
-
-- [Roadmap de actividades en SimProX Online](docs/roadmap-actividades.md)
