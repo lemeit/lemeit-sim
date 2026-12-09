@@ -75,6 +75,12 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
 
+## Cambios para la próxima versión
+
+- En modo Simple, el inspector usa tamaños de texto y alturas de controles uniformes.
+- En la columna rigurosa con condensador parcial, la salida 3 de vapor nace en el codo del tubo de cabeza y sale hacia la derecha.
+- Los globos de resultado se ubican fuera del símbolo y buscan evitar corrientes y rótulos. El globo de Qc y Qr apunta al condensador. El Ejemplo 22 alinea la corriente de destilado con su puerto.
+
 ## 0.65.3 — 2026-12-09
 
 - El editor aparece con el tema y la vista aplicados al recargar.
