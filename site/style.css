@@ -1317,7 +1317,7 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
 #units-dialog .field{margin:10px 0 5px}#units-dialog .stream-tabs [aria-selected=true]{border-color:var(--spx-accent);color:var(--spx-accent);background:var(--spx-accent-dim)}
 @media(max-width:540px){.mixture-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px}.mixture-row .field:first-child{grid-column:1/-1}.converter-grid{grid-template-columns:1fr}#units-dialog .stream-tabs{flex-wrap:wrap}}
 
-#guide-dialog{width:min(1440px,96vw);max-width:96vw;height:92dvh;max-height:92dvh}#guide-dialog>form{height:100%;max-height:calc(92dvh - 2px)}#guide-dialog .dialog-body{padding:0;overflow:hidden;scrollbar-gutter:auto;display:flex}#guide-host{width:100%;height:100%;flex:1;min-height:0;overflow:hidden}#guide-dialog .guide-back{margin-left:auto;font-size:11px;padding:3px 8px;min-height:24px;white-space:nowrap}
+#guide-dialog{width:min(1440px,96vw);max-width:96vw;height:92dvh;max-height:92dvh}.sim-shell #guide-dialog[data-fixed-dialog]>form{height:100%;max-height:none}#guide-dialog .dialog-body{padding:0;overflow:hidden;scrollbar-gutter:auto;display:flex}#guide-host{width:100%;flex:1;min-height:0;overflow:hidden}#guide-dialog .guide-back{margin-left:auto;font-size:11px;padding:3px 8px;min-height:24px;white-space:nowrap}
 @media(max-width:540px){#guide-dialog .dialog-heading h2{font-size:10px}#guide-dialog .guide-back{font-size:10px;padding:3px 5px}}
 
 /* 0.9.1: el foco permanece dentro del campo, separado de su etiqueta. */

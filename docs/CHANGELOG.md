@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 31.** Se anuncia la guía de ejercicios con índice completo y navegación fija.
+
 **Portal · revisión 30.** Novedad de Online 0.65.0 sobre la columna rigurosa y los resultados en el diagrama.
 
 **Portal · revisión 29.** Novedad de Online 0.64.0 sobre los reactores cinéticos.
@@ -68,6 +70,11 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.65.1 — 2026-12-08
+
+- La guía incluye los casos 21 a 23 en el índice, actualiza sus referencias y mantiene visibles la búsqueda y la navegación al desplazarse.
+- La historia de versiones queda en el portal.
 
 ## 0.65.0 — 2026-12-08
 
