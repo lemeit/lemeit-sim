@@ -6,6 +6,7 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 
 - Incorpora el editor 0.65.2 y el gateway compatible con 0.65.0: Ajuste y Especificación, columnas shortcut y rigurosa, reactores cinéticos CSTR y PFR y ejemplos 21 a 23. La biblioteca de equipos se adapta al ancho del panel.
 - Actualiza la guía de ejercicios, con 23 casos en el índice y navegación fija. La historia de versiones queda en el portal.
+- El editor arranca con el tema y la vista aplicados. Las cargas de las columnas y la conversión de los reactores aparecen en globos con línea guía. La salida de vapor del condensador parcial se dibuja en la cabeza.
 - El tirador de tamaño queda debajo del contenido y de los botones de los diálogos.
 - Gráficas y los diálogos de Desktop comparten las cabeceras y cierres de Online.
 - Los paquetes generan avisos y referencias de compilación. El kit Debian incorpora el índice de paquetes fuente de sus dependencias.

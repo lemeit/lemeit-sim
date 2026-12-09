@@ -228,8 +228,8 @@ function basePortList(n){
     return [{side:'in',index:0,x:g.a.x-n.x,y:g.a.y-n.y,medium},{side:'out',index:0,x:g.b.x-n.x,y:g.b.y-n.y,medium}];
   }
   const inputs=inputCount[n.type]??1, energy=energyPortSide[n.type];
-  // El condensador parcial agrega la salida 3 (vapor de cabeza) en la parte alta del lado derecho.
-  const ports=n.type==='RigorousColumn'&&n.condenser_type==='partial'?[...equipmentPorts[n.type],[1,.08]]:equipmentPorts[n.type];
+  // El condensador parcial agrega la salida 3 (vapor de cabeza) en la parte alta de la columna, sobre el tubo de cabeza.
+  const ports=n.type==='RigorousColumn'&&n.condenser_type==='partial'?[...equipmentPorts[n.type],[.204,0,'up']]:equipmentPorts[n.type];
   return ports.map(([x,y,direction],i)=>{
     const isEnergy=energy&&i===ports.length-1;
     const side=isEnergy?energy:i<inputs?'in':'out';
@@ -428,11 +428,11 @@ function renderCallout(n,g,r,feed,exportRoutes){
   const x=g?g.label.x:equipmentLabelX(n),y=g?g.label.y:t.h*scale+20;
   let html=`<text class="${g?'stream-label':'equipment-label'}" text-anchor="middle" x="${x}" y="${y}">${esc(n.name)}</text>`;
 
-  const unspecified=!r&&feed&&SimproxStreams.missing(n,graph.compounds).length>0,reading=unspecified?'sin especificar':r?`${shown('temperature_C',r.temperature_K-273.15,n,2)} · ${shown('pressure_kPa',r.pressure_Pa/1000,n,2)} · ${shown('mass_flow',r.mass_flow_kg_s,n)}`:feed&&(n.flash_spec||'TP')==='TP'&&(n.flow_basis||'mass')==='mass'?`${shown('temperature_C',n.temperature_C,n,1)} · ${shown('pressure_kPa',n.pressure_kPa,n,2)} · ${shown('mass_flow',n.mass_flow,n)}`:'';
+  let unspecified=!r&&feed&&SimproxStreams.missing(n,graph.compounds).length>0,reading=unspecified?'sin especificar':r?`${shown('temperature_C',r.temperature_K-273.15,n,2)} · ${shown('pressure_kPa',r.pressure_Pa/1000,n,2)} · ${shown('mass_flow',r.mass_flow_kg_s,n)}`:feed&&(n.flash_spec||'TP')==='TP'&&(n.flow_basis||'mass')==='mass'?`${shown('temperature_C',n.temperature_C,n,1)} · ${shown('pressure_kPa',n.pressure_kPa,n,2)} · ${shown('mass_flow',n.mass_flow,n)}`:'';
   // Resultado clave bajo el nombre del equipo: conversión de los reactores cinéticos y cargas de las columnas.
   const eq=!g&&resultValidity==='valid'?result?.equipment?.[n.id]:null,fmt=(v,d=1)=>Number(v).toLocaleString('es-AR',{maximumFractionDigits:d});
   const tag=!eq?'':Number.isFinite(eq.kinetic?.conversion)?`X = ${fmt(eq.kinetic.conversion*100)} %`:Number.isFinite(eq.rigorous?.condenser_duty_kW)?`Qc ${fmt(eq.rigorous.condenser_duty_kW,0)} · Qr ${fmt(eq.rigorous.reboiler_duty_kW,0)} kW`:Number.isFinite(eq.shortcut?.condenser_duty_kW)?`Qc ${fmt(eq.shortcut.condenser_duty_kW,0)} · Qr ${fmt(eq.shortcut.reboiler_duty_kW,0)} kW`:'';
-  if(tag)html+=`<text class="equipment-reading" text-anchor="middle" x="${x}" y="${y+15}">${tag}</text>`;
+  if(!reading&&tag)reading=tag;
   const composition=compositionLine(n,r,feed);
   if(reading||composition){
     const c=calloutGeometry(n,g,exportRoutes);
