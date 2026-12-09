@@ -1189,7 +1189,7 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
 #server-dialog .monitor-help{font-size:10px;color:var(--spx-text-dim);margin:10px 0}
 #server-dialog .monitor-help summary{cursor:pointer}
 #server-dialog .monitor-help p{font-size:10px;line-height:1.5}
-#server-dialog #server-refresh{margin-top:8px}
+#server-dialog #server-refresh,#server-dialog #server-copy{margin-top:8px}#server-dialog #server-copy{margin-left:8px}
 #about-dialog .about-credits{padding:11px 12px;background:var(--spx-surface-2);border-left:2px solid var(--spx-accent);font-size:11px;line-height:1.65}
 #about-dialog .about-credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:540px){#server-dialog #server-details dl{grid-template-columns:1fr 1.2fr;gap:6px 8px;font-size:10px}}
@@ -2756,3 +2756,4 @@ body[data-session-role="admin"] footer #cloud-user-label { display: none; }
 /* Hasta aplicar tema y modo, la interfaz queda oculta; si el script no corre, se muestra a los 2,5 s. */
 html[data-boot-guard]:not([data-ready]) body{visibility:hidden;animation:boot-reveal 0s linear 2.5s forwards}
 @keyframes boot-reveal{to{visibility:visible}}
+.services-toolbar #refresh{margin-right:auto}
