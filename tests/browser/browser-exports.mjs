@@ -43,6 +43,45 @@ async function browserPage(t, simulationResult=result,setup,view='complete'){
   return page;
 }
 
+test('Guía: índice completo y navegación fija en pantallas anchas y angostas',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await page.setViewportSize({width:1280,height:800});
+  await page.locator('#examples-menu > summary').click();
+  await page.locator('#examples-browser-button').click();
+  await page.locator('#examples-guide-link').click();
+  const guide=page.locator('#guide-dialog');
+  const index=guide.locator('.exercise-index');
+  const reader=guide.locator('.guide-reader');
+  const pager=guide.locator('.guide-pager');
+  const search=guide.getByRole('searchbox',{name:'Buscar ejercicio'});
+  assert.equal(await index.getByRole('link').count(),23);
+  assert.equal(await guide.getByRole('button',{name:'Redimensionar ventana'}).count(),0);
+  for(const size of [{width:1280,height:800},{width:390,height:680}]){
+    await page.setViewportSize(size);
+    const before=await pager.boundingBox();
+    await index.getByRole('link',{name:/22 · Columna rigurosa/}).click();
+    assert.match(await guide.locator('#guide-current').textContent(),/^22 ·/);
+    await guide.locator('#guide-next').click();
+    assert.match(await guide.locator('#guide-current').textContent(),/^23 ·/);
+    assert.equal(await guide.locator('#guide-next').getAttribute('aria-disabled'),'true');
+    assert.ok(await reader.evaluate(node=>node.scrollTop>0));
+    assert.deepEqual(await pager.boundingBox(),before);
+    const searchBox=await search.boundingBox();
+    assert.ok(searchBox && searchBox.y>=0 && searchBox.y+searchBox.height<=size.height);
+  }
+  await search.fill('21');
+  assert.equal(await index.getByRole('link').count(),1);
+  assert.match(await guide.locator('#guide-current').textContent(),/^21 ·/);
+  await guide.getByRole('button',{name:'Cerrar guía',exact:true}).click();
+  assert.equal(await guide.isVisible(),false);
+  await page.setViewportSize({width:1280,height:800});
+  await page.reload({waitUntil:'networkidle'});
+  await page.locator('#help-menu > summary').click();
+  assert.equal(await page.locator('#help-menu').getByRole('link',{name:'Historia de versiones'}).count(),0);
+  await page.locator('#about-button').click();
+  assert.equal(await page.locator('#about-dialog [data-online-version]').textContent(),'SimProX Online · '+onlineVersion);
+});
+
 test('Portada: se pueden copiar ambos bloques de instalación',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   const url=new URL('/portada.html',page.url());
@@ -1854,7 +1893,7 @@ test('Modo Simple: Ayuda queda junto al tema, Acerca de lista 5 novedades y hay 
   assert.match(await tea.innerText(),/Ayudar a SimProX con un tecito/);
   assert.equal(await tea.locator('.tecito-icon').count(),1);
   assert.equal(await page.locator('#about-dialog h3:has-text("Últimas novedades") + ul > li').count(),5);
-  assert.equal(await page.locator('#about-dialog .about-more a[href="/historia.html"]').count(),1);
+  assert.equal(await page.locator('#help-menu a[href="/historia.html"], #about-dialog a[href="/historia.html"]').count(),0);
 });
 
 test('Inspector avanzado de máquinas e intercambiador: modos, campos y vuelta a Simple',async t=>{

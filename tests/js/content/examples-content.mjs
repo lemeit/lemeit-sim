@@ -18,6 +18,15 @@ test('menú, selector y guía incluyen los trece ejemplos en orden',()=>{
   for(let i=5;i<projects.length;i++)assert.ok(guide.includes(`id="${projects[i]}"`));
 });
 
+test('el índice enlaza todos los ejercicios en orden',()=>{
+  const guide=read('ejemplos.html');
+  const index=guide.match(/<nav class="exercise-index"[^>]*>(.*?)<\/nav>/s)[1];
+  const links=[...index.matchAll(/href="#([^"]+)"/g)].map(match=>match[1]);
+  const sections=[...guide.matchAll(/<section id="([^"]+)"><details/g)].map(match=>match[1]);
+  assert.deepEqual(links,sections);
+  assert.deepEqual(links.slice(-3),['ShortcutColumn','RigorousColumn','KineticReactors']);
+});
+
 test('caso 06 utiliza operaciones admitidas y conexiones únicas',()=>{
   const g=JSON.parse(read('examples/MulticomponentBalance.json'));
   assert.equal(g.version,1);assert.equal(g.model,'NRTL');
