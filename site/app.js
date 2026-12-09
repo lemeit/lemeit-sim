@@ -229,7 +229,7 @@ function basePortList(n){
   }
   const inputs=inputCount[n.type]??1, energy=energyPortSide[n.type];
   // El condensador parcial agrega la salida 3 (vapor de cabeza) en el codo del tubo de cabeza, antes del condensador, y sale hacia la derecha.
-  const ports=n.type==='RigorousColumn'&&n.condenser_type==='partial'?[...equipmentPorts[n.type],[.756,0,'right']]:equipmentPorts[n.type];
+  const ports=n.type==='RigorousColumn'&&n.condenser_type==='partial'?[...equipmentPorts[n.type],[.75,.02,'right']]:equipmentPorts[n.type];
   return ports.map(([x,y,direction],i)=>{
     const isEnergy=energy&&i===ports.length-1;
     const side=isEnergy?energy:i<inputs?'in':'out';
@@ -393,7 +393,9 @@ function calloutGeometry(n,g=isStream(n)?streamGeometry(n):null,exportRoutes=nul
   }else{const t=TYPES[n.type],scale=symbolScale(n);anchor={x:t.w*scale*.8,y:t.h*scale*.2};}
   // Los equipos anclan el globo en el borde de su símbolo y lo buscan fuera de él.
   const own=g?null:{w:TYPES[n.type].w*symbolScale(n),h:TYPES[n.type].h*symbolScale(n)};
-  const anchors=own?[[.5,0],[.5,1],[1,.5],[0,.5]].map(([a,b])=>({x:own.w*a,y:own.h*b})):[anchor];
+  // Columnas: el globo de Qc/Qr apunta al símbolo del condensador (óvalo en 75 %, 17,5 % del dibujo).
+  const columnAnchor=n.type==='RigorousColumn'||n.type==='ShortcutColumn';
+  const anchors=own?(columnAnchor?[[.816,.122]]:[[.5,0],[.5,1],[1,.5],[0,.5]]).map(([a,b])=>({x:own.w*a,y:own.h*b})):[anchor];
   const compText=compositionLine(n,result?.streams?.[n.id],isFeed(n)),width=Math.max(145,Math.ceil(compText.length*5.6)),extra=compText?13:0,dx=g?0:n.x,dy=g?0:n.y;
   const viewport={left:viewX-dx,top:viewY-dy,right:viewX+1000/zoom-dx,bottom:viewY+520/zoom-dy};
   const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
