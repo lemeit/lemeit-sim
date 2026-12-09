@@ -20,9 +20,10 @@ test('el gráfico ubica el tronco, la bifurcación de Desktop y sus ramas',()=>{
   for(const l of plan.links)assert.ok(l.to.x>l.from.x,'las ramas avanzan hacia la derecha');
   assert.ok(H.layout(doc,'resumen').nodes.length<plan.nodes.length);
 });
-test('la portada, Ayuda y el Worker enlazan la historia',()=>{
+test('la historia queda en el portal y el Worker la sirve',()=>{
   assert.match(read('site/portada.html'),/data-version-history="resumen"/);
   assert.match(read('site/historia.html'),/data-version-history="completo"/);
-  assert.match(read('site/index.html'),/href="\/historia\.html"/);
+  assert.match(read('site/portada.html'),/href="\/historia\.html"/);
+  assert.doesNotMatch(read('site/index.html'),/href="\/historia\.html"/);
   assert.match(read('deploy/worker.mjs'),/'\/historia\.html','\/historia\.js','\/historia\.css','\/versiones\.json'/);
 });

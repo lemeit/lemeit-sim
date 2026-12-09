@@ -3,7 +3,11 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 30.** Se registra la candidata Desktop 0.61.0-alpha.4 con las novedades de Online 0.64.0 y se enlazan las fuentes y los avisos de los instaladores.
+**Portal · revisión 32.** Se registra la candidata Desktop 0.61.0-alpha.4 con la guía actualizada y las novedades de Online 0.65.1. Descargas enlaza las fuentes y los avisos de los instaladores.
+
+**Portal · revisión 31.** Se anuncia la guía de ejercicios con índice completo y navegación fija.
+
+**Portal · revisión 30.** Novedad de Online 0.65.0 sobre la columna rigurosa y los resultados en el diagrama.
 
 **Portal · revisión 29.** Novedad de Online 0.64.0 sobre los reactores cinéticos.
 
@@ -68,6 +72,20 @@ Para SimProX, las correcciones incrementan el tercer número y las nuevas capaci
 1.0.0 quedará reservada para la primera versión estable para alumnos.
 Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la versión de SimProX.
 El motor DWSIM conserva su propio número de versión.
+
+## 0.65.1 — 2026-12-08
+
+- La guía incluye los casos 21 a 23 en el índice, actualiza sus referencias y mantiene visibles la búsqueda y la navegación al desplazarse.
+- La historia de versiones queda en el portal.
+
+## 0.65.0 — 2026-12-08
+
+- **Columna rigurosa**: nuevo condensador **parcial** con tercera salida de vapor de cabeza y caudal de vapor configurable (el destilado líquido es el resto), **eficiencia de etapa** de Murphree (0,05 a 1; el condensador y el reboiler siguen siendo etapas de equilibrio) y **subenfriamiento** del destilado con condensador total.
+- El diagrama muestra bajo el nombre del equipo la conversión de los reactores cinéticos (X) y las cargas Qc y Qr de las columnas.
+- Gráficas: nueva fuente «Perfil de temperatura» etapa por etapa de cada columna rigurosa.
+- Corrección: la ventana de resultados en modo no maximizado ya no superpone el pie de página con el contenido.
+- Los reactores calculan en estado estacionario: no hay curvas temporales. Un perfil axial del PFR y un CSTR transitorio quedan para una versión posterior.
+- La versión mínima del gateway sube a 0.65.0: hay que actualizar y reiniciar los gateways de Windows y Debian y reconstruir la imagen de la nube.
 
 ## 0.64.0 — 2026-12-08
 

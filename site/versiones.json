@@ -1794,6 +1794,20 @@
    "resumen": "Reactores cinéticos CSTR y PFR, en Simple y Avanzado: una alimentación y una salida de materia, reacción irreversible de ley de potencias con…"
   },
   {
+   "id": "0.65.0",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.64.0",
+   "resumen": "Columna rigurosa: nuevo condensador parcial con tercera salida de vapor de cabeza y caudal de vapor configurable (el destilado líquido es el…"
+  },
+  {
+   "id": "0.65.1",
+   "rama": "online",
+   "fecha": "2026-12-08",
+   "padre": "0.65.0",
+   "resumen": "La guía incluye los casos 21 a 23 en el índice, actualiza sus referencias y mantiene visibles la búsqueda y la navegación al desplazarse."
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
@@ -2093,7 +2107,7 @@
    "rama": "desktop",
    "fecha": "2026-12-08",
    "padre": "0.54.30-alpha.3",
-   "resumen": "Incorpora el editor y el gateway 0.64.0: Ajuste y Especificación, columnas shortcut y rigurosa, reactores cinéticos CSTR y PFR y ejemplos 21 a 23.…"
+   "resumen": "Incorpora el editor 0.65.1 y el gateway compatible con 0.65.0: Ajuste y Especificación, columnas shortcut y rigurosa, reactores cinéticos CSTR y…"
   },
   {
    "id": "0.54.30-alpha.3",
