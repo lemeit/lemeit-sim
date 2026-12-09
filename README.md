@@ -51,6 +51,37 @@ Los proyectos guardados y la vista Simple no cambian: los modos avanzados son ca
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
+### Actualizar los motores cuando sube la versión mínima del gateway
+
+Cuando una versión cambia `server.py` (por ejemplo, al sumar columnas o reactores), sube `data-gateway-min-version` y hay que actualizar **los tres motores**. El Estado de motores (Ayuda) muestra la versión de cada gateway y los equipos que reconoce.
+
+| Motor | Cómo se actualiza |
+| --- | --- |
+| Windows y Debian | Actualizar el código del gateway (`git pull` o paquete nuevo) y reiniciar el servicio, según las secciones de ejecución local más abajo. |
+| Nube (Cloud Run) | Reconstruir y volver a desplegar la imagen: el código del gateway va dentro de la imagen y no se actualiza solo. |
+
+Cloud Run, desde Cloud Shell (proyecto `simprox`, región `us-central1`, servicio `simprox-motor`):
+
+```bash
+gcloud config set project simprox
+cd ~/lemeit-sim 2>/dev/null && git pull || { git clone https://github.com/lemeit/lemeit-sim.git ~/lemeit-sim && cd ~/lemeit-sim; }
+gcloud builds submit --config deploy/cloud/cloudbuild.yaml --substitutions=_IMAGE=us-central1-docker.pkg.dev/simprox/simprox/motor .
+gcloud run deploy simprox-motor --image us-central1-docker.pkg.dev/simprox/simprox/motor --region us-central1
+```
+
+El despliegue conserva memoria, límites, secretos y variables ya configurados; no hay que repetirlos. Para comprobarlo, abrir Ayuda → Estado de motores y tocar «Comprobar nube»: debe figurar «Disponible», con la versión del gateway igual o posterior a la mínima y los equipos nuevos en «Equipos reconocidos». Luego calcular un ejemplo con el modo «Fijar respaldo · Nube». La instalación inicial (facturación, Artifact Registry, secreto de origen y variables del Worker) está en [docs/motor-nube-respaldo.md](docs/motor-nube-respaldo.md).
+
+### Equipos de cálculo por versión (gateway mínimo)
+
+| Versión | Equipos y bloques nuevos | Ejemplo |
+| --- | --- | --- |
+| 0.62 | Bloques lógicos Ajuste y Especificación | — |
+| 0.63.0 | Columna shortcut (Fenske–Underwood–Gilliland) | 21 |
+| 0.63.1 | Columna rigurosa etapa por etapa | 22 |
+| 0.64.0 | Reactores CSTR y PFR cinéticos (ley de potencias con Arrhenius) | 23 |
+
+Las columnas y los reactores cinéticos completan datos en el XML del flowsheet de DWSIM (`column.py`, `reactor.py`), por lo que el motor debe correr en la misma máquina que el gateway. La documentación didáctica está en la [wiki de SimProX](https://wiki.lemeit.ar/sim/).
+
 El portal usa un único ingreso por usuario y clave. Cada clase tiene un usuario corto editable que se comparte con su clave. El panel de administración permite cambiar el nombre visible sin cambiar ese usuario. Antes de publicar 0.54.11, aplicar `migrations/0005_class_usernames.sql` a la base D1 de acceso.
 
 
