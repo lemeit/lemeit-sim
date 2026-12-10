@@ -22,7 +22,8 @@ globalThis.SimEngineCompatibility=(()=>{
     ['CSTR','Reactor CSTR cinético'],
     ['PFR','Reactor PFR cinético'],
     ['simple_material_recycle','Recirculación simple · sin reacción'],
-    ['adjust_block','Bloque de ajuste']
+    ['adjust_block','Bloque de ajuste'],
+    ['pump_energy_stream','Corriente de energía en la bomba']
   ].map(([type,label])=>Object.freeze({type,label})));
   const validVersion=value=>typeof value==='string'&&/^\d+\.\d+\.\d+$/.test(value);
   function compareVersions(gateway,portal){
@@ -33,7 +34,7 @@ globalThis.SimEngineCompatibility=(()=>{
   }
   function capability(status,type){
     if(!status||!Array.isArray(status.supported_equipment))return 'unknown';
-    const capabilities=['simple_material_recycle','adjust_block'].includes(type)?(status.supported_features||[]):status.supported_equipment;
+    const capabilities=['simple_material_recycle','adjust_block','pump_energy_stream'].includes(type)?(status.supported_features||[]):status.supported_equipment;
     return Array.isArray(capabilities)&&capabilities.includes(type)?'supported':'unsupported';
   }
   function comparison(windows,debian){

@@ -281,9 +281,9 @@ def ports(kind):
     if kind == 'EnergyStream':
         return {'in': ('energy', 1), 'out': ('energy', 1)}
     result = {'in': ('material', 3 if kind == 'Mixer' else 2 if kind == 'HeatExchanger' else 1), 'out': ('material', 3 if kind == 'RigorousColumn' else 2 if kind in ('Splitter', 'Separator', 'HeatExchanger', 'ShortcutColumn') or kind in REACTORS else 1)}
-    if kind in ('Heater', 'Compressor'): result['energy-in'] = ('energy', 1)
+    # Bomba (desde 0.66): la corriente de energía es opcional y se ofrece en modo avanzado, como en DWSIM.
+    if kind in ('Heater', 'Compressor', 'Pump'): result['energy-in'] = ('energy', 1)
     if kind in ('Cooler', 'Expander'): result['energy-out'] = ('energy', 1)
-    # La bomba con presión prescrita calcula su trabajo; no requiere corriente de energía.
     return result
 
 
@@ -798,7 +798,7 @@ def gateway_status():
         'uptime_s': max(0, int(time.time() - GATEWAY_STARTED_AT)),
         'state': 'busy' if LOCK.locked() else 'ready',
         'supported_equipment': sorted(KINDS),
-        'supported_features': ['simple_material_recycle', 'adjust_block'],
+        'supported_features': ['simple_material_recycle', 'adjust_block', 'pump_energy_stream'],
     }
 
 

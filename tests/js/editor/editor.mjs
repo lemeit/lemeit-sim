@@ -85,3 +85,12 @@ test('la referencia sigue el cuerpo de la flecha de alimentación y rota con ell
  const b=run(`graph.edges=[];const n=nodeById('c1');Object.assign(n,{startX:100,startY:100,endX:100,endY:350});const g=streamGeometry(n);return {g,c:calloutGeometry(n,g)};`);
  assert.deepEqual(b.c.anchor,b.g.arrowAnchor);assert.equal(b.g.arrowDirection.x,0);assert.equal(b.g.arrowDirection.y,1);assert.ok(b.c.anchor.x>100);
 });
+test('la corriente de energía de la bomba se ofrece solo en modo avanzado o si ya está conectada',()=>{
+ const run=editor();
+ const a=run(`graph.nodes=[{id:'p',name:'Bomba',type:'Pump',x:300,y:100}];graph.edges=[];const simple=portList(nodeById('p')).map(p=>p.side);document.body={dataset:{workspaceView:'complete'}};const advanced=portList(nodeById('p'));return {simple,advanced};`);
+ assert.deepEqual(a.simple,['in','out']);
+ assert.deepEqual(a.advanced.map(p=>[p.side,p.medium,p.direction]),[['in','material',undefined],['out','material',undefined],['energy-in','energy','down']]);
+ assert.deepEqual({x:a.advanced[2].x,y:a.advanced[2].y},{x:40,y:80});
+ const b=run(`graph.nodes=[{id:'q',name:'Trabajo',type:'EnergyStream',x:80,y:350},{id:'p',name:'Bomba',type:'Pump',x:300,y:100}];graph.edges=[{from:'q',to:'p',fromPort:'out',toPort:'energy-in'}];return {sides:portList(nodeById('p')).map(p=>p.side),b:streamGeometry(nodeById('q')).b};`);
+ assert.deepEqual(b.sides,['in','out','energy-in']);assert.deepEqual(b.b,{x:340,y:180});
+});

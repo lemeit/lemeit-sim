@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![SimProX Online 0.65.3](https://img.shields.io/badge/online-0.65.3-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
+[![SimProX Online 0.66.0](https://img.shields.io/badge/online-0.66.0-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -32,7 +32,7 @@ El interruptor **Simple | Avanzado** de la barra cambia de vista sin perder el p
 | Válvula | Caída de presión, presión de salida o Kv con apertura |
 | Divisor | Fracciones, caudal másico o caudal molar de una salida |
 | Mezclador | Presión de salida: promedio, máxima o mínima |
-| Bomba | Presión de salida, aumento de presión o potencia |
+| Bomba | Presión de salida, aumento de presión o potencia; corriente de energía opcional (potencia de eje) |
 | Compresor | Presión de salida, aumento, relación de presiones o potencia; adiabático o politrópico |
 | Expansor | Presión de salida, caída de presión o potencia generada |
 | Intercambiador | Calor, temperatura de salida caliente o fría, o área y U; sentido del flujo y caída por lado |
@@ -47,7 +47,7 @@ Los proyectos guardados y la vista Simple no cambian: los modos avanzados son ca
 | Acceso | [sim.lemeit.ar/online](https://sim.lemeit.ar/online) (el simulador; [sim.lemeit.ar](https://sim.lemeit.ar) es la portada y las descargas) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.65.3 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
+| Estado | SimProX Online 0.66.0 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
@@ -157,6 +157,7 @@ original y sugerencias orientativas, que no prueban su causa.
 | 0.63.1 | Columna rigurosa etapa por etapa | 22 |
 | 0.64.0 | Reactores CSTR y PFR cinéticos (ley de potencias con Arrhenius) | 23 |
 | 0.65.0 | Columna rigurosa con condensador parcial, eficiencia de etapa y subenfriamiento; conversión y cargas en el diagrama; perfil de temperatura en Gráficas | 22 |
+| 0.66.0 | Corriente de energía en la bomba (modo avanzado), como en compresor y expansor | — |
 
 En el diagrama, las columnas muestran las cargas Qc y Qr y los reactores cinéticos muestran la conversión X en globos con línea guía. En la columna rigurosa con condensador parcial, la salida 3 de vapor nace en el codo del tubo de cabeza y sale hacia la derecha. La línea guía de Qc y Qr apunta al condensador.
 
