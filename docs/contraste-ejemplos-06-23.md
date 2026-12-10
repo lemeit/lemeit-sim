@@ -1,6 +1,6 @@
 # Contraste de los ejemplos 06 a 23 con DWSIM de escritorio
 
-Estado: los casos **01 a 16** están contrastados con DWSIM de escritorio (Automation3); los resultados de 06 a 16 están en [ejemplos validados](ejemplos-validados.md). Los casos **17 a 23** siguen pendientes y requieren el tratamiento aparte de la tabla.
+Estado: los casos **01 a 16 y 21 a 23** están contrastados con DWSIM de escritorio (Automation3); los resultados están en [ejemplos validados](ejemplos-validados.md). Los casos **17 a 20** (recirculación y tanque dinámico) siguen pendientes y requieren el tratamiento aparte de la tabla.
 
 ## Qué se compara y qué no
 
@@ -86,5 +86,5 @@ python tools/probar_modelos.py --engine-root "C:\GitHub\lemeit-sim\.local\runtim
 
 3. Hecho para 06 a 16 (10/12/2026): comparación con las tolerancias de la tabla, sin relajarlas.
 4. Hecho para 06 a 16: documentado caso por caso y corregida la aclaración de la guía.
-5. Ejecutar 21 a 23 (etapa A), revisar los DWXML y agregar la etapa B.
+5. Hecho para 21 a 23 (10/12/2026), con variables propias de las columnas.
 6. Diseñar el tratamiento de 17 a 20 (recirculación y tanque dinámico).

@@ -98,6 +98,26 @@ Primera corrida y corrección: una primera versión de la herramienta no borraba
 
 Quedan fuera de este contraste los casos 17 a 23: recirculación, tanque dinámico, columnas y reactores cinéticos (ver el plan).
 
+## Casos 21 a 23 · columnas y reactores cinéticos con DWSIM de escritorio
+
+Corrida del 10/12/2026 en Windows con SimProX 0.65.3, el mismo motor y la misma instalación de DWSIM de escritorio que en 06 a 16. Informe completo: [contraste-21-23.json](validation/contraste-21-23.json).
+
+Estos casos se arman en dos pasos: el motor crea el proceso, se exporta, se le inyectan las especificaciones de la columna o de la cinética y se recarga antes de resolver. Se contrasta el **último** DWXML, el ya modificado, con las corrientes de producto borradas (y el DeltaQ de los reactores) antes de entregarlo a DWSIM de escritorio.
+
+| Caso | Corrientes de producto recalculadas | Variables comparadas | Resultado |
+| --- | ---: | --- | --- |
+| 21 · Columna shortcut | 2 | Corrientes, potencia térmica, número de etapas, etapas mínimas, reflujo mínimo, cargas del condensador y del reboiler | Coincide |
+| 22 · Columna rigurosa | 2 | Corrientes, potencia térmica, temperatura y presión de cada una de las 20 etapas | Coincide |
+| 23 · Reactores cinéticos | 2 | Corrientes y calor de cada reactor (DeltaQ) | Coincide |
+
+La diferencia máxima fue 0 en todas las variables. Comprobación de que DWSIM de escritorio calculó las salidas: en la shortcut, el destilado se entregó con 298,15 K y caudal 0 y volvió con 353,02 K y 0,4596 kg/s, y el fondo con 383,35 K y 0,5404 kg/s; en los reactores, las salidas entraron con caudal 0 y volvieron con 1 kg/s a 323,15 K.
+
+Alcances y límites:
+
+- La columna rigurosa parte de las estimaciones por etapa guardadas en el archivo, por lo que un perfil idéntico no demuestra por sí solo que haya reconvergido. Lo demuestra que las corrientes de producto entraron en cero y fueron recalculadas.
+- Para los reactores cinéticos no se comparan variables internas (conversión, perfil axial del PFR), solo las corrientes y el calor.
+- Convergencia en casos exigentes: `tools/casos_dificiles.py`; de las 14 variantes probadas en ambos (la de 80 etapas no pudo probarse en escritorio) no apareció ninguna que converja en escritorio y no en SimProX. No es una validación del modelo físico.
+
 ## Repetir la comparación
 
 Requiere Python 3.11+, el motor MCP de SimProx, DWSIM Open Source 10.2.15.0 instalado
