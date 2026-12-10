@@ -28,6 +28,19 @@ class CapturaXmlTests(unittest.TestCase):
         self.assertEqual(captura.xml, '<x/>')
         self.assertEqual(motor.llamadas, ['dwsim_flowsheet_get_xml', 'dwsim_flowsheet_close'])
 
+    def test_con_varios_cierres_queda_el_ultimo(self):
+        class Motor:
+            def __init__(self): self.version = 0
+            def call(self, tool, **arguments):
+                if tool == 'dwsim_flowsheet_get_xml':
+                    self.version += 1
+                    return {'xml': '<v%d/>' % self.version}
+                return {}
+        captura = contrastar.CapturaXml(Motor())
+        captura.call('dwsim_flowsheet_close', flowsheet_id='f1')
+        captura.call('dwsim_flowsheet_close', flowsheet_id='f2')
+        self.assertEqual(captura.xml, '<v2/>')
+
     def test_marca_xml_truncado(self):
         captura = contrastar.CapturaXml(MotorFalso({'xml': '<x', 'truncated': True}))
         captura.call('dwsim_flowsheet_close', flowsheet_id='f1')
@@ -63,9 +76,11 @@ class CompararTests(unittest.TestCase):
         self.assertFalse(resultado['cumple'])
         self.assertTrue(any('temperature_K' in texto for texto in resultado['incumplimientos']))
 
-    def test_casos_disponibles_son_del_06_al_16(self):
+    def test_casos_disponibles(self):
         self.assertEqual(list(contrastar.DIRECTOS), [f'{n:02d}' for n in range(6, 17)])
-        for archivo in contrastar.DIRECTOS.values():
+        self.assertEqual(list(contrastar.APARTE), ['21', '22', '23'])
+        self.assertEqual(contrastar.elegir(''), list(contrastar.DIRECTOS))
+        for archivo in contrastar.CASOS.values():
             self.assertTrue((ROOT / 'site' / 'examples' / f'{archivo}.json').is_file(), archivo)
 
 
