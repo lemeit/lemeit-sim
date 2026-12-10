@@ -75,6 +75,21 @@ class ColumnTests(unittest.TestCase):
         with self.assertRaisesRegex(ColumnError, "tamaño"):
             reload_with_patches(lambda tool, **kw: {"xml": "", "truncated": True}, lambda: None, load, {})
 
+    def test_reload_uses_shared_exchange_dir_readable_by_engine(self):
+        import os, stat, tempfile
+        seen = {}
+        def load(path):
+            seen["path"] = path
+            seen["dir_mode"] = stat.S_IMODE(os.stat(os.path.dirname(path)).st_mode)
+            seen["file_mode"] = stat.S_IMODE(os.stat(path).st_mode)
+            return "new"
+        with tempfile.TemporaryDirectory() as shared:
+            reload_with_patches(lambda tool, **kw: {"xml": XML}, lambda: None, load, {"col-1": column_values(column())}, exchange_dir=shared)
+            self.assertTrue(seen["path"].startswith(shared + os.sep))
+            self.assertEqual(seen["dir_mode"], 0o755)
+            self.assertEqual(seen["file_mode"], 0o644)
+            self.assertEqual(os.listdir(shared), [])
+
     def test_summary_reads_engine_properties(self):
         unit = {"properties": {k: {"value": str(v)} for k, v in {"Minimum Reflux Ratio": 1.15, "Minimum Stages": 9.5, "Actual Stages": 16, "Optimal Feed Stage": 8,
                                                                  "Condenser Duty": 535, "Reboiler Duty": 565}.items()}}

@@ -12,6 +12,14 @@ Mantener lemeit/lemeit-sim como repositorio fuente único. Compilar desde refere
 
 GitHub Actions: ejecutar pruebas JavaScript, Python y de integración; construir en Windows x64 y en Debian 12 amd64 o entorno compatible. Empaquetar gateway Python, motor DWSIM y recursos bajo sus licencias, sin rutas de desarrollo ni credenciales compartidas. Probar en instalaciones limpias, sin Internet, con Ejemplos 01 y 20, apertura/guardado .sim, actualización desde la versión anterior y cierre de procesos. Generar artefactos, SHA-256, notas, licencias, enlace a fuentes y trazabilidad de versión del motor. Publicar como borrador hasta aprobar las pruebas.
 
+### Fuentes y avisos por compilación
+
+`AVISOS.md` acompaña el instalador, el paquete Debian y el kit. `FUENTES.txt` registra el commit de SimProX y la revisión de DWSIM. El build genera el ZIP de fuentes propias desde un checkout limpio y conserva el `Cargo.lock` usado. Si se compila con cambios locales, el aviso lo indica.
+
+Para publicar una versión, enlazar su ZIP de fuentes junto al binario y su SHA-256. Verificar también las fuentes completas de DWSIM (incluidos los submódulos), las fuentes de las dependencias que correspondan, los avisos de terceros y las condiciones de redistribución de los runtimes. El kit genera `FUENTES-DEBIAN.tsv` a partir de los `.deb` que incorpora. Comprobar que las versiones fuente de ese índice estén accesibles antes de publicar o acompañarlas en el medio físico que se entrega.
+
+La DLL OSLO del motor actual está en revisión. La publicación de nuevos binarios con esa DLL depende de confirmar los permisos para esa copia o de reemplazarla en el motor y validar los cálculos. Los instaladores de desarrollo permiten probar el empaquetado mientras se resuelve esa revisión.
+
 ## Windows
 
 Instalador NSIS .exe inicialmente; MSI opcional para instituciones. Tauri Updater con endpoint HTTPS de metadatos y firma de artefactos. La clave privada queda fuera del repositorio (secreto de CI y respaldo seguro); la pública se incorpora al ejecutable. No confundir firma de actualización con Authenticode/SmartScreen. Revisar certificado de firma de código por separado. No actualizar durante cálculos o con proyecto sin guardar. Mantener canal estable separado de pruebas, y no instalar automáticamente una versión más antigua. No depender de un único latest.json si las releases del portal y Desktop comparten repositorio.
@@ -43,3 +51,14 @@ Conservar el mismo árbol para retener paquetes y hashes de índices anteriores.
 5. Probar actualización real de dos builds firmados en sistemas limpios antes de abrir canal estable.
 
 Referencias: https://v2.tauri.app/plugin/updater/ ; https://v2.tauri.app/distribute/pipelines/github/ ; https://wiki.debian.org/DebianRepository/UseThirdParty .
+
+## Compilar la misma versión para Windows y Debian
+
+Al marcar el PR de Desktop como listo para revisión, las tareas **Instalador Desktop para Windows** y **Paquete autónomo Desktop para Debian** compilan la misma revisión. Durante el borrador, ambas tareas de empaquetado quedan en pausa. Si se ejecutan manualmente desde Actions, elegir la misma rama para ambos flujos. En la primera se genera `simprox-windows-x64`. En la segunda se generan `simprox-debian12-amd64` y `simprox-debian12-amd64-offline`. Los tres se descargan desde **Artifacts** de sus respectivas ejecuciones. Conservá el `.exe`, el `.deb`, el kit `.tar.gz`, sus `.sha256` y los dos ZIP de fuentes. Debian escribe `~alpha.` en lugar de `-alpha.` en el nombre del paquete.
+
+Cuando la candidata esté autorizada para publicación, extraé esos tres artefactos en una misma carpeta. En Windows se puede reutilizar el perfil de AWS CLI `simprox-r2` que ya apunta al bucket `sim-desktop-installers`. El script valida la versión y los tres SHA-256 y sube los archivos por la API S3 de R2, con multipart para archivos grandes. Usá `-WhatIf` para revisar los destinos y luego quitá ese argumento para hacer la subida.
+
+```powershell
+$r2 = Read-Host 'URL del endpoint S3 de Cloudflare'
+pwsh -File desktop/scripts/upload-release-r2.ps1 -Version 0.61.0-alpha.5 -ReleaseDirectory 'C:\Temp\SimProX-release' -Endpoint $r2 -WhatIf
+```

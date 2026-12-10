@@ -7,7 +7,7 @@
 
 **SimProX Desktop** es la versión instalable de SimProX: el mismo editor en español, con gateway y motor DWSIM locales, para trabajar sin conexión. El Ing. Luciano Lamaita lo desarrolla con fines pedagógicos y sin finalidad comercial. Sitio y descargas: https://sim.lemeit.ar/#descargas · [Historial de Desktop](CHANGELOG.md) · [Distribución](DISTRIBUTION.md) · [SimProX Online y repositorio](../README.md).
 
-Base científica y frontend compartido: SimProX 0.54.30. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
+Candidata de pruebas para Windows x64, Debian 12 amd64 y el kit Debian sin conexión: **0.61.0-alpha.5**. Integra el editor de Online 0.65.3 y el gateway compatible con 0.65.0, con Ajuste, Especificación, columnas de destilación, reactores cinéticos y los ejemplos 21 a 23. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
 
 **Debian 12 amd64:** compilación 0.54.30-alpha.3 con motor incluido. El flujo de distribución prepara un paquete Debian y un kit con las dependencias del sistema.
 
@@ -21,11 +21,28 @@ El paquete `simprox_0.54.30~alpha.3_amd64.deb` incluye el editor, el gateway Pyt
 sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./simprox_0.54.30~alpha.3_amd64.deb
 ```
 
-Para una instalación sin conexión con dependencias faltantes, copiar el kit `simprox_0.54.30-debian12-amd64-offline.tar.gz` y su SHA-256. El kit está preparado para Debian 12 amd64. Si existen bibliotecas instaladas más recientes, APT verifica su compatibilidad antes de aplicar cambios.
+### Modo de compatibilidad gráfica (opcional)
+
+En algunos equipos la composición acelerada de WebKitGTK deja puntos blancos en movimiento al abrir diálogos y menús. Online se ve bien en esos mismos equipos. Para esos casos el lanzador `/usr/bin/simprox` admite un modo de compatibilidad que desactiva esa composición (`WEBKIT_DISABLE_COMPOSITING_MODE=1`). Viene desactivado: no cambia nada si no se pide.
 
 ```bash
-sha256sum -c simprox_0.54.30-debian12-amd64-offline.tar.gz.sha256
-tar -xzf simprox_0.54.30-debian12-amd64-offline.tar.gz
+# Activarlo para siempre, también al abrir desde el menú de aplicaciones
+mkdir -p ~/.config/simprox && touch ~/.config/simprox/compat-graficos
+
+# Probarlo una sola vez desde la terminal
+SIMPROX_COMPAT_GRAFICOS=1 simprox
+
+# Volver al modo normal
+rm ~/.config/simprox/compat-graficos
+```
+
+`SIMPROX_COMPAT_GRAFICOS=0` lo desactiva en una ejecución aunque exista el archivo. Si el usuario ya fijó `WEBKIT_DISABLE_COMPOSITING_MODE`, se respeta ese valor. Equipo donde apareció el síntoma: Debian 12, sesión X11, GPU Intel Core Processor Integrated Graphics Controller (rev 02). Falta compararlo con otros equipos Linux.
+
+Para una instalación sin conexión con dependencias faltantes, copiar el kit `simprox_0.54.30~alpha.3-debian12-amd64-offline.tar.gz` y su SHA-256. El kit está preparado para Debian 12 amd64. Si existen bibliotecas instaladas más recientes, APT verifica su compatibilidad antes de aplicar cambios.
+
+```bash
+sha256sum -c simprox_0.54.30~alpha.3-debian12-amd64-offline.tar.gz.sha256
+tar -xzf simprox_0.54.30~alpha.3-debian12-amd64-offline.tar.gz
 sha256sum -c simprox_0.54.30~alpha.3_amd64.deb.sha256
 sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./dependencias/*.deb ./simprox_0.54.30~alpha.3_amd64.deb
 ```

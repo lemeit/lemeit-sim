@@ -47,7 +47,7 @@ Los proyectos guardados y la vista Simple no cambian: los modos avanzados son ca
 | Acceso | [sim.lemeit.ar/online](https://sim.lemeit.ar/online) (el simulador; [sim.lemeit.ar](https://sim.lemeit.ar) es la portada y las descargas) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.65.3 | Paquete publicado: 0.54.30-alpha.3 (Debian y Windows). |
+| Estado | SimProX Online 0.65.3 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
@@ -382,6 +382,8 @@ Cuando una versión cambia `server.py` (por ejemplo, al sumar columnas o reactor
 | --- | --- |
 | Windows y Debian | Actualizar el código del gateway (`git pull` o paquete nuevo) y reiniciar el servicio, según las secciones de ejecución local más abajo. |
 | Nube (Cloud Run) | Reconstruir y volver a desplegar la imagen: el código del gateway va dentro de la imagen y no se actualiza solo. |
+
+**Debian, una sola vez:** las columnas y los reactores cinéticos necesitan una carpeta compartida entre el gateway y el motor (`--exchange-dir`), porque ambos servicios tienen su propio `/tmp`. Sin ella, esos cálculos fallan en Debian con HTTP 422 (`DirectoryNotFoundException`). Los ejemplos 22 y 23 completaron el cálculo en Windows, en la nube y en Debian el 09/12/2026. Pasos en [operación local](docs/operacion-local.md#carpeta-de-intercambio-con-el-motor-columnas-y-reactores-cinéticos).
 
 Cloud Run, desde Cloud Shell (proyecto `simprox`, región `us-central1`, servicio `simprox-motor`):
 

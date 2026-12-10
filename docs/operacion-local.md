@@ -101,6 +101,38 @@ Para iniciar, detener o reiniciar: sudo systemctl start/stop/restart lemeit-sim.
 
 Motor ocupado: no iniciar otro cálculo simultáneo. supported:true acredita herramientas disponibles, no una corrida correcta. Verificar Ejemplo 20 y consultar [referencia numérica](graficas-cientificas.md). Sin Internet no hay portal público ni nube; conservar esta guía localmente.
 
+### Carpeta de intercambio con el motor (columnas y reactores cinéticos)
+
+Para columnas rigurosas, columnas shortcut y reactores cinéticos, el gateway modifica el proceso y le pide al motor que lo cargue desde un archivo. En Debian el gateway (`lemeit-sim.service`, usuario `ll`) y el motor (`dwsim-mcp.service`, usuario `dwsim-mcp`) tienen `PrivateTmp=yes` y el motor además `ProtectHome=yes`: no comparten `/tmp`, `/var/tmp` ni `/home`. Sin una carpeta común, el cálculo falla con HTTP 422 y `Could not find a part of the path '/tmp/simprox-col-…/columna.dwxml'`.
+
+Configuración única (los archivos de configuración se escriben con `tee` para no depender de un editor):
+
+```bash
+sudo install -d -o ll -g ll -m 755 /var/lib/simprox-exchange
+sudo mkdir -p /etc/systemd/system/lemeit-sim.service.d
+sudo tee /etc/systemd/system/lemeit-sim.service.d/10-exchange.conf >/dev/null <<'EOF'
+[Service]
+ExecStart=
+ExecStart=/usr/bin/python3 /home/ll/lemeit-sim/server.py --mcp-token-file /home/ll/.config/lemeit-sim/mcp-token --origin-key-file /home/ll/.config/lemeit-sim/origin-key --public-origin https://sim.lemeit.ar --port 5910 --exchange-dir /var/lib/simprox-exchange
+EOF
+sudo tee /etc/systemd/system/lemeit-sim.service.d/20-exchange-rw.conf >/dev/null <<'EOF'
+[Service]
+ReadWritePaths=/var/lib/simprox-exchange
+EOF
+sudo systemctl daemon-reload
+sudo systemctl restart lemeit-sim.service
+systemctl show lemeit-sim.service -p ExecStart --no-pager | grep -o "exchange-dir [^ ;]*"
+```
+
+Notas:
+
+- La línea `ExecStart` repite la del servicio instalado más `--exchange-dir`; si tu servicio usa otras rutas, copiá las tuyas (`systemctl show lemeit-sim.service -p ExecStart`).
+- **`ReadWritePaths` es obligatorio** cuando el servicio tiene `ProtectSystem=strict` (el caso de esta instalación). Sin él, `/var/lib/...` es de solo lectura para el gateway, el arranque falla con «`--exchange-dir` debe ser una carpeta absoluta existente con permiso de escritura» y el motor queda caído (el portal muestra HTTP 502).
+- Para volver atrás: borrar los dos archivos `.conf` de `lemeit-sim.service.d/`, `sudo systemctl daemon-reload` y reiniciar.
+- Los archivos se crean dentro de esa carpeta (carpeta 755, archivo 644, para que los lea el usuario `dwsim-mcp`) y se borran al terminar.
+
+**Validación (09/12/2026):** con el gateway Debian 0.65.3 y esta configuración, los ejemplos 22 (columna rigurosa) y 23 (reactores CSTR y PFR cinéticos) completaron el cálculo desde Online con el motor fijado en Debian (HTTP 200). Antes de la configuración fallaban con HTTP 422 y `DirectoryNotFoundException`. El registro confirma la finalización; no se comparó la serie numérica con Windows.
+
 ## Incidente de referencia: motor conectado, dinámica no disponible
 
 El 26/11/2026 se reprodujo un fallo de dinámica con portal 0.51.6 y gateway Debian 0.47.5: estado y catálogo HTTP 200, pero /api/dynamics/capabilities devolvía «Operación no disponible». El servicio y túnel estaban activos. Tras actualizar el repositorio del servicio (/home/ll/lemeit-sim) y reiniciar el gateway, el usuario confirmó que Ejemplo 20 calculó y mostró Gráficas en Debian. No se aportó nueva versión exacta del gateway ni nueva serie numérica; se conserva la referencia anterior. No fue necesario atribuir el fallo a DWSIM o Cloudflare.

@@ -30,7 +30,7 @@ globalThis.SimDesktopShell=(()=>{
     dialog.id='desktop-unsaved-dialog';
     dialog.setAttribute('aria-labelledby','desktop-unsaved-title');
     dialog.setAttribute('aria-describedby','desktop-unsaved-message');
-    dialog.innerHTML='<form method="dialog"><div class="dialog-heading"><h2 id="desktop-unsaved-title"></h2></div><div class="dialog-body"><p id="desktop-unsaved-message">Hay cambios sin guardar en el proyecto o en su última corrida. Podés conservarlos en la biblioteca local antes de cerrar.</p><p id="desktop-unsaved-error" role="alert"></p><div class="dialog-actions"><button type="submit" class="outline-button" value="cancel" autofocus>Cancelar</button><button type="submit" class="outline-button" value="close">Cerrar sin guardar</button><button type="button" class="calculate-button" id="desktop-save-and-close">Guardar en biblioteca y cerrar</button></div></div></form>';
+    dialog.innerHTML='<form method="dialog"><div class="dialog-heading"><h2 id="desktop-unsaved-title"></h2></div><div class="dialog-body"><p id="desktop-unsaved-message">Hay cambios sin guardar en el proyecto o en su última corrida. Podés conservarlos en la biblioteca local antes de cerrar.</p><p id="desktop-unsaved-error" role="alert"></p></div><div class="dialog-actions"><button type="submit" class="outline-button" value="cancel" autofocus>Cancelar</button><button type="submit" class="outline-button" value="close">Cerrar sin guardar</button><button type="button" class="primary-button" id="desktop-save-and-close">Guardar en biblioteca y cerrar</button></div></form>';
     (document.querySelector('.sim-shell')||document.body).append(dialog);
     $('desktop-save-and-close').onclick=()=>{
       if(project.save())dialog.close('close');

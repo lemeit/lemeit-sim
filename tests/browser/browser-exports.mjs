@@ -1786,6 +1786,7 @@ test('El tirador de los diálogos compartidos no tapa contenido ni acciones',asy
 });
 
 test('Online y Desktop: diálogos compactos, acciones principales y tirador en la esquina',async t=>{
+  const headers=[];
   for(const desktop of [false,true]){
     const page=await browserPage(t,result,desktop?async page=>{
       await page.route('**/desktop-mode.js',route=>route.fulfill({
@@ -1799,6 +1800,19 @@ test('Online y Desktop: diálogos compactos, acciones principales y tirador en l
       assert.equal(await dialog.locator('.sim-dialog-size').count(),0);
       await dialog.locator('.dialog-heading .dialog-close').click();
     }
+    const headerStyle=async header=>header.evaluate(node=>{
+      const close=node.querySelector('.dialog-close,#charts-close');
+      const frame=node.getBoundingClientRect();
+      const button=close.getBoundingClientRect();
+      return {
+        background:getComputedStyle(node).backgroundColor,
+        height:frame.height,
+        closeWidth:button.width,
+        closeHeight:button.height,
+        insetRight:frame.right-button.right,
+        insetBottom:frame.bottom-button.bottom,
+      };
+    });
     const closeStyle=async button=>{
       const read=()=>button.evaluate(node=>{
         const style=getComputedStyle(node);
@@ -1813,6 +1827,7 @@ test('Online y Desktop: diálogos compactos, acciones principales y tirador en l
     const settings=page.locator('#settings-dialog');
     await settings.evaluate(dialog=>dialog.showModal());
     const standard=await closeStyle(settings.locator('.dialog-close'));
+    const modalHeader=await headerStyle(settings.locator('.dialog-heading'));
     assert.notEqual(standard.normal[0],standard.hover[0]);
     await settings.locator('.dialog-close').click();
     await openProject(page,example);
@@ -1860,8 +1875,16 @@ test('Online y Desktop: diálogos compactos, acciones principales y tirador en l
     const chartHandle=await chartGrip.boundingBox();
     assert(chartBody.y+chartBody.height<=chartHandle.y,'El tirador queda debajo del área de scroll');
     assert.deepEqual(await closeStyle(charts.locator('#charts-close')),standard);
+    const chartHeader=await headerStyle(charts.locator('.panel-heading'));
+    for(const header of [modalHeader,chartHeader]){
+      assert.equal(header.closeWidth,32);
+      assert.equal(header.closeHeight,32);
+      assert.ok(header.insetRight>=4 && header.insetBottom>=2);
+    }
+    headers.push({modalHeader,chartHeader});
     await charts.locator('#charts-close').click();
   }
+  assert.deepEqual(headers[1],headers[0]);
 });
 
 test('La composición se puede mostrar en las etiquetas de corriente',async t=>{

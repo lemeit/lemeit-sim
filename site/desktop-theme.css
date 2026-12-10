@@ -47,44 +47,6 @@
 .desktop-resize-southeast{right:0;bottom:0;cursor:se-resize}
 .desktop-resize-southwest{left:0;bottom:0;cursor:sw-resize}
 
-/* Internal windows share the Desktop chrome, not the OS window controls.
-   Keep existing modal/docking behavior and all original event handlers. */
-.sim-desktop .sim-shell dialog{
-  border:1px solid var(--spx-border);border-radius:3px;
-  box-shadow:0 12px 36px #0005;
-}
-.sim-desktop .sim-shell dialog::backdrop{background:#10151b66}
-.sim-desktop .sim-shell dialog .dialog-heading,
-.sim-desktop .sim-shell :is(.sim-panel-floating,.sim-cad-panel[data-sim-cad-mode="float"]) :is(.panel-heading,.results-heading){
-  background:#15181c!important;color:#ebedf0!important;
-  border:0!important;border-bottom:1px solid #383d44!important;
-  border-radius:0!important;box-sizing:border-box;
-  min-height:30px!important;padding:0 0 0 10px!important;gap:8px!important;
-}
-.sim-desktop .sim-shell dialog .dialog-heading h2,
-.sim-desktop .sim-shell :is(.sim-panel-floating,.sim-cad-panel[data-sim-cad-mode="float"]) :is(.panel-heading,.results-heading) h2{
-  color:inherit!important;font:500 12px/1.3 var(--spx-font-sans)!important;
-  letter-spacing:0;margin:0!important;
-}
-.sim-desktop .sim-shell dialog .dialog-heading :is(.dialog-close,[data-close-dialog]):focus-visible,
-.sim-desktop .sim-shell :is(.sim-panel-floating,.sim-cad-panel[data-sim-cad-mode="float"]) :is(.panel-heading,.results-heading) button:focus-visible{
-  outline:1px solid #ebedf0!important;outline-offset:-3px!important;
-}
-.sim-desktop .sim-shell dialog .dialog-heading .dialog-copy,
-.sim-desktop .sim-shell dialog .dialog-heading .guide-back{
-  background:#292e35;color:#ebedf0;border:1px solid #454b53;border-radius:2px;
-}
-.sim-desktop .sim-shell :is(.sim-panel-floating,.sim-cad-panel[data-sim-cad-mode="float"]) :is(.panel-heading,.results-heading) button:where(:not(#charts-close,#results-close,.dialog-close,.sim-cad-close)){
-  color:#ebedf0!important;
-}
-.sim-desktop .sim-shell :is(.sim-panel-floating,.sim-cad-panel[data-sim-cad-mode="float"]) :is(.panel-heading,.results-heading) .sim-cad-position{
-  background-color:transparent!important;
-}
-.sim-desktop .sim-shell .sim-cad-panel:not([data-sim-cad-mode="float"]) :is(.panel-heading,.results-heading){
-  background:var(--spx-surface-2)!important;
-  border-bottom:1px solid var(--spx-border)!important;
-}
-
 /* Desktop: actual CAD docking states and consistent interactive chrome. */
 .desktop-custom-frame .sim-shell .app-header :is(.app-menu-trigger,.app-menu > summary):is(:hover,:active,:focus-visible),
 .desktop-custom-frame .sim-shell .app-header .app-menu[open] > summary {
@@ -96,17 +58,6 @@
 .sim-desktop .sim-shell dialog #examples-search:focus-visible{
   outline:1px solid var(--spx-text-dim);outline-offset:-1px;border-color:var(--spx-text-dim);box-shadow:none;
 }
-.sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"]{
-  border-radius:3px!important;
-}
-.sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading{
-  background:#15181c!important;color:#ebedf0!important;
-  padding:0 0 0 10px!important;min-height:30px!important;
-}
-.sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading :is(.sim-cad-float,.sim-cad-position):hover{
-  background-color:#363b42!important;border-color:transparent!important;
-}
-
 /* Consistent Desktop combobox typography and focus. */
 .sim-desktop .sim-shell:not([data-workspace-view="simple"]) .app-header :is(.app-menu > summary,.app-menu-trigger),
 .sim-desktop .sim-shell .command-bar select,
@@ -133,18 +84,9 @@
   box-shadow:none;
 }
 
-/* Floating tools use dark chrome. The title bar follows the active appearance. */
-.sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button:where(:not(#charts-close,#results-close,#process-explorer-close,.sim-cad-close)),
-.sim-desktop .sim-shell dialog:where(:not(#close-project-dialog,#replace-example-dialog,#signout-dialog)) .dialog-heading button:where(:not(.dialog-close,[data-close-dialog]:not(.guide-back))){
-  color:#ebedf0!important;
-}
 .sim-desktop .desktop-titlebar .desktop-window-controls button{
   background:transparent;border:0;border-radius:0;
   box-shadow:none;color:inherit;
-}
-.sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button:where(:not(#charts-close,#results-close,#process-explorer-close,.sim-cad-close)):hover,
-.sim-desktop .sim-shell dialog:where(:not(#close-project-dialog,#replace-example-dialog,#signout-dialog)) .dialog-heading button:where(:not(.dialog-close,[data-close-dialog]:not(.guide-back))):hover{
-  background:#363b42!important;color:#fff!important;
 }
 .sim-desktop .desktop-titlebar .desktop-window-controls button:hover{
   background:var(--spx-surface-2);color:var(--spx-text);
@@ -155,19 +97,8 @@
 .sim-desktop .desktop-titlebar .desktop-window-controls button:focus-visible{
   outline:2px solid currentColor;outline-offset:-3px;
 }
-.sim-desktop .desktop-titlebar button svg,
-.sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button svg,
-.sim-desktop .sim-shell dialog:where(:not(#close-project-dialog,#replace-example-dialog,#signout-dialog)) .dialog-heading button svg{
-  color:inherit!important;stroke:currentColor!important;
-}
-.sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading :is(.sim-cad-move,.sim-cad-index){
-  color:#c2c8d0!important;opacity:.85!important;
-}
-.sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading .sim-cad-position{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='4.5' r='1.25' fill='%23e2e6eb'/%3E%3Ccircle cx='10' cy='10' r='1.25' fill='%23e2e6eb'/%3E%3Ccircle cx='10' cy='15.5' r='1.25' fill='%23e2e6eb'/%3E%3C/svg%3E")!important;
-}
-.sim-desktop .sim-shell .sim-cad-panel[data-sim-cad-mode="float"] .sim-cad-heading button:disabled{
-  opacity:.45!important;
+.sim-desktop .desktop-titlebar button svg{
+  color:inherit;stroke:currentColor;
 }
 .sim-desktop[data-theme="light"] .sim-shell .command-bar button:not(:disabled){
   color:#333b43;
@@ -204,3 +135,6 @@
 
 .desktop-title-brand { gap: .2rem; }
 .desktop-title-brand sup { transform: translateY(-.65em); font-weight: 650; }
+
+.sim-desktop .sim-shell #desktop-unsaved-dialog{width:min(560px,calc(100vw - 24px))}
+#desktop-unsaved-error:empty{display:none}

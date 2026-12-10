@@ -25,9 +25,16 @@ fi
 printf '%s  %s\n' "$engine_sha256" "$target/dwsim.deb" | sha256sum --check -
 dpkg-deb --extract "$target/dwsim.deb" "$target/engine"
 
-cargo build --manifest-path "$manifest" --release --target-dir "$target/build"
-
 stage=$target/stage
+out=${1:-desktop/dist}
+mkdir -p "$out"
+name="simprox_${version}_amd64.deb"
+if [[ ! -f desktop/src-tauri/Cargo.lock ]]; then
+    cargo generate-lockfile --manifest-path "$manifest"
+fi
+python3 desktop/scripts/packaging-licenses.py desktop "$stage/usr/share/doc/simprox" "$out/${name%.deb}-fuentes-simprox.zip"
+cargo build --manifest-path "$manifest" --locked --release --target-dir "$target/build"
+
 install -d "$stage/DEBIAN" "$stage/usr/share/simprox" "$stage/usr/share/doc/simprox"
 install -Dm755 "$target/build/release/simprox" "$stage/usr/lib/simprox/simprox"
 install -Dm755 desktop/debian/simprox "$stage/usr/bin/simprox"
@@ -43,8 +50,14 @@ install -m644 site/licenses/DWSIM-GPL-3.txt "$stage/usr/share/doc/simprox/"
 printf 'DWSIM MCP %s\nBinario: %s\nSHA-256: %s\nCódigo fuente: https://github.com/DanWBR/dwsim10/tree/v%s\n' \
     "$engine_version" "$engine_url" "$engine_sha256" "$engine_version" > "$stage/usr/share/doc/simprox/DWSIM-MCP"
 cp -R site "$stage/usr/share/simprox/"
-install -m644 desktop/README.md desktop/DISTRIBUTION.md "$stage/usr/share/doc/simprox/"
-install -m644 LICENSE "$stage/usr/share/doc/simprox/copyright"
+install -m644 desktop/README.md desktop/DISTRIBUTION.md desktop/AVISOS.md "$stage/usr/share/doc/simprox/"
+{
+    printf 'SimProX Desktop — Copyright Luciano Lamaita y colaboradores.\n'
+    printf 'GPL-3.0-or-later. Consultá AVISOS.md y FUENTES.txt para los componentes incluidos.\n\n'
+    cat LICENSE
+} > "$stage/usr/share/doc/simprox/copyright"
+python3 desktop/scripts/packaging-licenses.py dotnet \
+    "$stage/usr/lib/simprox/dwsim/dwsim-mcp.deps.json" "$stage/usr/share/doc/simprox/dotnet"
 cat > "$stage/DEBIAN/control" <<CONTROL
 Package: simprox
 Conflicts: sim-desktop
@@ -59,8 +72,5 @@ Homepage: https://github.com/lemeit/lemeit-sim
 Description: Simulador educativo de procesos (Desktop con motor incluido)
  Incluye el editor, el gateway local y el motor DWSIM MCP 10.2.15.
 CONTROL
-out=${1:-desktop/dist}
-mkdir -p "$out"
-name="simprox_${version}_amd64.deb"
 dpkg-deb --root-owner-group --build "$stage" "$out/$name"
 (cd "$out" && sha256sum "$name" > "$name.sha256")
