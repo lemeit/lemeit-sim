@@ -65,13 +65,22 @@ Se captura el **último** DWXML, ya con las especificaciones de la columna o de 
 
 ## Casos difíciles de convergencia
 
-`tools/casos_dificiles.py` arma 15 variantes de los ejemplos 21, 22 y 23 (reflujo cerca del mínimo, alta pureza, pocas o muchas etapas, reacciones muy rápidas o lentas, orden negativo, reactores enormes) y las calcula con el motor de SimProX. Si el caso llegó a calcularse, entrega el mismo proceso a DWSIM de escritorio, y en las columnas rigurosas que no convergen lo prueba además con más iteraciones. Sirve para ver dónde converge cada uno; no hay tolerancias que aprobar.
+`tools/casos_dificiles.py` arma 19 variantes de los ejemplos 21, 22 y 23 (reflujo cerca del mínimo, alta pureza, pocas o muchas etapas, reacciones muy rápidas o lentas, orden negativo, reactores enormes) y mezclas más duras (azeótropo etanol–agua, benceno–ciclohexano de ebullición casi igual, ternaria metanol–etanol–agua) y las calcula con el motor de SimProX. Si el caso llegó a calcularse, entrega el mismo proceso a DWSIM de escritorio, y en las columnas rigurosas que no convergen lo prueba además con más iteraciones. Sirve para ver dónde converge cada uno; no hay tolerancias que aprobar.
 
 ```powershell
 python tools/casos_dificiles.py --engine-root "C:\GitHub\lemeit-sim\.local\runtime" --output .local/validation/casos-dificiles
 ```
 
 Lectura: si SimProX falla y escritorio converge con el mismo archivo, la diferencia es del ejecutor (por ejemplo, el límite de tiempo); si solo converge con más iteraciones, es una brecha de configuración del solucionador; si fallan todos, el caso es inviable o difícil de por sí. Limitación: el ejecutor de escritorio no cambia el método de resolución de la columna.
+
+## Modelos termodinámicos
+
+`tools/probar_modelos.py` prueba cada paquete de propiedades que informa el motor, incluidos los que SimProX no ofrece, con tres mezclas (agua, agua–etanol, metano–etano): calcula con el motor, recalcula en DWSIM de escritorio y compara. `--listar` muestra qué paquetes informa el motor y cuáles ofrece SimProX. Sirve para decidir qué modelos incorporar; que un modelo calcule no significa que sea adecuado para la mezcla.
+
+```powershell
+python tools/probar_modelos.py --engine-root "C:\GitHub\lemeit-sim\.local\runtime" --listar
+python tools/probar_modelos.py --engine-root "C:\GitHub\lemeit-sim\.local\runtime" --output .local/validation/modelos
+```
 
 ## Pasos siguientes
 

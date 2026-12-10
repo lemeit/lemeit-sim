@@ -1,6 +1,6 @@
 """Casos difíciles de columnas y reactores cinéticos: ¿dónde converge SimProX y dónde DWSIM de escritorio?
 
-Cada variante se arma modificando un ejemplo (21, 22 o 23). Se calcula con el motor de SimProX y, si el caso
+Cada variante se arma modificando un ejemplo (21, 22 o 23); las D1 a D4 cambian además la mezcla (azeótropo, ebullición casi igual, ternaria). Se calcula con el motor de SimProX y, si el caso
 llegó a calcularse (con o sin convergencia), el mismo proceso se entrega a DWSIM de escritorio (Automation3):
     - con el archivo tal cual lo arma SimProX, y
     - en las columnas rigurosas que no convergen, también con más iteraciones (MaxIterations 1000), que es el ajuste
@@ -52,6 +52,33 @@ def muy_grande(graph):
     poner(graph, ('PFR',), length_m=1e4)
 
 
+def mezcla(graph, compuestos, modelo, composicion):
+    """Cambia la mezcla y el modelo del ejemplo; la composición de la alimentación es molar."""
+    graph['compounds'], graph['model'] = list(compuestos), modelo
+    corriente = nodo(graph, 'MaterialStream')[0]
+    corriente['composition'], corriente['composition_basis'] = dict(composicion), 'molar'
+
+
+def azeotropo_shortcut(graph):
+    mezcla(graph, ['Ethanol', 'Water'], 'NRTL', {'Ethanol': 0.2, 'Water': 0.8})
+    poner(graph, ('ShortcutColumn',), light_key='Ethanol', heavy_key='Water', lk_in_bottoms=0.01, hk_in_distillate=0.01, reflux_ratio=3)
+
+
+def azeotropo_riguroso(graph):
+    mezcla(graph, ['Ethanol', 'Water'], 'NRTL', {'Ethanol': 0.2, 'Water': 0.8})
+    poner(graph, ('RigorousColumn',), stages=30, feed_stage=15, condenser_value=3, reboiler_value=33.5)
+
+
+def ebullicion_cercana(graph):
+    mezcla(graph, ['Benzene', 'Cyclohexane'], 'Peng-Robinson (PR)', {'Benzene': 0.5, 'Cyclohexane': 0.5})
+    poner(graph, ('RigorousColumn',), stages=40, feed_stage=20, condenser_value=10, reboiler_value=6.16)
+
+
+def ternaria(graph):
+    mezcla(graph, ['Methanol', 'Ethanol', 'Water'], 'NRTL', {'Methanol': 0.3, 'Ethanol': 0.3, 'Water': 0.4})
+    poner(graph, ('RigorousColumn',), stages=30, feed_stage=15, condenser_value=4, reboiler_value=20)
+
+
 VARIANTES = [
     ('S1', 'ShortcutColumn', 'Reflujo apenas sobre el mínimo (1,2 con Rmín ≈ 1,15)', lambda g: poner(g, ('ShortcutColumn',), reflux_ratio=1.2)),
     ('S2', 'ShortcutColumn', 'Alta pureza (1e-4 en ambas claves)', lambda g: poner(g, ('ShortcutColumn',), lk_in_bottoms=1e-4, hk_in_distillate=1e-4)),
@@ -63,6 +90,10 @@ VARIANTES = [
     ('R4', 'RigorousColumn', 'Reflujo alto (10)', lambda g: poner(g, ('RigorousColumn',), condenser_value=10)),
     ('R5', 'RigorousColumn', 'Fondo de 10 mol/s con alimentación de 11,7 mol/s (destilado muy chico)', lambda g: poner(g, ('RigorousColumn',), reboiler_value=10)),
     ('R6', 'RigorousColumn', 'Alimentación 99 % benceno y fondo de 0,2 mol/s', lambda g: (alimentacion(g, Benzene=0.99, Toluene=0.01), poner(g, ('RigorousColumn',), reboiler_value=0.2))),
+    ('D1', 'ShortcutColumn', 'Etanol–agua (azeótropo) con la shortcut: pureza inalcanzable en la práctica', azeotropo_shortcut),
+    ('D2', 'RigorousColumn', 'Etanol–agua (azeótropo), NRTL, 30 etapas, destilado cerca del límite azeotrópico', azeotropo_riguroso),
+    ('D3', 'RigorousColumn', 'Benceno–ciclohexano (ebullición casi igual), PR, 40 etapas, reflujo 10', ebullicion_cercana),
+    ('D4', 'RigorousColumn', 'Ternaria metanol–etanol–agua, NRTL, 30 etapas', ternaria),
     ('K1', 'KineticReactors', 'Reacción muy rápida (A = 1e3)', lambda g: cinetica(g, A=1e3)),
     ('K2', 'KineticReactors', 'Reacción muy lenta (A = 1e-9)', lambda g: cinetica(g, A=1e-9)),
     ('K3', 'KineticReactors', 'Adiabático con Ea = 80 kJ/mol y A = 1e6', lambda g: cinetica(g, thermal_mode='adiabatic', Ea_kJ_mol=80, A=1e6)),
@@ -139,8 +170,10 @@ def main():
                         fila['escritorio_ajustado'] = escritorio(entrada2, output / f'{ident}-escritorio-ajustado.dwxml', args.desktop_root)
             except Exception as error:
                 fila['escritorio'] = {'converge': False, 'mensaje': 'No se pudo preparar el archivo para escritorio: ' + str(error)[:300]}
+        if fila['simprox']['estado'] in ('ok', 'sin_convergencia', 'tiempo_agotado') and 'escritorio' not in fila:
+            fila['escritorio_omitido'] = 'DWXML truncado por el motor' if captura and captura.truncated else 'el motor no entregó el DWXML'
         informe['variantes'][ident] = fila
-        escritorio_txt = '—' if 'escritorio' not in fila else ('converge' if fila['escritorio']['converge'] else 'no converge')
+        escritorio_txt = ('— (' + fila['escritorio_omitido'] + ')' if 'escritorio_omitido' in fila else '—') if 'escritorio' not in fila else ('converge' if fila['escritorio']['converge'] else 'no converge')
         ajustado = '' if 'escritorio_ajustado' not in fila else (' · ajustado: ' + ('converge' if fila['escritorio_ajustado']['converge'] else 'no converge'))
         print(f"{ident} {descripcion[:58]:58} | SimProX: {fila['simprox']['estado']:16} | escritorio: {escritorio_txt}{ajustado}", flush=True)
     (output / 'report.json').write_text(json.dumps(informe, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
