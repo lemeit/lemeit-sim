@@ -1,12 +1,14 @@
-"""Contrastar los ejemplos estacionarios 06 a 16 con DWSIM de escritorio (Automation3).
+"""Contrastar los ejemplos estacionarios 06 a 16, y las columnas y reactores cinéticos 21 a 23, con DWSIM de escritorio (Automation3).
 
 Para cada caso: SimProX calcula con el motor MCP, se exporta el proceso resultante a DWXML,
 DWSIM de escritorio lo abre y lo recalcula con su API, y se comparan corrientes y balances
 con las mismas variables y tolerancias de los casos 01 a 05 (tools/validate_examples.py).
 
 No reemplaza una validación independiente del modelo físico: el DWXML sale del propio caso de
-SimProX, igual que en los casos 01 a 05. Los ejemplos 17 a 23 (recirculación, tanque dinámico,
-columnas y cinética) requieren otro tratamiento y no se procesan aquí.
+SimProX, igual que en los casos 01 a 05. Los ejemplos 21 a 23 (columnas y cinética) se piden de forma explícita
+(--casos 21,22,23): se compara el último DWXML, ya con las especificaciones inyectadas, en corrientes y potencia
+térmica; las variables propias de cada equipo se agregan después. Los ejemplos 17 a 20 (recirculación y tanque
+dinámico) requieren otro tratamiento y no se procesan aquí.
 
 Uso (Windows, PowerShell 7 sobre .NET 10, DWSIM 10.2.15 instalado y carpeta de salida nueva):
     python tools/contrastar_ejemplos.py --engine-root .local/runtime --output .local/validation/contraste-06-16
@@ -27,11 +29,16 @@ DIRECTOS = {
     '09': 'ThermalNetwork', '10': 'AmmoniaBypass', '11': 'FlashDrum', '12': 'PumpValve',
     '13': 'HeatExchangerWater', '14': 'CompressorNitrogen', '15': 'TankWater', '16': 'ExpanderNitrogen',
 }
+APARTE = {'21': 'ShortcutColumn', '22': 'RigorousColumn', '23': 'KineticReactors'}
+CASOS = {**DIRECTOS, **APARTE}
 HEAT_TOL_KW = 1e-4
 
 
 class CapturaXml:
-    """Envuelve el motor y guarda el DWXML del proceso justo antes de cerrarlo."""
+    """Envuelve el motor y guarda el DWXML del proceso justo antes de cerrarlo.
+
+    Columnas y reactores cinéticos se cierran y se recargan con las especificaciones inyectadas: queda el último.
+    """
     def __init__(self, engine):
         self.engine, self.xml, self.truncated = engine, None, False
 
@@ -39,15 +46,15 @@ class CapturaXml:
         return getattr(self.engine, name)
 
     def call(self, tool, **arguments):
-        if tool == 'dwsim_flowsheet_close' and self.xml is None and not self.truncated:
+        if tool == 'dwsim_flowsheet_close':
             exported = self.engine.call('dwsim_flowsheet_get_xml', flowsheet_id=arguments['flowsheet_id'])
-            if exported.get('truncated'): self.truncated = True
-            else: self.xml = exported['xml']
+            self.truncated = bool(exported.get('truncated'))
+            self.xml = None if self.truncated else exported['xml']
         return self.engine.call(tool, **arguments)
 
 
 CERO = ('density', 'enthalpy', 'entropy', 'massflow', 'massfraction', 'molarflow', 'molarfraction', 'volumetric_flow')
-REACTIVOS = ('ConversionReactor', 'EquilibriumReactor')
+REACTIVOS = ('ConversionReactor', 'EquilibriumReactor', 'CSTR', 'PFR')
 
 
 def borrar_salidas(xml_text, graph):
@@ -143,7 +150,7 @@ def elegir(texto):
     elegidos = []
     for token in texto.split(','):
         token = token.strip().zfill(2)
-        if token not in DIRECTOS: raise SystemExit(f'Caso {token} no procesable aquí. Disponibles: ' + ', '.join(DIRECTOS))
+        if token not in CASOS: raise SystemExit(f'Caso {token} no procesable aquí. Disponibles: ' + ', '.join(CASOS))
         elegidos.append(token)
     return elegidos
 
@@ -153,7 +160,7 @@ def main():
     p.add_argument('--engine-root', required=True)
     p.add_argument('--desktop-root', default=str(Path(os.environ.get('LOCALAPPDATA', '')) / 'Programs/DWSIM'))
     p.add_argument('--output', required=True, help='Carpeta nueva; se rechaza si ya contiene referencias.')
-    p.add_argument('--casos', default='', help='Números separados por coma (por ejemplo 06,11). Por defecto 06 a 16.')
+    p.add_argument('--casos', default='', help='Números separados por coma (por ejemplo 06,11 o 21,22,23). Por defecto 06 a 16.')
     args = p.parse_args()
     if not shutil.which('pwsh'):
         raise SystemExit('Falta PowerShell 7 (pwsh) en el PATH. Instalarlo con: winget install --id Microsoft.PowerShell, y abrir una terminal nueva.')
@@ -167,7 +174,7 @@ def main():
         'utc': datetime.now(timezone.utc).isoformat(), 'tolerances_absolute': {**TOL, 'heat_kW': HEAT_TOL_KW}, 'cases': {},
     }
     for numero in elegir(args.casos):
-        key = DIRECTOS[numero]
+        key = CASOS[numero]
         graph = json.loads((ROOT / f'site/examples/{key}.json').read_text(encoding='utf-8'))
         try:
             with IsolatedEngine(args.engine_root) as engine:
