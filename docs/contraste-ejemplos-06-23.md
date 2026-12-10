@@ -1,6 +1,6 @@
 # Contraste de los ejemplos 06 a 23 con DWSIM de escritorio
 
-Estado: plan y herramientas preparadas. **Todavía no hay resultados**; hasta que se ejecuten, la guía mantiene la aclaración actual («Alcance de la comparación»): solo los casos 01 a 05 se contrastaron con DWSIM de escritorio (Automation3).
+Estado: los casos **01 a 16** están contrastados con DWSIM de escritorio (Automation3); los resultados de 06 a 16 están en [ejemplos validados](ejemplos-validados.md). Los casos **17 a 23** siguen pendientes y requieren el tratamiento aparte de la tabla.
 
 ## Qué se compara y qué no
 
@@ -55,6 +55,6 @@ Para un solo caso: `--casos 11`. La herramienta guarda por cada caso el DWXML ex
 
 ## Pasos siguientes
 
-3. Comparar los resultados con las tolerancias de la tabla (lo hace la herramienta) y revisar a mano cualquier diferencia antes de ajustar tolerancias: no se relajan para que un caso «pase».
-4. Documentar caso por caso en [ejemplos validados](ejemplos-validados.md) y en la [auditoría](auditoria-ejemplos.md), y corregir la aclaración de la guía para que diga exactamente qué se contrastó.
+3. Hecho para 06 a 16 (10/12/2026): comparación con las tolerancias de la tabla, sin relajarlas.
+4. Hecho para 06 a 16: documentado caso por caso y corregida la aclaración de la guía.
 5. Diseñar el tratamiento de 17 a 23 según la tabla, empezando por 21 a 23 (equipos sin dinámica).
