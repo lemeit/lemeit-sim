@@ -1,0 +1,265 @@
+{
+  "simulator": "SimProx",
+  "version": "0.65.3",
+  "utc": "2026-12-10T15:33:36.329909+00:00",
+  "reference": "DWSIM Open Source instalado 10.2.15.0 · Automation3",
+  "nota": "Casos de prueba de convergencia, no validación física. El ejecutor de escritorio resuelve con el método que trae el archivo.",
+  "variantes": {
+    "S1": {
+      "base": "ShortcutColumn",
+      "descripcion": "Reflujo apenas sobre el mínimo (1,2 con Rmín ≈ 1,15)",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 4.5
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 2.6,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "S2": {
+      "base": "ShortcutColumn",
+      "descripcion": "Alta pureza (1e-4 en ambas claves)",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 4.7
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 3.2,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "S3": {
+      "base": "ShortcutColumn",
+      "descripcion": "Pureza extrema (1e-7) con reflujo 3",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 4.4
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 2.7,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "S4": {
+      "base": "ShortcutColumn",
+      "descripcion": "Reflujo bajo el mínimo (1,0)",
+      "simprox": {
+        "estado": "sin_convergencia",
+        "segundos": 4.6,
+        "mensaje": "T-101: la relación de reflujo (1) debe superar la mínima, Rmín = 1.153."
+      },
+      "escritorio": {
+        "converge": false,
+        "segundos": 3.8,
+        "mensaje": "[10/12/2026 12:34:05] resource pool: create resource pool...\n\u001b[31;1mrun-desktop-reference.ps1: \u001b[31;1mExcepci¢n al llamar a \"Run\" con \"2\" argumentos: \"System.Exception: T-101: Defined Reflux Ratio (1) lower than calculated minimum (1,1525621662940049)\u001b[0m\n\u001b[31;1m\u001b[31;1m ---> System.Exception: Defined Reflux Ratio (1) lower than calculated minimum (1,1525621662940049)\u001b[0m\n\u001b[31;1m\u001b[31;1m   at DWSIM."
+      }
+    },
+    "R1": {
+      "base": "RigorousColumn",
+      "descripcion": "Pocas etapas (6, alimentación en la 3)",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 4.7
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 3.0,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "R2": {
+      "base": "RigorousColumn",
+      "descripcion": "Muchas etapas (80, alimentación en la 40)",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 5.0
+      },
+      "escritorio_omitido": "DWXML truncado por el motor"
+    },
+    "R3": {
+      "base": "RigorousColumn",
+      "descripcion": "Reflujo bajo (1,2) con 20 etapas",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 4.7
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 3.0,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "R4": {
+      "base": "RigorousColumn",
+      "descripcion": "Reflujo alto (10)",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 6.9
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 5.4,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "R5": {
+      "base": "RigorousColumn",
+      "descripcion": "Fondo de 10 mol/s con alimentación de 11,7 mol/s (destilado muy chico)",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 4.3
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 2.9,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "R6": {
+      "base": "RigorousColumn",
+      "descripcion": "Alimentación 99 % benceno y fondo de 0,2 mol/s",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 4.1
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 2.8,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "D1": {
+      "base": "ShortcutColumn",
+      "descripcion": "Etanol–agua (azeótropo) con la shortcut: pureza inalcanzable en la práctica",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 4.4
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 2.8,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "D2": {
+      "base": "RigorousColumn",
+      "descripcion": "Etanol–agua (azeótropo), NRTL, 30 etapas, destilado cerca del límite azeotrópico",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 10.2
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 9.3,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "D3": {
+      "base": "RigorousColumn",
+      "descripcion": "Benceno–ciclohexano (ebullición casi igual), PR, 40 etapas, reflujo 10",
+      "simprox": {
+        "estado": "rechazado",
+        "segundos": 45.0,
+        "mensaje": "[Errno 22] Invalid argument"
+      }
+    },
+    "D4": {
+      "base": "RigorousColumn",
+      "descripcion": "Ternaria metanol–etanol–agua, NRTL, 30 etapas",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 7.5
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 3.8,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "K1": {
+      "base": "KineticReactors",
+      "descripcion": "Reacción muy rápida (A = 1e3)",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 5.6
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 3.2,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "K2": {
+      "base": "KineticReactors",
+      "descripcion": "Reacción muy lenta (A = 1e-9)",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 5.2
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 3.6,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "K3": {
+      "base": "KineticReactors",
+      "descripcion": "Adiabático con Ea = 80 kJ/mol y A = 1e6",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 5.2
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 3.2,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "K4": {
+      "base": "KineticReactors",
+      "descripcion": "Orden de reacción negativo (−1 en el acetato)",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 5.2
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 3.1,
+        "mensaje": ""
+      },
+      "coinciden": true
+    },
+    "K5": {
+      "base": "KineticReactors",
+      "descripcion": "Reactores enormes (CSTR de 1e5 m³, PFR de 10 km)",
+      "simprox": {
+        "estado": "ok",
+        "segundos": 5.4
+      },
+      "escritorio": {
+        "converge": true,
+        "segundos": 3.0,
+        "mensaje": ""
+      },
+      "coinciden": true
+    }
+  }
+}
