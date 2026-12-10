@@ -18,7 +18,10 @@ page.on('response',async response=>{
   if(!path.startsWith('/api/')||path.startsWith('/api/auth'))return;
   try{const body=await response.json();(capturas[actual]??={})[`${response.request().method()} ${path}`]={status:response.status(),request:response.request().postDataJSON?.()??null,body};}catch{}
 });
-await page.goto(base+'/index.html',{waitUntil:'networkidle'});
+const catalogo=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/catalog',{timeout:60000}).catch(()=>{});
+await page.goto(base+'/index.html',{waitUntil:'load'});
+await catalogo;
+await page.waitForTimeout(2000);
 await page.locator('#workspace-view').click().catch(()=>{});
 const resumen=[];
 for(const ejemplo of ejemplos){
