@@ -26,7 +26,7 @@ async function availableDesktopVersion(version) {
   }
   return verifiedDownloadVersion;
 }
-const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'";
+const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://packages.lemeit.ar; media-src 'self' https://packages.lemeit.ar; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'";
 
 function headers(type) {
   // Evitar que la inyección automática de analíticas contradiga la CSP del editor.
