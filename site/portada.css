@@ -85,3 +85,18 @@ footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2
 .edition-title sup { font-size: .52em; margin-block-start: .15rem; }
 .edition-online { color: #137343; }
 .edition-desktop { color: var(--accent); }
+
+.guia { margin: 1.4rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--rule); text-align: start; }
+.guia figcaption h3 { margin: 0; font-size: 1.05rem; }
+.guia figcaption p { margin: .3rem 0 .75rem; max-width: none; color: #4c433c; font-size: .95rem; }
+.guia-pantalla { background: #102322; aspect-ratio: 16 / 9; box-shadow: 0 1px 0 var(--rule); }
+.guia video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.guia-actual { margin: .5rem 0 .6rem; max-width: none; color: #655c55; font-size: .9rem; }
+.guia-capitulos { list-style: none; counter-reset: capitulo; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; }
+.guia-capitulos li { counter-increment: capitulo; }
+.guia-capitulos button { font: inherit; font-size: .88rem; line-height: 1.3; padding: .35em .7em; background: #fff; color: #2a211a; border: 1px solid var(--rule); cursor: pointer; text-align: start; }
+.guia-capitulos button::before { content: counter(capitulo) " · "; color: var(--accent); font-weight: 650; }
+.guia-capitulos button:hover { border-color: var(--accent); }
+.guia-capitulos button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.guia-capitulos button[aria-pressed="true"]::before { color: #fff; }
+.guia-capitulos button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

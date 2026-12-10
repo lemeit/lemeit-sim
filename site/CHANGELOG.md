@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 37.** Debajo de «Ingresar a SimProX Online», la portada muestra una guía en video con siete capítulos: ingreso, apertura de un ejemplo, cálculo, recorrido del proceso, equipos y modelos, caso dinámico con su gráfica, y guardado y exportación. Son capturas reales del editor con resultados calculados por DWSIM. Empieza sola y sin sonido al verse, salvo con movimiento reducido o ahorro de datos. Los videos se sirven desde packages.lemeit.ar; el flujo «Publicar guía en video en R2» los sube al fusionar.
+
 **Portal · revisión 36.** Novedad de Online 0.66.0 sobre la corriente de energía de la bomba.
 
 **Portal · revisión 35.** La historia de versiones muestra la publicación de Desktop 0.61.0-alpha.5 en las ramas Debian y Windows. Créditos vuelve a la portada en lugar del ingreso.
