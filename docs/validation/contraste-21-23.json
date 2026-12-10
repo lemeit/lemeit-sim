@@ -1,0 +1,125 @@
+{
+  "simulator": "SimProx",
+  "version": "0.65.3",
+  "engine": "DWSIM MCP 10.2.15",
+  "reference": "DWSIM Open Source instalado 10.2.15.0 · Automation3",
+  "method": "Procesos aislados por caso. DWXML exportado del caso de SimProX, con las corrientes de producto borradas antes de resolver, y recalculado por API de la instalación local. No son mediciones experimentales ni validación independiente del modelo físico.",
+  "utc": "2026-12-10T15:16:54.856037+00:00",
+  "tolerances_absolute": {
+    "temperature_K": 0.0001,
+    "pressure_Pa": 0.1,
+    "mass_flow_kg_s": 1e-08,
+    "enthalpy_kJ_kg": 0.0001,
+    "density_kg_m3": 0.001,
+    "mass_fraction": 1e-08,
+    "vapor_fraction": 1e-07,
+    "heat_kW": 0.0001
+  },
+  "cases": {
+    "21": {
+      "archivo": "ShortcutColumn",
+      "titulo": "21 · Columna shortcut benceno–tolueno",
+      "modelo": "Peng-Robinson (PR)",
+      "corrientes_de_producto_borradas": 2,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "T-101": {
+          "tipo": "ShortcutColumn",
+          "simprox_kW": 30.236299504425062,
+          "escritorio_kW": 30.236299504425062,
+          "fuente": "balance de entalpía de las corrientes"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true,
+      "variables_propias": {
+        "T-101": {
+          "tipo": "ShortcutColumn",
+          "diferencias": {
+            "m_N": 0.0,
+            "m_Nmin": 0.0,
+            "m_Rmin": 0.0,
+            "m_Qc": 0.0,
+            "m_Qb": 0.0
+          }
+        }
+      }
+    },
+    "22": {
+      "archivo": "RigorousColumn",
+      "titulo": "22 · Columna rigurosa benceno–tolueno",
+      "modelo": "Peng-Robinson (PR)",
+      "corrientes_de_producto_borradas": 2,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "T-101": {
+          "tipo": "RigorousColumn",
+          "simprox_kW": 30.221834887922,
+          "escritorio_kW": 30.221834887922,
+          "fuente": "balance de entalpía de las corrientes"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true,
+      "variables_propias": {
+        "T-101": {
+          "tipo": "DistillationColumn",
+          "diferencias": {
+            "temperatura_etapa_K": 0.0,
+            "presion_etapa_Pa": 0.0
+          }
+        }
+      }
+    },
+    "23": {
+      "archivo": "KineticReactors",
+      "titulo": "23 · Reactores CSTR y PFR cinéticos",
+      "modelo": "NRTL",
+      "corrientes_de_producto_borradas": 2,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "R-101 · CSTR": {
+          "tipo": "CSTR",
+          "simprox_kW": 10.337445593777886,
+          "escritorio_kW": 10.337445593777886,
+          "fuente": "DeltaQ del reactor"
+        },
+        "R-102 · PFR": {
+          "tipo": "PFR",
+          "simprox_kW": 13.056757980518398,
+          "escritorio_kW": 13.056757980518398,
+          "fuente": "DeltaQ del reactor"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true
+    }
+  }
+}
