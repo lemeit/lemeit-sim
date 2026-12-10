@@ -42,7 +42,7 @@ SimProX tiene **dos niveles de uso** sobre el mismo proyecto y el mismo motor DW
 | Reactores (conversión y equilibrio) | Temperatura de salida | Isotérmico o adiabático (solo conversión) y caída de presión |
 | Ajuste y Especificación | — | Bloques lógicos para despejar una variable de diseño o vincular dos variables |
 
-En los dos modos, SimProX advierte cuando una bomba recibe una corriente sin caudal o con vapor (fracción molar de vapor de DWSIM mayor que cero): el aviso aparece en Balances, en el inspector, en Explorar proceso y sobre el símbolo, con la sugerencia de enfriar o condensar antes de bombear. Compresor y expansor avisan si su entrada no tiene caudal.
+En los dos modos, SimProX advierte cuando una bomba recibe una corriente sin caudal o con vapor (fracción molar de vapor de DWSIM mayor que cero): el aviso aparece en Balances, en el inspector, en Explorar proceso y sobre el símbolo, con la sugerencia de enfriar o condensar antes de bombear. Si la entrada es todo vapor, DWSIM no resuelve el proceso: el error se muestra en español y el mismo aviso aparece sobre la bomba. Compresor y expansor avisan si su entrada no tiene caudal.
 
 Los proyectos guardados y la vista Simple no cambian: los modos avanzados son campos opcionales y un equipo que los usa se calcula igual en Simple, con el aviso «Este equipo usa opciones avanzadas». Todos se comprobaron con el motor DWSIM real (`docs/inventario-equipos-dwsim.md`). El separador flash con temperatura o presión especificadas y las columnas quedan pendientes.
 
@@ -166,7 +166,7 @@ original y sugerencias orientativas, que no prueban su causa.
 | 0.66.0 | Corriente de energía en la bomba (modo avanzado), como en compresor y expansor | — |
 | 0.67.0 | Advertencias de bomba sin caudal o alimentada con vapor (todos los procesos, ambos modos) | — |
 | 0.68.0 | Ejemplos separados de CSTR (segundo orden) y PFR (primer orden) con datos de los tutoriales de DWSIM; el reactor de polimerización sale de la paleta (implementación futura) | 24, 25 |
-| 0.68.1 | El aviso de bomba también se ve en Explorar proceso (modo Simple) | — |
+| 0.68.1 | El aviso de bomba también se ve en Explorar proceso; el error de DWSIM por bomba con solo vapor se muestra en español y sobre el equipo | — |
 
 En el diagrama, las columnas muestran las cargas Qc y Qr y los reactores cinéticos muestran la conversión X en globos con línea guía. En la columna rigurosa con condensador parcial, la salida 3 de vapor nace en el codo del tubo de cabeza y sale hacia la derecha. La línea guía de Qc y Qr apunta al condensador.
 

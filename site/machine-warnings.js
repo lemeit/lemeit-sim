@@ -45,5 +45,36 @@ globalThis.SimMachineWarnings=(()=>{
     if(!warnings.length)return '';
     return `<div class="machine-warnings" role="alert">${warnings.map(w=>`<p class="machine-warning"><strong>⚠ ${esc(w.title)}${compact?'':' · '+esc(w.name)}</strong><span>${esc(w.message)}</span><span class="machine-warning-hint">${esc(w.hint)}</span></p>`).join('')}</div>`;
   }
-  return {check,html,vaporFraction,MACHINES};
+  // Mensajes en inglés del motor DWSIM sobre bombas y compresores: se traducen y se asocian al equipo nombrado.
+  const ENGINE_MESSAGES=[
+    {pattern:/The inlet stream carries no liquid, so there is nothing for a pump to move\.?(?:\s*Cool or pressuri[sz]e the feed until it condenses, or use a compressor if it is a gas\.?)?/i,types:['Pump'],kind:'vapor_feed',
+      text:'La entrada no tiene líquido: no hay nada que la bomba pueda mover. Enfriá o presurizá la alimentación hasta que condense, o usá un compresor si es un gas.',
+      title:'Bomba alimentada solo con vapor',
+      message:name=>`DWSIM no pudo calcular «${name}»: su entrada es todo vapor y una bomba solo mueve líquidos. En un equipo real la bomba cavitaría o quedaría bloqueada por vapor.`,
+      hint:'Enfriá o presurizá la alimentación hasta que sea líquida, o tomá la salida de líquido de un separador. Si la corriente es un gas, usá un compresor.'},
+    {pattern:/There is a vapou?r phase in the suction of the pump\.?/i,types:['Pump'],kind:'vapor_feed',
+      text:'Hay vapor en la succión de la bomba.',
+      title:'Bomba alimentada con vapor',
+      message:name=>`DWSIM detectó vapor en la succión de «${name}». Una bomba mueve líquidos; con vapor cavitaría.`,
+      hint:'Enfriá o condensá la corriente antes de bombearla, o tomá la salida de líquido de un separador.'},
+    {pattern:/Liquid phase detected in compressor inlet\.?/i,types:['Compressor'],kind:'liquid_feed',
+      text:'Se detectó líquido en la entrada del compresor.',
+      title:'Compresor alimentado con líquido',
+      message:name=>`DWSIM detectó líquido en la entrada de «${name}». Un compresor mueve gases; el líquido lo dañaría.`,
+      hint:'Calentá la corriente hasta que sea todo vapor o separá el líquido antes de comprimir. Para líquidos se usa una bomba.'}
+  ];
+  function translate(message){let text=String(message??'');for(const m of ENGINE_MESSAGES)text=text.replace(m.pattern,m.text);return text;}
+  function fromError(graph,message){
+    const text=String(message??''),warnings=[];
+    for(const m of ENGINE_MESSAGES){
+      if(!m.pattern.test(text))continue;
+      for(const node of graph?.nodes||[]){
+        if(!m.types.includes(node.type)||!text.includes(node.name+':'))continue;
+        const inlet=inletOf(graph,node);
+        warnings.push({id:node.id,name:node.name,type:node.type,inlet:inlet?.name,kind:m.kind,failed:true,title:m.title,message:m.message(node.name),hint:m.hint});
+      }
+    }
+    return warnings;
+  }
+  return {check,html,vaporFraction,translate,fromError,MACHINES};
 })();
