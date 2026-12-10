@@ -97,3 +97,21 @@ test('el editor y el panel administrativo cargan el catálogo antes de usarlo',(
   assert.ok(index.indexOf('engine-messages.js')>0&&index.indexOf('engine-messages.js')<index.indexOf('app.js?v='));
   for(const page of ['admin.html','acceso.html'])assert.match(readFileSync(new URL('../../../site/'+page,import.meta.url),'utf8'),/engine-messages\.js/);
 });
+
+test('el rango de datos del gateway usa coma decimal y explica la temperatura mínima con el cero absoluto',()=>{
+  const t=M.translate('Entrada 1: temperatura (°C): ingresá un número entre -273.14 y 3000.',{names:['Entrada 1']});
+  assert.equal(t.text,'Entrada 1: temperatura (°C): ingresá un valor por encima del cero absoluto (-273,15 °C) y de hasta 3000 °C.');
+  assert.equal(t.engineText,false);
+  assert.equal(M.translate('Divisor: fracción: ingresá un número entre 0.001 y 0.999.').text,'Divisor: fracción: ingresá un número entre 0,001 y 0,999.');
+});
+
+test('los errores de carga de datos se explican solos; los del motor y la conexión piden ver el detalle',()=>{
+  for(const text of ['Entrada 1: temperatura (°C): ingresá un número entre -273.14 y 3000.','Mezclador: conectá la corriente o eliminala.','Entrada 1: completá la composición.','Entrada 1: las fracciones deben sumar 1.','Usá entre 2 y 30 objetos.','Seleccioná una fase de reacción.'])assert.equal(M.selfExplanatory(text),true,text);
+  for(const text of ['DWSIM no resolvió el proceso: Bomba 1: Vapor phase detected in pump inlet.','Failed to fetch','El gateway seleccionado todavía no admite bloques de ajuste.','Error calculating pressure.'])assert.equal(M.selfExplanatory(text),false,text);
+});
+
+test('ningún mensaje manda a un menú que no existe en modo Simple',()=>{
+  const all=[...M.ENGINE,...M.TRANSPORT].flatMap(rule=>[rule.hint].filter(h=>typeof h==='string'));
+  for(const hint of all)assert.doesNotMatch(hint,/Herramientas|modo avanzado/i,hint);
+  assert.doesNotMatch(M.display('DWSIM no resolvió el proceso: X: Something completely unknown happened in the engine.'),/Herramientas/);
+});

@@ -1871,6 +1871,13 @@
    "resumen": "Mensajes de error y advertencia en español, homogéneos. Nuevo catálogo central site/engine-messages.js con más de 120 mensajes de DWSIM 10.2.15 y…"
   },
   {
+   "id": "0.70.1",
+   "rama": "online",
+   "fecha": "2026-12-10",
+   "padre": "0.70.0",
+   "resumen": "Diagnóstico accesible en modo Simple. El aviso de error decía «Más detalles en Herramientas → Diagnóstico», pero en Simple no existe el menú…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

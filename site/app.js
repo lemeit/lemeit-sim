@@ -110,7 +110,12 @@ const studentMessage=message=>isStudentView()&&message&&ENGINE_DETAIL.test(messa
 // Todos los errores pasan por el catálogo central (engine-messages.js): español homogéneo y sugerencia didáctica.
 const processNames=()=>graph?.nodes?.map(n=>n.name)||[];
 const messageText=message=>globalThis.SimMessages?SimMessages.translate(message,{names:processNames()}).text:String(message??'');
-function notice(message,error=false,{diagnostics=false}={}){message=studentMessage(message);if(error&&message&&globalThis.SimMessages)message=SimMessages.display(message,{names:processNames()})+(diagnostics?' Más detalles en Herramientas → Diagnóstico.':'');$('notice').hidden=!message;$('notice').textContent=message;$('notice').classList.toggle('error',error);}
+/* Aviso superior. Con `diagnostics`, los errores que no se explican solos llevan un enlace «Ver detalle» que abre
+   Diagnóstico en cualquier modo (en Simple no hay menú Herramientas): nunca se pide cambiar de modo para leer un error.
+   Los errores de validación de datos («ingresá un número entre…», «conectá…») ya dicen qué corregir y no lo llevan. */
+function openDiagnostics(){$('diagnostics-dialog').showModal();renderDiagnostics();closeMenus();}
+function notice(message,error=false,{diagnostics=false}={}){message=studentMessage(message);const original=message;if(error&&message&&globalThis.SimMessages)message=SimMessages.display(message,{names:processNames()});const box=$('notice');box.hidden=!message;box.textContent=message;box.classList.toggle('error',error);
+  if(diagnostics&&error&&message&&!(globalThis.SimMessages?.selfExplanatory?.(original))&&typeof document.createElement==='function'&&typeof box.append==='function'){const link=document.createElement('button');link.type='button';link.className='notice-detail';link.textContent='Ver detalle';link.title='Abrir el diagnóstico del proyecto: etapas del cálculo y mensaje original del motor';link.onclick=openDiagnostics;box.append(' ',link);}}
 function persist(){try{localStorage.setItem('lemeit-process-v1',JSON.stringify(graph));}catch{/* Guardar archivo sigue disponible. */}}
 function updateResultValidity(){
   const element=$('result-validity');if(!element||!element.dataset)return;
@@ -1662,8 +1667,9 @@ function bindDiagramExport(){
 function equipmentSpecificationIssues(node){
   const issues=[];
   const valid=(value,min,max)=>typeof value==='number'&&Number.isFinite(value)&&value>=min&&value<=max;
+  const decimalComma=v=>String(v).replace('.',',');
   const requireNumber=(key,label,min,max)=>{
-    if(!valid(node[key],min,max))issues.push(`especificá ${label} (entre ${min} y ${max}).`);
+    if(!valid(node[key],min,max))issues.push(`especificá ${label} (${min===-273.14?'por encima del cero absoluto, -273,15 °C, y hasta '+decimalComma(max)+' °C':'entre '+decimalComma(min)+' y '+decimalComma(max)}).`);
   };
   switch(node.type){
     case 'Heater':
@@ -1923,7 +1929,7 @@ function bindWorkspaceTools(){
   $('diagram-grid').onclick=()=>$('view-grid').click();
   $('view-snap').onclick=()=>{gridSnap=!gridSnap;saveCanvasPreferences();refreshCanvasButtons();closeMenus();};
   refreshCanvasButtons();
-  $('menu-calculate').onclick=calculate;$('diagnostics-button').onclick=()=>{$('diagnostics-dialog').showModal();renderDiagnostics();closeMenus();};
+  $('menu-calculate').onclick=calculate;$('diagnostics-button').onclick=openDiagnostics;if($('help-diagnostics-button'))$('help-diagnostics-button').onclick=openDiagnostics;
   if(globalThis.SimDesktop)$('engine-select').querySelector('option[value="cloud"]')?.remove();
   $('engine-select').onchange=event=>selectCalculationEngine(event.target.value);
   document.addEventListener('sim-session-role',event=>{const admin=event.detail?.role==='admin';document.body.dataset.sessionRole=admin?'admin':'student';$('engine-select').hidden=!admin;document.querySelector('label[for="engine-select"]').hidden=!admin;if(!admin&&engineMode!=='auto'&&!auxiliaryWorkspace)void selectCalculationEngine('auto');paintConnection();});

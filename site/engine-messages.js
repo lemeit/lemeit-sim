@@ -7,12 +7,16 @@
 globalThis.SimMessages=(()=>{
   const C=k=>Number(k)-273.15;
   const num=(v,d=4)=>Number.isFinite(Number(v))?Number(v).toLocaleString('es-AR',{maximumFractionDigits:d}):String(v);
+  // Límites de rangos: coma decimal y sin separador de miles (igual en todos los navegadores).
+  const plain=v=>Number.isFinite(Number(v))?String(Number(v)).replace('.',','):String(v);
   const degC=k=>num(C(k),2)+' °C';
   const PRESSURE=pa=>num(Number(pa)/1000,3)+' kPa';
   const NODE_HINT='Revisá las conexiones del equipo en el diagrama: cada puerto de entrada y de salida necesita su corriente.';
   const FLASH_HINT='Revisá temperatura, presión y composición de las corrientes, y que el modelo termodinámico sea adecuado para la mezcla.';
   /* Mensajes conocidos del motor DWSIM y del servidor MCP. `en` reconoce el texto original; `es` da el texto en español. */
   const ENGINE=[
+    // Validación de datos del gateway (server.py, number()): rango con coma decimal; la temperatura se explica con el cero absoluto.
+    {id:'range',en:/ingresá un número entre (-?[\d.]+(?:e[-+]?\d+)?) y (-?[\d.]+(?:e[-+]?\d+)?)\./,es:m=>Number(m[1])===-273.14?`ingresá un valor por encima del cero absoluto (-273,15 °C) y de hasta ${plain(m[2])} °C.`:`ingresá un número entre ${plain(m[1])} y ${plain(m[2])}.`},
     // Conexiones
     {id:'connections',en:/Check the connections of the object\.?/,es:'Faltan conexiones en el equipo.',hint:NODE_HINT},
     {id:'no_inlet',en:/(?:There is no|No) material stream connected to the inlet(?: port)? of the (?:object|reactor)\.?/,es:'No hay una corriente de materia conectada a la entrada del equipo.',hint:NODE_HINT},
@@ -133,17 +137,17 @@ globalThis.SimMessages=(()=>{
     {id:'mcp_no_package',en:/No property package set\. Call dwsim_thermo_set_property_package first\.?/,es:'No hay un modelo termodinámico configurado en el motor.'},
     {id:'mcp_no_compounds',en:/No compounds added\. Call dwsim_thermo_add_compounds first\.?/,es:'No hay compuestos cargados en el motor.'},
     {id:'mcp_not_found',en:/(?:No (?:unit operation|simulation object) with tag or id|Flowsheet not found:|Graphic object not found:|Object not found\.?)\s*'?([^'.;]*)'?\.?/,es:m=>`El motor no encontró el objeto${m[1]?` «${m[1].trim()}»`:''}.`,hint:'Volvé a calcular; si persiste, guardá el proyecto y recargá la página.'},
-    {id:'mcp_unknown',en:/(?:Unknown (?:unit operation type|tool|graphic object type|action|objective|transition|integration method|valve calculation mode|opening characteristic|dynamics spec)|Method not found|Missing required parameter|Missing tool name|Parse error|Invalid request):?\s*'?([^'.;]*)'?\.?/,es:m=>`El motor rechazó la operación solicitada${m[1]?` (${m[1].trim()})`:''}.`,hint:'Puede ser una versión del motor distinta de la esperada. Revisá Herramientas → Estado del motor.'},
+    {id:'mcp_unknown',en:/(?:Unknown (?:unit operation type|tool|graphic object type|action|objective|transition|integration method|valve calculation mode|opening characteristic|dynamics spec)|Method not found|Missing required parameter|Missing tool name|Parse error|Invalid request):?\s*'?([^'.;]*)'?\.?/,es:m=>`El motor rechazó la operación solicitada${m[1]?` (${m[1].trim()})`:''}.`,hint:'Puede ser una versión del motor distinta de la esperada. El detalle está en Ayuda → Diagnóstico del proyecto.'},
     {id:'mcp_unauthorized',en:/Unauthorized\. Provide token via X-MCP-Token header[^"]*/,es:'El motor rechazó la credencial local.'},
   ];
   /* Errores del navegador, la red y el gateway. Reemplazan el mensaje entero. */
   const TRANSPORT=[
     {id:'network',en:/^(?:TypeError: )?(?:Failed to fetch|NetworkError when attempting to fetch resource\.?|Load failed|Network ?Error|network error)$/i,es:'No hay conexión con el servidor de SimProX.',hint:'Revisá tu conexión a internet y volvé a intentar.'},
-    {id:'timeout',en:/^(?:The operation (?:was aborted due to timeout|timed out)\.?|signal timed out|TimeoutError.*|timed out|The read operation timed out)$/i,es:'El servidor tardó demasiado en responder.',hint:'Volvé a intentar en unos segundos. Si se repite, revisá Herramientas → Estado del motor.'},
+    {id:'timeout',en:/^(?:The operation (?:was aborted due to timeout|timed out)\.?|signal timed out|TimeoutError.*|timed out|The read operation timed out)$/i,es:'El servidor tardó demasiado en responder.',hint:'Volvé a intentar en unos segundos. Si se repite, el detalle está en Ayuda → Diagnóstico del proyecto.'},
     {id:'aborted',en:/^(?:The (?:user|operation) aborted a request\.?|The operation was aborted\.?|AbortError.*|signal is aborted without reason)$/i,es:'La solicitud se canceló antes de terminar.'},
     {id:'json',en:/(?:Unexpected token|JSON\.parse|is not valid JSON|Unexpected end of JSON input|Expecting value: line \d+|Unexpected non-whitespace character after JSON)/i,es:'Los datos recibidos no tienen un formato válido (archivo dañado o respuesta inesperada del servidor).',hint:'Si abriste un archivo, comprobá que sea un proyecto de SimProX. Si ocurrió al calcular, volvé a intentar.'},
     {id:'quota',en:/(?:QuotaExceededError|exceeded the quota|quota has been exceeded)/i,es:'El almacenamiento del navegador está lleno.',hint:'Descargá el proyecto como archivo y liberá espacio borrando proyectos guardados que ya no uses.'},
-    {id:'connection_refused',en:/(?:\[(?:Errno|WinError) \d+\][^]*?(?:refused|reset|actively refused|denegó)|Connection (?:refused|reset by peer|aborted)|Remote end closed connection without response)/i,es:'No se pudo conectar con el motor de cálculo.',hint:'Comprobá el motor desde Herramientas → Estado del motor.'},
+    {id:'connection_refused',en:/(?:\[(?:Errno|WinError) \d+\][^]*?(?:refused|reset|actively refused|denegó)|Connection (?:refused|reset by peer|aborted)|Remote end closed connection without response)/i,es:'No se pudo conectar con el motor de cálculo.',hint:'Volvé a intentar en unos minutos. El detalle está en Ayuda → Diagnóstico del proyecto.'},
     {id:'python_internal',en:/^(?:'[^']{1,80}'|list index out of range|division by zero|float division by zero|'NoneType' object [^]*|[a-z_]+ object [^]*|StopIteration|math domain error|could not convert string to float[^]*|\w+Error: [^]*)$/,es:'El gateway encontró un error interno al leer los resultados del motor.',hint:'Revisá las especificaciones del proceso. Si se repite, avisá a quien administra SimProX con el mensaje original.'},
   ];
   const ENGLISH=/\b(?:the|is|are|was|not|cannot|could|must|please|check|error|invalid|stream|connected|calculation|failed|unable|found|required)\b/gi;
@@ -194,7 +198,7 @@ globalThis.SimMessages=(()=>{
     const lead=head?head.replace(/\.?$/,'.'):'';
     let text=(lead&&translated.length?lead+' ':lead)+translated.join(' · ');
     text=text.replace(/\.{2,}/g,'.').replace(/\s+\./g,'.');
-    if(untranslated.length)state.hints.push('El texto original de DWSIM aparece como «mensaje del motor» en Herramientas → Diagnóstico.');
+    if(untranslated.length)state.hints.push('El texto original de DWSIM aparece como «mensaje del motor» en Ayuda → Diagnóstico del proyecto.');
     return {text:text||original,hints:[...new Set(state.hints)],original:raw,ids:state.ids,objects:[...new Set(state.objects)],engineText:untranslated.length>0,untranslated,translated:text!==raw};
   }
   // Texto listo para mostrar: traducción + sugerencias; conserva el original del motor cuando no hay traducción.
@@ -210,5 +214,9 @@ globalThis.SimMessages=(()=>{
     const t=translate(message,{names});if(!t.text)return '';
     return `<div class="sim-message sim-message-error" role="alert"><strong>✖ ${esc(title)}</strong><span>${esc(t.text)}</span>${t.hints.map(h=>`<span class="sim-message-hint">${esc(h)}</span>`).join('')}${showOriginal&&t.translated&&t.original!==t.text?`<details class="sim-message-original"><summary>Mensaje del motor</summary><code>${esc(t.original)}</code></details>`:''}</div>`;
   }
-  return {translate,display,fromError,html,looksEnglish,ENGINE,TRANSPORT};
+  /* Errores de validación de datos que ya dicen qué corregir («ingresá un número entre…», «conectá…», «completá…»).
+     El aviso no les agrega «Ver detalle»: el diagnóstico no suma nada para quien está cargando datos. */
+  const SELF_EXPLANATORY=/(?:^|:\s)(?:ingresá|conectá|completá|especificá|seleccioná|usá|elegí|agregá|quitalo|las fracciones deben sumar)(?=[\s,.]|$)/i;
+  const selfExplanatory=message=>SELF_EXPLANATORY.test(String(message??''));
+  return {translate,display,fromError,html,looksEnglish,selfExplanatory,ENGINE,TRANSPORT};
 })();

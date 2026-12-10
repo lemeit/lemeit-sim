@@ -6,15 +6,19 @@ SimProX muestra todos sus mensajes en español. El motor DWSIM 10.2.15 y su serv
 
 | Lugar | Qué muestra |
 | --- | --- |
-| Aviso superior | Texto traducido y la sugerencia de qué revisar, en los dos modos. |
+| Aviso superior | Texto traducido y la sugerencia de qué revisar, en los dos modos. Si el cálculo falló por algo que no se explica solo (motor, conexión, convergencia), el aviso trae el enlace «Ver detalle», que abre Diagnóstico sin cambiar de modo. Los errores de carga de datos («ingresá un número entre…», «conectá…») no lo llevan. |
 | Balances | Bloque «El cálculo no se completó» con el mismo texto y el original del motor desplegable. |
 | Panel del equipo (inspector) | «Error del último cálculo» en el equipo nombrado por el mensaje. |
 | Diagrama | «!» rojo sobre el símbolo del equipo que falló (el «!» naranja queda para las advertencias de máquinas). |
-| Herramientas → Diagnóstico | Texto traducido, posibles causas y siempre el mensaje original de DWSIM. |
+| Diagnóstico del proyecto (Ayuda en los dos modos; también Herramientas en Avanzado) | Texto traducido, posibles causas y siempre el mensaje original de DWSIM. |
 
 Las advertencias de resultado de bombas, compresores y expansores (`site/machine-warnings.js`) se mantienen: cuando el equipo ya tiene una advertencia específica, no se repite el error genérico.
 
 ## Cómo funciona
+
+- Ningún mensaje pide pasar a modo Avanzado: todo lo que un mensaje nombra (Diagnóstico) se abre también en Simple.
+- Los rangos numéricos se muestran con coma decimal. La temperatura mínima admitida es -273,14 °C (apenas por encima del cero absoluto); el mensaje lo explica como «por encima del cero absoluto (-273,15 °C)».
+- `SimMessages.selfExplanatory(texto)` reconoce los errores de validación que ya dicen qué corregir.
 
 - `SimMessages.translate(texto, {names})` devuelve el texto en español, las sugerencias, el original, los identificadores reconocidos y los equipos nombrados.
 - `ENGINE` reúne los mensajes del motor: cada entrada tiene `id`, la expresión que reconoce el texto en inglés (`en`), el texto en español (`es`) y una sugerencia opcional (`hint`). Las temperaturas en K se pasan a °C.

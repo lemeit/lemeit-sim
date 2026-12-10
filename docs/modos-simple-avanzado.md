@@ -35,7 +35,7 @@ Simple no es una versión recortada del cálculo: el motor es el mismo y los res
 | Diagrama | Diagrama, zoom con rueda o pinza | Además: menús **Diagrama** y **Ver**: cuadrícula y ajuste a la cuadrícula, anotaciones de texto, seleccionar todo, solo diagrama, pantalla completa, diagrama en otra ventana |
 | Paneles | Ubicación fija, pensada para pantallas chicas y táctiles | Paneles acoplables: mover, flotar, redimensionar y reordenar |
 | Proyecto | Título del proyecto | **Proyecto → Editar ficha y actividad**, **Datos del rótulo**, **Preparar reporte PDF** |
-| Simulación y herramientas | Calcular desde la barra | **Simulación → Configurar dinámica** y **Editar compuestos**; **Herramientas → Configuración**, **Calculadora de unidades y composición**, **Estado de motores**, **Diagnóstico del proyecto** |
+| Simulación y herramientas | Calcular desde la barra; **Ayuda → Diagnóstico del proyecto** y el enlace **Ver detalle** del aviso de error | **Simulación → Configurar dinámica** y **Editar compuestos**; **Herramientas → Configuración**, **Calculadora de unidades y composición**, **Estado de motores**, **Diagnóstico del proyecto** |
 | Apariencia | Claro u oscuro (sol y luna) | Además, en **Ver → Apariencia**: Papel cálido, Petróleo y Rojo y negro original |
 | Archivo y Ejemplos | Completos | Completos |
 
