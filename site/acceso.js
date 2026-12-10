@@ -13,12 +13,12 @@
    const response=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:identity.value,password:password.value})});
    const data=await response.json();if(!response.ok)throw Error(data.error||'No se pudo ingresar.');
    password.value='';location.assign(destination(data.role));
-  }catch(error){message.textContent=error.message;submit.disabled=false;}
+  }catch(error){message.textContent=(globalThis.SimMessages?.fromError(error)??error.message);submit.disabled=false;}
  });
  el('access-switch').addEventListener('click',async()=>{
   el('access-switch').disabled=true;
   try{const r=await fetch('/api/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:'{}'});if(!r.ok)throw Error('No se pudo cerrar la sesión.');location.replace('/acceso.html'+(next?'?next='+encodeURIComponent(next):''));}
-  catch(error){message.textContent=error.message;el('access-switch').disabled=false;}
+  catch(error){message.textContent=(globalThis.SimMessages?.fromError(error)??error.message);el('access-switch').disabled=false;}
  });
  fetch('/api/auth/me',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
   if(!data?.authenticated)return;

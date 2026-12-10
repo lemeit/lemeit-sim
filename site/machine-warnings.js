@@ -63,7 +63,8 @@ globalThis.SimMachineWarnings=(()=>{
       message:name=>`DWSIM detectó líquido en la entrada de «${name}». Un compresor mueve gases; el líquido lo dañaría.`,
       hint:'Calentá la corriente hasta que sea todo vapor o separá el líquido antes de comprimir. Para líquidos se usa una bomba.'}
   ];
-  function translate(message){let text=String(message??'');for(const m of ENGINE_MESSAGES)text=text.replace(m.pattern,m.text);return text;}
+  // La traducción general vive en el catálogo central (engine-messages.js); esta tabla queda como respaldo si no está cargado.
+  function translate(message){if(globalThis.SimMessages)return SimMessages.translate(message).text;let text=String(message??'');for(const m of ENGINE_MESSAGES)text=text.replace(m.pattern,m.text);return text;}
   function fromError(graph,message){
     const text=String(message??''),warnings=[];
     for(const m of ENGINE_MESSAGES){

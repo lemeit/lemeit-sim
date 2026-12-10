@@ -28,7 +28,7 @@
    studentOutput.hidden=false;studentForm.reset();
    studentStatus.textContent='Alumno dado de alta. Ya podés asignarlo a un grupo.';
    await load();
-  }catch(error){studentStatus.textContent=error.message;}
+  }catch(error){studentStatus.textContent=(globalThis.SimMessages?.fromError(error)??error.message);}
   finally{select.disabled=false;studentSubmit.disabled=!studentOutput.hidden||!select.value;}
  });
  async function load(){
@@ -70,7 +70,7 @@
    submit.disabled=false;
    status.textContent=!data.students.length?'Todavía no hay alumnos identificados en esta clase.':
      data.groups.length?'Grupos registrados: '+data.groups.length:'Todavía no hay grupos en esta clase.';
-  }catch(error){if(generation===request)status.textContent=error.message;}
+  }catch(error){if(generation===request)status.textContent=(globalThis.SimMessages?.fromError(error)??error.message);}
  }
  document.addEventListener('sim-class-list-updated',event=>{
   const previous=select.value;
@@ -93,7 +93,7 @@
    await classApi(editing?'groups/update':'groups/create',{id:editing,class_id:classId,label:label.value,student_ids:ids});
    label.value='';
    await load();
-  }catch(error){status.textContent=error.message;submit.disabled=false;}
+  }catch(error){status.textContent=(globalThis.SimMessages?.fromError(error)??error.message);submit.disabled=false;}
   finally{select.disabled=false;}
  });
 })();

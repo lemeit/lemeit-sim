@@ -23,6 +23,7 @@ Revisión del 28/11/2026 · Guías para Online 0.53.4 y Desktop 0.53.4-alpha.1 �
 - [Operación local](operacion-local.md): Windows, Debian, arranque y recuperación.
 - [Mantenimiento y arquitectura prevista](mantenimiento.md): organización del código, modo local y administración segura.
 - [Guía en video de la portada](guia-video.md): cómo se capturan, graban y publican los capítulos.
+- [Mensajes de error y advertencia](mensajes.md): catálogo central en español, dónde aparecen y cómo sumar un mensaje del motor.
 - [Selección de motores](seleccion-manual-motores.md): elección manual, requisitos y límites.
 - [Despliegue automático](despliegue-automatico.md): publicación del Worker, secretos y migraciones D1.
 - [Comprobaciones](../CHECKS.md): evidencia por fecha y versión, con sus límites.

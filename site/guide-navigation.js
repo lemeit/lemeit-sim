@@ -25,7 +25,7 @@ globalThis.SimGuide=(()=>{
   dialog.showModal();if(host.shadowRoot){selectExercise();return;}host.textContent='Cargando guía…';
   try{const response=await fetch('ejemplos.html');if(!response.ok)throw Error('No se pudo cargar la guía.');const parsed=new DOMParser().parseFromString(await response.text(),'text/html'),main=parsed.querySelector('main');if(!main)throw Error('La guía no tiene contenido.');
    host.textContent='';const shadow=host.attachShadow({mode:'open'}),link=document.createElement('link');link.rel='stylesheet';link.href='examples-guide.css?v=0.65.1';const style=document.createElement('style');style.textContent=':host{display:block;height:100%;width:100%;min-height:0} *,*::before,*::after{box-sizing:border-box} .guide-embedded{height:100%;overflow:hidden;background:var(--spx-bg);color:var(--spx-text);font:15px/1.6 var(--spx-font-sans)}';const root=document.createElement('div');root.className='guide-embedded';root.append(main);shadow.append(link,style,root);mount(root,()=>dialog.close());selectExercise();
-  }catch(e){host.textContent=e.message+' Abrila desde Ayuda o volvé a intentarlo.';}
+  }catch(e){host.textContent=(globalThis.SimMessages?.fromError(e)??e.message)+' Abrila desde Ayuda o volvé a intentarlo.';}
  }
  if(!document.body.classList.contains('sim-shell')){try{const saved=localStorage.getItem('simprox-theme');if(saved==='dark'||saved==='light')document.documentElement.dataset.theme=saved;}catch{}}
  if(document.querySelector('#guide-search'))mount();return {open,mount};

@@ -59,7 +59,7 @@ const SimCloudProjects=(()=>{
     closeMenus();status('Conectando con la biblioteca…');
     $('cloud-project-dialog').showModal();
     try{await refreshIdentity();if(available())await list();}
-    catch(error){status(error.message);}
+    catch(error){status((globalThis.SimMessages?.fromError(error)??error.message));}
   }
   async function switchStudent(){
     if(!identified()||me.managed_account)return;
@@ -76,7 +76,7 @@ const SimCloudProjects=(()=>{
       await refreshIdentity();
       status('Ingresá con otro alumno o elegí «Crear identidad nueva».');
       $('cloud-identify-alias').focus();
-    }catch(error){status('No fue posible cambiar de alumno: '+error.message);}
+    }catch(error){status('No fue posible cambiar de alumno: '+(globalThis.SimMessages?.fromError(error)??error.message));}
     finally{button.disabled=false;}
   }
   function requestClass(){
@@ -108,17 +108,17 @@ const SimCloudProjects=(()=>{
             if(identified()){active=project.id;revision=project.revision;}
             $('cloud-project-dialog').close();
             notice(staff()?'Proyecto consultado en modo lectura; la edición no se guardará en la nube.':'Proyecto recuperado de la nube. Los cambios posteriores se guardarán automáticamente.');
-          }catch(error){status(error.message);}
+          }catch(error){status((globalThis.SimMessages?.fromError(error)??error.message));}
         }));
         if(identified())controls.append(button('Eliminar',async()=>{
           if(!window.confirm('¿Eliminar este proyecto de la nube? Esta acción no se puede deshacer.'))return;
           try{await api('/api/projects/'+p.id,'DELETE');if(active===p.id)resetActive();await list();}
-          catch(error){status(error.message);}
+          catch(error){status((globalThis.SimMessages?.fromError(error)??error.message));}
         }));
         row.append(info,controls);target.append(row);
       }
       status(student()?'Tus proyectos están disponibles desde cualquier computadora.':adminReadOnly);
-    }catch(error){status(error.message);}
+    }catch(error){status((globalThis.SimMessages?.fromError(error)??error.message));}
   }
   async function save(copy=false,quiet=false){
     if(!identified())return !quiet&&status('Ingresá primero con tu alias y clave personal.');
@@ -137,7 +137,7 @@ const SimCloudProjects=(()=>{
       }
       if(!quiet){status('Proyecto guardado en la nube.');notice('Proyecto guardado en la nube.');if($('cloud-project-dialog').open)await list();}
       else status('Guardado automáticamente en la nube.');
-    }catch(error){status('No se pudo guardar: '+error.message+' Conservá el proyecto abierto y volvé a intentar.');if(!$('cloud-project-dialog').open)notice('No se pudo guardar en la nube: '+error.message,true);dirty=false;}
+    }catch(error){status('No se pudo guardar: '+(globalThis.SimMessages?.fromError(error)??error.message)+' Conservá el proyecto abierto y volvé a intentar.');if(!$('cloud-project-dialog').open)notice('No se pudo guardar en la nube: '+(globalThis.SimMessages?.fromError(error)??error.message),true);dirty=false;}
     finally{
       working=false;
       if(dirty&&currentGeneration===version){dirty=false;onChange();}

@@ -116,7 +116,7 @@ globalThis.SimDesktopShell=(()=>{
         if(id!==request)return;
         for(const el of source.querySelectorAll('script,iframe,object,embed,form,link,style'))el.remove();
         body.replaceChildren(...source.childNodes);body.scrollTop=0;
-      }catch(error){if(id===request)body.textContent='No se pudo abrir la ayuda local: '+error.message;}
+      }catch(error){if(id===request)body.textContent='No se pudo abrir la ayuda local: '+(globalThis.SimMessages?.fromError(error)??error.message);}
     };
     const manual=()=>show('Manual de usuario · SimProX Desktop','desktop-help.html','main');
     const catalog=()=>show('Catálogo de equipos','catalogo.html','main .table-wrap');
