@@ -83,6 +83,7 @@ El motor DWSIM conserva su propio número de versión.
 - El botón de copiar del Diagnóstico y de los estados de motores pasa de la barra de título a la zona de acciones («Copiar consola», «Copiar estado»).
 - El gateway admite `--exchange-dir`: en Debian, con servicios aislados, permite calcular columnas y reactores cinéticos. Requiere configuración única (ver operación local).
 - Todas las descargas y exportaciones muestran un aviso («Descarga solicitada: <archivo>. Buscala en la carpeta Descargas de tu equipo.») porque el navegador y Desktop guardan el archivo sin avisar: JSON y DWXML de la guía, copia JSON del proyecto, Excel y CSV de resultados, diagrama (SVG/PNG/JPG), series y gráficas, CSV del tanque dinámico y reporte JSON del diagnóstico. El aviso se ve incluso sobre ventanas modales y dura 7 segundos. Reemplaza los avisos sueltos que había en algunas exportaciones.
+- La aplicación instalable de SimProX Online (PWA) se llama «SimProX Online» y su ícono lleva una insignia verde «Online», para distinguirla de SimProX Desktop. Quien ya la tenga instalada verá el cambio al reinstalarla desde el navegador.
 - Los globos de resultado se ubican fuera del símbolo y buscan evitar corrientes y rótulos. El globo de Qc y Qr apunta al condensador. El Ejemplo 22 alinea la corriente de destilado con su puerto.
 
 ## 0.65.3 — 2026-12-09
