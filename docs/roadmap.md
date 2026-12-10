@@ -214,5 +214,6 @@ no equivale a validar el equipo. **Cada PR que cambia una capacidad debe revisar
 1. Verificar el ciclo completo de archivos `.sim` en Debian y Windows, incluida la cancelación, la reapertura y la recuperación de resultados.
 2. Preparar una instalación que inicie el gateway y el motor local con sus dependencias.
 3. Probar el instalador en equipos limpios y comprobar creación, cálculo, guardado y reapertura sin conexión.
+4. Instalador de Windows: agregar en la última pantalla la casilla «Ver las novedades de esta versión», desmarcada por defecto, que abra un `NOVEDADES.txt` incluido en el instalador. Funciona sin Internet, pero el texto queda fijo en cada versión. Se evaluó abrir la página de versiones del portal, que siempre muestra el texto actual pero requiere conexión. Entra en la próxima compilación, no en la alpha.5.
 
 El alcance y la distribución se detallan en [Desktop](../desktop/README.md) y [Distribución](../desktop/DISTRIBUTION.md).

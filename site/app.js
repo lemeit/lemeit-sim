@@ -1227,7 +1227,6 @@ function bindEvents(){
     const snapshot=graph,savedState=JSON.stringify(snapshot),contents=JSON.stringify(snapshot,null,2);
     if(!globalThis.SimDesktop){
       downloadLocal(exportStem()+'.json',contents,'application/json');
-      notice('Se solicitó la descarga de la copia JSON del proyecto.');
       return;
     }
     const invoke=globalThis.__TAURI__?.core?.invoke;
@@ -1489,7 +1488,7 @@ function bindDiagramWindow(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))setFocus(false);});
 }
 function recordActivity(message,detail=''){activity.unshift({time:new Date().toISOString(),message,detail});activity=activity.slice(0,30);}
-function downloadLocal(filename,body,type){const blob=new Blob([body],{type}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function downloadLocal(filename,body,type){const blob=new Blob([body],{type}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function exportStem(){
   const stem=(graph.title||'').replace(/[^\p{L}\p{N}._-]+/gu,'-').slice(0,60).replace(/^[._-]+|[._-]+$/g,'')||'sim';
   return /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(stem)?'sim-'+stem:stem;
@@ -1621,7 +1620,6 @@ function bindDiagramExport(){
         notice('PDF guardado en '+path);
       }else{
         downloadLocal(filename,blob,blob.type);
-        notice('Se solicitó la descarga de '+filename);
       }
       recordActivity('Diagrama exportado',options.format);
       dialog.close();
