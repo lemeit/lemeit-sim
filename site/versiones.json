@@ -1843,6 +1843,13 @@
    "resumen": "Advertencias de resultado en bombas, en cualquier proceso y en los modos Simple y Avanzado. Si la entrada de una bomba llega con 0 kg/s (por…"
   },
   {
+   "id": "0.68.0",
+   "rama": "online",
+   "fecha": "2026-12-10",
+   "padre": "0.67.0",
+   "resumen": "Dos ejemplos nuevos para usar los reactores cinéticos por separado, tomados de las tareas de los tutoriales de DWSIM (Spoken Tutorial, IIT Bombay,…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
