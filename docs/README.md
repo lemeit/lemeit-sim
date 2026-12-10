@@ -7,6 +7,7 @@ Revisión del 28/11/2026 · Guías para Online 0.53.4 y Desktop 0.53.4-alpha.1 �
 | Necesidad | Guía |
 | --- | --- |
 | Ingresar con un código y armar un proyecto | [Guía de trabajo](workflow.md) |
+| Saber qué cambia entre Simple y Avanzado | [Modos Simple y Avanzado](modos-simple-avanzado.md) |
 | Crear una clase, copiar su código o desactivarlo | [Administración de clases](administracion-clases.md) |
 | Entender los permisos, sesiones y secretos | [Acceso y seguridad](acceso-clases-admin.md) |
 | Consultar qué equipos están adaptados | [Catálogo](../site/catalogo.html) y [hoja de ruta](roadmap.md) |

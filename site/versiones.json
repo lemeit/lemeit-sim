@@ -1829,6 +1829,13 @@
    "resumen": "Modo avanzado: la bomba admite una corriente de energía opcional en su conector inferior, como el calentador, el compresor y el expansor. Muestra…"
   },
   {
+   "id": "0.66.1",
+   "rama": "online",
+   "fecha": "2026-12-10",
+   "padre": "0.66.0",
+   "resumen": "Documentación de los dos niveles de uso: Simple (primer nivel, para empezar y para el aula) y Avanzado (editor completo). La guía detalla, a…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

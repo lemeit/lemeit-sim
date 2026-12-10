@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 38.** Novedad de Online 0.66.1 sobre la guía de los modos Simple y Avanzado.
+
 **Portal · revisión 37.** Debajo de «Ingresar a SimProX Online», la portada muestra una guía en video con siete capítulos: ingreso, apertura de un ejemplo, cálculo, recorrido del proceso, equipos y modelos, caso dinámico con su gráfica, y guardado y exportación. Son capturas reales del editor con resultados calculados por DWSIM. Empieza sola y sin sonido al verse, salvo con movimiento reducido o ahorro de datos. Los videos se sirven desde packages.lemeit.ar; el flujo «Publicar guía en video en R2» los sube al fusionar.
 
 **Portal · revisión 36.** Novedad de Online 0.66.0 sobre la corriente de energía de la bomba.
@@ -84,6 +86,11 @@ Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la
 El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
+
+## 0.66.1 — 2026-12-10
+
+- Documentación de los dos niveles de uso: Simple (primer nivel, para empezar y para el aula) y Avanzado (editor completo). La guía detalla, a partir de lo que el editor muestra en cada modo, qué agrega Avanzado: menús Proyecto, Simulación, Diagrama, Ver y Herramientas; régimen dinámico; bloques lógicos Ajuste y Especificación; modos de cálculo y caídas de presión de cada equipo; corriente de energía en bomba, compresor y expansor; opciones de Gráficas, de diagrama y de paneles; ficha, rótulo y reporte PDF; temas extra. Está en `docs/modos-simple-avanzado.md`, en el README y en la wiki.
+- Ayuda → «Simple y Avanzado: qué cambia» abre la guía en la wiki. En Desktop, Ayuda → «Simple y Avanzado» muestra la guía incluida, sin conexión.
 
 ## 0.66.0 — 2026-12-10
 
