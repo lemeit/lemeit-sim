@@ -31,4 +31,4 @@ La entalpía específica `h` se informa en kJ/kg y su cero depende del estado de
 
 En el explorador, Resumen muestra el resultado al abrir. Variables reúne los valores disponibles del objeto y, para equipos, los caudales, temperaturas y presiones registrados en las corrientes vinculadas. El recorrido lee la corrida existente.
 
-Antes de empaquetar queda pendiente repetir los 20 casos con la configuración de DWSIM que se vaya a distribuir y contrastar los resultados con esta tabla.
+Antes de empaquetar queda pendiente repetir los 20 casos con la configuración de DWSIM que se vaya a distribuir y contrastar los resultados con esta tabla. El plan y la herramienta para contrastar los ejemplos 06 a 23 con DWSIM de escritorio están en [contraste-ejemplos-06-23.md](contraste-ejemplos-06-23.md).
