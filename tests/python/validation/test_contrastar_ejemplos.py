@@ -115,5 +115,34 @@ class BorrarSalidasTests(unittest.TestCase):
             contrastar.borrar_salidas(xml, graph)
 
 
+class InternosTests(unittest.TestCase):
+    def xml(self, m_n='16.05', temperatura='353.02'):
+        return ('<R><GraphicObjects><GraphicObject><Name>c1</Name><Tag>T-101</Tag></GraphicObject></GraphicObjects><SimulationObjects>'
+                '<SimulationObject><Name>c1</Name><Type>DWSIM.UnitOperations.UnitOperations.ShortcutColumn</Type>'
+                f'<m_N>{m_n}</m_N><m_Nmin>9.5</m_Nmin><m_Rmin>1.15</m_Rmin><m_Qc>535.2</m_Qc><m_Qb>565.4</m_Qb></SimulationObject>'
+                '<SimulationObject><Name>c2</Name><Type>DWSIM.UnitOperations.UnitOperations.DistillationColumn</Type><Stages>'
+                f'<Stage><Name>E1</Name><P>101325</P><T>{temperatura}</T></Stage></Stages></SimulationObject>'
+                '</SimulationObjects></R>')
+
+    def comparar(self, a, b):
+        import tempfile
+        with tempfile.TemporaryDirectory() as carpeta:
+            ruta = Path(carpeta) / 'b.dwxml'; ruta.write_text(b, encoding='utf-8')
+            return contrastar.comparar_internos(a, ruta)
+
+    def test_coinciden(self):
+        informe, fallas = self.comparar(self.xml(), self.xml())
+        self.assertEqual(fallas, [])
+        self.assertEqual(informe['T-101']['tipo'], 'ShortcutColumn')
+
+    def test_detecta_diferencia_en_la_shortcut(self):
+        _, fallas = self.comparar(self.xml(), self.xml(m_n='17.5'))
+        self.assertTrue(any('m_N' in f for f in fallas))
+
+    def test_detecta_diferencia_en_el_perfil(self):
+        _, fallas = self.comparar(self.xml(), self.xml(temperatura='353.5'))
+        self.assertTrue(any('E1' in f for f in fallas))
+
+
 if __name__ == '__main__':
     unittest.main()
