@@ -60,10 +60,10 @@ test('Guía: índice completo y navegación fija en pantallas anchas y angostas'
   for(const size of [{width:1280,height:800},{width:390,height:680}]){
     await page.setViewportSize(size);
     const before=await pager.boundingBox();
-    await index.getByRole('link',{name:/22 · Columna rigurosa/}).click();
-    assert.match(await guide.locator('#guide-current').textContent(),/^22 ·/);
+    await index.getByRole('link',{name:/24 · CSTR/}).click();
+    assert.match(await guide.locator('#guide-current').textContent(),/^24 ·/);
     await guide.locator('#guide-next').click();
-    assert.match(await guide.locator('#guide-current').textContent(),/^23 ·/);
+    assert.match(await guide.locator('#guide-current').textContent(),/^25 ·/);
     assert.equal(await guide.locator('#guide-next').getAttribute('aria-disabled'),'true');
     assert.ok(await reader.evaluate(node=>node.scrollTop>0));
     assert.deepEqual(await pager.boundingBox(),before);
