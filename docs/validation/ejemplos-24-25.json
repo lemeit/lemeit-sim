@@ -1,0 +1,53 @@
+{
+  "engine": "DWSIM 10.2.15 (dwsim-mcp)",
+  "cases": {
+    "EthyleneGlycolCSTR": {
+      "conversion": 0.5819787943218523,
+      "residence_time_s": 278.46343339884305,
+      "heat_kW": -2714.6105131415516,
+      "outlet_C": 55.0,
+      "product_mol_s": {
+        "Ethylene oxide": 20.21936175221761,
+        "Water": 245.94241175221757,
+        "Ethylene glycol": 28.1498632477824
+      },
+      "product_mass_pct": {
+        "Ethylene oxide": 12.600938670055378,
+        "Water": 62.68140865899136,
+        "Ethylene glycol": 24.717652670953264
+      },
+      "mass_residual_kg_s": 8.881784197001252e-16,
+      "formula": 0.5819952246313426,
+      "source": {
+        "tau_s": 287.722348393377,
+        "conversion": 0.5898981169835349,
+        "heat_kW": -2752.126111061,
+        "dwsim": "5.7.7138"
+      }
+    },
+    "EthyleneGlycolPFR": {
+      "conversion": 0.41679032895096124,
+      "residence_time_s": 107.94057582240089,
+      "heat_kW": -697.713552696024,
+      "outlet_C": 146.85000000000002,
+      "product_mol_s": {
+        "Ethylene oxide": 11.664193420980775,
+        "Water": 71.66419342098085,
+        "Ethylene glycol": 8.335806579119245
+      },
+      "product_mass_pct": {
+        "Ethylene oxide": 22.126487616617908,
+        "Water": 55.59424653708659,
+        "Ethylene glycol": 22.279265846295505
+      },
+      "mass_residual_kg_s": -6.210143510543276e-12,
+      "formula": 0.4170785752224919,
+      "source": {
+        "tau_s": 107.939894893313,
+        "conversion": 0.419935,
+        "heat_kW": -702.670259165608,
+        "dwsim": "5.5.6886"
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "title": "24 · CSTR · etilenglicol en fase líquida",
+  "compounds": [
+    "Ethylene oxide",
+    "Water",
+    "Ethylene glycol"
+  ],
+  "model": "Raoult's Law",
+  "nodes": [
+    {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Alimentación",
+      "temperature_C": 55,
+      "pressure_kPa": 100,
+      "flow_basis": "molar",
+      "molar_flow": 322.4615,
+      "composition": {
+        "Ethylene oxide": 0.15,
+        "Water": 0.85,
+        "Ethylene glycol": 0
+      },
+      "composition_basis": "molar",
+      "x": 60,
+      "y": 60
+    },
+    {
+      "id": "cstr",
+      "type": "CSTR",
+      "name": "R-201 · CSTR",
+      "stoichiometry": {
+        "Ethylene oxide": -1,
+        "Water": -1,
+        "Ethylene glycol": 1
+      },
+      "base_compound": "Ethylene oxide",
+      "phase": "Liquid",
+      "orders": {
+        "Ethylene oxide": 1,
+        "Water": 0,
+        "Ethylene glycol": 0
+      },
+      "A": 0.005,
+      "Ea_kJ_mol": 0,
+      "thermal_mode": "isothermal",
+      "outlet_C": 55,
+      "volume_m3": 2,
+      "x": 330,
+      "y": 150
+    },
+    {
+      "id": "prod",
+      "type": "MaterialStream",
+      "name": "P1 · Producto",
+      "x": 640,
+      "y": 230
+    }
+  ],
+  "edges": [
+    {
+      "from": "feed",
+      "to": "cstr",
+      "fromPort": "out",
+      "toPort": "in"
+    },
+    {
+      "from": "cstr",
+      "to": "prod",
+      "fromPort": "out",
+      "toPort": "in"
+    }
+  ]
+}

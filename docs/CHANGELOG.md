@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 41.** Novedad de Online 0.68.0 sobre los ejemplos de CSTR y PFR por separado.
+
 **Portal · revisión 40.** Novedad de Online 0.67.0 sobre las advertencias de bombas sin caudal o con vapor.
 
 **Portal · revisión 39.** Novedad de Online 0.66.1 sobre la guía de los modos Simple y Avanzado.
@@ -90,6 +92,13 @@ Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la
 El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
+
+## 0.68.0 — 2026-12-10
+
+- Dos ejemplos nuevos para usar cada reactor cinético por separado, ambos con la hidratación de óxido de etileno a etilenglicol (primer orden, k = 0,005 s⁻¹, ley de Raoult). Se tomaron de casos publicados y resueltos con DWSIM por el proyecto FOSSEE del IIT Bombay, y la guía cita la fuente y compara los resultados.
+- Caso 24 · CSTR en fase líquida (experimento 6 del Process Simulation Lab de SASTRA, Lab Migration de FOSSEE): 2 m³ isotérmico a 55 °C. DWSIM 10.2.15 da 58,20 % de conversión con τ = 278,5 s; la fuente (DWSIM 5.7) informa 58,99 % con τ = 287,7 s. La diferencia viene de la densidad del líquido; con cada τ, X = kτ/(1 + kτ) reproduce cada resultado.
+- Caso 25 · PFR en fase vapor (flowsheet «Ethylene Glycol Production» de FOSSEE): 350 m³ con salida a 420 K. DWSIM 10.2.15 da 41,68 % con τ = 107,9 s; la fuente (DWSIM 5.5) informa 41,99 % con el mismo τ.
+- Las actividades proponen volúmenes, reactores en serie y el cambio de modo térmico; cada valor citado se calculó con el motor real. El caso 23 sigue igual.
 
 ## 0.67.0 — 2026-12-10
 

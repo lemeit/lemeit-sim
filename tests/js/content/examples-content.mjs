@@ -24,7 +24,7 @@ test('el índice enlaza todos los ejercicios en orden',()=>{
   const links=[...index.matchAll(/href="#([^"]+)"/g)].map(match=>match[1]);
   const sections=[...guide.matchAll(/<section id="([^"]+)"><details/g)].map(match=>match[1]);
   assert.deepEqual(links,sections);
-  assert.deepEqual(links.slice(-3),['ShortcutColumn','RigorousColumn','KineticReactors']);
+  assert.deepEqual(links.slice(-5),['ShortcutColumn','RigorousColumn','KineticReactors','EthyleneGlycolCSTR','EthyleneGlycolPFR']);
 });
 
 test('caso 06 utiliza operaciones admitidas y conexiones únicas',()=>{
@@ -178,4 +178,26 @@ test('caso 23 · reactores cinéticos: ficha, selector y datos coherentes',()=>{
   const cstr=g.nodes.find(n=>n.type==='CSTR'),pfr=g.nodes.find(n=>n.type==='PFR');
   assert.equal(cstr.volume_m3,1);assert.ok(Math.abs(Math.PI/4*pfr.diameter_m**2*pfr.length_m*pfr.tubes-1)<1e-3);
   assert.equal(cstr.orders['Ethyl acetate'],1);assert.equal(cstr.A,pfr.A);
+});
+
+test('casos 24 y 25 · CSTR y PFR por separado, con fuente publicada y datos coherentes',()=>{
+  const index=read('index.html'),guide=read('ejemplos.html');
+  for(const id of ['EthyleneGlycolCSTR','EthyleneGlycolPFR']){
+    assert.ok(index.includes(`<option value="${id}">`));assert.ok(index.includes(`data-example="${id}"`));
+    assert.ok(guide.includes(`href="examples/${id}.json"`));assert.ok(guide.includes(`id="${id}"`));
+  }
+  assert.ok(index.indexOf('data-example="KineticReactors"')<index.indexOf('data-example="EthyleneGlycolCSTR"'));
+  assert.ok(index.indexOf('data-example="EthyleneGlycolCSTR"')<index.indexOf('data-example="EthyleneGlycolPFR"'));
+  assert.ok(guide.includes('dwsim.fossee.in/lab-migration/lab-migration-run/1'));assert.ok(guide.includes('dwsim.fossee.in/flowsheeting-project/dwsim-flowsheet-run/255'));
+  const c=JSON.parse(read('examples/EthyleneGlycolCSTR.json')),p=JSON.parse(read('examples/EthyleneGlycolPFR.json'));
+  for(const g of [c,p]){
+    assert.equal(g.version,1);assert.equal(g.model,"Raoult's Law");assert.deepEqual(g.compounds,['Ethylene oxide','Water','Ethylene glycol']);
+    const reactors=g.nodes.filter(n=>n.type==='CSTR'||n.type==='PFR');assert.equal(reactors.length,1);
+    const r=reactors[0];assert.equal(r.A,0.005);assert.equal(r.Ea_kJ_mol,0);assert.equal(r.orders['Ethylene oxide'],1);assert.equal(r.base_compound,'Ethylene oxide');
+    const feed=g.nodes.find(n=>n.type==='MaterialStream'&&n.composition);close(Object.values(feed.composition).reduce((a,b)=>a+b,0),1);
+    assert.equal(g.edges.length,2);
+  }
+  const cstr=c.nodes.find(n=>n.type==='CSTR'),pfr=p.nodes.find(n=>n.type==='PFR');
+  assert.equal(cstr.volume_m3,2);assert.equal(cstr.thermal_mode,'isothermal');assert.equal(cstr.phase,'Liquid');
+  assert.ok(Math.abs(Math.PI/4*pfr.diameter_m**2*pfr.length_m*pfr.tubes-350)<0.01);assert.equal(pfr.thermal_mode,'temperature');close(pfr.outlet_C,146.85,1e-9);
 });
