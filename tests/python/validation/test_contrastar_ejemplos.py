@@ -69,5 +69,36 @@ class CompararTests(unittest.TestCase):
             self.assertTrue((ROOT / 'site' / 'examples' / f'{archivo}.json').is_file(), archivo)
 
 
+
+class BorrarSalidasTests(unittest.TestCase):
+    def test_borra_producto_y_conserva_alimentacion(self):
+        import xml.etree.ElementTree as ET
+        xml = (ROOT / 'site/examples/dwsim/WaterEthanol.dwxml').read_text(encoding='utf-8')
+        graph = {'nodes': [{'id': 'e1', 'type': 'MaterialStream', 'name': 'Entrada 1'}, {'id': 'm', 'type': 'Mixer', 'name': 'M'},
+                           {'id': 's', 'type': 'MaterialStream', 'name': 'Salida 1'}],
+                 'edges': [{'from': 'e1', 'to': 'm'}, {'from': 'm', 'to': 's'}]}
+        # Se trata a «Entrada 2» como corriente de producto para comprobar que se borra aunque traiga resultados.
+        graph['nodes'].append({'id': 'e2', 'type': 'MaterialStream', 'name': 'Entrada 2'})
+        graph['edges'].append({'from': 'm', 'to': 'e2'})
+        limpio, borradas = contrastar.borrar_salidas(xml, graph)
+        self.assertEqual(borradas, 2)
+        root = ET.fromstring(limpio)
+        tags = {g.findtext('Name'): g.findtext('Tag') for g in root.findall('./GraphicObjects/GraphicObject')}
+        masa = {}
+        for obj in root.findall('./SimulationObjects/SimulationObject'):
+            if 'MaterialStream' in obj.findtext('Type', ''):
+                fase = next(p for p in obj.findall('./Phases/Phase') if p.findtext('ID') == '0')
+                masa[tags[obj.findtext('Name')]] = fase.findall('Properties')[-1].findtext('massflow')
+        self.assertEqual(masa['Entrada 2'], '0')
+        self.assertEqual(masa['Entrada 1'], '1')
+
+    def test_falla_si_no_encuentra_las_corrientes(self):
+        xml = (ROOT / 'site/examples/dwsim/mix.dwxml').read_text(encoding='utf-8')
+        graph = {'nodes': [{'id': 'x', 'type': 'MaterialStream', 'name': 'No existe'}, {'id': 'm', 'type': 'Mixer', 'name': 'M'}],
+                 'edges': [{'from': 'm', 'to': 'x'}]}
+        with self.assertRaises(RuntimeError):
+            contrastar.borrar_salidas(xml, graph)
+
+
 if __name__ == '__main__':
     unittest.main()
