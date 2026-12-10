@@ -203,7 +203,7 @@ const equipmentPorts = {
   Spec: [],
   Expander: [[0,.5],[1,.5],[1,.85,'right']],
   Compressor: [[0,.5],[1,.5],[0,.85,'left']],
-  Pump: [[-.05,.5],[1,.125]],
+  Pump: [[-.05,.5],[1,.125],[.5,1,'down']], // energía: base del símbolo, como el calentador
   HeatExchanger: [[0,.5],[.5,0,'up'],[1,.5],[.5,1,'down']],
   Valve: [[0,.5],[1,.5]],
   Heater: [[0,.5],[1,.5],[.5,1,'down']],
@@ -220,7 +220,10 @@ const equipmentPorts = {
   ReliefValve: [[.5,1,'down'],[1,.5]],
 };
 const inputCount = {Mixer:3,HeatExchanger:2};
-const energyPortSide = {Compressor:'energy-in',Heater:'energy-in',Expander:'energy-out',Cooler:'energy-out'};
+const energyPortSide = {Compressor:'energy-in',Heater:'energy-in',Pump:'energy-in',Expander:'energy-out',Cooler:'energy-out'};
+// La corriente de energía de la bomba es una opción del modo avanzado: en modo simple solo se muestra si ya está conectada.
+const advancedEnergyPort = new Set(['Pump']);
+const hasEnergyEdge=n=>graph.edges.some(e=>(e.to===n.id&&e.toPort?.startsWith('energy'))||(e.from===n.id&&e.fromPort?.startsWith('energy')));
 const portDirections = {up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
 function basePortList(n){
   const {w,h}=TYPES[n.type];
@@ -230,9 +233,11 @@ function basePortList(n){
   }
   const inputs=inputCount[n.type]??1, energy=energyPortSide[n.type];
   // El condensador parcial agrega la salida 3 (vapor de cabeza) en el codo del tubo de cabeza, antes del condensador, y sale hacia la derecha.
-  const ports=n.type==='RigorousColumn'&&n.condenser_type==='partial'?[...equipmentPorts[n.type],[.75,.02,'right']]:equipmentPorts[n.type];
+  const all=n.type==='RigorousColumn'&&n.condenser_type==='partial'?[...equipmentPorts[n.type],[.75,.02,'right']]:equipmentPorts[n.type];
+  const hideEnergy=advancedEnergyPort.has(n.type)&&!isAdvancedView()&&!hasEnergyEdge(n);
+  const ports=hideEnergy?all.slice(0,-1):all;
   return ports.map(([x,y,direction],i)=>{
-    const isEnergy=energy&&i===ports.length-1;
+    const isEnergy=energy&&!hideEnergy&&i===ports.length-1;
     const side=isEnergy?energy:i<inputs?'in':'out';
     return {side,index:isEnergy?0:i<inputs?i:i-inputs,
       x:x*w,y:y*h,medium:isEnergy?'energy':'material',direction};
@@ -492,7 +497,7 @@ function renderDiagram(){
 function field(key,label,unit,value,options={}){
   return `<label class="field"><span class="field-label"><span>${esc(label)}</span><span>${esc(unit)}</span></span><input data-field="${key}" type="${options.text?'text':'number'}" value="${esc(value??'')}" ${options.text?'maxlength="45"':'step="any" '+(options.min!==undefined?`min="${options.min}"`:'')} required></label>`;
 }
-const isAdvancedView=()=>document.body.dataset.workspaceView==='complete';
+const isAdvancedView=()=>document.body?.dataset?.workspaceView==='complete';
 const advancedSection=(title,body)=>`<details class="advanced-section" open><summary>${esc(title)} · avanzado</summary>${body}</details>`;
 const advancedNote=()=>'<p class="mini advanced-note">Este equipo usa opciones avanzadas. Pasá a «Avanzado» para verlas o editarlas.</p>';
 const ADVANCED_SELECTS=['calc_mode','split_mode','pressure_mode','process_path','flow_dir','thermal_mode'];
@@ -533,6 +538,7 @@ function machineAdvanced(n){
   if(mode==='pressure_ratio')body+=field('pressure_ratio','Relación de presiones (salida/entrada)','–',n.pressure_ratio,{min:1.000001});
   if(mode==='power')body+=field('power_kW',exp?'Potencia generada':'Potencia requerida','kW',n.power_kW,{min:0.000001});
   if(comp)body+=selectField('process_path','Camino de compresión',[['adiabatic','Adiabático (eficiencia isentrópica)'],['polytropic','Politrópico (eficiencia politrópica)']],n.process_path||'adiabatic');
+  body+=`<p class="mini">Corriente de energía opcional: conectala al conector ${n.type==='Pump'?'inferior':comp?'inferior izquierdo':'inferior derecho'} para ver la potencia de eje que ${exp?'entrega':'recibe'} el equipo, como en DWSIM.</p>`;
   return advancedSection('Modo de cálculo',body);
 }
 function reactorAdvanced(n){
@@ -892,7 +898,8 @@ async function calculateProject(){
     const newEquipment=payload.nodes.filter(n=>['Compressor','Expander','Tank'].includes(n.type));
     const hasRecirculation=diagramHasRecirculation(payload);
     const hasAdjust=payload.nodes.some(n=>n.type==='Adjust'||n.type==='Spec');
-    if(newEquipment.length||hasRecirculation||hasAdjust){
+    const hasPumpEnergy=SimEngineRouting.requirements(payload).pumpEnergy;
+    if(newEquipment.length||hasRecirculation||hasAdjust||hasPumpEnergy){
       debugEvent('INFO','Verificación de capacidades',{engine:selectedEngine,stage:'preflight',equipment:newEquipment.length,feature:hasRecirculation?'simple_material_recycle':'equipos'});
       const statusResponse=await fetch('/api/status',{headers:engineHeaders(),signal:AbortSignal.timeout(10000)});
       if(!statusResponse.ok)throw new Error('No se pudo comprobar las operaciones admitidas por el motor seleccionado. Revisá su conexión.');
@@ -901,6 +908,7 @@ async function calculateProject(){
       const unsupported=newEquipment.find(n=>!status.supported_equipment?.includes(n.type));
       if(unsupported)throw new Error(`El gateway del motor seleccionado todavía no admite ${TYPES[unsupported.type].label.toLowerCase()}. Actualizalo o elegí un motor actualizado; no se cambia de motor automáticamente.`);
       if(hasAdjust&&!status.supported_features?.includes('adjust_block'))throw new Error('El gateway seleccionado todavía no admite bloques de ajuste. Actualizá y reiniciá el backend de ese motor; no se cambia automáticamente.');
+      if(hasPumpEnergy&&!status.supported_features?.includes('pump_energy_stream'))throw new Error('El gateway seleccionado todavía no admite la corriente de energía de la bomba. Actualizá y reiniciá el backend de ese motor, o desconectá esa corriente.');
       if(hasRecirculation&&!status.supported_features?.includes('simple_material_recycle'))throw new Error('El gateway seleccionado todavía no admite el reciclado simple. Actualizá y reiniciá el backend de ese motor; no se cambia automáticamente.');
     }
     simulationRequested=true;
@@ -1200,7 +1208,8 @@ function bindEvents(){
     else{const value=Number(e.target.value);if(e.target.value===''||!Number.isFinite(value)){notice('Ingresá un valor numérico.',true);renderInspector();return;}if(key.startsWith('fraction:')){n.composition??={};n.composition[key.slice(9)]=value/(n.fraction_display==='percent'?100:1);}else if(key.startsWith('stoich:')){n.stoichiometry??={};n.stoichiometry[key.slice(7)]=value;}else if(key.startsWith('order:')){n.orders??={};n.orders[key.slice(6)]=value;}else n[key]=value;changed();}
     renderInspector();
   });
-  document.addEventListener('simprox-view',()=>{renderPalette();if(!busy)renderInspector();});
+  let shownView=document.body.dataset.workspaceView;
+  document.addEventListener('simprox-view',()=>{renderPalette();if(!busy)renderInspector();if(shownView!==document.body.dataset.workspaceView){shownView=document.body.dataset.workspaceView;renderDiagram();}});
   $('simulation-regime').onchange=()=>{if(busy)return;graph.simulation=$('simulation-regime').value==='dynamic'?{regime:'dynamic',model:'tank-valves',parameters:{...SimDynamics.defaults}}:{regime:'steady'};changed();renderInspector();};
   $('dynamic-settings').onclick=$('dynamic-settings-menu').onclick=openDynamicSettings;
   $('dynamic-settings-form').onsubmit=e=>{e.preventDefault();if(busy)return;graph.simulation.parameters=Object.fromEntries([...$('dynamic-parameters').querySelectorAll('input')].map(i=>[i.name,i.valueAsNumber]));$('dynamic-settings-dialog').close();changed();};

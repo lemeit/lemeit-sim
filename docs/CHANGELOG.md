@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 36.** Novedad de Online 0.66.0 sobre la corriente de energía de la bomba.
+
 **Portal · revisión 35.** La historia de versiones muestra la publicación de Desktop 0.61.0-alpha.5 en las ramas Debian y Windows. Créditos vuelve a la portada en lugar del ingreso.
 
 **Portal · revisión 34.** Descargas publica Desktop 0.61.0-alpha.5 para Windows y Debian, con el kit sin conexión y los ZIP de fuentes. Créditos apunta a la revisión de esa compilación.
@@ -81,8 +83,12 @@ El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
 
-- Corregido: cuando un cálculo del motor pasaba el límite de tiempo, en Windows podía mostrarse «[Errno 22] Invalid argument» en vez del aviso de tiempo agotado.
+## 0.66.0 — 2026-12-10
 
+- Modo avanzado: la bomba admite una corriente de energía opcional en su conector inferior, como el calentador, el compresor y el expansor. Muestra la potencia de eje que recibe el equipo (por ejemplo, 65,509 kW al bombear 10 kg/s de agua de 101,33 a 5000 kPa con 75 %), igual que «Power Required» de DWSIM. En modo simple el conector no se ofrece; si un proyecto ya la tiene conectada, se sigue viendo.
+- El inspector avanzado de bomba, compresor y expansor indica en qué conector va la corriente de energía.
+- Gateway 0.66.0: anuncia `pump_energy_stream` y acepta la conexión de energía de la bomba. Un gateway anterior no recibe diagramas con esa conexión. Sube `data-gateway-min-version` a 0.66.0.
+- Corregido: cuando un cálculo del motor pasaba el límite de tiempo, en Windows podía mostrarse «[Errno 22] Invalid argument» en vez del aviso de tiempo agotado.
 - En modo Simple, el inspector usa tamaños de texto y alturas de controles uniformes.
 - En la columna rigurosa con condensador parcial, la salida 3 de vapor nace en el codo del tubo de cabeza y sale hacia la derecha.
 - En los reactores CSTR la alimentación entra por la tapa y el producto sale por la pared baja, y los puertos tocan el recipiente. Los globos de conversión de CSTR y PFR apuntan al recipiente y no se apoyan sobre las corrientes.

@@ -1822,6 +1822,13 @@
    "resumen": "El editor aparece con el tema y la vista aplicados al recargar."
   },
   {
+   "id": "0.66.0",
+   "rama": "online",
+   "fecha": "2026-12-10",
+   "padre": "0.65.3",
+   "resumen": "Modo avanzado: la bomba admite una corriente de energía opcional en su conector inferior, como el calentador, el compresor y el expansor. Muestra…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
