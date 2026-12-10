@@ -3,7 +3,9 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 41.** Novedad de Online 0.68.0 sobre los ejemplos de CSTR y PFR por separado.
+**Portal · revisión 42.** Novedad de Online 0.69.0 sobre los ejemplos 26 y 27 de CSTR y PFR.
+
+**Portal · revisión 41.** Novedad de Online 0.68.0 sobre los ejemplos separados de CSTR y PFR y el retiro del reactor de polimerización.
 
 **Portal · revisión 40.** Novedad de Online 0.67.0 sobre las advertencias de bombas sin caudal o con vapor.
 
@@ -93,12 +95,18 @@ El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
 
+## 0.69.0 — 2026-12-10
+
+- Dos ejemplos más, 26 (CSTR) y 27 (PFR), con la hidratación de óxido de etileno a etilenglicol (primer orden, k = 0,005 s⁻¹, ley de Raoult). Reproducen archivos DWSIM publicados por el proyecto FOSSEE del IIT Bombay, y la guía cita la fuente y compara los resultados. Complementan los casos 24 y 25, que parten de las tareas de los tutoriales de DWSIM.
+- Caso 26 · CSTR en fase líquida (experimento 6 del Process Simulation Lab de SASTRA, Lab Migration de FOSSEE): 2 m³ isotérmico a 55 °C. DWSIM 10.2.15 da 58,20 % de conversión con τ = 278,5 s; la fuente (DWSIM 5.7) informa 58,99 % con τ = 287,7 s. La diferencia viene de la densidad del líquido; con cada τ, X = kτ/(1 + kτ) reproduce cada resultado.
+- Caso 27 · PFR en fase vapor (flowsheet «Ethylene Glycol Production» de FOSSEE): 350 m³ con salida a 420 K. DWSIM 10.2.15 da 41,68 % con τ = 107,9 s; la fuente (DWSIM 5.5) informa 41,99 % con el mismo τ.
+- Las actividades proponen volúmenes, reactores en serie y el cambio de modo térmico; cada valor citado se calculó con el motor real. Sonda: `tools/probe_ejemplos_26_27.py`. Sin cambios en el gateway.
+
 ## 0.68.0 — 2026-12-10
 
-- Dos ejemplos nuevos para usar cada reactor cinético por separado, ambos con la hidratación de óxido de etileno a etilenglicol (primer orden, k = 0,005 s⁻¹, ley de Raoult). Se tomaron de casos publicados y resueltos con DWSIM por el proyecto FOSSEE del IIT Bombay, y la guía cita la fuente y compara los resultados.
-- Caso 24 · CSTR en fase líquida (experimento 6 del Process Simulation Lab de SASTRA, Lab Migration de FOSSEE): 2 m³ isotérmico a 55 °C. DWSIM 10.2.15 da 58,20 % de conversión con τ = 278,5 s; la fuente (DWSIM 5.7) informa 58,99 % con τ = 287,7 s. La diferencia viene de la densidad del líquido; con cada τ, X = kτ/(1 + kτ) reproduce cada resultado.
-- Caso 25 · PFR en fase vapor (flowsheet «Ethylene Glycol Production» de FOSSEE): 350 m³ con salida a 420 K. DWSIM 10.2.15 da 41,68 % con τ = 107,9 s; la fuente (DWSIM 5.5) informa 41,99 % con el mismo τ.
-- Las actividades proponen volúmenes, reactores en serie y el cambio de modo térmico; cada valor citado se calculó con el motor real. El caso 23 sigue igual.
+- Dos ejemplos nuevos para usar los reactores cinéticos por separado, tomados de las tareas de los tutoriales de DWSIM (Spoken Tutorial, IIT Bombay, FOSSEE) y calculados con DWSIM 10.2.15: 24 · CSTR de 4 m³ con la transesterificación del acetato de metilo con 1-butanol (segundo orden, conversión 92,52 %, igual al balance analítico) y 25 · PFR de 1 m³ con la hidrólisis del óxido de etileno a etilenglicol (primer orden, conversión completa; con 0,167 m de tubo, 91,6 %). Cada uno tiene resolución paso a paso, tabla de referencia y actividades en la guía de ejercicios.
+- El reactor de polimerización sale de la paleta, del menú de inserción y del selector del diagrama hasta que tenga cálculo. Los proyectos guardados que lo tienen siguen abriendo: el equipo se dibuja y el inspector avisa que fue retirado y que hay que quitarlo para calcular. Queda documentado como implementación futura en la wiki.
+- El catálogo de objetos indica que CSTR y PFR ya calculan (desde 0.64.0) y que el reactor de polimerización quedó retirado. Sin cambios en el gateway.
 
 ## 0.67.0 — 2026-12-10
 

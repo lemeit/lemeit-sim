@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Validación de los ejemplos 24 (CSTR) y 25 (PFR) con el motor DWSIM MCP real (0.68.0).
+"""Validación de los ejemplos 26 (CSTR) y 27 (PFR) con el motor DWSIM MCP real (0.69.0).
 
-Uso: python3 tools/probe_ejemplos_24_25.py --token-file RUTA_AL_TOKEN [--url http://127.0.0.1:5901/mcp] [--json SALIDA]
+Uso: python3 tools/probe_ejemplos_26_27.py --token-file RUTA_AL_TOKEN [--url http://127.0.0.1:5901/mcp] [--json SALIDA]
 Contrasta cada caso con la fórmula de primer orden y con los valores publicados por FOSSEE (IIT Bombay):
-- 24: Process Simulation Lab (SASTRA), experimento 6, DWSIM 5.7: τ = 287,72 s, X = 58,99 %, Q = −2752,1 kW.
-- 25: flowsheet «Ethylene Glycol Production» (FOSSEE 255), DWSIM 5.5: τ = 107,94 s, X = 41,99 %, Q = −702,67 kW.
+- 26: Process Simulation Lab (SASTRA), experimento 6, DWSIM 5.7: τ = 287,72 s, X = 58,99 %, Q = −2752,1 kW.
+- 27: flowsheet «Ethylene Glycol Production» (FOSSEE 255), DWSIM 5.5: τ = 107,94 s, X = 41,99 %, Q = −702,67 kW.
 """
 import argparse, json, math, sys
 from pathlib import Path

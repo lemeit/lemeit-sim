@@ -118,16 +118,16 @@ Alcances y límites:
 - Para los reactores cinéticos no se comparan variables internas (conversión, perfil axial del PFR), solo las corrientes y el calor.
 - Convergencia en casos exigentes: `tools/casos_dificiles.py`; de las 14 variantes probadas en ambos (la de 80 etapas no pudo probarse en escritorio) no apareció ninguna que converja en escritorio y no en SimProX. No es una validación del modelo físico.
 
-## Casos 24 y 25 · CSTR y PFR contra casos publicados con DWSIM
+## Casos 26 y 27 · CSTR y PFR contra casos publicados con DWSIM
 
-Corrida del 10/12/2026 con SimProX 0.68.0 y el motor DWSIM MCP 10.2.15 en Linux (paquete oficial `dwsim-mcp_10.2.15_amd64.deb`). Herramienta: `tools/probe_ejemplos_24_25.py`. Informe: [ejemplos-24-25.json](validation/ejemplos-24-25.json).
+Corrida del 10/12/2026 con SimProX 0.69.0 y el motor DWSIM MCP 10.2.15 en Linux (paquete oficial `dwsim-mcp_10.2.15_amd64.deb`). Herramienta: `tools/probe_ejemplos_26_27.py`. Informe: [ejemplos-26-27.json](validation/ejemplos-26-27.json).
 
 Los dos casos reproducen archivos DWSIM publicados por el proyecto FOSSEE (IIT Bombay); los valores de la fuente se leyeron de esos archivos (resultados guardados por DWSIM al resolver).
 
 | Caso | Fuente | Fuente: τ y conversión | DWSIM 10.2.15: τ y conversión | Fórmula de primer orden |
 | --- | --- | --- | --- | --- |
-| 24 · CSTR líquido, 2 m³, 55 °C | [Process Simulation Lab, exp. 6](https://dwsim.fossee.in/lab-migration/lab-migration-run/1) (SASTRA), DWSIM 5.7 | 287,7 s · 58,99 % | 278,5 s · 58,20 % | kτ/(1 + kτ) = 58,20 % |
-| 25 · PFR vapor, 350 m³, salida a 420 K | [Ethylene Glycol Production](https://dwsim.fossee.in/flowsheeting-project/dwsim-flowsheet-run/255) (FOSSEE 255), DWSIM 5.5 | 107,9 s · 41,99 % | 107,9 s · 41,68 % | 1 − e^(−kτ) = 41,71 % |
+| 26 · CSTR líquido, 2 m³, 55 °C | [Process Simulation Lab, exp. 6](https://dwsim.fossee.in/lab-migration/lab-migration-run/1) (SASTRA), DWSIM 5.7 | 287,7 s · 58,99 % | 278,5 s · 58,20 % | kτ/(1 + kτ) = 58,20 % |
+| 27 · PFR vapor, 350 m³, salida a 420 K | [Ethylene Glycol Production](https://dwsim.fossee.in/flowsheeting-project/dwsim-flowsheet-run/255) (FOSSEE 255), DWSIM 5.5 | 107,9 s · 41,99 % | 107,9 s · 41,68 % | 1 − e^(−kτ) = 41,71 % |
 
 En el CSTR, la diferencia viene del caudal volumétrico (densidad del líquido con la ley de Raoult, 3 % distinta entre versiones); con el τ de la fuente, la fórmula da 59,0 %. Los calores también coinciden dentro del 1,4 %: −2714,6 frente a −2752,1 kW y −697,7 frente a −702,7 kW. Residuo de masa menor que 10⁻¹¹ kg/s en ambos.
 
