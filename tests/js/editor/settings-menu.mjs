@@ -25,3 +25,14 @@ test('referencias a elementos de menú existentes',()=>{
     assert.ok(html.includes('id="'+id+'"'),id+' no existe en index.html');
   }
 });
+test('Diagnóstico se abre desde Ayuda (visible en modo Simple) y desde el aviso de error',()=>{
+  assert.match(html,/<summary>Ayuda<\/summary>[^]*?id="help-diagnostics-button"/);
+  assert.match(js,/\$\('help-diagnostics-button'\)\.onclick=openDiagnostics/);
+  assert.match(js,/link\.textContent='Ver detalle'/);
+  assert.doesNotMatch(js,/Más detalles en Herramientas/);
+  const simple=read('simple-view.css');
+  assert.match(simple,/\.app-menus > :not\([^)]*#help-menu/);
+});
+test('Desktop también ofrece Diagnóstico en su menú Ayuda',()=>{
+  assert.match(read('desktop-shell.js'),/button\('Diagnóstico del proyecto…',\(\)=>\$\('diagnostics-button'\)\.click\(\)\)/);
+});

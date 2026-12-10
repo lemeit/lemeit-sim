@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 45.** La novedad de los mensajes en español menciona el enlace «Ver detalle» y Diagnóstico en Ayuda (Online 0.70.1).
+
 **Portal · revisión 44.** Novedad de Online 0.70.0 sobre los mensajes de error y advertencia en español.
 
 **Portal · revisión 43.** La novedad de las bombas menciona Explorar proceso y la bomba alimentada solo con vapor (Online 0.69.1).
@@ -100,6 +102,13 @@ El motor DWSIM conserva su propio número de versión.
 ## Cambios para la próxima versión
 
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
+
+## 0.70.1 — 2026-12-10
+
+- **Diagnóstico accesible en modo Simple.** El aviso de error decía «Más detalles en Herramientas → Diagnóstico», pero en Simple no existe el menú Herramientas. Ahora, cuando el cálculo falla por algo que no se explica solo (motor, conexión, convergencia), el aviso trae el enlace **Ver detalle**, que abre Diagnóstico sin cambiar de modo. Ningún mensaje pide pasar a Avanzado.
+- **Ayuda → Diagnóstico del proyecto…**, en los dos modos y también en Desktop (en Avanzado sigue también en Herramientas). Las sugerencias que mandaban a «Herramientas → Estado del motor», menú que solo ve la administración, ahora remiten a ese diagnóstico.
+- Los errores de carga de datos que ya dicen qué corregir («ingresá un número entre…», «conectá…», «completá…») no llevan el enlace.
+- Rangos con coma decimal. La temperatura mínima admitida sigue siendo -273,14 °C, apenas por encima del cero absoluto; el mensaje ahora lo explica: «ingresá un valor por encima del cero absoluto (-273,15 °C) y de hasta 3000 °C». Sin cambios en el gateway.
 
 ## 0.70.0 — 2026-12-10
 
