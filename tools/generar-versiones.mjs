@@ -25,9 +25,11 @@ const push=(rama,list)=>{let parent=null;for(const v of list){const entry={id:v.
 push('online',online);push('desktop',desktop);
 // Ramas derivadas: nodos curados que nacen del último de su rama padre.
 for(const rama of config.ramas.filter(r=>['debian','windows'].includes(r.id))){
-  const hito=config.hitos.find(h=>h.rama===rama.id);
-  const parent=desktop.find(v=>v.id===hito.version)||desktop.at(-1);
-  versions.push({id:hito.version,rama:rama.id,fecha:rama.desde,padre:parent.id,resumen:hito.titulo,hito:hito.titulo});
+  // Cada publicación es un nodo; la primera toma la fecha en que nació la rama.
+  config.hitos.filter(h=>h.rama===rama.id).forEach((hito,i)=>{
+    const parent=desktop.find(v=>v.id===hito.version)||desktop.at(-1);
+    versions.push({id:hito.version,rama:rama.id,fecha:hito.fecha||(i?parent.fecha:rama.desde),padre:parent.id,resumen:hito.titulo,hito:hito.titulo});
+  });
 }
 const documento={ramas:config.ramas,versiones:versions};
 const text=JSON.stringify(documento,null,1)+'\n';

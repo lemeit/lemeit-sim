@@ -22,6 +22,8 @@
     {"rama": "desktop", "version": "0.1.0-alpha.1", "titulo": "Primera versión de Desktop"},
     {"rama": "desktop", "version": "0.53.3-alpha.1", "titulo": "Sigue la numeración del portal"},
     {"rama": "debian", "version": "0.54.30-alpha.3", "titulo": "Paquete Debian publicado"},
-    {"rama": "windows", "version": "0.54.30-alpha.3", "titulo": "Instalador Windows publicado"}
+    {"rama": "windows", "version": "0.54.30-alpha.3", "titulo": "Instalador Windows publicado"},
+    {"rama": "debian", "version": "0.61.0-alpha.5", "fecha": "2026-12-10", "titulo": "Debian 0.61.0 alpha 5"},
+    {"rama": "windows", "version": "0.61.0-alpha.5", "fecha": "2026-12-10", "titulo": "Windows 0.61.0 alpha 5"}
   ]
 }

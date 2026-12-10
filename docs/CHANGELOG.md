@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 35.** La historia de versiones muestra la publicación de Desktop 0.61.0-alpha.5 en las ramas Debian y Windows.
+
 **Portal · revisión 34.** Descargas publica Desktop 0.61.0-alpha.5 para Windows y Debian, con el kit sin conexión y los ZIP de fuentes. Créditos apunta a la revisión de esa compilación.
 
 **Portal · revisión 33.** Se registra la candidata Desktop 0.61.0-alpha.5 con la guía actualizada y las novedades de Online 0.65.3 (arranque, lecturas del diagrama, reactores y carpeta de intercambio en Debian). Descargas enlaza las fuentes y los avisos de los instaladores.
