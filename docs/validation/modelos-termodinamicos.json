@@ -1,0 +1,1311 @@
+{
+  "simulator": "SimProx",
+  "version": "0.65.3",
+  "utc": "2026-12-10T15:17:52.293168+00:00",
+  "reference": "DWSIM Open Source instalado 10.2.15.0 · Automation3",
+  "paquetes_del_motor": [
+    "CoolProp",
+    "CoolProp (Incompressible Fluids)",
+    "Ideal Solution (Aqueous Electrolytes)",
+    "Black Oil",
+    "CoolProp (Incompressible Mixtures)",
+    "Steam Tables (IAPWS-IF97)",
+    "Seawater IAPWS-08",
+    "Peng-Robinson-Stryjek-Vera 2 (PRSV2-M)",
+    "Soave-Redlich-Kwong (SRK)",
+    "Soave-Redlich-Kwong (SRK) Advanced",
+    "Peng-Robinson-Stryjek-Vera 2 (PRSV2-VL)",
+    "Peng-Robinson (PR)",
+    "Peng-Robinson 1978 (PR78)",
+    "GERG-2008",
+    "Peng-Robinson 1978 (PR78) Advanced",
+    "Wilson",
+    "Peng-Robinson / Lee-Kesler (PR/LK)",
+    "PC-SAFT (with Association Support) (.NET Code)",
+    "NRTL",
+    "UNIQUAC",
+    "Chao-Seader",
+    "Grayson-Streed",
+    "Raoult's Law",
+    "UNIFAC",
+    "Modified UNIFAC (Dortmund)",
+    "Lee-Kesler-Plöcker",
+    "Modified UNIFAC (NIST)",
+    "UNIFAC-LL",
+    "Reaktoro (Aqueous Electrolytes)",
+    "CAPE-OPEN"
+  ],
+  "ofrecidos_por_simprox": [
+    "CoolProp",
+    "Steam Tables (IAPWS-IF97)",
+    "Seawater IAPWS-08",
+    "Soave-Redlich-Kwong (SRK)",
+    "Peng-Robinson (PR)",
+    "Peng-Robinson 1978 (PR78)",
+    "Wilson",
+    "Peng-Robinson / Lee-Kesler (PR/LK)",
+    "PC-SAFT (with Association Support) (.NET Code)",
+    "NRTL",
+    "UNIQUAC",
+    "Chao-Seader",
+    "Grayson-Streed",
+    "Raoult's Law",
+    "UNIFAC",
+    "Modified UNIFAC (Dortmund)",
+    "Lee-Kesler-Plöcker",
+    "Modified UNIFAC (NIST)"
+  ],
+  "mezclas": {
+    "agua": {
+      "compounds": [
+        "Water"
+      ],
+      "composition": {
+        "Water": 1
+      },
+      "T_in": 20,
+      "T_out": 60,
+      "P_kPa": 101.325
+    },
+    "agua-etanol": {
+      "compounds": [
+        "Water",
+        "Ethanol"
+      ],
+      "composition": {
+        "Water": 0.5,
+        "Ethanol": 0.5
+      },
+      "T_in": 20,
+      "T_out": 90,
+      "P_kPa": 101.325
+    },
+    "metano-etano": {
+      "compounds": [
+        "Methane",
+        "Ethane"
+      ],
+      "composition": {
+        "Methane": 0.5,
+        "Ethane": 0.5
+      },
+      "T_in": -100,
+      "T_out": -50,
+      "P_kPa": 1000
+    }
+  },
+  "modelos": {
+    "CoolProp": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 5.1
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 4.0,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.9
+          },
+          "vapor": 0.7218028537930387,
+          "escritorio": {
+            "converge": true,
+            "segundos": 3.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 5.2
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 3.5,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "CoolProp (Incompressible Fluids)": {
+      "ofrecido": false,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.0
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.9,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.7
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.7
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Ideal Solution (Aqueous Electrolytes)": {
+      "ofrecido": false,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.8
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 0.6882711808905078,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.5,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 4.0,
+            "mensaje": "DWSIM no resolvió el proceso: Entrada 1: Index was outside the bounds of the array."
+          }
+        }
+      }
+    },
+    "Black Oil": {
+      "ofrecido": false,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 4.0,
+            "mensaje": "DWSIM no resolvió el proceso: Calentador: A specified or calculated property for this Unit Operation is invalid. Please check it for incorrect specifications or miscalculated values. (name: outlet enthalpy, value: NaN)"
+          }
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 4.0,
+            "mensaje": "DWSIM no resolvió el proceso: Calentador: A specified or calculated property for this Unit Operation is invalid. Please check it for incorrect specifications or miscalculated values. (name: outlet enthalpy, value: NaN)"
+          }
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 4.1,
+            "mensaje": "DWSIM no resolvió el proceso: Calentador: A specified or calculated property for this Unit Operation is invalid. Please check it for incorrect specifications or miscalculated values. (name: outlet enthalpy, value: NaN)"
+          }
+        }
+      }
+    },
+    "CoolProp (Incompressible Mixtures)": {
+      "ofrecido": false,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 3.9,
+            "mensaje": "DWSIM no resolvió el proceso: Entrada 1: Index was outside the bounds of the array."
+          }
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 4.2,
+            "mensaje": "DWSIM no resolvió el proceso: Entrada 1: Index was outside the bounds of the array."
+          }
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 4.2,
+            "mensaje": "DWSIM no resolvió el proceso: Entrada 1: Index was outside the bounds of the array."
+          }
+        }
+      }
+    },
+    "Steam Tables (IAPWS-IF97)": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "rechazado",
+            "segundos": 2.8,
+            "mensaje": "IAPWS-IF97 es para agua pura. Para mezclas seleccioná otro modelo apropiado."
+          }
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "rechazado",
+            "segundos": 2.9,
+            "mensaje": "IAPWS-IF97 es para agua pura. Para mezclas seleccioná otro modelo apropiado."
+          }
+        }
+      }
+    },
+    "Seawater IAPWS-08": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 4.0,
+            "mensaje": "DWSIM no resolvió el proceso: Entrada 1: Salt compound not found. Please setup your simulation accordingly."
+          }
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 3.8,
+            "mensaje": "DWSIM no resolvió el proceso: Entrada 1: Salt compound not found. Please setup your simulation accordingly."
+          }
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 4.2,
+            "mensaje": "DWSIM no resolvió el proceso: Entrada 1: Object reference not set to an instance of an object."
+          }
+        }
+      }
+    },
+    "Peng-Robinson-Stryjek-Vera 2 (PRSV2-M)": {
+      "ofrecido": false,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.2
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.9,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.5
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 3.2,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Soave-Redlich-Kwong (SRK)": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.8
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 3.0,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.3
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.3
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.9,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Soave-Redlich-Kwong (SRK) Advanced": {
+      "ofrecido": false,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.5
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.3
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Peng-Robinson-Stryjek-Vera 2 (PRSV2-VL)": {
+      "ofrecido": false,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.4
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.5,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.0
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.4
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Peng-Robinson (PR)": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.0
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.4,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.2
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Peng-Robinson 1978 (PR78)": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.2
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "GERG-2008": {
+      "ofrecido": false,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.5,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.9,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.3
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.9,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Peng-Robinson 1978 (PR78) Advanced": {
+      "ofrecido": false,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.0
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 3.1,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Wilson": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.3
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.3
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 3.3,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.6
+          },
+          "vapor": 0.49801827845213315,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.9,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Peng-Robinson / Lee-Kesler (PR/LK)": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.8
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.6
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "PC-SAFT (with Association Support) (.NET Code)": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 5.3
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 3.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 7.8
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 5.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.3
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.9,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "NRTL": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.2
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.6
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.9,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.3
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "UNIQUAC": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.3
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Chao-Seader": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.4
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.4
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Grayson-Streed": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.0
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.2
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.9,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.4
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Raoult's Law": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.6
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.5,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 0.6882711219228722,
+          "escritorio": {
+            "converge": true,
+            "segundos": 3.0,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.2
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "UNIFAC": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.2
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.3
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Modified UNIFAC (Dortmund)": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.8
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.9
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.9
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Lee-Kesler-Plöcker": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.6
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.5,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.8
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.1
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.7,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Modified UNIFAC (NIST)": {
+      "ofrecido": true,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.3
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.5,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.9
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.4
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "UNIFAC-LL": {
+      "ofrecido": false,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.9
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 3.5
+          },
+          "vapor": 0.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.6,
+            "mensaje": ""
+          },
+          "coinciden": true
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "ok",
+            "segundos": 4.0
+          },
+          "vapor": 1.0,
+          "escritorio": {
+            "converge": true,
+            "segundos": 2.8,
+            "mensaje": ""
+          },
+          "coinciden": true
+        }
+      }
+    },
+    "Reaktoro (Aqueous Electrolytes)": {
+      "ofrecido": false,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "rechazado",
+            "segundos": 3.7,
+            "mensaje": "{\"error\":\"This component is part of the Patreon edition of DWSIM and is not available in this build. See https://dwsim.org for the editions.\",\"type\":\"NotSupportedException\"}"
+          }
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "rechazado",
+            "segundos": 3.8,
+            "mensaje": "{\"error\":\"This component is part of the Patreon edition of DWSIM and is not available in this build. See https://dwsim.org for the editions.\",\"type\":\"NotSupportedException\"}"
+          }
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "rechazado",
+            "segundos": 3.5,
+            "mensaje": "{\"error\":\"This component is part of the Patreon edition of DWSIM and is not available in this build. See https://dwsim.org for the editions.\",\"type\":\"NotSupportedException\"}"
+          }
+        }
+      }
+    },
+    "CAPE-OPEN": {
+      "ofrecido": false,
+      "mezclas": {
+        "agua": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 3.5,
+            "mensaje": "DWSIM no resolvió el proceso: Entrada 1: CAPE-OPEN: no CAPE-OPEN property package has been selected. Select a CAPE-OPEN property package in its configuration (Configure) before solving."
+          }
+        },
+        "agua-etanol": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 3.4,
+            "mensaje": "DWSIM no resolvió el proceso: Entrada 1: CAPE-OPEN: no CAPE-OPEN property package has been selected. Select a CAPE-OPEN property package in its configuration (Configure) before solving."
+          }
+        },
+        "metano-etano": {
+          "simprox": {
+            "estado": "sin_convergencia",
+            "segundos": 3.9,
+            "mensaje": "DWSIM no resolvió el proceso: Entrada 1: CAPE-OPEN: no CAPE-OPEN property package has been selected. Select a CAPE-OPEN property package in its configuration (Configure) before solving."
+          }
+        }
+      }
+    }
+  }
+}
