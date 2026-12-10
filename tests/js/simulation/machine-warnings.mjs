@@ -29,3 +29,17 @@ test('el HTML escapa nombres',()=>{
  const html=W.html(W.check(g,{streams:{a:stream(0,0)}}));
  assert.match(html,/role="alert"/);assert.doesNotMatch(html,/<b>/);
 });
+test('Explorar proceso muestra el aviso (modo Simple oculta el inspector)',()=>{
+ const src=readFileSync(new URL('../../../site/process-explorer.js',import.meta.url),'utf8');
+ assert.match(src,/SimMachineWarnings\.check\(graph,result\)/);
+ assert.match(src,/explorer-machine-warnings/);
+});
+test('error de DWSIM por bomba con solo vapor: se traduce y se asocia a la bomba',()=>{
+ const g=graph('Pump');g.nodes[1].name='Bomba 1';
+ const msg='DWSIM no resolvió el proceso: Bomba 1: The inlet stream carries no liquid, so there is nothing for a pump to move. Cool or pressurise the feed until it condenses, or use a compressor if it is a gas.';
+ const t=W.translate(msg);
+ assert.doesNotMatch(t,/inlet stream/);assert.match(t,/Bomba 1: La entrada no tiene líquido/);
+ const w=W.fromError(g,msg);
+ assert.equal(w.length,1);assert.equal(w[0].id,'p');assert.equal(w[0].kind,'vapor_feed');assert.equal(w[0].failed,true);
+ assert.equal(W.fromError(g,'Otro error').length,0);
+});

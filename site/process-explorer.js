@@ -246,6 +246,7 @@ const SimProcessExplorer=(()=>{
     }else{
       const bal=result.balances?.find(b=>b.id===step.id),equipment=result.equipment?.[step.id];
       explain(analysis,node,graph,result,bal);
+
       for(const [label,key,unit] of [['Caudal de entrada','mass_in','kg/s'],['Caudal de salida','mass_out','kg/s']]){
         if(Number.isFinite(bal?.[key]))body.append(row(label,value(bal[key],unit)));
       }
@@ -284,6 +285,10 @@ const SimProcessExplorer=(()=>{
     else{const b=result.balances?.find(b=>b.id===step.id);summary.append(row('Entrada',value(b?.mass_in,'kg/s')),row('Salida',value(b?.mass_out,'kg/s')),row('Residuo',value(b?.mass_residual,'kg/s')));}
     const formula=document.createElement('div');formula.className='explorer-equation';formula.textContent=dynamic?'dM/dt = ṁₑ − ṁₛ':step.stream?(node.type==='MaterialStream'?'Ḣ = ṁ · h':''):(operations[node.type]?.[0]||'Σṁₑ = Σṁₛ');if(formula.textContent)summary.append(formula);
     panel.querySelector('.explorer-inline-summary')?.remove();panel.querySelector('.explorer-heading').after(summary);
+    // Advertencias de resultado (bomba sin caudal o con vapor): siempre visibles, también en Simple, donde el inspector se oculta.
+    panel.querySelector('.explorer-machine-warnings')?.remove();
+    const warnings=!dynamic&&!step.stream&&globalThis.SimMachineWarnings?SimMachineWarnings.check(graph,result).filter(w=>w.id===node.id):[];
+    if(warnings.length){const box=document.createElement('div');box.className='explorer-machine-warnings';box.innerHTML=SimMachineWarnings.html(warnings,{compact:true});panel.querySelector('.explorer-heading').before(box);}
     const prediction=$('explorer-prediction');
     prediction.querySelector('.prediction-question').textContent=dynamic?'¿Cómo pensás que cambia el nivel con el tiempo?':step.stream?'¿Qué propiedades esperás en esta corriente?':node.type==='Mixer'?'¿Qué caudal debería salir si sumás las entradas?':['ConversionReactor','EquilibriumReactor'].includes(node.type)?'¿Qué componentes se consumen y cuáles se generan?':'¿Qué cambia entre la entrada y la salida de este equipo?';
     globalThis.SimCalloutMath?.render(panel);setView(view);emphasize();positionCard();
