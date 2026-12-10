@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 41.** Novedad de Online 0.68.0 sobre los ejemplos separados de CSTR y PFR y el retiro del reactor de polimerización.
+
 **Portal · revisión 40.** Novedad de Online 0.67.0 sobre las advertencias de bombas sin caudal o con vapor.
 
 **Portal · revisión 39.** Novedad de Online 0.66.1 sobre la guía de los modos Simple y Avanzado.
@@ -90,6 +92,12 @@ Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la
 El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
+
+## 0.68.0 — 2026-12-10
+
+- Dos ejemplos nuevos para usar los reactores cinéticos por separado, tomados de las tareas de los tutoriales de DWSIM (Spoken Tutorial, IIT Bombay, FOSSEE) y calculados con DWSIM 10.2.15: 24 · CSTR de 4 m³ con la transesterificación del acetato de metilo con 1-butanol (segundo orden, conversión 92,52 %, igual al balance analítico) y 25 · PFR de 1 m³ con la hidrólisis del óxido de etileno a etilenglicol (primer orden, conversión completa; con 0,167 m de tubo, 91,6 %). Cada uno tiene resolución paso a paso, tabla de referencia y actividades en la guía de ejercicios.
+- El reactor de polimerización sale de la paleta, del menú de inserción y del selector del diagrama hasta que tenga cálculo. Los proyectos guardados que lo tienen siguen abriendo: el equipo se dibuja y el inspector avisa que fue retirado y que hay que quitarlo para calcular. Queda documentado como implementación futura en la wiki.
+- El catálogo de objetos indica que CSTR y PFR ya calculan (desde 0.64.0) y que el reactor de polimerización quedó retirado. Sin cambios en el gateway.
 
 ## 0.67.0 — 2026-12-10
 

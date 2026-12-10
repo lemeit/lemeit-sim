@@ -32,7 +32,7 @@ Estado: **propuesta de trabajo** (5 de diciembre de 2026). Sirve para decidir qu
 |---|---|---|
 | CSTR | Volumen, cinética (Arrhenius u orden), modo térmico, ΔP | Requiere definir reacciones cinéticas; ver `docs/reactores-cineticos-adaptacion.md` |
 | PFR | Longitud, diámetro, volumen, cinética, ΔP, perfil | Idem; resultado con perfiles axiales |
-| Polimerización | Modelo propio de DWSIM | Fuera de alcance por ahora |
+| Polimerización | Modelo propio de DWSIM (cinética de polimerización, distribución de pesos moleculares) | Retirado de la paleta en 0.68.0; los proyectos que ya lo tienen siguen abriendo. Implementación futura documentada en la wiki (sim/reactor-polimerizacion-futuro) |
 | Columna de destilación | Etapas, etapa de alimentación, tipo de condensador, razón de reflujo, caudal de destilado o fondos, eficiencias de plato, perfil de presión, estimaciones iniciales | Es el equipo más rico y el más difícil de converger; conviene hacerlo como proyecto aparte |
 | Columna de absorción | Etapas, presiones, alimentaciones de líquido y gas | Depende de las columnas |
 | Válvula de seguridad | Presión de apertura, caída de presión de alivio | Requiere modo dinámico para tener sentido didáctico |

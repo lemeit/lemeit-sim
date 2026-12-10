@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "title": "25 · PFR · hidrólisis del óxido de etileno",
+  "compounds": [
+    "Ethylene oxide",
+    "Water",
+    "Ethylene glycol"
+  ],
+  "model": "Raoult's Law",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "MaterialStream",
+      "name": "F1 · Alimentación",
+      "temperature_C": 55,
+      "pressure_kPa": 200,
+      "mass_flow": 0.277778,
+      "composition": {
+        "Ethylene oxide": 0.2,
+        "Water": 0.8,
+        "Ethylene glycol": 0
+      },
+      "composition_basis": "molar",
+      "x": 60,
+      "y": 120
+    },
+    {
+      "id": "r",
+      "type": "PFR",
+      "name": "R-301 · PFR",
+      "stoichiometry": {
+        "Ethylene oxide": -1,
+        "Water": -1,
+        "Ethylene glycol": 1
+      },
+      "base_compound": "Ethylene oxide",
+      "phase": "Liquid",
+      "orders": {
+        "Ethylene oxide": 1,
+        "Water": 0,
+        "Ethylene glycol": 0
+      },
+      "A": 0.005,
+      "Ea_kJ_mol": 0,
+      "thermal_mode": "isothermal",
+      "outlet_C": 55,
+      "length_m": 1.2,
+      "diameter_m": 1.0301,
+      "tubes": 1,
+      "x": 330,
+      "y": 120
+    },
+    {
+      "id": "p",
+      "type": "MaterialStream",
+      "name": "P1 · Producto",
+      "x": 620,
+      "y": 120
+    }
+  ],
+  "edges": [
+    {
+      "from": "f",
+      "to": "r",
+      "fromPort": "out",
+      "toPort": "in"
+    },
+    {
+      "from": "r",
+      "to": "p",
+      "fromPort": "out",
+      "toPort": "in"
+    }
+  ]
+}
