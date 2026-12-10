@@ -4,7 +4,7 @@ Desktop 0.54.27-alpha.1 prepara un .deb con motor integrado para Debian 12 amd64
 
 ## Formato .sim (versión 1)
 
-Un archivo .sim es el mismo documento JSON UTF-8 de proyecto con version: 1 que actualmente utiliza SimProx. Se conservan los campos del grafo, parámetros, unidades, anotaciones, formato de Gráficas y saved_run cuando sea válido. No se almacenan tokens, claves de actualización ni configuración privada del gateway. Se importan también los JSON históricos mediante el mismo validador. La primera implementación exporta .sim en Desktop y admite .sim y .json en el selector de archivos; Online admite ambos formatos. El límite actual de importación es 2 MB. No se introduce un contenedor ZIP ni se modifica la lógica científica. Una futura versión incompatible requerirá migración explícita, con pruebas de ida y vuelta y conservación del original. La escritura nativa es atómica. El paquete Debian registra el tipo MIME y admite la apertura desde el explorador al iniciar SimProx. Sigue pendiente la asociación en Windows.
+Un archivo .sim es el mismo documento JSON UTF-8 de proyecto con version: 1 que actualmente utiliza SimProx. Se conservan los campos del grafo, parámetros, unidades, anotaciones, formato de Gráficas y saved_run cuando sea válido. No se almacenan tokens, claves de actualización ni configuración privada del gateway. Se importan también los JSON históricos mediante el mismo validador. La primera implementación exporta .sim en Desktop y admite .sim y .json en el selector de archivos; Online admite ambos formatos. El límite actual de importación es 2 MB. No se introduce un contenedor ZIP ni se modifica la lógica científica. Una futura versión incompatible requerirá migración explícita, con pruebas de ida y vuelta y conservación del original. La escritura nativa es atómica. El paquete Debian registra el tipo MIME y admite la apertura desde el explorador al iniciar SimProx. En Windows, el instalador de 0.61.0-alpha.6 registra la extensión y se debe probar en una instalación limpia.
 
 ## Fuente y canales
 
@@ -60,5 +60,5 @@ Cuando la candidata esté autorizada para publicación, extraé esos tres artefa
 
 ```powershell
 $r2 = Read-Host 'URL del endpoint S3 de Cloudflare'
-pwsh -File desktop/scripts/upload-release-r2.ps1 -Version 0.61.0-alpha.5 -ReleaseDirectory 'C:\Temp\SimProX-release' -Endpoint $r2 -WhatIf
+pwsh -File desktop/scripts/upload-release-r2.ps1 -Version 0.61.0-alpha.6 -ReleaseDirectory 'C:\Temp\SimProX-release' -Endpoint $r2 -WhatIf
 ```

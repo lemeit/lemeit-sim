@@ -2,6 +2,13 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## 0.61.0-alpha.6 — Pendiente de compilar
+
+- Incorpora el editor 0.70.1 y el gateway 0.66.0. Bombas con corriente de energía opcional en modo Avanzado y avisos de resultado cuando la entrada no tiene caudal o trae vapor. Mensajes de error y advertencia en español con un catálogo central. Diagnóstico accesible desde Ayuda en los dos modos. Guía de los modos Simple y Avanzado dentro de la aplicación. Ejemplos 24 a 27 de reactores cinéticos.
+- Todas las descargas y exportaciones muestran un aviso con el nombre del archivo y la carpeta Descargas.
+- Instalador de Windows: asocia la extensión `.sim` con SimProX (doble clic para abrir un proyecto) y suma en la última pantalla la casilla «Ver las novedades de esta versión», desmarcada por defecto, que abre `NOVEDADES.txt` incluido en el instalador. Pendiente de probar en una instalación limpia, con y sin la aplicación ya abierta.
+- Los instaladores cambian el ícono de la aplicación instalable de Online (insignia verde «Online»); no afecta a Desktop.
+
 ## 0.61.0-alpha.5 — 2026-12-09
 
 - Incorpora el editor 0.65.3: los puertos del CSTR tocan el recipiente, con la alimentación por la tapa y el producto por la pared baja; los globos de resultado de equipos salen del borde del símbolo y apuntan al equipo; la salida de vapor del condensador parcial parte del codo del tubo de cabeza; el inspector de Vista Simple usa una escala armónica.
