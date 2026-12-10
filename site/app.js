@@ -454,8 +454,10 @@ function renderCallout(n,g,r,feed,exportRoutes){
   }
   return html;
 }
+function machineWarnings(){return resultValidity==='valid'&&result?SimMachineWarnings.check(graph,result):[];}
 function diagramMarkup(nodes=graph.nodes,exporting=false){
   const exportRoutes=exporting?new Map(graph.nodes.filter(isStream).map(n=>[n.id,streamGeometry(n)])):null;
+  const warned=new Map();if(!exporting)for(const w of machineWarnings())warned.set(w.id,[...(warned.get(w.id)||[]),w]);
   let html='';
   [...nodes].sort((a,b)=>Number(isStream(a))-Number(isStream(b))).forEach(n=>{
     const t=TYPES[n.type], r=result?.streams[n.id],feed=isFeed(n),scale=symbolScale(n);
@@ -465,6 +467,7 @@ function diagramMarkup(nodes=graph.nodes,exporting=false){
     if(g){
       html+=`${exporting?'':`<path class="stream-hit" d="${g.d}"/>`}<path class="stream-line" d="${g.d}" stroke-dasharray="${n.type==='EnergyStream'?'7 4':'none'}"/>${DwsimSymbols.arrow(g.arrow??'scale(0)')}`;
     }else html+=`<g class="equipment-symbol" transform="scale(${scale})">${exporting?'':`<rect class="equipment-hit" x="-6" y="-6" width="${t.w+12}" height="${t.h+12}" rx="5"/>`}${selected?`<rect class="equipment-selection" x="-12" y="-12" width="${t.w+24}" height="${t.h+24}" rx="6"/>`:''}${DwsimSymbols.equipment(n.type,t.w,t.h)}</g>`;
+    if(!g&&warned.has(n.id))html+=`<g class="machine-warning-badge" transform="translate(${t.w*scale/2} -8)" role="img" aria-label="Advertencia"><circle r="10"/><text text-anchor="middle" dy=".35em">!</text><title>${esc(warned.get(n.id).map(w=>w.title+': '+w.message).join('\n'))}</title></g>`;
     html+=renderCallout(n,g,r,feed,exportRoutes);
     for(const raw of portList(n)){
       const p=isStream(n)?{...raw,x:raw.x+n.x,y:raw.y+n.y}:raw;
@@ -649,6 +652,7 @@ function renderInspector(){
     const transfer=SimproxFiles.energyTransfer(graph,result,n.id);
     if(transfer)html+=`<p class="inspector-section">RESULTADOS</p><div class="inspector-readings"><div class="reading-row"><span>${transfer.kind==='shaft'?'Potencia de eje':'Potencia térmica'}</span><b>${shown('power_kW',transfer.power_kW)}</b></div></div><p class="mini">Signo positivo en el sentido de la flecha.</p>`;
   }
+  if(SimMachineWarnings.MACHINES[n.type])html+=SimMachineWarnings.html(machineWarnings().filter(w=>w.id===n.id),{compact:true});
   if(r&&n.type!=='MaterialStream')html+=`<p class="inspector-section">RESULTADOS DE DWSIM</p><div class="inspector-readings"><div class="reading-row">Temperatura <b>${fmt(r.temperature_K-273.15)} °C</b></div><div class="reading-row">Presión <b>${fmt(r.pressure_Pa/1000)} kPa</b></div><div class="reading-row">Caudal <b>${fmt(r.mass_flow_kg_s)} kg/s</b></div></div>`;
   if(dynamicResult&&!isStream(n)){
     const rows=dynamicObjectReadings(SimDynamics.prepare(graph),n);
@@ -808,6 +812,7 @@ function renderResults(){
     const power=shown('power_kW',transfer.power_kW);
     return `<details class="results-card stream-result"><summary><span>${esc(n.name)}</span><strong>${power}</strong></summary><dl>${reading(label+' en el sentido de la flecha',power)}${reading('Equipo conectado',esc(nodeById(transfer.equipmentId)?.name||''))}</dl></details>`;
   }).join('');
+  const warnings=SimMachineWarnings.check(graph,result);
   const balances=result.balances.map(b=>{
     const type=nodeById(b.id)?.type;
     const isHX=type==='HeatExchanger';
@@ -823,6 +828,7 @@ function renderResults(){
     </div>`).join('');
     return `<article class="results-card">
       <h3>${esc(nodeById(b.id)?.name||b.name)}</h3>
+      ${SimMachineWarnings.html(warnings.filter(w=>w.id===b.id),{compact:true})}
       <dl>${reading('Entrada másica',mass(b.mass_in))}
       ${reading('Salida másica',mass(b.mass_out))}
       ${reading('Residuo másico',residual(b.mass_residual))}
@@ -832,7 +838,7 @@ function renderResults(){
     </article>`;
   }).join('');
   const recycleNote=result.recycle?`<p class="results-note"><strong>Recirculación estacionaria:</strong> ${esc(result.recycle.iterations)} iteraciones · residuo del caudal de retorno: ${shown('mass_flow',result.recycle.mass_residual_kg_s,null,9)} · residuo de temperatura: ${fmt(result.recycle.temperature_residual_K,4)} K · residuo de presión: ${fmt(result.recycle.pressure_residual_kPa,4)} kPa. El método usa una alimentación virtual de corte, que no forma parte del proyecto.</p>`:'';
-  $('results').innerHTML=`<section class="balance-grid" data-results-content="balances">${balances||'<p class="results-note">Sin balances de equipos.</p>'}${SimColumn.resultsHtml(graph,result)}${SimKinetic.resultsHtml(graph,result)}${recycleNote}${SimAdjust.resultsHtml(result)}
+  $('results').innerHTML=`<section class="balance-grid" data-results-content="balances">${SimMachineWarnings.html(warnings)}${balances||'<p class="results-note">Sin balances de equipos.</p>'}${SimColumn.resultsHtml(graph,result)}${SimKinetic.resultsHtml(graph,result)}${recycleNote}${SimAdjust.resultsHtml(result)}
     <p class="results-note">Régimen estacionario. El trabajo de eje negativo indica potencia producida.</p></section>
     <section class="stream-results" data-results-content="streams">${(streamCards+energyCards)||'<p class="results-note">Sin corrientes calculadas.</p>'}</section>`;
   selectResultsView(resultsView);
@@ -919,7 +925,7 @@ async function calculateProject(){
     if(!response.ok)throw new Error(data.error||'No se pudo calcular.');
     if(version!==revision)throw new Error('El proceso cambió durante el cálculo. Volvé a calcular.');
     debugEvent('OK','Resultados verificados',{engine:selectedEngine,streams:Object.keys(data.streams||{}).length,equipment:Object.keys(data.equipment||{}).length,ms:Math.round(performance.now()-started)});
-    lastCalculation={time:new Date().toISOString(),engine:usedEngine,fallback,ok:true,state:'completed',http:calculationHttp,message:fallback?'Cálculo completado por el respaldo en la nube':'Cálculo completado',elapsed_s:data.elapsed_s,duration_ms:Math.round(performance.now()-started)};recordActivity(fallback?'Cálculo completado por el respaldo en la nube':'Cálculo completado',`Duración de la solicitud: ${lastCalculation.duration_ms} ms`+(fallback?` · el ${engineName(calculationEngine).toLowerCase()} no respondió`:''));traceConnection('POST /api/simulate',{kind:'calculation',engine:usedEngine,time:lastCalculation.time,state:fallback?'busy':'online',http:calculationHttp,ms:lastCalculation.duration_ms,message:fallback?'Cálculo completado por el respaldo en la nube: el '+engineName(calculationEngine).toLowerCase()+' no respondió.':'Cálculo completado.'});result=data;resultValidity='valid';$('calculation-state').textContent='Resultados vigentes';renderDiagram();renderInspector();renderResults();rememberRun('steady',data);notice(fallback&&document.body.dataset.sessionRole==='admin'?'Cálculo completado con el motor DWSIM · respaldo en la nube: el '+engineName(calculationEngine).toLowerCase()+' no respondió.':'Cálculo completado con el motor DWSIM.');
+    lastCalculation={time:new Date().toISOString(),engine:usedEngine,fallback,ok:true,state:'completed',http:calculationHttp,message:fallback?'Cálculo completado por el respaldo en la nube':'Cálculo completado',elapsed_s:data.elapsed_s,duration_ms:Math.round(performance.now()-started)};recordActivity(fallback?'Cálculo completado por el respaldo en la nube':'Cálculo completado',`Duración de la solicitud: ${lastCalculation.duration_ms} ms`+(fallback?` · el ${engineName(calculationEngine).toLowerCase()} no respondió`:''));traceConnection('POST /api/simulate',{kind:'calculation',engine:usedEngine,time:lastCalculation.time,state:fallback?'busy':'online',http:calculationHttp,ms:lastCalculation.duration_ms,message:fallback?'Cálculo completado por el respaldo en la nube: el '+engineName(calculationEngine).toLowerCase()+' no respondió.':'Cálculo completado.'});result=data;resultValidity='valid';$('calculation-state').textContent='Resultados vigentes';renderDiagram();renderInspector();renderResults();rememberRun('steady',data);const machineNotes=SimMachineWarnings.check(graph,result);notice((fallback&&document.body.dataset.sessionRole==='admin'?'Cálculo completado con el motor DWSIM · respaldo en la nube: el '+engineName(calculationEngine).toLowerCase()+' no respondió.':'Cálculo completado con el motor DWSIM.')+(machineNotes.length?` Atención: ${machineNotes.map(w=>w.title.toLowerCase()+' en «'+w.name+'»').join('; ')}. Revisá el aviso en Balances.`:''));
   }catch(error){transportFailed=simulationRequested&&(calculationHttp===503||/fetch|NetworkError|Failed to fetch|timeout/i.test(error.message));debugEvent('ERROR','Cálculo fallido',{engine:selectedEngine,stage:simulationRequested?'POST enviado o conexión interrumpida':'validación local antes de POST',http:calculationHttp,message:error.message});lastCalculation={time:new Date().toISOString(),engine:calculationEngine,ok:false,state:'failed',http:calculationHttp,message:error.message,duration_ms:Math.round(performance.now()-started)};recordActivity('Cálculo fallido',error.message);traceConnection(simulationRequested?'POST /api/simulate':'Preflight /api/status',{kind:'calculation',time:lastCalculation.time,state:'offline',http:calculationHttp,ms:lastCalculation.duration_ms,message:'Cálculo fallido: '+error.message});notice(error.message+' · Ver Herramientas → Diagnóstico para revisar sugerencias.',true);$('calculation-state').textContent='Revisá los datos y las conexiones';renderDiagnostics();}
   finally{busy=false;updateResultValidity();if(result&&resultValidity==='valid')globalThis.SimChartWorkspace?.completed();renderServerDetails();document.body.classList.remove('calculating');updateControls();publishWorkspace(false);if(transportFailed&&engineMode==='auto')void checkEngine({silent:true,exclude:[calculationEngine]});}
 }
