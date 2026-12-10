@@ -1,0 +1,390 @@
+{
+ "POST /api/simulate": {
+  "status": 200,
+  "request": {
+   "version": 1,
+   "unit_system": "engineering",
+   "title": "Calentamiento de agua",
+   "compounds": [
+    "Water"
+   ],
+   "model": "Steam Tables (IAPWS-IF97)",
+   "nodes": [
+    {
+     "id": "na000000200004000",
+     "type": "MaterialStream",
+     "name": "Materia 1",
+     "x": 114.73118591308594,
+     "y": 134.65054321289062,
+     "temperature_C": 20,
+     "pressure_kPa": 101.325,
+     "mass_flow": 1,
+     "composition": {
+      "Water": 1
+     }
+    },
+    {
+     "id": "na000000300004000",
+     "type": "Heater",
+     "name": "Calentador 1",
+     "x": 396.9892578125,
+     "y": 134.65054321289062,
+     "outlet_C": 60
+    },
+    {
+     "id": "na000000400004000",
+     "type": "MaterialStream",
+     "name": "Materia 2",
+     "x": 706.1290283203125,
+     "y": 134.65054321289062,
+     "temperature_C": null,
+     "pressure_kPa": null,
+     "mass_flow": null,
+     "composition": {
+      "Water": 0
+     }
+    },
+    {
+     "id": "na000000500004000",
+     "type": "EnergyStream",
+     "name": "Energía 1",
+     "x": 356.6666564941406,
+     "y": 376.5860290527344
+    }
+   ],
+   "edges": [
+    {
+     "from": "na000000200004000",
+     "to": "na000000300004000",
+     "fromPort": "out",
+     "fromIndex": 0,
+     "toPort": "in",
+     "toIndex": 0
+    },
+    {
+     "from": "na000000300004000",
+     "to": "na000000400004000",
+     "fromPort": "out",
+     "fromIndex": 0,
+     "toPort": "in",
+     "toIndex": 0
+    },
+    {
+     "from": "na000000500004000",
+     "to": "na000000300004000",
+     "fromPort": "out",
+     "fromIndex": 0,
+     "toPort": "energy-in",
+     "toIndex": 0
+    }
+   ]
+  },
+  "body": {
+   "streams": {
+    "na000000200004000": {
+     "name": "Materia 1",
+     "temperature_K": 293.15,
+     "pressure_Pa": 101325,
+     "mass_flow_kg_s": 1,
+     "molar_flow_mol_s": 55.50843506179199,
+     "phases": [
+      {
+       "name": "Mixture",
+       "fraction": 1,
+       "temperature_K": 293.15,
+       "pressure_Pa": 101325,
+       "enthalpy_kJ_kg": 84.0130581525964,
+       "entropy_kJ_kgK": 0.2964826465572477,
+       "density_kg_m3": 998.2060924679474,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 1,
+         "mass_fraction": 1
+        }
+       }
+      },
+      {
+       "name": "OverallLiquid",
+       "fraction": 1,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 84.0130581525964,
+       "entropy_kJ_kgK": 0.2964826465572477,
+       "density_kg_m3": 998.2060924679474,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 1,
+         "mass_fraction": 1
+        }
+       }
+      },
+      {
+       "name": "Vapor",
+       "fraction": 0,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 0,
+       "entropy_kJ_kgK": 0,
+       "density_kg_m3": 0,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 0,
+         "mass_fraction": 0
+        }
+       }
+      },
+      {
+       "name": "Liquid1",
+       "fraction": 1,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 84.0130581525964,
+       "entropy_kJ_kgK": 0.2964826465572477,
+       "density_kg_m3": 998.2060924679474,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 1,
+         "mass_fraction": 1
+        }
+       }
+      },
+      {
+       "name": "Liquid2",
+       "fraction": 0,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 0,
+       "entropy_kJ_kgK": 0,
+       "density_kg_m3": 0,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 0,
+         "mass_fraction": 0
+        }
+       }
+      },
+      {
+       "name": "Liquid3",
+       "fraction": 0,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 0,
+       "entropy_kJ_kgK": 0,
+       "density_kg_m3": 0,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 0,
+         "mass_fraction": 0
+        }
+       }
+      },
+      {
+       "name": "Aqueous",
+       "fraction": 0,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 0,
+       "entropy_kJ_kgK": 0,
+       "density_kg_m3": 0,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 0,
+         "mass_fraction": 0
+        }
+       }
+      },
+      {
+       "name": "Solid",
+       "fraction": 0,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 0,
+       "entropy_kJ_kgK": 0,
+       "density_kg_m3": 0,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 0,
+         "mass_fraction": 0
+        }
+       }
+      }
+     ]
+    },
+    "na000000400004000": {
+     "name": "Materia 2",
+     "temperature_K": 333.14999998901624,
+     "pressure_Pa": 101325,
+     "mass_flow_kg_s": 1,
+     "molar_flow_mol_s": 55.50843506179199,
+     "phases": [
+      {
+       "name": "Mixture",
+       "fraction": 1,
+       "temperature_K": 333.14999998901624,
+       "pressure_Pa": 101325,
+       "enthalpy_kJ_kg": 251.2227374889226,
+       "entropy_kJ_kgK": 0.8311729503937,
+       "density_kg_m3": 983.2106104706116,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 1,
+         "mass_fraction": 1
+        }
+       }
+      },
+      {
+       "name": "OverallLiquid",
+       "fraction": 1,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 251.2227374889226,
+       "entropy_kJ_kgK": 0.8311729503937,
+       "density_kg_m3": 983.2106104706116,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 1,
+         "mass_fraction": 1
+        }
+       }
+      },
+      {
+       "name": "Vapor",
+       "fraction": 0,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 0,
+       "entropy_kJ_kgK": 0,
+       "density_kg_m3": 0,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 0,
+         "mass_fraction": 0
+        }
+       }
+      },
+      {
+       "name": "Liquid1",
+       "fraction": 1,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 251.2227374889226,
+       "entropy_kJ_kgK": 0.8311729503937,
+       "density_kg_m3": 983.2106104706116,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 1,
+         "mass_fraction": 1
+        }
+       }
+      },
+      {
+       "name": "Liquid2",
+       "fraction": 0,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 0,
+       "entropy_kJ_kgK": 0,
+       "density_kg_m3": 0,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 0,
+         "mass_fraction": 0
+        }
+       }
+      },
+      {
+       "name": "Liquid3",
+       "fraction": 0,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 0,
+       "entropy_kJ_kgK": 0,
+       "density_kg_m3": 0,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 0,
+         "mass_fraction": 0
+        }
+       }
+      },
+      {
+       "name": "Aqueous",
+       "fraction": 0,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 0,
+       "entropy_kJ_kgK": 0,
+       "density_kg_m3": 0,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 0,
+         "mass_fraction": 0
+        }
+       }
+      },
+      {
+       "name": "Solid",
+       "fraction": 0,
+       "temperature_K": 0,
+       "pressure_Pa": 0,
+       "enthalpy_kJ_kg": 0,
+       "entropy_kJ_kgK": 0,
+       "density_kg_m3": 0,
+       "compounds": {
+        "Water": {
+         "mole_fraction": 0,
+         "mass_fraction": 0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "equipment": {
+    "na000000300004000": {
+     "name": "Calentador 1",
+     "type": "Heater",
+     "calculated": true,
+     "error": "",
+     "properties": {
+      "Temperature Difference": {
+       "value": "40",
+       "units": "C."
+      }
+     },
+     "calculation_modes": [
+      "HeatAdded",
+      "OutletTemperature",
+      "EnergyStream",
+      "OutletVaporFraction",
+      "TemperatureChange",
+      "HeatAddedRemoved"
+     ],
+     "calculation_mode": "OutletTemperature"
+    }
+   },
+   "balances": [
+    {
+     "id": "na000000300004000",
+     "name": "Calentador 1",
+     "mass_in": 1,
+     "mass_out": 1,
+     "mass_residual": 0,
+     "heat_to_fluid_kW": 167.2096793363262,
+     "components": {
+      "Water": {
+       "in_kg_s": 1,
+       "out_kg_s": 1,
+       "residual_kg_s": 0
+      }
+     },
+     "reactive": false,
+     "energy_kind": "heat"
+    }
+   ],
+   "elapsed_s": 3,
+   "engine": "DWSIM 10.2.15",
+   "model": "Steam Tables (IAPWS-IF97)"
+  }
+ }
+}

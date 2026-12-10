@@ -10,7 +10,7 @@ test('la guía en video de la portada tiene sus archivos y se sirve desde packag
   assert.match(base,/^https:\/\/packages\.lemeit\.ar\/guia\/v\d+\/$/);
   const carpeta=new URL('media/'+base.replace('https://packages.lemeit.ar/',''),root);
   const capitulos=[...portada.matchAll(/data-capitulo="([\w-]+)"/g)].map(m=>m[1]);
-  assert.equal(capitulos.length,7);
+  assert.equal(capitulos.length,8);
   for(const nombre of capitulos)for(const ext of ['webm','mp4','jpg']){
     const {size}=await stat(new URL(`${nombre}.${ext}`,carpeta));
     assert.ok(size>0&&size<3e6,`${nombre}.${ext} debe existir y pesar menos de 3 MB`);

@@ -2,18 +2,18 @@
 // La interfaz es la real (site/). Los resultados son respuestas del motor DWSIM
 // guardadas con tools/demo/capturar-motor.mjs (tools/demo/respuestas-motor/) o,
 // para el ejemplo 06, el resultado real de tests/fixtures/example6-results.json.
-// Uso: node tools/demo/grabar-guia.mjs [capitulo...]   → media/guia/v1/*.webm, *.mp4, *.jpg
+// Uso: node tools/demo/grabar-guia.mjs [capitulo...]   → media/guia/v2/*.webm, *.mp4, *.jpg
 // Los videos no viajan dentro del Worker: el flujo «Publicar guía en video» los sube a
-// packages.lemeit.ar/guia/v1/. Al regrabar con cambios, usar una carpeta nueva (v2…).
+// packages.lemeit.ar/guia/v2/. Al regrabar con cambios, usar una carpeta nueva (v2…).
 import {once} from 'node:events';
 import {execFileSync} from 'node:child_process';
-import {mkdir,readFile,rm,stat} from 'node:fs/promises';
+import {mkdir,readFile,rm,stat,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {chromium} from 'playwright';
 
 const root=new URL('../../',import.meta.url);
 const load=path=>readFile(new URL(path,root));
-const salida=new URL('media/guia/v1/',root),temporal=new URL('.build/guia/',root);
+const salida=new URL('media/guia/v2/',root),temporal=new URL('.build/guia/',root);
 const W=1280,H=720;
 let catalog=await load('site/catalog-cache.json'),estadoMotor=null;
 try{const real=JSON.parse(await load('tools/demo/respuestas-motor/catalogo-y-estado.json'));catalog=JSON.stringify(real['GET /api/catalog'].body);estadoMotor=real['GET /api/status'].body;}catch{}
@@ -43,22 +43,23 @@ const server=createServer(async (req,res)=>{
     }
     if(path.startsWith('/api/projects/')){const p=estado.proyectos.find(p=>path.endsWith(p.id));if(req.method==='PUT'){const {graph}=await cuerpo();p.graph=graph;p.revision++;return json(res,{id:p.id,revision:p.revision});}return json(res,{project:p});}
     if(['/api/simulate','/api/dynamics/tank','/api/dynamics/capabilities'].includes(path)){
-      if(req.method==='POST')await cuerpo();
+      const enviado=req.method==='POST'?await cuerpo():null;
       const r=await respuesta(estado.ejemplo),clave=`${req.method} ${path}`;
+      if(enviado&&!r?.[clave]){await mkdir(new URL('tools/demo/solicitudes/',root),{recursive:true});await writeFile(new URL(`tools/demo/solicitudes/${estado.ejemplo}.json`,root),JSON.stringify({path,body:enviado},null,1));}
       if(path==='/api/dynamics/capabilities'&&!r?.[clave])return json(res,{supported:true});
       if(!r?.[clave])return json(res,{error:'Sin respuesta real del motor guardada para '+estado.ejemplo},503);
       if(req.method==='POST')await new Promise(r=>setTimeout(r,1400));
       return json(res,r[clave].body,r[clave].status);
     }
     if(path.startsWith('/api/'))return json(res,{error:'Operación no disponible.'},404);
-    if(path.startsWith('/guia-local/')){const f=path.slice(12);if(!/^[\w.-]+$/.test(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':types[f.split('.').at(-1)]});return res.end(await readFile(new URL(f,salida)));}
+    if(path.startsWith('/guia-local/')){const f=path.slice(12);if(!/^[\w.-]+$/.test(f))return res.writeHead(404).end();const datos=await readFile(new URL(f,salida));res.writeHead(200,{'Content-Type':types[f.split('.').at(-1)]});return res.end(datos);}
     if(path==='/'){path='/portada.html';}
     if(path==='/online'){if(!estado.sesion){res.writeHead(302,{Location:'/acceso.html?next=%2Fonline'});return res.end();}path='/index.html';}
     if(!/^\/[\w./-]+$/.test(path)||path.includes('..'))return res.writeHead(404).end();
     let body=await load('site'+path);
-    if(path==='/portada.html')body=body.toString().replaceAll('https://packages.lemeit.ar/guia/v1/','/guia-local/');
+    if(path==='/portada.html')body=body.toString().replaceAll('https://packages.lemeit.ar/guia/v2/','/guia-local/');
     res.writeHead(200,{'Content-Type':types[path.split('.').at(-1)]??'application/octet-stream'});res.end(body);
-  }catch{res.writeHead(404).end();}
+  }catch{if(!res.headersSent)res.writeHead(404);res.end();}
 });
 server.listen(0,'127.0.0.1');await once(server,'listening');
 const base=`http://127.0.0.1:${server.address().port}`;
@@ -70,6 +71,8 @@ async function escena(nombre,ejecutar){
   const browser=await chromium.launch(process.env.PLAYWRIGHT_CHANNEL?{channel:process.env.PLAYWRIGHT_CHANNEL}:{});
   const context=await browser.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,locale:'es-AR',recordVideo:{dir:new URL(nombre+'/',temporal).pathname,size:{width:W,height:H}}});
   await context.addInitScript(decorado);
+  // Identificadores estables: el proceso armado en pantalla coincide con la solicitud calculada por el motor real.
+  await context.addInitScript(()=>{let n=0;crypto.randomUUID=()=>'a'+(++n).toString(16).padStart(7,'0')+'-0000-4000-8000-000000000000';});
   const page=await context.newPage();
   const errores=[];page.on('pageerror',e=>errores.push(e.message));if(process.env.DEPURAR)page.on('response',r=>{if(r.url().includes('/api/'))console.log(r.status(),r.request().method(),r.url(),r.request().headers()['x-sim-engine']||'');});
   const t0=Date.now();let inicio=0;
@@ -143,7 +146,54 @@ const capitulos={
     await g.rotulo('Propiedades del equipo seleccionado','Condiciones de operación y conexiones');await g.wait(2200);
     await g.sinRotulo();
   },
-  async '3-calcular'(g){
+  async '3-armar'(g){
+    await g.editorCompleto();await g.empezar();
+    const p=g.page;estado.ejemplo='ArmarProceso';
+    await g.rotulo('Armá tu propio proceso','Archivo → Nuevo proyecto');
+    await g.clic(p.getByText('Archivo',{exact:true}).first(),{pausa:400});
+    await g.clic(p.locator('#new-project-button'),{pausa:700});
+    const nombre=p.locator('#new-project-name');await nombre.fill('');await g.escribir(nombre,'Calentamiento de agua');
+    await g.rotulo('1 · Componentes y 2 · modelo de propiedades','Agua con tablas de vapor IAPWS-IF97');
+    await g.escribir(p.locator('#new-component-search'),'Water');await g.wait(300);
+    await g.clic(p.locator('#new-component-list button').filter({hasText:/^\W*Water\s*$/}).first(),{pausa:500});
+    await g.clic(p.locator('#new-project-model'),{pausa:200});await p.keyboard.press('Escape');
+    await p.locator('#new-project-model').selectOption({label:'Steam Tables (IAPWS-IF97)'});await g.wait(700);
+    await g.clic(p.locator('#create-project'),{pausa:900});
+    await g.rotulo('Arrastrá equipos y corrientes al diagrama');
+    const lienzo=await p.locator('#canvas-wrap').boundingBox();
+    async function soltar(tipo,x,y){
+      const b=p.locator(`#palette button[data-type="${tipo}"]`).first();await b.scrollIntoViewIfNeeded();await g.mover(b);
+      const bb=await b.boundingBox();await p.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2);await p.mouse.down();
+      const destino=[lienzo.x+x,lienzo.y+y];
+      await p.evaluate(([x,y])=>{const c=document.getElementById('guia-cursor');c.style.transition='transform .9s cubic-bezier(.4,0,.2,1)';c.style.transform=`translate(${x}px,${y}px)`;},destino);
+      await p.mouse.move(destino[0],destino[1],{steps:30});await g.wait(250);await p.mouse.up();
+      await p.evaluate(()=>{document.getElementById('guia-cursor').style.transition='';sessionStorage.setItem('guia-cursor',JSON.stringify([0,0]));});await g.wait(500);
+    }
+    await soltar('MaterialStream',130,200);
+    await soltar('Heater',340,200);
+    await soltar('MaterialStream',570,200);
+    await soltar('EnergyStream',310,380);
+    const id=async nombre=>p.locator(`#diagram [data-port][aria-label^="${nombre}:"]`).first().getAttribute('data-owner');
+    const [f,h,s2,e]=[await id('Materia 1'),await id('Calentador 1'),await id('Materia 2'),await id('Energía 1')];
+    const puerto=(owner,lado)=>p.locator(`#diagram [data-owner="${owner}"][data-port="${lado}"] .port-target`);
+    await g.rotulo('Conectá: tocá una salida y después una entrada');
+    for(const [a,la,b,lb] of [[f,'out',h,'in'],[h,'out',s2,'in'],[e,'out',h,'energy-in']]){await g.clic(puerto(a,la),{pausa:250});await g.clic(puerto(b,lb),{pausa:600});}
+    await g.rotulo('Definí la alimentación','20 °C · 101,325 kPa · 1 kg/s de agua');
+    await g.clic(p.locator(`#diagram .node[data-node="${f}"] path`).first(),{pausa:600});
+    const campo=n=>p.locator(`#inspector [data-field="${n}"]`).first();
+    for(const [n,v] of [['temperature_C','20'],['pressure_kPa','101.325'],['mass_flow','1']]){await campo(n).fill('');await g.escribir(campo(n),v);await campo(n).press('Tab');await g.wait(250);}
+    await g.clic(p.locator('#inspector [data-stream-tab="composition"]'),{pausa:400});
+    await campo('fraction:Water').fill('');await g.escribir(campo('fraction:Water'),'1');await campo('fraction:Water').press('Tab');await g.wait(600);
+    await g.rotulo('Y la condición del calentador','Temperatura de salida 60 °C');
+    await g.clic(p.locator(`#diagram .node[data-node="${h}"] path`).first(),{pausa:600});
+    await campo('outlet_C').fill('');await g.escribir(campo('outlet_C'),'60');await campo('outlet_C').press('Tab');await g.wait(600);
+    await g.rotulo('Calcular','DWSIM resuelve el calor que necesita el agua');
+    await g.calcular();
+    await g.clic(p.locator(`#diagram .node[data-node="${s2}"] path`).first(),{pausa:600});
+    await g.rotulo('Listo: el proceso calculado','Seleccioná cualquier objeto para ver sus resultados');await g.wait(2600);
+    await g.sinRotulo();
+  },
+  async '4-calcular'(g){
     await g.editorCompleto();estado.ejemplo='MulticomponentBalance';
     await g.page.locator('#file-input').setInputFiles({name:'proceso.json',mimeType:'application/json',buffer:await load('site/examples/MulticomponentBalance.json')});
     await g.page.locator('#diagram .node').first().waitFor();await g.wait(800);await g.empezar();
@@ -155,7 +205,7 @@ const capitulos={
     await g.clic(g.page.locator('#results-panel').getByRole('button',{name:/Balances/}).first(),{pausa:1500});
     await g.sinRotulo();
   },
-  async '4-recorrido'(g){
+  async '5-recorrido'(g){
     await g.editorCompleto();estado.ejemplo='MulticomponentBalance';
     await g.page.locator('#file-input').setInputFiles({name:'proceso.json',mimeType:'application/json',buffer:await load('site/examples/MulticomponentBalance.json')});
     await g.page.locator('#diagram .node').first().waitFor();
@@ -169,7 +219,7 @@ const capitulos={
     await g.clic(g.page.locator('#process-explorer-close'),{pausa:900});
     await g.sinRotulo();
   },
-  async '5-equipos'(g){
+  async '6-equipos'(g){
     await g.editorCompleto();await g.empezar();
     await g.rotulo('Equipos y corrientes','Arrastralos al diagrama y conectalos');
     const paleta=g.page.locator('#palette');
@@ -201,7 +251,7 @@ const capitulos={
     }
     await g.sinRotulo();
   },
-  async '6-dinamico'(g){
+  async '7-dinamico'(g){
     await g.editorCompleto();await g.empezar();
     await g.rotulo('20 · Llenado dinámico de un tanque','El nivel cambia con el tiempo');
     await g.abrirEjemplo('TankFillingDynamic');
@@ -215,7 +265,7 @@ const capitulos={
     if(await y.isVisible().catch(()=>false)){const opciones=await y.locator('option').evaluateAll(o=>o.map(x=>x.value));const otra=opciones.find(v=>v!=='level_m'&&v!=='time_s');if(otra){await g.clic(y,{pausa:300});await y.selectOption(otra);await g.rotulo('Elegí qué variable graficar','Exportá la figura en SVG, PNG o los datos en CSV');await g.wait(2600);}}
     await g.sinRotulo();
   },
-  async '7-guardar'(g){
+  async '8-guardar'(g){
     await g.editorCompleto();estado.ejemplo='MulticomponentBalance';
     await g.page.locator('#file-input').setInputFiles({name:'proceso.json',mimeType:'application/json',buffer:await load('site/examples/MulticomponentBalance.json')});
     await g.page.locator('#diagram .node').first().waitFor();
