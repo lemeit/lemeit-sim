@@ -1878,6 +1878,13 @@
    "resumen": "Diagnóstico accesible en modo Simple. El aviso de error decía «Más detalles en Herramientas → Diagnóstico», pero en Simple no existe el menú…"
   },
   {
+   "id": "0.71.0",
+   "rama": "online",
+   "fecha": "2026-12-10",
+   "padre": "0.70.1",
+   "resumen": "Menú Herramientas también en modo Simple. Reúne Gráficas, Balances y corrientes y Diagnóstico del proyecto…, que salen de la barra y de Ayuda.…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

@@ -23,19 +23,19 @@ Simple no es una versión recortada del cálculo: el motor es el mismo y los res
 
 | Área | Simple | Avanzado |
 | --- | --- | --- |
-| Menús | Archivo · Ejemplos · Ayuda | Archivo · Proyecto · Simulación · Diagrama · Ver · Ejemplos · Herramientas · Ayuda |
-| Barra | **＋ Equipos y corrientes**, **Calcular**, **Explorar**, **Balances**, **Gráficas** | Además: nuevo, abrir y guardar en nube; ficha y rótulo; régimen de simulación; agregar equipos o corrientes por separado; insertar texto; exportar diagrama; cuadrícula; zoom; encuadrar; solo diagrama; pantalla completa |
+| Menús | Archivo · Ejemplos · Herramientas (Gráficas, Balances, Diagnóstico) · Ayuda | Archivo · Proyecto · Simulación · Diagrama · Ver · Ejemplos · Herramientas · Ayuda |
+| Barra | **Nuevo proyecto**, **Compuestos y modelo** (compuestos y modelo termodinámico en una ventana), **＋ Equipos y corrientes**; al centro **Calcular** y **Explorar proceso** | Además: nuevo, abrir y guardar en nube; ficha y rótulo; régimen de simulación; agregar equipos o corrientes por separado; insertar texto; exportar diagrama; cuadrícula; zoom; encuadrar; solo diagrama; pantalla completa |
 | Biblioteca de equipos | Corrientes, mezcla y división, separación y almacenamiento, presión y transporte, intercambio térmico, reacción (con columnas y reactores cinéticos) | Lo mismo más **Bloques lógicos**: Ajuste y Especificación |
 | Fichas de los equipos | Una especificación por equipo, la habitual | Sección **«· avanzado»** con modo de cálculo, caídas de presión y opciones (tabla de abajo) |
 | Corriente de energía de la bomba | No se ofrece el conector (salvo que el proyecto ya la tenga) | Conector inferior para ver la potencia de eje, como en compresor y expansor |
 | Régimen | Estacionario | Estacionario o **dinámico**, con la integración temporal (paso, duración) |
 | Explorar proceso | Primero se pide **predecir** y después se pulsa **Ver resultado** | Lecturas, conexiones y resumen siempre visibles, panel ampliable y línea guía al equipo |
-| Balances y corrientes | Panel de balances con el botón **Balances** | Además: abrir balances en otra ventana y acomodar paneles |
+| Balances y corrientes | Panel de balances desde **Herramientas → Balances y corrientes** | Además: abrir balances en otra ventana y acomodar paneles |
 | Gráficas | Gráfica lista, **Editar gráfica** para ejes y formato, y exportación PNG | Además: elegir la fuente de datos, navegar series, importar o ingresar datos, comparar con un modelo físico, lectura de puntos, notas, reproducción de la dinámica y exportación SVG, JPG y CSV |
 | Diagrama | Diagrama, zoom con rueda o pinza | Además: menús **Diagrama** y **Ver**: cuadrícula y ajuste a la cuadrícula, anotaciones de texto, seleccionar todo, solo diagrama, pantalla completa, diagrama en otra ventana |
 | Paneles | Ubicación fija, pensada para pantallas chicas y táctiles | Paneles acoplables: mover, flotar, redimensionar y reordenar |
 | Proyecto | Título del proyecto | **Proyecto → Editar ficha y actividad**, **Datos del rótulo**, **Preparar reporte PDF** |
-| Simulación y herramientas | Calcular desde la barra; **Ayuda → Diagnóstico del proyecto** y el enlace **Ver detalle** del aviso de error | **Simulación → Configurar dinámica** y **Editar compuestos**; **Herramientas → Configuración**, **Calculadora de unidades y composición**, **Estado de motores**, **Diagnóstico del proyecto** |
+| Simulación y herramientas | Calcular desde la barra; **Herramientas → Diagnóstico del proyecto** y el enlace **Ver detalle** del aviso de error | **Simulación → Configurar dinámica** y **Editar compuestos**; además, en **Herramientas**: **Configuración**, **Calculadora de unidades y composición**, **Estado de motores** |
 | Apariencia | Claro u oscuro (sol y luna) | Además, en **Ver → Apariencia**: Papel cálido, Petróleo y Rojo y negro original |
 | Archivo y Ejemplos | Completos | Completos |
 

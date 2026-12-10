@@ -43,6 +43,9 @@ async function browserPage(t, simulationResult=result,setup,view='complete'){
   return page;
 }
 
+// Gráficas vive en Herramientas (0.71.0); en Avanzado también queda el ícono de la barra.
+async function openChartsFromTools(page){await page.locator('#tools-menu > summary').click();await page.locator('#charts-menu-open').click();}
+
 test('Guía: índice completo y navegación fija en pantallas anchas y angostas',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   await page.setViewportSize({width:1280,height:800});
@@ -1155,7 +1158,7 @@ test('Dinámica DWSIM MCP: curva real identificada y CSV diferente del didáctic
  const page=await browserPage(t);await openProject(page,example);await page.locator('#calculate-button').click();await page.waitForFunction(()=>document.querySelector('#calculation-state').textContent==='Resultados vigentes');assert.equal(await page.locator('#charts-dialog').isVisible(),false);await page.locator('#charts-open').click();await page.locator('#charts-content').waitFor();assert.equal(await page.locator('#charts-dialog').getAttribute('data-sim-cad-mode'),'float');assert.equal(await page.locator('#charts-dialog').isVisible(),true);await page.waitForFunction(()=>getComputedStyle(document.querySelector('#calculate-button')).backgroundColor==='rgb(35, 115, 68)');await page.locator('#charts-dialog .sim-cad-position').selectOption('float');assert.equal(await page.locator('#charts-dialog').getAttribute('data-sim-cad-mode'),'float');await page.locator('#charts-dialog .sim-cad-position').selectOption('bottom');assert.equal(await page.locator('#charts-dialog').getAttribute('data-sim-cad-mode'),'bottom');assert.equal(await page.locator('#charts-y').inputValue(),'temperature');assert.match(await page.locator('#charts-svg').innerHTML(),/Temperatura/);await page.locator('#charts-x').selectOption('mass');assert.match(await page.locator('#charts-svg').innerHTML(),/Caudal másico/);await page.getByText('Importar o ingresar datos',{exact:true}).click();await page.locator('#charts-paste').fill('Tiempo [s];Concentración [mol/L]\\n0;1\\n5;0,5'.replaceAll('\\n','\n'));await page.locator('#charts-load-data').click();assert.equal(await page.locator('#charts-dataset').inputValue(),'manual');assert.match(await page.locator('#charts-svg').innerHTML(),/Concentración/);await page.keyboard.press('Escape');
 });
 
- test('Gráficas: abrir sin cálculo, recuperar vista solo diagrama y posición guardada',async t=>{const page=await browserPage(t);await openProject(page,example);await page.locator('#charts-open').click();await page.locator('#charts-empty').waitFor({state:'visible'});assert.equal(await page.locator('#charts-dialog').getAttribute('data-sim-cad-mode'),'float');assert.equal(await page.locator('#charts-open').getAttribute('aria-pressed'),'true');await page.locator('#charts-open').click();assert.equal(await page.locator('#charts-dialog').isVisible(),false);await page.locator('#charts-open').click();assert.equal(await page.locator('#charts-open-error').isVisible(),false);await page.locator('#charts-close').click();await page.locator('#diagram-focus').click();await page.locator('#charts-open').click();await page.locator('#charts-empty').waitFor({state:'visible'});assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('diagram-focus')),false);await page.locator('#charts-close').click();await page.evaluate(()=>{const k='sim-dock-layout-cad-v3',v=JSON.parse(localStorage.getItem(k)||'{}');v.chartsFloatingV1=true;v.charts={mode:'float',lastDock:'bottom',box:{x:99999,y:99999,w:650,h:450}};localStorage.setItem(k,JSON.stringify(v));});await reloadCompleteEditor(page);await openProject(page,example);await page.getByText('Simulación',{exact:true}).click();await page.locator('#charts-menu-open').click();await page.locator('#charts-empty').waitFor({state:'visible'});const b=await page.locator('#charts-dialog').boundingBox();assert.ok(b.x>=0&&b.y>=0&&b.width>100&&b.height>100);});
+ test('Gráficas: abrir sin cálculo, recuperar vista solo diagrama y posición guardada',async t=>{const page=await browserPage(t);await openProject(page,example);await page.locator('#charts-open').click();await page.locator('#charts-empty').waitFor({state:'visible'});assert.equal(await page.locator('#charts-dialog').getAttribute('data-sim-cad-mode'),'float');assert.equal(await page.locator('#charts-open').getAttribute('aria-pressed'),'true');await page.locator('#charts-open').click();assert.equal(await page.locator('#charts-dialog').isVisible(),false);await page.locator('#charts-open').click();assert.equal(await page.locator('#charts-open-error').isVisible(),false);await page.locator('#charts-close').click();await page.locator('#diagram-focus').click();await page.locator('#charts-open').click();await page.locator('#charts-empty').waitFor({state:'visible'});assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('diagram-focus')),false);await page.locator('#charts-close').click();await page.evaluate(()=>{const k='sim-dock-layout-cad-v3',v=JSON.parse(localStorage.getItem(k)||'{}');v.chartsFloatingV1=true;v.charts={mode:'float',lastDock:'bottom',box:{x:99999,y:99999,w:650,h:450}};localStorage.setItem(k,JSON.stringify(v));});await reloadCompleteEditor(page);await openProject(page,example);await openChartsFromTools(page);await page.locator('#charts-empty').waitFor({state:'visible'});const b=await page.locator('#charts-dialog').boundingBox();assert.ok(b.x>=0&&b.y>=0&&b.width>100&&b.height>100);});
 
 test('Ejemplo 20: Calcular principal integra tiempo sin POST estacionario',async t=>{
 const page=await browserPage(t);
@@ -1551,7 +1554,7 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   await page.locator('#theme-toggle').click();
   for (const width of [1280,1422]){
     await page.setViewportSize({width,height:800});
-    for(const target of ['#calculate-button','#workspace-view','#charts-open','#help-menu > summary']){
+    for(const target of ['#calculate-button','#process-explorer-open','#simple-new','#simple-compounds','#workspace-view','#tools-menu > summary','#help-menu > summary']){
       const control=await page.locator(target).boundingBox();
       assert(control.x>=0&&control.x+control.width<=width,target+' queda dentro de la pantalla');
     }
@@ -1580,7 +1583,8 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   assert(await page.getByRole('button',{name:'Abrir un ejemplo',exact:true}).isVisible());
   const dockControls=page.locator('.sim-cad-controls,.sim-cad-index,#results-popout');
   assert.equal(await dockControls.filter({visible:true}).count(),0);
-  assert(!await page.locator('#tools-menu').isVisible());
+  assert(await page.locator('#tools-menu').isVisible(),'Herramientas también está en Simple');
+  assert(!await page.locator('#settings-button').isVisible(),'Las utilidades avanzadas no aparecen en Simple');
   const admin=page.locator('#admin-nav-link');
   assert.equal(await admin.evaluate(link=>link.closest('footer')?.className),'site-footer');
   assert.equal(await page.locator('.app-header #admin-nav-link').count(),0);
@@ -1676,7 +1680,7 @@ test('Gráficas se abre sobre el editor Simple en celular y tableta',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   for(const [width,height] of [[390,844],[820,1180]]){
     await page.setViewportSize({width,height});
-    await page.locator('#charts-open').click();
+    await openChartsFromTools(page);
     const panel=page.locator('#charts-dialog');
     assert.equal(await panel.getAttribute('data-sim-cad-mode'),'float');
     const box=await panel.boundingBox();
@@ -1686,15 +1690,35 @@ test('Gráficas se abre sobre el editor Simple en celular y tableta',async t=>{
   }
 });
 
+test('Simple: Herramientas abre Balances después de calcular y la barra arma un proyecto nuevo',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await openProject(page,example);
+  await page.locator('#tools-menu > summary').click();
+  assert(await page.locator('#tools-balances').isDisabled(),'Sin resultados vigentes Balances espera el cálculo');
+  await page.locator('#tools-menu > summary').click();
+  await page.locator('#calculate-button').click();
+  await page.waitForFunction(()=>document.querySelector('#calculation-state').textContent==='Resultados vigentes');
+  await page.locator('#tools-menu > summary').click();
+  await page.locator('#tools-balances').click();
+  assert(await page.locator('#results-panel').isVisible());
+  assert.equal(await page.locator('#tools-menu').getAttribute('open'),null,'el menú se cierra al elegir');
+  await page.locator('#simple-compounds').click();
+  const dialog=page.locator('#compounds-dialog');
+  assert(await dialog.isVisible());
+  assert.equal(await dialog.locator('#compounds-model-select').inputValue(),await page.locator('#model-select').inputValue());
+  await dialog.getByRole('button',{name:'Listo',exact:true}).click();
+  assert(await page.locator('#simple-new').isEnabled());
+});
+
 test('La ventana de Gráficas se mueve y redimensiona en Vista Simple',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   await openProject(page,example);
   await page.locator('#calculate-button').click();
   for(const width of [390,1180,1280]){
     await page.setViewportSize({width,height:800});
-    await page.locator('#charts-open').click({trial:true});
+    await page.locator('#tools-menu > summary').click({trial:true});
   }
-  await page.locator('#charts-open').click();
+  await openChartsFromTools(page);
   await page.locator('#charts-content').waitFor();
   assert(await page.getByRole('button',{name:'Descargar PNG'}).isVisible());
   assert(!await page.locator('#charts-format').isVisible());
@@ -1863,7 +1887,7 @@ test('Online y Desktop: diálogos compactos, acciones principales y tirador en l
       assert(Math.abs(box.y+box.height-handle.y-handle.height)<=2);
     }
     await diagnosis.getByRole('button',{name:'Listo',exact:true}).click();
-    await page.locator('#charts-open').click();
+    await openChartsFromTools(page);
     const charts=page.locator('#charts-dialog');
     const panel=await charts.boundingBox();
     const title=await charts.locator('.panel-heading').boundingBox();
@@ -1936,11 +1960,19 @@ test('Inspector: los modos avanzados solo se ven en Avanzado y conservan el cál
   assert.equal(await page.locator('#inspector [data-field="outlet_C"]').count(),1);
 });
 
-test('Modo Simple: Ayuda queda junto al tema, Acerca de lista 5 novedades y hay enlace a Tecito',async t=>{
+test('Modo Simple: Ayuda cierra los menús después de Herramientas, Acerca de lista 5 novedades y hay enlace a Tecito',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
-  assert.equal(await page.locator('.header-actions #help-menu').count(),1,'Ayuda va en el extremo derecho en Simple');
+  assert.equal(await page.locator('.app-menus #help-menu').count(),1,'Ayuda queda en el menú principal en Simple');
+  const order=await page.locator('.app-menus > .app-menu').evaluateAll(menus=>menus.filter(menu=>getComputedStyle(menu).display!=='none').map(menu=>menu.id));
+  assert.deepEqual(order,['file-menu','examples-menu','tools-menu','help-menu']);
+  await page.locator('#tools-menu > summary').click();
+  const tools=await page.locator('#tools-menu .menu-panel :is(button)').evaluateAll(items=>items.filter(item=>item.offsetParent).map(item=>item.textContent.trim()));
+  assert.deepEqual(tools,['Gráficas','Balances y corrientes','Diagnóstico del proyecto…']);
+  await page.locator('#diagnostics-button').click();
+  assert(await page.locator('#diagnostics-dialog').isVisible(),'Diagnóstico se abre desde Herramientas en Simple');
+  await page.keyboard.press('Escape');
   await page.locator('#workspace-view').click();
-  assert.equal(await page.locator('.app-menus #help-menu').count(),1,'En Avanzado Ayuda vuelve al menú principal');
+  assert.equal(await page.locator('.app-menus #help-menu').count(),1,'En Avanzado Ayuda sigue en el menú principal');
   await page.locator('#help-menu summary').click();
   const tea=page.locator('#help-menu a[href="https://tecito.app/simprox"]');
   assert.match(await tea.innerText(),/Ayudar a SimProX con un tecito/);

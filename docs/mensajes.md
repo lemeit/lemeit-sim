@@ -10,7 +10,7 @@ SimProX muestra todos sus mensajes en español. El motor DWSIM 10.2.15 y su serv
 | Balances | Bloque «El cálculo no se completó» con el mismo texto y el original del motor desplegable. |
 | Panel del equipo (inspector) | «Error del último cálculo» en el equipo nombrado por el mensaje. |
 | Diagrama | «!» rojo sobre el símbolo del equipo que falló (el «!» naranja queda para las advertencias de máquinas). |
-| Diagnóstico del proyecto (Ayuda en los dos modos; también Herramientas en Avanzado) | Texto traducido, posibles causas y siempre el mensaje original de DWSIM. |
+| Diagnóstico del proyecto (Herramientas, en los dos modos) | Texto traducido, posibles causas y siempre el mensaje original de DWSIM. |
 
 Las advertencias de resultado de bombas, compresores y expansores (`site/machine-warnings.js`) se mantienen: cuando el equipo ya tiene una advertencia específica, no se repite el error genérico.
 

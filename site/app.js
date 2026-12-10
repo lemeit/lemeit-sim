@@ -174,7 +174,7 @@ function updateControls(){
   $('close-project-button').disabled=!hasProject;$('menu-calculate').disabled=busy||!engineOnline||!hasProject||graph.nodes.length<2;document.querySelectorAll('[data-export]').forEach(b=>b.disabled=!result||busy);
   document.querySelectorAll('[data-diagram-export]').forEach(b=>b.disabled=!hasProject||!graph.nodes.length);
   $('project-title').disabled=!hasProject;$('exercise-open').disabled=!hasProject;$('project-editor-menu').disabled=!hasProject;$('project-report-menu').disabled=!hasProject||!graph.nodes.length;$('local-projects-save').disabled=!hasProject;$('cloud-save-menu').disabled=!hasProject;$('cloud-save-toolbar').disabled=!hasProject;$('save-button').disabled=!hasProject;$('report-pdf-menu').disabled=!hasProject||!graph.nodes.length;
-  $('compound-button').disabled=!hasProject||!catalog;$('model-select').disabled=!hasProject||!catalog;
+  $('compound-button').disabled=!hasProject||!catalog;$('model-select').disabled=!hasProject||!catalog;$('simple-compounds').disabled=!hasProject||!catalog;
   $('diagram-add').disabled=!hasProject||busy;
   $('simple-add').disabled=!hasProject||busy;
   $('simple-balances').disabled=resultValidity!=='valid'||busy;
@@ -961,6 +961,7 @@ function renderCompounds(){
   $('compound-summary').textContent=graph.compounds.map(c=>c==='Water'?'Agua':c).join(' + ')||'Sin componentes';
   $('compound-summary').title=graph.compounds.join(', ');
   $('model-note').textContent=!hasProject?'Sin proyecto':graph.model==='Steam Tables (IAPWS-IF97)'?'Agua pura · tablas IAPWS-IF97':'Revisá la adecuación del modelo a la mezcla';
+  $('compounds-model-note').textContent=$('model-note').textContent+'.';if($('compounds-model-select').value!==$('model-select').value)syncCompoundModel();
   $('selected-compounds').innerHTML=graph.compounds.map(c=>`<button type="button" class="compound-chip" data-remove-compound="${esc(c)}">${esc(c)} ×</button>`).join('');
   const query=$('compound-search').value.toLowerCase();
   const matches=(catalog?.compounds||[]).filter(c=>!graph.compounds.includes(c)&&c.toLowerCase().includes(query));
@@ -1248,7 +1249,8 @@ function bindEvents(){
     const node=graph.nodes.find(n=>n.id===control.dataset.tankDynamic&&n.type==='Tank');
     if(node)SimTankDynamicsUI.open({node,graph,result,valid:resultValidity==='valid'});
   });
-  $('compound-button').onclick=()=>{closeMenus();renderCompounds();$('compounds-dialog').showModal();};
+  $('compound-button').onclick=$('simple-compounds').onclick=()=>{closeMenus();syncCompoundModel();renderCompounds();$('compounds-dialog').showModal();};
+  $('compounds-model-select').onchange=e=>{const model=$('model-select');model.value=e.target.value;model.onchange({target:model});};
   $('compound-search').oninput=()=>{compoundDisplayLimit=50;renderCompounds();};
   $('compounds-dialog').addEventListener('click',e=>{if(e.target.closest('#compounds-more')){compoundDisplayLimit+=50;renderCompounds();return;}const add=e.target.closest('[data-add-compound]'),remove=e.target.closest('[data-remove-compound]');if(add)updateCompound(add.dataset.addCompound,false);if(remove)updateCompound(remove.dataset.removeCompound,true);});
   $('about-button').onclick=()=>$('about-dialog').showModal();
@@ -1384,7 +1386,7 @@ function bindProjectEvents(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=menus.find(menu=>menu.open);closeMenus();if(active)menuAnchor?.focus();}});
   window.addEventListener('resize',closeMenus);
   $('open-project-toolbar').onclick=()=>$('open-button').click();
-  $('new-project-button').onclick=newProject;$('new-project-toolbar').onclick=newProject;
+  $('new-project-button').onclick=newProject;$('new-project-toolbar').onclick=newProject;$('simple-new').onclick=newProject;
   $('cancel-project').onclick=()=>$('new-project-dialog').close();$('cancel-project-bottom').onclick=()=>$('new-project-dialog').close();
   $('new-component-search').oninput=()=>{newComponentDisplayLimit=35;renderNewProject();};$('new-project-model').onchange=renderNewProject;
   $('new-project-dialog').addEventListener('click',e=>{if(e.target.closest('#new-compounds-more')){newComponentDisplayLimit+=35;renderNewProject();return;}const add=e.target.closest('[data-new-add]'),remove=e.target.closest('[data-new-remove]');if(add&&draftCompounds.length<8&&!draftCompounds.includes(add.dataset.newAdd))draftCompounds.push(add.dataset.newAdd);if(remove)draftCompounds=draftCompounds.filter(c=>c!==remove.dataset.newRemove);renderNewProject();});
@@ -1392,7 +1394,7 @@ function bindProjectEvents(){
   $('start-panel').onclick=e=>{const action=e.target.closest('[data-start]')?.dataset.start;if(action==='examples')$('examples-browser-button').click();if(action==='new')newProject();if(action==='open')$('open-button').click();};
   $('recent-button').onclick=()=>{try{const saved=localStorage.getItem('lemeit-process-v1');if(saved)loadGraph(JSON.parse(saved));closeMenus();}catch(error){notice(error.message,true);}};
   $('confirm-example').onclick=()=>{resetExample();closeMenus();};
-  document.querySelectorAll('.menu-panel>button').forEach(b=>b.addEventListener('click',()=>{if(b.id!=='example-button')closeMenus();}));
+  document.querySelectorAll('.menu-panel>button,.menu-panel>.tools-advanced>button').forEach(b=>b.addEventListener('click',()=>{if(b.id!=='example-button')closeMenus();}));
 }
 init();
 
@@ -1416,6 +1418,10 @@ function publishWorkspace(physical=true){
   if(!workspaceChannel||applyingWorkspace||!hasProject)return;
   workspaceChannel.postMessage({type:'state',graph:structuredClone(graph),physical,result:physical?null:result,lastCalculation,resultValidity,engineMode,selectedEngine,connectionCheck,engineOnline});
 }
+function syncCompoundModel(){
+  const source=$('model-select'),copy=$('compounds-model-select');
+  copy.innerHTML=source.innerHTML;copy.value=source.value;copy.disabled=source.disabled;
+}
 function toolIcon(name){
   const paths={chevron:'M5 12h.01 M12 12h.01 M19 12h.01',
     equipment:'M7 6h10v12H7z M2.5 12H7 M17 12h4.5 M4 9v6 M20 9v6',
@@ -1432,19 +1438,20 @@ function toolIcon(name){
     export:'M12 3v12 M8 11l4 4 4-4 M4 15v5h16v-5',
     zoomIn:'M15 15l5 5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0z M7 10h6 M10 7v6',
     zoomOut:'M15 15l5 5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0z M7 10h6',
-    new:'M6 3h8l4 4v14H6z M14 3v5h5 M9 14h6 M12 11v6',open:'M3 7h7l2 3h9l-3 10H3z M3 7V4h7l2 3h6v3',save:'M4 3h14l3 3v15H3V3z M7 3v6h10V3 M7 21v-8h10v8',library:'M4 5h3v15H4z M10 5h3v15h-3z M16 5l3-1 4 15-3 1z',focus:'M3 5h18v14H3z M6 8h12v8H6z',panels:'M3 4h18v16H3z M8 4v16 M16 4v16',popout:'M14 3h7v7 M21 3l-11 11 M10 5H4v15h15v-6',fullscreen:'M8 3H3v5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5',fit:'M4 4h16v16H4z M7 9h4V7 M11 9l-4-4 M17 15h-4v4 M13 15l4 4',run:'M7 4l14 8-14 8z'};
+    new:'M6 3h8l4 4v14H6z M14 3v5h5 M9 14h6 M12 11v6',chart:'M3 3v18h18 M7 15l4-5 3 3 5-7',flask:'M9 3h6 M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3 M7 15h10',open:'M3 7h7l2 3h9l-3 10H3z M3 7V4h7l2 3h6v3',save:'M4 3h14l3 3v15H3V3z M7 3v6h10V3 M7 21v-8h10v8',library:'M4 5h3v15H4z M10 5h3v15h-3z M16 5l3-1 4 15-3 1z',focus:'M3 5h18v14H3z M6 8h12v8H6z',panels:'M3 4h18v16H3z M8 4v16 M16 4v16',popout:'M14 3h7v7 M21 3l-11 11 M10 5H4v15h15v-6',fullscreen:'M8 3H3v5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5',fit:'M4 4h16v16H4z M7 9h4V7 M11 9l-4-4 M17 15h-4v4 M13 15l4 4',run:'M7 4l14 8-14 8z'};
   return `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
 }
 function bindDiagramWindow(){
   const focus=$('diagram-focus');
   for(const [id,icon,label] of [['diagram-focus','focus','Solo diagrama'],['diagram-library','library','Biblioteca'],['diagram-popout','popout','Abrir diagrama en otra ventana'],['fit-button','fit','Encuadrar todo el proceso'],['diagram-grid','grid','Mostrar cuadrícula'],['diagram-note-insert','text','Insertar texto en el diagrama'],['report-label-tool','label','Datos del rótulo'],['exercise-open','edit','Editar ficha y actividad'],['zoom-in','zoomIn','Acercar'],['zoom-out','zoomOut','Alejar'],['diagram-fullscreen','fullscreen','Pantalla completa'],['new-project-toolbar','new','Nuevo proyecto'],['open-project-toolbar','open','Abrir proyecto']]){const button=$(id);button.innerHTML=toolIcon(icon);button.setAttribute('aria-label',label);button.title=label;}
-  for(const [id,icon] of [['file-menu','open'],['examples-menu','examples'],['help-menu','help']]){
+  for(const [id,icon] of [['file-menu','open'],['examples-menu','examples'],['tools-menu','chart'],['help-menu','help']]){
     const summary=$(id).querySelector('summary');
     const symbol=document.createElement('span');
     symbol.className='simple-only simple-menu-icon';
     symbol.innerHTML=toolIcon(icon);
     summary.prepend(symbol);
   }
+  for(const [id,icon] of [['simple-new','new'],['simple-compounds','flask']]){const symbol=document.createElement('span');symbol.setAttribute('aria-hidden','true');symbol.innerHTML=toolIcon(icon);$(id).prepend(symbol);}
   const balanceIcon=document.createElement('span');
   balanceIcon.setAttribute('aria-hidden','true');
   balanceIcon.innerHTML=toolIcon('grid');
@@ -1929,7 +1936,7 @@ function bindWorkspaceTools(){
   $('diagram-grid').onclick=()=>$('view-grid').click();
   $('view-snap').onclick=()=>{gridSnap=!gridSnap;saveCanvasPreferences();refreshCanvasButtons();closeMenus();};
   refreshCanvasButtons();
-  $('menu-calculate').onclick=calculate;$('diagnostics-button').onclick=openDiagnostics;if($('help-diagnostics-button'))$('help-diagnostics-button').onclick=openDiagnostics;
+  $('menu-calculate').onclick=calculate;$('diagnostics-button').onclick=openDiagnostics;
   if(globalThis.SimDesktop)$('engine-select').querySelector('option[value="cloud"]')?.remove();
   $('engine-select').onchange=event=>selectCalculationEngine(event.target.value);
   document.addEventListener('sim-session-role',event=>{const admin=event.detail?.role==='admin';document.body.dataset.sessionRole=admin?'admin':'student';$('engine-select').hidden=!admin;document.querySelector('label[for="engine-select"]').hidden=!admin;if(!admin&&engineMode!=='auto'&&!auxiliaryWorkspace)void selectCalculationEngine('auto');paintConnection();});
