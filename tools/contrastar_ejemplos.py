@@ -7,7 +7,7 @@ con las mismas variables y tolerancias de los casos 01 a 05 (tools/validate_exam
 No reemplaza una validación independiente del modelo físico: el DWXML sale del propio caso de
 SimProX, igual que en los casos 01 a 05. Los ejemplos 21 a 23 (columnas y cinética) se piden de forma explícita
 (--casos 21,22,23): se compara el último DWXML, ya con las especificaciones inyectadas, en corrientes y potencia
-térmica; las variables propias de cada equipo se agregan después. Los ejemplos 17 a 20 (recirculación y tanque
+térmica y, en las columnas, también sus variables propias (ver comparar_internos). Los ejemplos 17 a 20 (recirculación y tanque
 dinámico) requieren otro tratamiento y no se procesan aquí.
 
 Uso (Windows, PowerShell 7 sobre .NET 10, DWSIM 10.2.15 instalado y carpeta de salida nueva):
@@ -87,6 +87,45 @@ def borrar_salidas(xml_text, graph):
         borradas += 1
     if borradas != len(productos): raise RuntimeError(f'No se encontraron todas las corrientes de producto en el DWXML ({borradas} de {len(productos)}).')
     return ET.tostring(root, encoding='unicode', xml_declaration=False), borradas
+
+
+SHORTCUT = ('m_N', 'm_Nmin', 'm_Rmin', 'm_Qc', 'm_Qb')
+REL_PROPIA = 1e-6
+
+
+def comparar_internos(xml_motor, ruta_escritorio):
+    """Variables propias de las columnas: el DWXML del motor (con resultados) frente al recalculado por DWSIM de escritorio.
+
+    Shortcut: etapas, etapas mínimas, reflujo mínimo y cargas (m_N, m_Nmin, m_Rmin, m_Qc, m_Qb).
+    Rigurosa: temperatura y presión de cada etapa. La rigurosa parte de las estimaciones guardadas en el archivo,
+    por lo que un perfil idéntico no prueba por sí solo que haya reconvergido: lo prueban las corrientes de producto borradas.
+    """
+    a, b = ET.fromstring(xml_motor), ET.parse(ruta_escritorio).getroot()
+    nombres = {g.findtext('Name'): g.findtext('Tag') for g in b.findall('./GraphicObjects/GraphicObject')}
+    objetos_b = {o.findtext('Name'): o for o in b.findall('./SimulationObjects/SimulationObject')}
+    informe, fallas = {}, []
+    for oa in a.findall('./SimulationObjects/SimulationObject'):
+        tipo, ob = oa.findtext('Type', ''), objetos_b.get(oa.findtext('Name'))
+        nombre = nombres.get(oa.findtext('Name'), oa.findtext('Name'))
+        if ob is None or not tipo.endswith(('ShortcutColumn', 'DistillationColumn')): continue
+        diferencias = {}
+        if tipo.endswith('ShortcutColumn'):
+            for clave in SHORTCUT:
+                va, vb = float(oa.findtext(clave)), float(ob.findtext(clave))
+                diferencias[clave] = abs(va - vb)
+                if not math.isfinite(diferencias[clave]) or diferencias[clave] > REL_PROPIA * max(1.0, abs(va)):
+                    fallas.append(f'{nombre}: {clave} difiere en {diferencias[clave]:.3g} (motor {va:.10g}, escritorio {vb:.10g})')
+        else:
+            etapas_a, etapas_b = oa.findall('./Stages/Stage'), ob.findall('./Stages/Stage')
+            if len(etapas_a) != len(etapas_b): fallas.append(f'{nombre}: distinto número de etapas ({len(etapas_a)} y {len(etapas_b)})'); continue
+            diferencias = {'temperatura_etapa_K': 0.0, 'presion_etapa_Pa': 0.0}
+            for ea, eb in zip(etapas_a, etapas_b):
+                for clave, destino, tol in (('T', 'temperatura_etapa_K', TOL['temperature_K']), ('P', 'presion_etapa_Pa', TOL['pressure_Pa'])):
+                    d = abs(float(ea.findtext(clave)) - float(eb.findtext(clave)))
+                    diferencias[destino] = max(diferencias[destino], d)
+                    if not math.isfinite(d) or d > tol: fallas.append(f"{nombre}: {ea.findtext('Name')} {clave} difiere en {d:.3g}")
+        informe[nombre] = {'tipo': tipo.rsplit('.', 1)[-1], 'diferencias': diferencias}
+    return informe, fallas
 
 
 def read_units(path):
@@ -188,6 +227,11 @@ def main():
             run = subprocess.run(['pwsh', '-NoProfile', '-File', str(ROOT / 'tools/run-desktop-reference.ps1'), '-InputFile', str(source), '-OutputFile', str(dest), '-DesktopHome', args.desktop_root], capture_output=True, text=True)
             if run.returncode: raise RuntimeError((run.stdout + run.stderr).strip()[:600])
             comparacion = comparar(graph, resultado, read_desktop(dest), read_units(dest))
+            internos, fallas = comparar_internos(capture.xml, dest)
+            if internos:
+                comparacion['variables_propias'] = internos
+                comparacion['incumplimientos'] += fallas
+                comparacion['cumple'] = not comparacion['incumplimientos']
             report['cases'][numero] = {'archivo': key, 'titulo': graph['title'], 'modelo': graph['model'], 'corrientes_de_producto_borradas': borradas, **comparacion}
             print(f"{numero} {key}: {'OK' if comparacion['cumple'] else 'DIFERENCIAS'}", flush=True)
             for texto in comparacion['incumplimientos']: print('   -', texto, flush=True)
