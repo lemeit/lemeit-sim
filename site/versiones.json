@@ -2139,12 +2139,28 @@
    "hito": "Paquete Debian publicado"
   },
   {
+   "id": "0.61.0-alpha.5",
+   "rama": "debian",
+   "fecha": "2026-12-10",
+   "padre": "0.61.0-alpha.5",
+   "resumen": "Debian 0.61.0 alpha 5",
+   "hito": "Debian 0.61.0 alpha 5"
+  },
+  {
    "id": "0.54.30-alpha.3",
    "rama": "windows",
    "fecha": "2026-12-02",
    "padre": "0.54.30-alpha.3",
    "resumen": "Instalador Windows publicado",
    "hito": "Instalador Windows publicado"
+  },
+  {
+   "id": "0.61.0-alpha.5",
+   "rama": "windows",
+   "fecha": "2026-12-10",
+   "padre": "0.61.0-alpha.5",
+   "resumen": "Windows 0.61.0 alpha 5",
+   "hito": "Windows 0.61.0 alpha 5"
   }
  ]
 }
