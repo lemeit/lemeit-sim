@@ -1843,10 +1843,17 @@
    "resumen": "Advertencias de resultado en bombas, en cualquier proceso y en los modos Simple y Avanzado. Si la entrada de una bomba llega con 0 kg/s (por…"
   },
   {
-   "id": "0.67.1",
+   "id": "0.68.0",
    "rama": "online",
    "fecha": "2026-12-10",
    "padre": "0.67.0",
+   "resumen": "Dos ejemplos nuevos para usar los reactores cinéticos por separado, tomados de las tareas de los tutoriales de DWSIM (Spoken Tutorial, IIT Bombay,…"
+  },
+  {
+   "id": "0.68.1",
+   "rama": "online",
+   "fecha": "2026-12-10",
+   "padre": "0.68.0",
    "resumen": "Modo Simple: el aviso de bomba sin caudal o con vapor también aparece en Explorar proceso, arriba de la etapa del equipo y antes de «Ver…"
   },
   {

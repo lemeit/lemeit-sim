@@ -24,7 +24,7 @@ test('el índice enlaza todos los ejercicios en orden',()=>{
   const links=[...index.matchAll(/href="#([^"]+)"/g)].map(match=>match[1]);
   const sections=[...guide.matchAll(/<section id="([^"]+)"><details/g)].map(match=>match[1]);
   assert.deepEqual(links,sections);
-  assert.deepEqual(links.slice(-3),['ShortcutColumn','RigorousColumn','KineticReactors']);
+  assert.deepEqual(links.slice(-5),['ShortcutColumn','RigorousColumn','KineticReactors','CstrButylAcetate','PfrEthyleneGlycol']);
 });
 
 test('caso 06 utiliza operaciones admitidas y conexiones únicas',()=>{
@@ -178,4 +178,23 @@ test('caso 23 · reactores cinéticos: ficha, selector y datos coherentes',()=>{
   const cstr=g.nodes.find(n=>n.type==='CSTR'),pfr=g.nodes.find(n=>n.type==='PFR');
   assert.equal(cstr.volume_m3,1);assert.ok(Math.abs(Math.PI/4*pfr.diameter_m**2*pfr.length_m*pfr.tubes-1)<1e-3);
   assert.equal(cstr.orders['Ethyl acetate'],1);assert.equal(cstr.A,pfr.A);
+});
+
+test('casos 24 y 25 · CSTR y PFR por separado, con datos de los tutoriales de DWSIM',()=>{
+  const index=read('index.html'),guide=read('ejemplos.html');
+  for(const id of ['CstrButylAcetate','PfrEthyleneGlycol']){
+    assert.ok(index.includes(`<option value="${id}">`));assert.ok(index.includes(`data-example="${id}"`));
+    assert.ok(guide.includes(`href="examples/${id}.json"`));assert.ok(guide.includes(`id="${id}"`));
+    const g=JSON.parse(read(`examples/${id}.json`));
+    assert.equal(g.version,1);assert.equal(g.model,"Raoult's Law");assert.equal(g.nodes.length,3);assert.equal(g.edges.length,2);
+    const feed=g.nodes.find(n=>n.type==='MaterialStream'&&n.composition);
+    assert.equal(feed.composition_basis,'molar');close(Object.values(feed.composition).reduce((a,b)=>a+b),1);
+    assert.deepEqual(Object.keys(feed.composition).sort(),[...g.compounds].sort());
+  }
+  const cstr=JSON.parse(read('examples/CstrButylAcetate.json')).nodes.find(n=>n.type==='CSTR');
+  assert.equal(cstr.volume_m3,4);assert.equal(cstr.A,1e-5);assert.equal(cstr.orders['Methyl acetate'],1);assert.equal(cstr.orders['1-butanol'],1);
+  // Balance del CSTR de segundo orden equimolar con el τ y la C0 del motor: X/(1−X)² = Da.
+  const Da=1e-5*3208.7*5165,X=1-(-1+Math.sqrt(1+4*Da))/(2*Da);close(X,0.9252,5e-4);
+  const pfr=JSON.parse(read('examples/PfrEthyleneGlycol.json')).nodes.find(n=>n.type==='PFR');
+  assert.ok(Math.abs(Math.PI/4*pfr.diameter_m**2*pfr.length_m*pfr.tubes-1)<1e-3);assert.equal(pfr.A,0.005);assert.equal(pfr.orders['Ethylene oxide'],1);
 });

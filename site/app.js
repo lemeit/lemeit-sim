@@ -18,7 +18,8 @@ const TYPES = {
   ConversionReactor: {label:'Reactor de conversión',short:'Conversión',icon:'reactor_conversion',prefix:'R',w:100,h:100},
   EquilibriumReactor: {label:'Reactor de equilibrio',short:'Equilibrio',icon:'reactor_equilibrium',prefix:'R',w:100,h:100},
   CSTR: {label:'Reactor de tanque agitado (cinético)',short:'CSTR',prefix:'CSTR-',w:100,h:100},
-  Polymerization: {label:'Reactor de polimerización',short:'Polimerización',prefix:'POLY-',w:100,h:100,diagramOnly:true},
+  // Retirado de la paleta en 0.68.0 (implementación futura); se conserva para abrir proyectos que ya lo tienen.
+  Polymerization: {label:'Reactor de polimerización',short:'Polimerización',prefix:'POLY-',w:100,h:100,diagramOnly:true,retired:true},
   PFR: {label:'Reactor tubular (cinético)',short:'PFR',prefix:'PFR-',w:140,h:40},
   ShortcutColumn: {label:'Columna shortcut',short:'Shortcut',prefix:'SC-',w:180,h:225},
   RigorousColumn: {label:'Columna de destilación',short:'Destilación',prefix:'DCOL-',w:180,h:225},
@@ -36,7 +37,7 @@ const EQUIPMENT_GROUPS=[
   ['Separación y almacenamiento',['Separator','ShortcutColumn','RigorousColumn','AbsorptionColumn','Tank']],
   ['Presión y transporte',['Pump','Compressor','Expander','Valve','ReliefValve']],
   ['Intercambio térmico',['HeatExchanger','Heater','Cooler']],
-  ['Reacción',['ConversionReactor','EquilibriumReactor','CSTR','PFR','Polymerization']]
+  ['Reacción',['ConversionReactor','EquilibriumReactor','CSTR','PFR']]
 ];
 function objectButtons(groups,inToolbar=false){
   const heading=inToolbar?'menu-section-label':'palette-group';
@@ -625,7 +626,7 @@ function renderInspector(){
   if(SimColumn.isColumn(n))html+=SimColumn.inspector(n,graph);
   if(SimKinetic.isKinetic(n))html+=SimKinetic.inspector(n,graph);
   if(n.type==='Adjust'||n.type==='Spec')html+=isAdvancedView()?SimAdjust.inspector(n,graph):advancedNote();
-  if(TYPES[n.type].diagramOnly)html+='<p class="inspector-description">Disponible para dibujar y conectar en el PFD. Cálculo sin implementar en SimProx.</p>';
+  if(TYPES[n.type].diagramOnly)html+=TYPES[n.type].retired?'<p class="inspector-description">Equipo retirado de la paleta: queda para una versión futura. Se conserva en este proyecto solo como dibujo; quitalo para poder calcular.</p>':'<p class="inspector-description">Disponible para dibujar y conectar en el PFD. Cálculo sin implementar en SimProx.</p>';
   if(n.type==='Tank'&&SimDynamics.regime(graph)==='dynamic')html+=`<p class="inspector-description">Tanque dinámico: nivel y caudales variables con el tiempo. El estado inicial lo define DWSIM.</p>${field('volume_m3','Volumen útil','m³',n.volume_m3,{min:0.000001})}`;
   if(n.type==='Tank'&&SimDynamics.regime(graph)!=='dynamic')html+=`<button type="button" class="outline-button tank-dynamic-open" data-tank-dynamic="${esc(n.id)}" title="Estudiar el llenado mediante DWSIM real o el modelo didáctico">Dinámica del tanque · nivel y curvas…</button><p class="inspector-description">Tanque de líquido en régimen estacionario. Especificá volumen útil y pérdida de presión. DWSIM calcula el tiempo de residencia V/Q y el estado de salida. No simula nivel, llenado, vaciado ni separación de fases.</p>${field('volume_m3','Volumen útil','m³',n.volume_m3,{min:0.000001})}${field('pressure_drop_kPa','Pérdida de presión','kPa',n.pressure_drop_kPa,{min:0})}${Number.isFinite(result?.equipment[n.id]?.residence_time_s)?`<p class="reading-row">Tiempo de residencia: <strong>${fmt(result.equipment[n.id].residence_time_s/60,3)} min</strong></p>`:''}`;
   if(n.type==='Expander')html+=`<p class="inspector-description">Expansión adiabática de gas con producción de trabajo de eje. Especificá una presión absoluta de descarga menor que la entrada y la eficiencia isentrópica. Solo alimentación vapor; sin curvas ni modo politrópico.</p>${((n.calc_mode||'outlet_pressure')==='outlet_pressure'||!isAdvancedView())?field('outlet_pressure_kPa','Presión de descarga','kPa abs',n.outlet_pressure_kPa,{min:0.001}):''}${field('efficiency_pct','Eficiencia isentrópica','%',n.efficiency_pct,{min:0.01})}${Number.isFinite(result?.equipment[n.id]?.shaft_power_generated_kW)?`<p class="reading-row">Potencia de eje producida: <strong>${fmt(result.equipment[n.id].shaft_power_generated_kW,3)} kW</strong></p>`:''}`;
@@ -1485,7 +1486,7 @@ function bindDiagramWindow(){
     closeMenus();
   };
   const select=$('diagram-add');
-  select.insertAdjacentHTML('beforeend',Object.entries(TYPES).map(([type,t])=>`<option value="${type}">${esc(t.label)}</option>`).join(''));
+  select.insertAdjacentHTML('beforeend',Object.entries(TYPES).filter(([,t])=>!t.retired).map(([type,t])=>`<option value="${type}">${esc(t.label)}</option>`).join(''));
   select.onchange=()=>{insertAtView(select.value);select.value='';};
   for(const panel of document.querySelectorAll('[data-insert-group]')){
     const fill=()=>{panel.innerHTML=objectButtons(panel.dataset.insertGroup==='streams'?STREAM_GROUPS:equipmentGroups(),true);};

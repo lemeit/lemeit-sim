@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "title": "24 · CSTR · transesterificación del acetato de metilo",
+  "compounds": [
+    "Methyl acetate",
+    "1-butanol",
+    "Methanol",
+    "N-butyl acetate"
+  ],
+  "model": "Raoult's Law",
+  "nodes": [
+    {
+      "id": "f",
+      "type": "MaterialStream",
+      "name": "F1 · Alimentación",
+      "temperature_C": 75,
+      "pressure_kPa": 500,
+      "mass_flow": 1,
+      "composition": {
+        "Methyl acetate": 0.45,
+        "1-butanol": 0.45,
+        "Methanol": 0.1,
+        "N-butyl acetate": 0
+      },
+      "composition_basis": "molar",
+      "x": 60,
+      "y": 120
+    },
+    {
+      "id": "r",
+      "type": "CSTR",
+      "name": "R-201 · CSTR",
+      "stoichiometry": {
+        "Methyl acetate": -1,
+        "1-butanol": -1,
+        "Methanol": 1,
+        "N-butyl acetate": 1
+      },
+      "base_compound": "Methyl acetate",
+      "phase": "Liquid",
+      "orders": {
+        "Methyl acetate": 1,
+        "1-butanol": 1,
+        "Methanol": 0,
+        "N-butyl acetate": 0
+      },
+      "A": 1e-05,
+      "Ea_kJ_mol": 0,
+      "thermal_mode": "isothermal",
+      "outlet_C": 75,
+      "volume_m3": 4,
+      "x": 330,
+      "y": 120
+    },
+    {
+      "id": "p",
+      "type": "MaterialStream",
+      "name": "P1 · Producto",
+      "x": 620,
+      "y": 120
+    }
+  ],
+  "edges": [
+    {
+      "from": "f",
+      "to": "r",
+      "fromPort": "out",
+      "toPort": "in"
+    },
+    {
+      "from": "r",
+      "to": "p",
+      "fromPort": "out",
+      "toPort": "in"
+    }
+  ]
+}
