@@ -73,14 +73,14 @@
      if(!confirm('¿Desactivar la cuenta '+account.username+'? Su sesión dejará de ser válida.'))return;
      button.disabled=true;
      try{await classApi('accounts/disable',{id:account.id});await refresh();status.textContent='Cuenta desactivada.';}
-     catch(error){status.textContent=error.message;button.disabled=false;}
+     catch(error){status.textContent=(globalThis.SimMessages?.fromError(error)??error.message);button.disabled=false;}
     };
     action.append(button);
    }
    list.append(row);
   }
  }
- document.addEventListener('sim-class-list-updated',()=>refresh().catch(error=>{status.textContent=error.message;}));
+ document.addEventListener('sim-class-list-updated',()=>refresh().catch(error=>{status.textContent=(globalThis.SimMessages?.fromError(error)??error.message);}));
  function hideCredential(){output.hidden=true;el('account-credential-value').textContent='';}
  el('account-hide').onclick=hideCredential;
  el('account-copy').onclick=async()=>{
@@ -98,7 +98,7 @@
    output.hidden=false;form.reset();
    status.textContent='Cuenta creada.';
    await refresh();
-  }catch(error){status.textContent=error.message;}
+  }catch(error){status.textContent=(globalThis.SimMessages?.fromError(error)??error.message);}
   finally{button.disabled=false;}
  });
  el('account-assignment').addEventListener('submit',async event=>{
@@ -109,8 +109,8 @@
    await classApi('accounts/'+button.name,{id:teacherSelect.value,class_id:assignmentClass.value});
    await refresh();
    status.textContent=button.name==='assign'?'Clase asignada.':'Asignación retirada.';
-  }catch(error){status.textContent=error.message;}
+  }catch(error){status.textContent=(globalThis.SimMessages?.fromError(error)??error.message);}
   finally{button.disabled=false;}
  });
  await refresh();
-})().catch(error=>{document.getElementById('account-status').textContent=error.message;});
+})().catch(error=>{document.getElementById('account-status').textContent=(globalThis.SimMessages?.fromError(error)??error.message);});

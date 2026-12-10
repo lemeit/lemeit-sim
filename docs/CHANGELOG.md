@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 44.** Novedad de Online 0.70.0 sobre los mensajes de error y advertencia en español.
+
 **Portal · revisión 43.** La novedad de las bombas menciona Explorar proceso y la bomba alimentada solo con vapor (Online 0.69.1).
 
 **Portal · revisión 42.** Novedad de Online 0.69.0 sobre los ejemplos 26 y 27 de CSTR y PFR.
@@ -96,6 +98,14 @@ Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la
 El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
+
+## 0.70.0 — 2026-12-10
+
+- **Mensajes de error y advertencia en español, homogéneos.** Nuevo catálogo central `site/engine-messages.js` con más de 120 mensajes de DWSIM 10.2.15 y de su servidor MCP (conexiones, bombas y compresores, intercambiadores, equilibrio de fases, reactores, columnas, ajustes, reciclos y dinámica), extraídos del motor real, más los errores del navegador, la red y el gateway (sin conexión, tiempo agotado, respuesta no JSON, almacenamiento lleno, errores internos de Python). Cada mensaje se traduce con una sugerencia de qué revisar; las temperaturas en K pasan a °C.
+- Si un mensaje del motor no está en el catálogo, se muestra igual: «DWSIM informó un problema que SimProX todavía no traduce», con el texto original marcado como «mensaje del motor». En Herramientas → Diagnóstico se ve siempre el original de DWSIM.
+- Mismo formato en todos los lugares y en ambos modos: aviso superior, Balances, inspector del equipo («Error del último cálculo») y un «!» rojo sobre el símbolo del equipo que falló. Las advertencias específicas de bombas y compresores (0.67.0–0.69.1) se mantienen y no se duplican.
+- Los paneles de proyectos, gráficas, acceso y administración usan el mismo catálogo para los errores del navegador.
+- Cada mensaje tiene un identificador estable, para sumar otro idioma más adelante sin tocar el código. Sin cambios en el gateway.
 
 ## 0.69.1 — 2026-12-10
 

@@ -25,13 +25,13 @@ const SimProjectLibrary=(()=>{
       write(next);activeId=id;onSave?.();
       notice('Proyecto guardado '+libraryLocation()+'. Para usarlo en otra computadora, descargá el JSON.');
       render();return id;
-    }catch(error){notice('No se pudo guardar '+libraryLocation()+': '+error.message+'. Descargá el JSON como copia de seguridad.',true);return null;}
+    }catch(error){notice('No se pudo guardar '+libraryLocation()+': '+(globalThis.SimMessages?.fromError(error)??error.message)+'. Descargá el JSON como copia de seguridad.',true);return null;}
   }
   function render(){
     const list=$('local-project-list');if(!list)return;
     list.replaceChildren();
     let items;
-    try{items=read();}catch(error){list.textContent=error.message;return;}
+    try{items=read();}catch(error){list.textContent=(globalThis.SimMessages?.fromError(error)??error.message);return;}
     $('local-project-count').textContent=items.length+' de '+LIMIT+' proyectos locales';
     if(!items.length){list.textContent='No hay proyectos guardados '+libraryLocation()+'. Abrí o creá uno y elegí «Guardar en biblioteca».';
       return;}
@@ -48,13 +48,13 @@ const SimProjectLibrary=(()=>{
       open.onclick=()=>{
         if(hasProject()&&!window.confirm('¿Abrir este proyecto? Los cambios que no hayas guardado en la biblioteca o exportado pueden perderse.'))return;
         try{loadGraph(structuredClone(item.graph),{saved:true});activeId=item.id;$('local-project-dialog').close();closeMenus();notice('Proyecto abierto desde la biblioteca local. Calculá para actualizar sus resultados.');}
-        catch(error){notice('No se pudo abrir este proyecto: '+error.message,true);}
+        catch(error){notice('No se pudo abrir este proyecto: '+(globalThis.SimMessages?.fromError(error)??error.message),true);}
       };
       const remove=document.createElement('button');remove.type='button';remove.textContent='Eliminar';
       remove.onclick=()=>{
         if(!window.confirm('¿Eliminar «'+item.title+'» '+(globalThis.SimDesktop?'de la biblioteca local de SimProx Desktop':'de la biblioteca de este navegador')+'?'))return;
         try{write(read().filter(i=>i.id!==item.id));if(activeId===item.id)activeId=null;render();}
-        catch(error){notice('No se pudo eliminar: '+error.message,true);}
+        catch(error){notice('No se pudo eliminar: '+(globalThis.SimMessages?.fromError(error)??error.message),true);}
       };
       actions.append(open,remove);row.append(info,actions);list.append(row);
     }

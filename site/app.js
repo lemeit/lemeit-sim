@@ -107,13 +107,16 @@ function example(){return {version:1,title:'Mezcla de agua',compounds:['Water'],
 const isStudentView=()=>!globalThis.SimDesktop&&document.body?.dataset?.sessionRole==='student';
 const ENGINE_DETAIL=/\b(Windows|Debian|Nube|gateway|túnel|HTTP\s*\d{3})\b|motor (principal|alternativo|de nube|elegido|fijado)|no hay un motor|motor no disponible/i;
 const studentMessage=message=>isStudentView()&&message&&ENGINE_DETAIL.test(message)?'El servicio de cálculo no está disponible en este momento. Probá de nuevo en unos minutos.':message;
-function notice(message,error=false){message=studentMessage(message);$('notice').hidden=!message;$('notice').textContent=message;$('notice').classList.toggle('error',error);}
+// Todos los errores pasan por el catálogo central (engine-messages.js): español homogéneo y sugerencia didáctica.
+const processNames=()=>graph?.nodes?.map(n=>n.name)||[];
+const messageText=message=>globalThis.SimMessages?SimMessages.translate(message,{names:processNames()}).text:String(message??'');
+function notice(message,error=false,{diagnostics=false}={}){message=studentMessage(message);if(error&&message&&globalThis.SimMessages)message=SimMessages.display(message,{names:processNames()})+(diagnostics?' Más detalles en Herramientas → Diagnóstico.':'');$('notice').hidden=!message;$('notice').textContent=message;$('notice').classList.toggle('error',error);}
 function persist(){try{localStorage.setItem('lemeit-process-v1',JSON.stringify(graph));}catch{/* Guardar archivo sigue disponible. */}}
 function updateResultValidity(){
   const element=$('result-validity');if(!element||!element.dataset)return;
   const state=busy?'calculating':!hasProject?'none':(result||dynamicResult)&&resultValidity==='valid'?'valid':resultValidity==='stale'?'stale':lastCalculation?.state==='failed'?'failed':'none';
   const labels={none:'Sin resultados',valid:'Cálculo correcto',stale:'Recalcular',calculating:'Calculando…',failed:'Cálculo fallido'};
-  const descriptions={none:'Todavía no se calculó este proyecto.',valid:'DWSIM terminó correctamente. Los resultados corresponden a las condiciones actuales.',stale:'Las condiciones físicas cambiaron desde el último cálculo correcto.',calculating:'El motor seleccionado está resolviendo el proceso.',failed:lastCalculation?.message||'No se pudo resolver el proceso.'};
+  const descriptions={none:'Todavía no se calculó este proyecto.',valid:'DWSIM terminó correctamente. Los resultados corresponden a las condiciones actuales.',stale:'Las condiciones físicas cambiaron desde el último cálculo correcto.',calculating:'El motor seleccionado está resolviendo el proceso.',failed:lastCalculation?.message?messageText(lastCalculation.message):'No se pudo resolver el proceso.'};
   element.dataset.state=state;element.textContent=labels[state];element.title=descriptions[state];
   const button=$('calculate-button');if(button){button.dataset.state=state;button.title='Resolver con DWSIM · '+descriptions[state];
     const label=button.querySelector('.calculate-label');if(label)label.textContent=busy?'Calculando…':state==='stale'?'Volver a calcular':'Calcular';
@@ -456,10 +459,18 @@ function renderCallout(n,g,r,feed,exportRoutes){
   return html;
 }
 let failureWarnings=[];
+// Equipos señalados por el último cálculo fallido (por nombre, según el mensaje del motor o del gateway).
+// Si el equipo ya tiene una advertencia específica de máquina (bomba con vapor, etc.), no se repite el error genérico.
+function failedObjects(){
+  if(lastCalculation?.ok!==false||!lastCalculation.message||!globalThis.SimMessages)return new Map();
+  const t=SimMessages.translate(lastCalculation.message,{names:processNames()}),specific=new Set(failureWarnings.map(w=>w.id));
+  return new Map(graph.nodes.filter(n=>t.objects.includes(n.name)&&!specific.has(n.id)).map(n=>[n.id,lastCalculation.message]));
+}
 function machineWarnings(){return resultValidity==='valid'&&result?SimMachineWarnings.check(graph,result):failureWarnings;}
 function diagramMarkup(nodes=graph.nodes,exporting=false){
   const exportRoutes=exporting?new Map(graph.nodes.filter(isStream).map(n=>[n.id,streamGeometry(n)])):null;
   const warned=new Map();if(!exporting)for(const w of machineWarnings())warned.set(w.id,[...(warned.get(w.id)||[]),w]);
+  const failedNodes=exporting?new Map():failedObjects();
   let html='';
   [...nodes].sort((a,b)=>Number(isStream(a))-Number(isStream(b))).forEach(n=>{
     const t=TYPES[n.type], r=result?.streams[n.id],feed=isFeed(n),scale=symbolScale(n);
@@ -470,6 +481,7 @@ function diagramMarkup(nodes=graph.nodes,exporting=false){
       html+=`${exporting?'':`<path class="stream-hit" d="${g.d}"/>`}<path class="stream-line" d="${g.d}" stroke-dasharray="${n.type==='EnergyStream'?'7 4':'none'}"/>${DwsimSymbols.arrow(g.arrow??'scale(0)')}`;
     }else html+=`<g class="equipment-symbol" transform="scale(${scale})">${exporting?'':`<rect class="equipment-hit" x="-6" y="-6" width="${t.w+12}" height="${t.h+12}" rx="5"/>`}${selected?`<rect class="equipment-selection" x="-12" y="-12" width="${t.w+24}" height="${t.h+24}" rx="6"/>`:''}${DwsimSymbols.equipment(n.type,t.w,t.h)}</g>`;
     if(!g&&warned.has(n.id))html+=`<g class="machine-warning-badge" transform="translate(${t.w*scale/2} -8)" role="img" aria-label="Advertencia"><circle r="10"/><text text-anchor="middle" dy=".35em">!</text><title>${esc(warned.get(n.id).map(w=>w.title+': '+w.message).join('\n'))}</title></g>`;
+    if(!g&&failedNodes.has(n.id))html+=`<g class="machine-warning-badge sim-error-badge" transform="translate(${t.w*scale/2+(warned.has(n.id)?22:0)} -8)" role="img" aria-label="Error de cálculo"><circle r="10"/><text text-anchor="middle" dy=".35em">!</text><title>${esc('Error de cálculo: '+messageText(failedNodes.get(n.id)))}</title></g>`;
     html+=renderCallout(n,g,r,feed,exportRoutes);
     for(const raw of portList(n)){
       const p=isStream(n)?{...raw,x:raw.x+n.x,y:raw.y+n.y}:raw;
@@ -655,6 +667,7 @@ function renderInspector(){
     if(transfer)html+=`<p class="inspector-section">RESULTADOS</p><div class="inspector-readings"><div class="reading-row"><span>${transfer.kind==='shaft'?'Potencia de eje':'Potencia térmica'}</span><b>${shown('power_kW',transfer.power_kW)}</b></div></div><p class="mini">Signo positivo en el sentido de la flecha.</p>`;
   }
   if(SimMachineWarnings.MACHINES[n.type])html+=SimMachineWarnings.html(machineWarnings().filter(w=>w.id===n.id),{compact:true});
+  if(globalThis.SimMessages&&failedObjects().has(n.id))html+=SimMessages.html(lastCalculation.message,{title:'Error del último cálculo',names:processNames()});
   if(r&&n.type!=='MaterialStream')html+=`<p class="inspector-section">RESULTADOS DE DWSIM</p><div class="inspector-readings"><div class="reading-row">Temperatura <b>${fmt(r.temperature_K-273.15)} °C</b></div><div class="reading-row">Presión <b>${fmt(r.pressure_Pa/1000)} kPa</b></div><div class="reading-row">Caudal <b>${fmt(r.mass_flow_kg_s)} kg/s</b></div></div>`;
   if(dynamicResult&&!isStream(n)){
     const rows=dynamicObjectReadings(SimDynamics.prepare(graph),n);
@@ -928,7 +941,7 @@ async function calculateProject(){
     if(version!==revision)throw new Error('El proceso cambió durante el cálculo. Volvé a calcular.');
     debugEvent('OK','Resultados verificados',{engine:selectedEngine,streams:Object.keys(data.streams||{}).length,equipment:Object.keys(data.equipment||{}).length,ms:Math.round(performance.now()-started)});
     lastCalculation={time:new Date().toISOString(),engine:usedEngine,fallback,ok:true,state:'completed',http:calculationHttp,message:fallback?'Cálculo completado por el respaldo en la nube':'Cálculo completado',elapsed_s:data.elapsed_s,duration_ms:Math.round(performance.now()-started)};recordActivity(fallback?'Cálculo completado por el respaldo en la nube':'Cálculo completado',`Duración de la solicitud: ${lastCalculation.duration_ms} ms`+(fallback?` · el ${engineName(calculationEngine).toLowerCase()} no respondió`:''));traceConnection('POST /api/simulate',{kind:'calculation',engine:usedEngine,time:lastCalculation.time,state:fallback?'busy':'online',http:calculationHttp,ms:lastCalculation.duration_ms,message:fallback?'Cálculo completado por el respaldo en la nube: el '+engineName(calculationEngine).toLowerCase()+' no respondió.':'Cálculo completado.'});result=data;resultValidity='valid';$('calculation-state').textContent='Resultados vigentes';renderDiagram();renderInspector();renderResults();rememberRun('steady',data);const machineNotes=SimMachineWarnings.check(graph,result);notice((fallback&&document.body.dataset.sessionRole==='admin'?'Cálculo completado con el motor DWSIM · respaldo en la nube: el '+engineName(calculationEngine).toLowerCase()+' no respondió.':'Cálculo completado con el motor DWSIM.')+(machineNotes.length?` Atención: ${machineNotes.map(w=>w.title.toLowerCase()+' en «'+w.name+'»').join('; ')}. Revisá el aviso en Balances.`:''));
-  }catch(error){transportFailed=simulationRequested&&(calculationHttp===503||/fetch|NetworkError|Failed to fetch|timeout/i.test(error.message));debugEvent('ERROR','Cálculo fallido',{engine:selectedEngine,stage:simulationRequested?'POST enviado o conexión interrumpida':'validación local antes de POST',http:calculationHttp,message:error.message});lastCalculation={time:new Date().toISOString(),engine:calculationEngine,ok:false,state:'failed',http:calculationHttp,message:error.message,duration_ms:Math.round(performance.now()-started)};recordActivity('Cálculo fallido',error.message);traceConnection(simulationRequested?'POST /api/simulate':'Preflight /api/status',{kind:'calculation',time:lastCalculation.time,state:'offline',http:calculationHttp,ms:lastCalculation.duration_ms,message:'Cálculo fallido: '+error.message});failureWarnings=SimMachineWarnings.fromError(graph,error.message);notice(SimMachineWarnings.translate(error.message)+' · Ver Herramientas → Diagnóstico para revisar sugerencias.',true);$('calculation-state').textContent='Revisá los datos y las conexiones';if(failureWarnings.length){$('results').innerHTML=SimMachineWarnings.html(failureWarnings)+blankResults;renderDiagram();renderInspector();}renderDiagnostics();}
+  }catch(error){transportFailed=simulationRequested&&(calculationHttp===503||/fetch|NetworkError|Failed to fetch|timeout/i.test(error.message));debugEvent('ERROR','Cálculo fallido',{engine:selectedEngine,stage:simulationRequested?'POST enviado o conexión interrumpida':'validación local antes de POST',http:calculationHttp,message:error.message});lastCalculation={time:new Date().toISOString(),engine:calculationEngine,ok:false,state:'failed',http:calculationHttp,message:error.message,duration_ms:Math.round(performance.now()-started)};recordActivity('Cálculo fallido',error.message);traceConnection(simulationRequested?'POST /api/simulate':'Preflight /api/status',{kind:'calculation',time:lastCalculation.time,state:'offline',http:calculationHttp,ms:lastCalculation.duration_ms,message:'Cálculo fallido: '+error.message});failureWarnings=SimMachineWarnings.fromError(graph,error.message);notice(error.message,true,{diagnostics:true});$('calculation-state').textContent='Revisá los datos y las conexiones';$('results').innerHTML=SimMachineWarnings.html(failureWarnings)+(globalThis.SimMessages?SimMessages.html(error.message,{title:'El cálculo no se completó',names:processNames()}):'')+blankResults;renderDiagram();renderInspector();renderDiagnostics();}
   finally{busy=false;updateResultValidity();if(result&&resultValidity==='valid')globalThis.SimChartWorkspace?.completed();renderServerDetails();document.body.classList.remove('calculating');updateControls();publishWorkspace(false);if(transportFailed&&engineMode==='auto')void checkEngine({silent:true,exclude:[calculationEngine]});}
 }
 let compoundDisplayLimit=50;
@@ -1753,15 +1766,21 @@ function failureHints(message){
   if(/compound|componente|model|propiedad|package|IAPWS|flash|equilib/i.test(message))hints.push('Revisá que el modelo admita los compuestos y las condiciones. Las tablas IAPWS de esta interfaz se usan para agua pura.');
   if(/caudal|flow|presi|pressure|temperat|número entre/i.test(message))hints.push('Comprobá el valor, la unidad y el rango que indica el mensaje. La presión es absoluta y los caudales de alimentación deben ser positivos.');
   if(/reaction|reacci|stoich|element|átomo/i.test(message))hints.push('Revisá la estequiometría, el reactivo base, la fase y las dos salidas del reactor.');
-  if(!hints.length)hints.push('Revisá las conexiones, las condiciones de alimentación y las especificaciones de cada equipo. El mensaje original del motor aparece abajo.');
+  if(!hints.length)hints.push('Revisá las conexiones, las condiciones de alimentación y las especificaciones de cada equipo. Si el motor dio un mensaje propio, aparece abajo.');
   return hints;
+}
+// Diagnóstico: mensaje traducido, sugerencias del catálogo (o generales) y el texto original del motor cuando difiere.
+function failureDetails(message){
+  const t=globalThis.SimMessages?SimMessages.translate(message,{names:processNames()}):{text:message,hints:[],original:message,translated:false};
+  const hints=t.hints.length?t.hints:failureHints(t.original);
+  return `<p class="diagnostics-status"><strong>Error:</strong> ${esc(t.text)}</p><details open><summary>Posibles causas y qué revisar</summary><ul>${[...new Set(hints)].map(v=>`<li>${esc(v)}</li>`).join('')}</ul></details>${t.translated&&t.original!==t.text?`<details class="sim-message-original"><summary>Mensaje del motor (original de DWSIM)</summary><code>${esc(t.original)}</code></details>`:''}`;
 }
 function renderDiagnostics(){
   const issues=reviewGraph(),failed=lastCalculation?.ok===false;
   const status=lastCalculation?calculationLabel(lastCalculation):'Sin cálculos';
   const http=lastCalculation?.http?(' · HTTP '+lastCalculation.http):'';
   const duration=calculationDuration(lastCalculation);
-  $('diagnostics-content').innerHTML=`<p class="diagnostics-status"><strong>Proyecto:</strong> ${esc(graph.title)} · <strong>Motor:</strong> ${isStudentView()?(selectedEngine==='cloud'?'respaldo':'habitual'):(globalThis.SimDesktop?'Local · ':'')+engineShort(selectedEngine)} · <strong>Último cálculo:</strong> ${esc(status+http+duration)}</p><p class="diagnostics-status"><strong>Conexión:</strong> ${esc(globalThis.SimDesktop&&connectionCheck?.state==='online'?'Local · disponible':connectionCheck?.state||'No comprobada')}${isStudentView()?'':` · <strong>Gateway:</strong> ${esc(gatewayCheck?.version||'Versión no confirmada')}`} · <strong>Resultado:</strong> ${resultValidity==='valid'?'Vigente':resultValidity==='stale'?'Recalcular':'Sin resultados'}</p><details ${issues.length?'open':''}><summary>Validación del proyecto · ${issues.length?issues.length+' observaciones':'sin problemas básicos'}</summary>${issues.length?'<ul>'+issues.map(v=>`<li>${esc(v)}</li>`).join('')+'</ul>':'<p>Los puertos y parámetros básicos no presentan observaciones. No garantiza convergencia en DWSIM.</p>'}</details>${failed?`<p class="diagnostics-status"><strong>Error:</strong> ${esc(lastCalculation.message)}</p><details><summary>Posibles causas</summary><ul>${failureHints(lastCalculation.message).map(v=>`<li>${esc(v)}</li>`).join('')}</ul></details>`:''}`;
+  $('diagnostics-content').innerHTML=`<p class="diagnostics-status"><strong>Proyecto:</strong> ${esc(graph.title)} · <strong>Motor:</strong> ${isStudentView()?(selectedEngine==='cloud'?'respaldo':'habitual'):(globalThis.SimDesktop?'Local · ':'')+engineShort(selectedEngine)} · <strong>Último cálculo:</strong> ${esc(status+http+duration)}</p><p class="diagnostics-status"><strong>Conexión:</strong> ${esc(globalThis.SimDesktop&&connectionCheck?.state==='online'?'Local · disponible':connectionCheck?.state||'No comprobada')}${isStudentView()?'':` · <strong>Gateway:</strong> ${esc(gatewayCheck?.version||'Versión no confirmada')}`} · <strong>Resultado:</strong> ${resultValidity==='valid'?'Vigente':resultValidity==='stale'?'Recalcular':'Sin resultados'}</p><details ${issues.length?'open':''}><summary>Validación del proyecto · ${issues.length?issues.length+' observaciones':'sin problemas básicos'}</summary>${issues.length?'<ul>'+issues.map(v=>`<li>${esc(v)}</li>`).join('')+'</ul>':'<p>Los puertos y parámetros básicos no presentan observaciones. No garantiza convergencia en DWSIM.</p>'}</details>${failed?failureDetails(lastCalculation.message):''}`;
   renderDiagnosticLog();
 }
 function calculationLabel(entry){return entry?.state==='running'?'En curso':entry?.ok?'Completado':'Fallido';}
@@ -1804,7 +1823,7 @@ function renderServerDetails(){
   const latest=lastCalculation?`${calculationLabel(lastCalculation)}${calculationDuration(lastCalculation)}${lastCalculation.engine?' · '+engineName(lastCalculation.engine):''}${lastCalculation.fallback?' · resuelto por el respaldo en la nube':''}`:'Sin cálculos';
   const gatewayInfo=gatewayCheck?.ok
     ?`<dt>Versión del gateway</dt><dd>${esc(gatewayCheck.version)}</dd><dt>Inicio del proceso</dt><dd>${esc(gatewayCheck.startedAt)}</dd><dt>Tiempo activo</dt><dd>${esc(gatewayCheck.uptime)}</dd><dt>Estado del gateway</dt><dd>${esc(gatewayCheck.state)}</dd><dt>Equipos reconocidos</dt><dd>${esc(gatewayCheck.equipment)}</dd>`
-    :`<dt>Versión del gateway</dt><dd>No confirmada${gatewayCheck?.reason?' · '+esc(gatewayCheck.reason):''}</dd>`;
+    :`<dt>Versión del gateway</dt><dd>No confirmada${gatewayCheck?.reason?' · '+esc(messageText(gatewayCheck.reason)):''}</dd>`;
   $('server-details').innerHTML=`<section class="monitor-summary"><div><span class="monitor-kicker">Motor seleccionado</span><strong>${esc(selectedName)}</strong></div><span class="monitor-status monitor-status-${esc(state)}">${esc(status)}</span></section><p class="monitor-explanation">${esc(meaning)}${selectedEngine==='cloud'?' Es el respaldo en la nube: si estaba inactivo, la primera respuesta puede demorar unos segundos.':''} <strong>${globalThis.SimDesktop?'Motor local, sin conmutación a servicios remotos.':engineMode==='auto'?'Selección automática antes del cálculo; no se reenvían cálculos ambiguos.':'Motor fijado por administración; sin conmutación automática.'}</strong></p><dl><dt>Última comprobación</dt><dd>${esc(checked)}</dd><dt>Respuesta HTTP y latencia</dt><dd>${esc(elapsed)}</dd><dt>Detalle</dt><dd>${connectionCheck?esc(connectionCheck.message):'Usá Comprobar conexión para actualizar.'}</dd>${catalogInfo}${gatewayInfo}<dt>Último cálculo de esta sesión</dt><dd>${esc(latest)}</dd></dl>`;
 }
 function serverStatusText(){
@@ -1868,7 +1887,7 @@ async function checkEngine({silent=false,exclude=[]}={}){
         modelSelect.value=savedModel;
       }
       break;
-    }catch(error){failures.push(engineShort(engine)+': '+error.message);lastError=failures.join(' · ');debugEvent('WARN','Motor descartado en selección automática',{engine,stage:'preflight',message:error.message});}
+    }catch(error){failures.push(engineShort(engine)+': '+messageText(error.message));lastError=failures.join(' · ');debugEvent('WARN','Motor descartado en selección automática',{engine,stage:'preflight',message:error.message});}
   }
   if(generation!==engineCheckGeneration)return false;
   if(!successful){

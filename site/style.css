@@ -2765,3 +2765,10 @@ html[data-boot-guard]:not([data-ready]) body{visibility:hidden;animation:boot-re
 .machine-warning-badge circle{fill:var(--spx-moderate);stroke:#fff;stroke-width:1.5}
 .machine-warning-badge text{fill:#fff;font:700 13px sans-serif;pointer-events:none}
 .explorer-machine-warnings .machine-warnings{margin:6px 0}
+/* Mensajes de error homogéneos (engine-messages.js): mismo formato que las advertencias de máquinas, en color de error. */
+.sim-message{margin:4px 0;padding:6px 8px;border-left:3px solid var(--spx-bad);background:color-mix(in srgb,var(--spx-bad) 10%,transparent);font-size:11px;line-height:1.45;display:grid;gap:2px}
+.sim-message strong{color:var(--spx-bad)}
+.sim-message-hint{font-style:italic}
+.sim-message-original summary{cursor:pointer;font-size:11px;color:var(--spx-text-dim)}
+.sim-message-original code{display:block;white-space:pre-wrap;word-break:break-word;font:11px/1.4 var(--spx-font-mono);color:var(--spx-text-dim);margin-top:2px}
+.sim-error-badge circle{fill:var(--spx-bad)}

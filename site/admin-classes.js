@@ -39,7 +39,7 @@ $class('class-edit-form').addEventListener('submit',async event=>{
   await classApi('update-class',{id:editedId,label:$class('class-edit-label').value,username:$class('class-edit-username').value});
   editDialog.close();
   await listClasses();
- }catch(error){$class('class-edit-message').textContent=error.message;}
+ }catch(error){$class('class-edit-message').textContent=(globalThis.SimMessages?.fromError(error)??error.message);}
  finally{submit.disabled=false;}
 });
 async function listClasses(){
@@ -79,7 +79,7 @@ async function listClasses(){
       $class('class-code-detail').textContent=entry.label+' · nuevo código válido hasta '+classDate(renewed.expires_at)+'. Los proyectos existentes se conservan.';
       $class('class-new-code').hidden=false;
       await listClasses();
-    }catch(error){message.textContent=error.message;}
+    }catch(error){message.textContent=(globalThis.SimMessages?.fromError(error)??error.message);}
     finally{renew.disabled=false;}
    });
    action.append(renew);
@@ -89,7 +89,7 @@ async function listClasses(){
      if(!confirm('¿Desactivar este código y todas sus sesiones?'))return;
      button.disabled=true;
      try{await classApi('disable-class',{id:entry.id});await listClasses();}
-     catch(error){message.textContent=error.message;button.disabled=false;}
+     catch(error){message.textContent=(globalThis.SimMessages?.fromError(error)??error.message);button.disabled=false;}
     });
     action.append(button);
    }
@@ -100,7 +100,7 @@ async function listClasses(){
   }
   document.dispatchEvent(new CustomEvent('sim-class-list-updated',{detail:classes.map(({id,label,username,subject})=>({id,label,username,subject}))}));
   message.textContent=classes.length?classes.length+' clases · '+classes.filter(c=>c.active===1&&c.expires_at>Date.now()/1000).length+' activas':'Todavía no hay clases. Creá el primer código arriba.';
- }catch(error){message.textContent=error.message;}
+ }catch(error){message.textContent=(globalThis.SimMessages?.fromError(error)??error.message);}
 }
 $class('class-create-form').addEventListener('submit',async event=>{
  event.preventDefault();
@@ -113,7 +113,7 @@ $class('class-create-form').addEventListener('submit',async event=>{
   $class('class-copy').textContent='Copiar código';out.hidden=false;
   $class('class-label').value='';createUsername.value='';delete createUsername.dataset.edited;
   await listClasses();
- }catch(error){message.textContent=error.message;}
+ }catch(error){message.textContent=(globalThis.SimMessages?.fromError(error)??error.message);}
  finally{button.disabled=false;}
 });
 $class('classes-refresh').addEventListener('click',listClasses);

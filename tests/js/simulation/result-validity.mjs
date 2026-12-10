@@ -13,7 +13,7 @@ function setup(){
   const ctx=vm.createContext({
     graph:{},result:null,dynamicResult:null,resultValidity:'none',hasProject:true,busy:false,revision:0,lastCalculation:null,
     blankResults:'<p>Sin resultados</p>',$:id=>elements[id],
-    persist:()=>{},renderDiagram:()=>{},publishWorkspace:()=>{}
+    persist:()=>{},renderDiagram:()=>{},publishWorkspace:()=>{},messageText:m=>m
   });
   vm.runInContext(app.slice(start,end),ctx);
   return {ctx,elements};
