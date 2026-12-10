@@ -72,7 +72,7 @@ recalcularon: no se construyeron manualmente desde cero en el editor de DWSIM.
 
 ## Casos 06 a 16 · contraste con DWSIM de escritorio
 
-Corrida del 10/12/2026 en Windows con SimProX 0.65.3, motor DWSIM MCP 10.2.15 y DWSIM Open Source 10.2.15.0 instalado (API Automation3). Herramienta: `tools/contrastar_ejemplos.py` ([plan y alcance](contraste-ejemplos-06-23.md)).
+Corrida del 10/12/2026 en Windows con SimProX 0.65.3, motor DWSIM MCP 10.2.15 y DWSIM Open Source 10.2.15.0 instalado (API Automation3). Herramienta: `tools/contrastar_ejemplos.py` ([plan y alcance](contraste-ejemplos-06-23.md)). Informe completo: [contraste-06-16.json](validation/contraste-06-16.json).
 
 Método: SimProX calcula cada caso, se exporta el DWXML del proceso, se **borran las corrientes de producto** (y el DeltaQ de los reactores) como en los archivos de los casos 01 a 05, y DWSIM de escritorio los abre y los calcula por su API, cada caso en un proceso aislado. Se comparan, en todas las corrientes, temperatura, presión, caudal másico, entalpía, densidad, composición global y fracción de vapor, y la potencia térmica de cada equipo (por entalpías de las corrientes o, en reactores, por DeltaQ), con las tolerancias de arriba más 1e-4 kW.
 
@@ -91,6 +91,8 @@ Método: SimProX calcula cada caso, se exporta el DWXML del proceso, se **borran
 | 16 · Expansor | 1 | Coincide |
 
 En los once casos la diferencia máxima de todas las variables fue 0 con dos cifras significativas, igual que en los casos 01 a 05. Es lo esperable: SimProX y DWSIM de escritorio usan los mismos modelos y la misma versión de DWSIM, y el cálculo es determinista. Por eso esto comprueba la integración (que el proceso que arma SimProX se calcule igual al abrirlo en DWSIM de escritorio), no el modelo físico ni su ajuste a mediciones.
+
+Comprobación de que DWSIM de escritorio calculó las salidas: en el compresor (14), la corriente comprimida se entregó con 298,15 K y caudal 0 y volvió con 444,03 K y 1 kg/s; en el flash (11), vapor y líquido volvieron con 0,6382 y 0,3618 kg/s a 360 K.
 
 Primera corrida y corrección: una primera versión de la herramienta no borraba las salidas y también dio diferencia cero, pero ese resultado no demostraba nada porque el archivo ya traía los resultados. Se corrigió y la corrida válida es la que se informa aquí.
 
