@@ -99,6 +99,8 @@ El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
 
+- Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
+
 ## 0.70.0 — 2026-12-10
 
 - **Mensajes de error y advertencia en español, homogéneos.** Nuevo catálogo central `site/engine-messages.js` con más de 120 mensajes de DWSIM 10.2.15 y de su servidor MCP (conexiones, bombas y compresores, intercambiadores, equilibrio de fases, reactores, columnas, ajustes, reciclos y dinámica), extraídos del motor real, más los errores del navegador, la red y el gateway (sin conexión, tiempo agotado, respuesta no JSON, almacenamiento lleno, errores internos de Python). Cada mensaje se traduce con una sugerencia de qué revisar; las temperaturas en K pasan a °C.
