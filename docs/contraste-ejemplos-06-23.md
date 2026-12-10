@@ -88,3 +88,12 @@ python tools/probar_modelos.py --engine-root "C:\GitHub\lemeit-sim\.local\runtim
 4. Hecho para 06 a 16: documentado caso por caso y corregida la aclaración de la guía.
 5. Hecho para 21 a 23 (10/12/2026), con variables propias de las columnas.
 6. Diseñar el tratamiento de 17 a 20 (recirculación y tanque dinámico).
+
+## Casos difíciles, segunda corrida (10/12/2026)
+
+`python tools/casos_dificiles.py --engine-root .local/runtime --output .local/validation/casos-dificiles-2` (19 variantes).
+
+- S1–S3, R1, R3–R6, D1, D2, D4 y K1–K5: SimProX y escritorio convergen y coinciden. S4 (reflujo bajo el mínimo) falla en ambos con mensaje claro.
+- D1 (azeótropo etanol–agua con la shortcut) converge en los dos: el método abreviado asume volatilidad relativa constante, así que entrega un número aunque la pureza pedida sea inalcanzable. La coincidencia no prueba que el resultado sea realista.
+- R2 (80 etapas): SimProX resuelve, pero el motor devuelve el DWXML truncado y no se pudo comparar con escritorio.
+- D3 (benceno–ciclohexano, 40 etapas): SimProX lo marcó «rechazado» a los 45,0 s con `[Errno 22] Invalid argument`. Coincide con el límite de 45 s por trabajo. Al cerrar el proceso muerto, Windows fallaba al cerrar el pipe y ese error tapaba el aviso de tiempo agotado; se corrigió el cierre. Para medir cuánto tarda el caso: `--variantes D3 --limite 300`.

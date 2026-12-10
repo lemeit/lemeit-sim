@@ -129,8 +129,12 @@ def main():
     p.add_argument('--engine-root', required=True)
     p.add_argument('--desktop-root', default=str(Path(os.environ.get('LOCALAPPDATA', '')) / 'Programs/DWSIM'))
     p.add_argument('--output', required=True)
+    p.add_argument('--limite', type=int, default=0, help='Segundos máximos por trabajo del motor (por defecto el de SimProX, 45). Sirve para medir cuánto tarda un caso lento.')
     p.add_argument('--variantes', default='', help='Identificadores separados por coma (por ejemplo R1,K4). Por defecto todas.')
     args = p.parse_args()
+    if args.limite:
+        import server
+        server.JOB_LIMIT_S = args.limite
     if not shutil.which('pwsh'):
         raise SystemExit('Falta PowerShell 7 (pwsh) en el PATH. Instalarlo con: winget install --id Microsoft.PowerShell, y abrir una terminal nueva.')
     output = Path(args.output).resolve()
