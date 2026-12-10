@@ -117,6 +117,9 @@ def local_engine_executable(root):
     return root / 'dwsim-mcp' if sys.platform == 'linux' else root / 'server' / 'dwsim-mcp.exe'
 
 
+JOB_LIMIT_S = 45  # límite total de un trabajo del motor; las herramientas de validación pueden subirlo para medir
+
+
 class IsolatedEngine(Engine):
     """Un proceso de DWSIM por trabajo, sin puerto HTTP y con límite total real."""
     def __enter__(self):
@@ -129,7 +132,7 @@ class IsolatedEngine(Engine):
         self.process = subprocess.Popen(command, cwd=executable.parent,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
-        self.timer = threading.Timer(45, self.process.kill)
+        self.timer = threading.Timer(JOB_LIMIT_S, self.process.kill)
         self.timer.daemon = True
         self.timer.start()
         return self
@@ -141,8 +144,8 @@ class IsolatedEngine(Engine):
             self.process.stdin.flush()
             line = self.process.stdout.readline()
         except (OSError, ValueError) as exc:
-            raise RuntimeError('El trabajo terminó o alcanzó su tiempo máximo de 45 segundos.') from exc
-        if not line: raise RuntimeError('DWSIM terminó el trabajo o alcanzó el límite de 45 segundos.')
+            raise RuntimeError(f'El trabajo terminó o alcanzó su tiempo máximo de {JOB_LIMIT_S} segundos.') from exc
+        if not line: raise RuntimeError(f'DWSIM terminó el trabajo o alcanzó el límite de {JOB_LIMIT_S} segundos.')
         try: text = line.decode('utf-8')
         except UnicodeDecodeError:
             import ctypes
@@ -155,8 +158,10 @@ class IsolatedEngine(Engine):
         self.timer.cancel()
         if self.process.poll() is None: self.process.kill()
         self.process.wait(timeout=5)
-        self.process.stdin.close()
-        self.process.stdout.close()
+        # Tras matar el proceso, cerrar el pipe puede fallar en Windows ([Errno 22]); no debe tapar el error real del trabajo.
+        for pipe in (self.process.stdin, self.process.stdout):
+            try: pipe.close()
+            except OSError: pass
 
 
 class CalcLimiter:
@@ -276,9 +281,9 @@ def ports(kind):
     if kind == 'EnergyStream':
         return {'in': ('energy', 1), 'out': ('energy', 1)}
     result = {'in': ('material', 3 if kind == 'Mixer' else 2 if kind == 'HeatExchanger' else 1), 'out': ('material', 3 if kind == 'RigorousColumn' else 2 if kind in ('Splitter', 'Separator', 'HeatExchanger', 'ShortcutColumn') or kind in REACTORS else 1)}
-    if kind in ('Heater', 'Compressor'): result['energy-in'] = ('energy', 1)
+    # Bomba (desde 0.66): la corriente de energía es opcional y se ofrece en modo avanzado, como en DWSIM.
+    if kind in ('Heater', 'Compressor', 'Pump'): result['energy-in'] = ('energy', 1)
     if kind in ('Cooler', 'Expander'): result['energy-out'] = ('energy', 1)
-    # La bomba con presión prescrita calcula su trabajo; no requiere corriente de energía.
     return result
 
 
@@ -793,7 +798,7 @@ def gateway_status():
         'uptime_s': max(0, int(time.time() - GATEWAY_STARTED_AT)),
         'state': 'busy' if LOCK.locked() else 'ready',
         'supported_equipment': sorted(KINDS),
-        'supported_features': ['simple_material_recycle', 'adjust_block'],
+        'supported_features': ['simple_material_recycle', 'adjust_block', 'pump_energy_stream'],
     }
 
 

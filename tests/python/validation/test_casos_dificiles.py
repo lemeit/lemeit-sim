@@ -39,5 +39,24 @@ class CasosDificilesTests(unittest.TestCase):
         self.assertFalse(cd.ajustar_iteraciones('<a/>')[1])
 
 
+class CierreDelMotorTests(unittest.TestCase):
+    def test_un_pipe_roto_al_cerrar_no_tapa_el_error_del_trabajo(self):
+        import server
+        from unittest.mock import MagicMock
+        engine = server.IsolatedEngine.__new__(server.IsolatedEngine)
+        engine.timer = MagicMock()
+        engine.process = MagicMock()
+        engine.process.poll.return_value = None
+        engine.process.stdin.close.side_effect = OSError(22, 'Invalid argument')
+        engine.process.stdout.close.side_effect = OSError(22, 'Invalid argument')
+        engine.__exit__(None, None, None)
+        engine.process.kill.assert_called_once()
+        engine.process.stdout.close.assert_called_once()
+
+    def test_el_limite_del_trabajo_se_puede_medir_con_otro_valor(self):
+        import server
+        self.assertEqual(server.JOB_LIMIT_S, 45)
+
+
 if __name__ == '__main__':
     unittest.main()

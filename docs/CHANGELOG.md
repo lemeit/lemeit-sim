@@ -3,7 +3,9 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 36.** Debajo de «Ingresar a SimProX Online», la portada muestra una guía en video con siete capítulos: ingreso, apertura de un ejemplo, cálculo, recorrido del proceso, equipos y modelos, caso dinámico con su gráfica, y guardado y exportación. Son capturas reales del editor con resultados calculados por DWSIM. Empieza sola y sin sonido al verse, salvo con movimiento reducido o ahorro de datos. Los videos se sirven desde packages.lemeit.ar; el flujo «Publicar guía en video en R2» los sube al fusionar.
+**Portal · revisión 37.** Debajo de «Ingresar a SimProX Online», la portada muestra una guía en video con siete capítulos: ingreso, apertura de un ejemplo, cálculo, recorrido del proceso, equipos y modelos, caso dinámico con su gráfica, y guardado y exportación. Son capturas reales del editor con resultados calculados por DWSIM. Empieza sola y sin sonido al verse, salvo con movimiento reducido o ahorro de datos. Los videos se sirven desde packages.lemeit.ar; el flujo «Publicar guía en video en R2» los sube al fusionar.
+
+**Portal · revisión 36.** Novedad de Online 0.66.0 sobre la corriente de energía de la bomba.
 
 **Portal · revisión 35.** La historia de versiones muestra la publicación de Desktop 0.61.0-alpha.5 en las ramas Debian y Windows. Créditos vuelve a la portada en lugar del ingreso.
 
@@ -83,6 +85,12 @@ El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
 
+## 0.66.0 — 2026-12-10
+
+- Modo avanzado: la bomba admite una corriente de energía opcional en su conector inferior, como el calentador, el compresor y el expansor. Muestra la potencia de eje que recibe el equipo (por ejemplo, 65,509 kW al bombear 10 kg/s de agua de 101,33 a 5000 kPa con 75 %), igual que «Power Required» de DWSIM. En modo simple el conector no se ofrece; si un proyecto ya la tiene conectada, se sigue viendo.
+- El inspector avanzado de bomba, compresor y expansor indica en qué conector va la corriente de energía.
+- Gateway 0.66.0: anuncia `pump_energy_stream` y acepta la conexión de energía de la bomba. Un gateway anterior no recibe diagramas con esa conexión. Sube `data-gateway-min-version` a 0.66.0.
+- Corregido: cuando un cálculo del motor pasaba el límite de tiempo, en Windows podía mostrarse «[Errno 22] Invalid argument» en vez del aviso de tiempo agotado.
 - En modo Simple, el inspector usa tamaños de texto y alturas de controles uniformes.
 - En la columna rigurosa con condensador parcial, la salida 3 de vapor nace en el codo del tubo de cabeza y sale hacia la derecha.
 - En los reactores CSTR la alimentación entra por la tapa y el producto sale por la pared baja, y los puertos tocan el recipiente. Los globos de conversión de CSTR y PFR apuntan al recipiente y no se apoyan sobre las corrientes.
@@ -90,7 +98,7 @@ El motor DWSIM conserva su propio número de versión.
 - El gateway admite `--exchange-dir`: en Debian, con servicios aislados, permite calcular columnas y reactores cinéticos. Requiere configuración única (ver operación local).
 - Todas las descargas y exportaciones muestran un aviso («Descarga solicitada: <archivo>. Buscala en la carpeta Descargas de tu equipo.») porque el navegador y Desktop guardan el archivo sin avisar: JSON y DWXML de la guía, copia JSON del proyecto, Excel y CSV de resultados, diagrama (SVG/PNG/JPG), series y gráficas, CSV del tanque dinámico y reporte JSON del diagnóstico. El aviso se ve incluso sobre ventanas modales y dura 7 segundos. Reemplaza los avisos sueltos que había en algunas exportaciones.
 - La aplicación instalable de SimProX Online (PWA) se llama «SimProX Online» y su ícono lleva una insignia verde «Online», para distinguirla de SimProX Desktop. Quien ya la tenga instalada verá el cambio al reinstalarla desde el navegador.
-- Los ejemplos 06 a 16 se contrastaron con DWSIM de escritorio (Automation3), con las corrientes de producto borradas antes de resolver y las mismas variables y tolerancias que 01 a 05: coinciden en todos. La guía aclara ahora qué se contrastó (01–16) y qué no (17–23, que siguen pendientes). Herramienta `tools/contrastar_ejemplos.py`; resultados en `docs/ejemplos-validados.md`.
+- Los ejemplos 06 a 16 y 21 a 23 se contrastaron con DWSIM de escritorio (Automation3), con las corrientes de producto borradas antes de resolver y las mismas variables y tolerancias que 01 a 05; en las columnas también etapas, reflujo mínimo, cargas y perfil de temperatura. Coinciden en todos. La guía aclara ahora qué se contrastó (01–16 y 21–23) y qué no (17–20, pendientes). Herramientas `tools/contrastar_ejemplos.py`, `tools/casos_dificiles.py` y `tools/probar_modelos.py`; resultados en `docs/ejemplos-validados.md`.
 - Los globos de resultado se ubican fuera del símbolo y buscan evitar corrientes y rótulos. El globo de Qc y Qr apunta al condensador. El Ejemplo 22 alinea la corriente de destilado con su puerto.
 
 ## 0.65.3 — 2026-12-09

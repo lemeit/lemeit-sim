@@ -51,3 +51,11 @@ test('la interfaz permite modo automático a alumnos y control administrativo al
  assert.match(app,/checkEngine\(\{silent:true,exclude:\[calculationEngine\]\}\)/);
  assert.match(session,/sim-session-role/);
 });
+test('la bomba con corriente de energía solo va a gateways que la admiten',()=>{
+ const pump={nodes:[{id:'f',type:'MaterialStream'},{id:'p',type:'Pump'},{id:'s',type:'MaterialStream'},{id:'w',type:'EnergyStream'}],edges:[{from:'f',to:'p'},{from:'p',to:'s'},{from:'w',to:'p',toPort:'energy-in'}]};
+ assert.equal(routing.requirements(pump).pumpEnergy,true);
+ assert.equal(routing.supports(states,pump),false);
+ assert.match(routing.check(states,pump).reason,/pump_energy_stream/);
+ assert.equal(routing.supports({...states,supported_features:['pump_energy_stream']},pump),true);
+ assert.equal(routing.supports(states,{...pump,nodes:pump.nodes.slice(0,3),edges:pump.edges.slice(0,2)}),true);
+});
