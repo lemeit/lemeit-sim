@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 41.** La novedad de las bombas pasa a Online 0.67.1 y menciona Explorar proceso.
+
 **Portal · revisión 40.** Novedad de Online 0.67.0 sobre las advertencias de bombas sin caudal o con vapor.
 
 **Portal · revisión 39.** Novedad de Online 0.66.1 sobre la guía de los modos Simple y Avanzado.
@@ -90,6 +92,10 @@ Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la
 El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
+
+## 0.67.1 — 2026-12-10
+
+- Modo Simple: el aviso de bomba sin caudal o con vapor también aparece en **Explorar proceso**, arriba de la etapa del equipo y antes de «Ver resultado». En Simple el panel del explorador reemplaza al inspector, por lo que el aviso no se veía al recorrer el proceso.
 
 ## 0.67.0 — 2026-12-10
 

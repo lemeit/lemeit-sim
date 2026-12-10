@@ -2764,3 +2764,4 @@ html[data-boot-guard]:not([data-ready]) body{visibility:hidden;animation:boot-re
 .machine-warning-hint{font-style:italic}
 .machine-warning-badge circle{fill:var(--spx-moderate);stroke:#fff;stroke-width:1.5}
 .machine-warning-badge text{fill:#fff;font:700 13px sans-serif;pointer-events:none}
+.explorer-machine-warnings .machine-warnings{margin:6px 0}

@@ -29,3 +29,8 @@ test('el HTML escapa nombres',()=>{
  const html=W.html(W.check(g,{streams:{a:stream(0,0)}}));
  assert.match(html,/role="alert"/);assert.doesNotMatch(html,/<b>/);
 });
+test('Explorar proceso muestra el aviso (modo Simple oculta el inspector)',()=>{
+ const src=readFileSync(new URL('../../../site/process-explorer.js',import.meta.url),'utf8');
+ assert.match(src,/SimMachineWarnings\.check\(graph,result\)/);
+ assert.match(src,/explorer-machine-warnings/);
+});
