@@ -12,7 +12,7 @@ Uso (Windows, PowerShell 7 sobre .NET 10, DWSIM 10.2.15 instalado y carpeta de s
     python tools/contrastar_ejemplos.py --engine-root .local/runtime --output .local/validation/contraste-06-16
     python tools/contrastar_ejemplos.py --engine-root .local/runtime --output .local/validation/solo-11 --casos 11
 """
-import argparse, json, math, os, subprocess, sys, xml.etree.ElementTree as ET
+import argparse, json, math, os, shutil, subprocess, sys, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -119,6 +119,8 @@ def main():
     p.add_argument('--output', required=True, help='Carpeta nueva; se rechaza si ya contiene referencias.')
     p.add_argument('--casos', default='', help='Números separados por coma (por ejemplo 06,11). Por defecto 06 a 16.')
     args = p.parse_args()
+    if not shutil.which('pwsh'):
+        raise SystemExit('Falta PowerShell 7 (pwsh) en el PATH. Instalarlo con: winget install --id Microsoft.PowerShell, y abrir una terminal nueva.')
     output = Path(args.output).resolve()
     if output.exists() and any(output.iterdir()): raise SystemExit('La carpeta de salida ya existe y no está vacía; usar una nueva para no sobrescribir referencias.')
     output.mkdir(parents=True, exist_ok=True)
