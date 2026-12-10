@@ -158,7 +158,7 @@ original y sugerencias orientativas, que no prueban su causa.
 | 0.64.0 | Reactores CSTR y PFR cinéticos (ley de potencias con Arrhenius) | 23 |
 | 0.65.0 | Columna rigurosa con condensador parcial, eficiencia de etapa y subenfriamiento; conversión y cargas en el diagrama; perfil de temperatura en Gráficas | 22 |
 
-En el diagrama, las columnas muestran las cargas Qc y Qr y los reactores cinéticos muestran la conversión X en globos con línea guía. En la columna rigurosa con condensador parcial, el puerto de vapor sale por la cabeza.
+En el diagrama, las columnas muestran las cargas Qc y Qr y los reactores cinéticos muestran la conversión X en globos con línea guía. En la columna rigurosa con condensador parcial, la salida 3 de vapor nace en el codo del tubo de cabeza y sale hacia la derecha. La línea guía de Qc y Qr apunta al condensador.
 
 Las columnas y los reactores cinéticos completan datos en el XML del flowsheet de DWSIM (`column.py`, `reactor.py`), por lo que el motor debe correr en la misma máquina que el gateway. La documentación didáctica está en la [wiki de SimProX](https://wiki.lemeit.ar/sim/).
 
