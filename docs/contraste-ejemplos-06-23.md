@@ -17,6 +17,8 @@ Se aplica el mismo método de los casos 01 a 05 ([ejemplos validados](ejemplos-v
 | Fracción de vapor | 1e-7 mol/mol |
 | Potencia térmica de cada equipo | 1e-4 kW |
 
+Antes de entregarlo a DWSIM de escritorio, la herramienta **borra las corrientes de producto** del DWXML (caudales, entalpía, densidad y fracciones en cero; temperatura y presión por defecto) y, en los reactores, el DeltaQ, como en los archivos de los casos 01 a 05. Así DWSIM de escritorio tiene que calcularlas: un archivo que ya trae los resultados daría diferencia cero aunque no recalculara nada. Se guardan ambos DWXML (`NN-Archivo-con-resultados.dwxml` y `NN-Archivo.dwxml`).
+
 Esto **no** es una validación independiente del modelo físico ni una medición experimental: confirma que el mismo proceso, abierto y recalculado en DWSIM de escritorio, da lo mismo que el motor que usa SimProX.
 
 ## Clasificación (paso 1)

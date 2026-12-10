@@ -46,6 +46,42 @@ class CapturaXml:
         return self.engine.call(tool, **arguments)
 
 
+CERO = ('density', 'enthalpy', 'entropy', 'massflow', 'massfraction', 'molarflow', 'molarfraction', 'volumetric_flow')
+REACTIVOS = ('ConversionReactor', 'EquilibriumReactor')
+
+
+def borrar_salidas(xml_text, graph):
+    """Deja las corrientes de producto sin calcular (como los DWXML de los casos 01 a 05).
+
+    Sin este paso, el archivo exportado ya trae los resultados del motor y una recalculación que no
+    hiciera nada daría diferencia cero. Las alimentaciones y las especificaciones de los equipos no se tocan;
+    en los reactores también se borra DeltaQ, que es un resultado.
+    """
+    root = ET.fromstring(xml_text)
+    tags = {g.findtext('Name'): g.findtext('Tag') for g in root.findall('./GraphicObjects/GraphicObject')}
+    by_id = {n['id']: n for n in graph['nodes']}
+    productos = {by_id[e['to']]['name'] for e in graph['edges'] if e['to'] in by_id and by_id[e['to']]['type'] == 'MaterialStream'}
+    reactores = {n['name'] for n in graph['nodes'] if n['type'] in REACTIVOS}
+    borradas = 0
+    for obj in root.findall('./SimulationObjects/SimulationObject'):
+        tag = tags.get(obj.findtext('Name'))
+        if tag in reactores and obj.find('DeltaQ') is not None: obj.find('DeltaQ').text = '0'
+        if tag not in productos or 'MaterialStream' not in obj.findtext('Type', ''): continue
+        for phase in obj.findall('./Phases/Phase'):
+            for props in phase.findall('Properties'):
+                for child in props:
+                    if child.tag in CERO: child.text = '0'
+                    elif child.tag == 'temperature': child.text = '298.15'
+                    elif child.tag == 'pressure': child.text = '101325'
+            for compound in phase.iter('Compound'):
+                for fraction in ('MassFraction', 'MoleFraction'):
+                    if compound.find(fraction) is not None: compound.find(fraction).text = '0'
+        if obj.find('Calculated') is not None: obj.find('Calculated').text = 'false'
+        borradas += 1
+    if borradas != len(productos): raise RuntimeError(f'No se encontraron todas las corrientes de producto en el DWXML ({borradas} de {len(productos)}).')
+    return ET.tostring(root, encoding='unicode', xml_declaration=False), borradas
+
+
 def read_units(path):
     """Calor DeltaQ de los equipos que lo informan (reactores), por nombre visible."""
     root = ET.parse(path).getroot()
@@ -127,7 +163,7 @@ def main():
     report = {
         'simulator': 'SimProx', 'version': json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version'],
         'engine': 'DWSIM MCP 10.2.15', 'reference': 'DWSIM Open Source instalado 10.2.15.0 · Automation3',
-        'method': 'Procesos aislados por caso. DWXML exportado del caso de SimProX y recalculado por API de la instalación local. No son mediciones experimentales ni validación independiente del modelo físico.',
+        'method': 'Procesos aislados por caso. DWXML exportado del caso de SimProX, con las corrientes de producto borradas antes de resolver, y recalculado por API de la instalación local. No son mediciones experimentales ni validación independiente del modelo físico.',
         'utc': datetime.now(timezone.utc).isoformat(), 'tolerances_absolute': {**TOL, 'heat_kW': HEAT_TOL_KW}, 'cases': {},
     }
     for numero in elegir(args.casos):
@@ -138,12 +174,14 @@ def main():
                 capture = CapturaXml(engine)
                 resultado = simulate(capture, graph)
             if capture.truncated or not capture.xml: raise RuntimeError('El motor no entregó el DWXML completo del proceso.')
-            source = output / f'{numero}-{key}.dwxml'; source.write_text(capture.xml, encoding='utf-8')
+            (output / f'{numero}-{key}-con-resultados.dwxml').write_text(capture.xml, encoding='utf-8')
+            limpio, borradas = borrar_salidas(capture.xml, graph)
+            source = output / f'{numero}-{key}.dwxml'; source.write_text("<?xml version='1.0' encoding='utf-8'?>\n" + limpio, encoding='utf-8')
             dest = output / f'{numero}-{key}-referencia.dwxml'
             run = subprocess.run(['pwsh', '-NoProfile', '-File', str(ROOT / 'tools/run-desktop-reference.ps1'), '-InputFile', str(source), '-OutputFile', str(dest), '-DesktopHome', args.desktop_root], capture_output=True, text=True)
             if run.returncode: raise RuntimeError((run.stdout + run.stderr).strip()[:600])
             comparacion = comparar(graph, resultado, read_desktop(dest), read_units(dest))
-            report['cases'][numero] = {'archivo': key, 'titulo': graph['title'], 'modelo': graph['model'], **comparacion}
+            report['cases'][numero] = {'archivo': key, 'titulo': graph['title'], 'modelo': graph['model'], 'corrientes_de_producto_borradas': borradas, **comparacion}
             print(f"{numero} {key}: {'OK' if comparacion['cumple'] else 'DIFERENCIAS'}", flush=True)
             for texto in comparacion['incumplimientos']: print('   -', texto, flush=True)
         except Exception as error:  # el caso se informa y se sigue con el resto
