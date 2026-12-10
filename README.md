@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![SimProX Online 0.66.0](https://img.shields.io/badge/online-0.66.0-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
+[![SimProX Online 0.66.1](https://img.shields.io/badge/online-0.66.1-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -22,23 +22,27 @@ Es un piloto, no una réplica completa del editor de DWSIM.
 
 El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro usa los colores de Design Lemeit y su superficie secundaria en el diagrama. En **Avanzado → Ver → Apariencia** también están Papel cálido, Petróleo y Rojo y negro original.
 
-## Vistas del editor
+## Vistas del editor: Simple y Avanzado
 
-El interruptor **Simple | Avanzado** de la barra cambia de vista sin perder el proyecto, el zoom ni la corrida vigente. **Simple** prioriza ejemplos, edición del diagrama, cálculo y exploración guiada, con una barra mínima y la ayuda junto al menú. **Avanzado** abre los menús y herramientas del editor y habilita los **modos de especificación** de los equipos:
+SimProX tiene **dos niveles de uso** sobre el mismo proyecto y el mismo motor DWSIM. El interruptor **Simple | Avanzado** de la cabecera (o **Alt + Mayús + V**) cambia de nivel sin perder el proyecto, el zoom ni la corrida vigente. La guía completa, armada a partir de lo que el código muestra en cada modo, está en [docs/modos-simple-avanzado.md](docs/modos-simple-avanzado.md) y en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
 
-| Equipo | Qué se puede especificar en Avanzado |
-| --- | --- |
-| Calentador y enfriador | Calor, variación de temperatura o fracción de vapor de salida; caída de presión |
-| Válvula | Caída de presión, presión de salida o Kv con apertura |
-| Divisor | Fracciones, caudal másico o caudal molar de una salida |
-| Mezclador | Presión de salida: promedio, máxima o mínima |
-| Bomba | Presión de salida, aumento de presión o potencia; corriente de energía opcional (potencia de eje) |
-| Compresor | Presión de salida, aumento, relación de presiones o potencia; adiabático o politrópico |
-| Expansor | Presión de salida, caída de presión o potencia generada |
-| Intercambiador | Calor, temperatura de salida caliente o fría, o área y U; sentido del flujo y caída por lado |
-| Reactores (conversión y equilibrio) | Temperatura de salida, isotérmico o adiabático (solo conversión) y caída de presión |
+- **Simple** es el primer nivel, pensado para el aula y para empezar: menús Archivo, Ejemplos y Ayuda; barra con **＋ Equipos y corrientes**, **Calcular**, **Explorar**, **Balances** y **Gráficas**; letra y controles más grandes; Explorar pide predecir antes de mostrar el resultado; Gráficas exporta PNG. Cada equipo se especifica de una sola forma, la habitual.
+- **Avanzado** es el editor completo y agrega mucho más: menús Proyecto, Simulación, Diagrama, Ver y Herramientas; régimen **dinámico**; **bloques lógicos** Ajuste y Especificación; **modos de especificación** y caídas de presión en los equipos; **corriente de energía** en bomba, compresor y expansor; opciones de Gráficas (fuentes de datos, importar datos, modelo físico, reproducción, SVG, JPG y CSV); ficha, rótulo y reporte PDF; calculadora de unidades, estado de motores y diagnóstico; paneles acoplables y temas extra.
 
-Los proyectos guardados y la vista Simple no cambian: los modos avanzados son campos opcionales. Todos se comprobaron con el motor DWSIM real (`docs/inventario-equipos-dwsim.md`). El separador flash con temperatura o presión especificadas y las columnas quedan pendientes.
+| Equipo | Simple | Avanzado agrega |
+| --- | --- | --- |
+| Calentador y enfriador | Temperatura de salida | Calor, variación de temperatura o fracción de vapor de salida; caída de presión |
+| Válvula | Presión de salida | Caída de presión o Kv con apertura |
+| Divisor | Fracción hacia la salida 1 | Caudal másico o caudal molar de una salida |
+| Mezclador | La menor presión de las entradas | Presión de salida mínima, promedio o máxima |
+| Bomba | Presión de salida y eficiencia | Aumento de presión o potencia; corriente de energía opcional (potencia de eje) |
+| Compresor | Presión de salida y eficiencia isentrópica | Aumento, relación de presiones o potencia; camino politrópico; corriente de energía |
+| Expansor | Presión de salida y eficiencia isentrópica | Caída de presión o potencia generada; corriente de energía |
+| Intercambiador | Calor intercambiado | Temperatura de salida caliente o fría, o área y U; sentido del flujo y caída por lado |
+| Reactores (conversión y equilibrio) | Temperatura de salida | Isotérmico o adiabático (solo conversión) y caída de presión |
+| Ajuste y Especificación | — | Bloques lógicos para despejar una variable de diseño o vincular dos variables |
+
+Los proyectos guardados y la vista Simple no cambian: los modos avanzados son campos opcionales y un equipo que los usa se calcula igual en Simple, con el aviso «Este equipo usa opciones avanzadas». Todos se comprobaron con el motor DWSIM real (`docs/inventario-equipos-dwsim.md`). El separador flash con temperatura o presión especificadas y las columnas quedan pendientes.
 
 ## Modalidades de SimProX
 
@@ -47,7 +51,7 @@ Los proyectos guardados y la vista Simple no cambian: los modos avanzados son ca
 | Acceso | [sim.lemeit.ar/online](https://sim.lemeit.ar/online) (el simulador; [sim.lemeit.ar](https://sim.lemeit.ar) es la portada y las descargas) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.66.0 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
+| Estado | SimProX Online 0.66.1 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
