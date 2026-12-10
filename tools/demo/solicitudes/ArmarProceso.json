@@ -1,0 +1,81 @@
+{
+ "path": "/api/simulate",
+ "body": {
+  "version": 1,
+  "unit_system": "engineering",
+  "title": "Calentamiento de agua",
+  "compounds": [
+   "Water"
+  ],
+  "model": "Steam Tables (IAPWS-IF97)",
+  "nodes": [
+   {
+    "id": "na000000200004000",
+    "type": "MaterialStream",
+    "name": "Materia 1",
+    "x": 114.73118591308594,
+    "y": 134.65054321289062,
+    "temperature_C": 20,
+    "pressure_kPa": 101.325,
+    "mass_flow": 1,
+    "composition": {
+     "Water": 1
+    }
+   },
+   {
+    "id": "na000000300004000",
+    "type": "Heater",
+    "name": "Calentador 1",
+    "x": 396.9892578125,
+    "y": 134.65054321289062,
+    "outlet_C": 60
+   },
+   {
+    "id": "na000000400004000",
+    "type": "MaterialStream",
+    "name": "Materia 2",
+    "x": 706.1290283203125,
+    "y": 134.65054321289062,
+    "temperature_C": null,
+    "pressure_kPa": null,
+    "mass_flow": null,
+    "composition": {
+     "Water": 0
+    }
+   },
+   {
+    "id": "na000000500004000",
+    "type": "EnergyStream",
+    "name": "Energía 1",
+    "x": 356.6666564941406,
+    "y": 376.5860290527344
+   }
+  ],
+  "edges": [
+   {
+    "from": "na000000200004000",
+    "to": "na000000300004000",
+    "fromPort": "out",
+    "fromIndex": 0,
+    "toPort": "in",
+    "toIndex": 0
+   },
+   {
+    "from": "na000000300004000",
+    "to": "na000000400004000",
+    "fromPort": "out",
+    "fromIndex": 0,
+    "toPort": "in",
+    "toIndex": 0
+   },
+   {
+    "from": "na000000500004000",
+    "to": "na000000300004000",
+    "fromPort": "out",
+    "fromIndex": 0,
+    "toPort": "energy-in",
+    "toIndex": 0
+   }
+  ]
+ }
+}
