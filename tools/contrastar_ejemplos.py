@@ -47,9 +47,12 @@ class CapturaXml:
 
     def call(self, tool, **arguments):
         if tool == 'dwsim_flowsheet_close':
-            exported = self.engine.call('dwsim_flowsheet_get_xml', flowsheet_id=arguments['flowsheet_id'])
-            self.truncated = bool(exported.get('truncated'))
-            self.xml = None if self.truncated else exported['xml']
+            try: exported = self.engine.call('dwsim_flowsheet_get_xml', flowsheet_id=arguments['flowsheet_id'])
+            except Exception:  # proceso ya cerrado o muerto por tiempo: se conserva el último DWXML capturado
+                exported = None
+            if exported is not None:
+                self.truncated = bool(exported.get('truncated'))
+                self.xml = None if self.truncated else exported['xml']
         return self.engine.call(tool, **arguments)
 
 

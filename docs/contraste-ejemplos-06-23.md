@@ -63,6 +63,16 @@ python tools/contrastar_ejemplos.py --engine-root "C:\GitHub\lemeit-sim\.local\r
 
 Se captura el **último** DWXML, ya con las especificaciones de la columna o de la cinética inyectadas y recargadas, se borran las corrientes de producto y el DeltaQ de los reactores cinéticos, y DWSIM de escritorio calcula. Etapa A: se comparan corrientes y potencia térmica por equipo con las tolerancias de la tabla. Etapa B (pendiente de ver los DWXML reales): variables propias de cada equipo, como reflujo mínimo, etapas y etapa de alimentación de la columna shortcut, y el perfil por etapa de la rigurosa.
 
+## Casos difíciles de convergencia
+
+`tools/casos_dificiles.py` arma 15 variantes de los ejemplos 21, 22 y 23 (reflujo cerca del mínimo, alta pureza, pocas o muchas etapas, reacciones muy rápidas o lentas, orden negativo, reactores enormes) y las calcula con el motor de SimProX. Si el caso llegó a calcularse, entrega el mismo proceso a DWSIM de escritorio, y en las columnas rigurosas que no convergen lo prueba además con más iteraciones. Sirve para ver dónde converge cada uno; no hay tolerancias que aprobar.
+
+```powershell
+python tools/casos_dificiles.py --engine-root "C:\GitHub\lemeit-sim\.local\runtime" --output .local/validation/casos-dificiles
+```
+
+Lectura: si SimProX falla y escritorio converge con el mismo archivo, la diferencia es del ejecutor (por ejemplo, el límite de tiempo); si solo converge con más iteraciones, es una brecha de configuración del solucionador; si fallan todos, el caso es inviable o difícil de por sí. Limitación: el ejecutor de escritorio no cambia el método de resolución de la columna.
+
 ## Pasos siguientes
 
 3. Hecho para 06 a 16 (10/12/2026): comparación con las tolerancias de la tabla, sin relajarlas.
