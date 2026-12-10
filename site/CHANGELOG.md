@@ -81,6 +81,8 @@ El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
 
+- Corregido: cuando un cálculo del motor pasaba el límite de tiempo, en Windows podía mostrarse «[Errno 22] Invalid argument» en vez del aviso de tiempo agotado.
+
 - En modo Simple, el inspector usa tamaños de texto y alturas de controles uniformes.
 - En la columna rigurosa con condensador parcial, la salida 3 de vapor nace en el codo del tubo de cabeza y sale hacia la derecha.
 - En los reactores CSTR la alimentación entra por la tapa y el producto sale por la pared baja, y los puertos tocan el recipiente. Los globos de conversión de CSTR y PFR apuntan al recipiente y no se apoyan sobre las corrientes.
