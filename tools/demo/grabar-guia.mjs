@@ -15,7 +15,8 @@ const root=new URL('../../',import.meta.url);
 const load=path=>readFile(new URL(path,root));
 const salida=new URL('media/guia/v1/',root),temporal=new URL('.build/guia/',root);
 const W=1280,H=720;
-const catalog=await load('site/catalog-cache.json');
+let catalog=await load('site/catalog-cache.json'),estadoMotor=null;
+try{const real=JSON.parse(await load('tools/demo/respuestas-motor/catalogo-y-estado.json'));catalog=JSON.stringify(real['GET /api/catalog'].body);estadoMotor=real['GET /api/status'].body;}catch{}
 const respuestas={};
 async function respuesta(ejemplo){
   if(respuestas[ejemplo]!==undefined)return respuestas[ejemplo];
@@ -34,7 +35,7 @@ const server=createServer(async (req,res)=>{
     if(path==='/api/auth/me')return json(res,estado.sesion?{authenticated:true,role:'student',student_name:'Estudiante',class_name:'Operaciones Unitarias · demostración',expires_at:ahora()+5400,server_time:ahora(),class_expires_at:ahora()+5400}:{authenticated:false});
     if(path==='/api/auth/login'){await cuerpo();estado.sesion=true;return json(res,{role:'student'});}
     if(path==='/api/auth/logout'){estado.sesion=false;return json(res,{});}
-    if(path==='/api/status')return json(res,{gateway_version:'0.35.0',state:'ready',supported_equipment:['MaterialStream','EnergyStream','Mixer','Splitter','Heater','Cooler','Separator','Pump','Compressor','Expander','Tank','Valve','HeatExchanger','ConversionReactor','EquilibriumReactor'],supported_features:['simple_material_recycle'],started_at:new Date().toISOString(),uptime_s:3600});
+    if(path==='/api/status')return json(res,estadoMotor?{...estadoMotor,started_at:new Date(Date.now()-3600e3).toISOString(),uptime_s:3600}:{gateway_version:'0.35.0',state:'ready',supported_equipment:['MaterialStream','EnergyStream','Mixer','Splitter','Heater','Cooler','Separator','Pump','Compressor','Expander','Tank','Valve','HeatExchanger','ConversionReactor','EquilibriumReactor'],supported_features:['simple_material_recycle'],started_at:new Date().toISOString(),uptime_s:3600});
     if(path==='/api/catalog')return json(res,catalog);
     if(path==='/api/projects'){
       if(req.method==='POST'){const {graph}=await cuerpo();const id='10000000-0000-4000-8000-00000000000'+estado.proyectos.length;estado.proyectos.push({id,title:graph.title,graph,revision:1,updated_at:ahora()});return json(res,{id,revision:1},201);}
@@ -70,7 +71,7 @@ async function escena(nombre,ejecutar){
   const context=await browser.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,locale:'es-AR',recordVideo:{dir:new URL(nombre+'/',temporal).pathname,size:{width:W,height:H}}});
   await context.addInitScript(decorado);
   const page=await context.newPage();
-  const errores=[];page.on('pageerror',e=>errores.push(e.message));
+  const errores=[];page.on('pageerror',e=>errores.push(e.message));if(process.env.DEPURAR)page.on('response',r=>{if(r.url().includes('/api/'))console.log(r.status(),r.request().method(),r.url(),r.request().headers()['x-sim-engine']||'');});
   const t0=Date.now();let inicio=0;
   const wait=ms=>page.waitForTimeout(ms);
   const pos=async(x,y)=>{await page.evaluate(([x,y])=>{const c=document.getElementById('guia-cursor');if(c)c.style.transform=`translate(${x}px,${y}px)`;sessionStorage.setItem('guia-cursor',JSON.stringify([x,y]));},[x,y]);};
@@ -195,7 +196,7 @@ const capitulos={
       await g.page.locator('#file-input').setInputFiles({name:id+'.json',mimeType:'application/json',buffer:await load(`site/examples/${id}.json`)});
       await g.page.locator('#diagram .node').first().waitFor();await g.page.locator('#fit-button').click().catch(()=>{});
       await g.rotulo(`${numero} · ${titulo}`);await g.wait(900);
-      if(await respuesta(id))await g.calcular();
+      if(await respuesta(id))await g.calcular().catch(async e=>{await g.page.screenshot({path:'/tmp/rec/fallo-'+id+'.png'});throw e;});
       await g.wait(1500);
     }
     await g.sinRotulo();
