@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 40.** Novedad de Online 0.67.0 sobre las advertencias de bombas sin caudal o con vapor.
+
 **Portal · revisión 39.** Novedad de Online 0.66.1 sobre la guía de los modos Simple y Avanzado.
 
 **Portal · revisión 38.** La guía en video suma el capítulo «Armar un proceso»: nuevo proyecto con agua e IAPWS-IF97, equipos arrastrados al diagrama, conexiones, condiciones y cálculo con DWSIM. Los ocho capítulos se sirven desde packages.lemeit.ar/guia/v2.
@@ -88,6 +90,12 @@ Actualizar este historial en cada entrega y Ayuda → Acerca de cuando cambie la
 El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
+
+## 0.67.0 — 2026-12-10
+
+- Advertencias de resultado en bombas, en cualquier proceso y en los modos Simple y Avanzado. Si la entrada de una bomba llega con 0 kg/s (por ejemplo, la salida de líquido de un reactor cuando todo el producto es vapor), SimProX avisa que la potencia calculada no representa un bombeo real. Si la entrada contiene vapor según DWSIM (fracción molar de vapor mayor que cero), avisa que una bomba mueve líquidos, que el resultado puede no tener sentido físico (en un equipo real habría cavitación) y sugiere enfriar o condensar antes de bombear. Antes ambos casos se calculaban sin ningún aviso.
+- El aviso aparece en Balances (arriba y en la ficha del equipo), en el inspector del equipo y como un signo «!» sobre el símbolo en el diagrama; el mensaje al terminar el cálculo también lo menciona. Compresor y expansor muestran el mismo aviso si su entrada no tiene caudal; la alimentación con líquido ya la rechazaba el gateway.
+- Los datos salen de la corrida real de DWSIM, sin cambios en el gateway: con el ejemplo de formación de agua a 500 °C, la salida de líquido devuelve 0 kg/s; con agua a 101,325 kPa y fracción de vapor 0,3, la bomba calculaba sin protestar.
 
 ## 0.66.1 — 2026-12-10
 

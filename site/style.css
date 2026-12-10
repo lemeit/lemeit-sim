@@ -2757,3 +2757,10 @@ body[data-session-role="admin"] footer #cloud-user-label { display: none; }
 html[data-boot-guard]:not([data-ready]) body{visibility:hidden;animation:boot-reveal 0s linear 2.5s forwards}
 @keyframes boot-reveal{to{visibility:visible}}
 .services-toolbar #refresh{margin-right:auto}
+/* Advertencias de resultado de bombas y máquinas (caudal nulo, vapor en la bomba). */
+.machine-warnings{grid-column:1/-1;display:grid;gap:6px;margin:4px 0}
+.machine-warning{margin:0;padding:6px 8px;border-left:3px solid var(--spx-moderate);background:color-mix(in srgb,var(--spx-moderate) 12%,transparent);font-size:11px;line-height:1.45;display:grid;gap:2px}
+.machine-warning strong{color:var(--spx-moderate)}
+.machine-warning-hint{font-style:italic}
+.machine-warning-badge circle{fill:var(--spx-moderate);stroke:#fff;stroke-width:1.5}
+.machine-warning-badge text{fill:#fff;font:700 13px sans-serif;pointer-events:none}
