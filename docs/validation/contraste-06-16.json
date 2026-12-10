@@ -1,0 +1,378 @@
+{
+  "simulator": "SimProx",
+  "version": "0.65.3",
+  "engine": "DWSIM MCP 10.2.15",
+  "reference": "DWSIM Open Source instalado 10.2.15.0 · Automation3",
+  "method": "Procesos aislados por caso. DWXML exportado del caso de SimProX, con las corrientes de producto borradas antes de resolver, y recalculado por API de la instalación local. No son mediciones experimentales ni validación independiente del modelo físico.",
+  "utc": "2026-12-10T12:16:15.440283+00:00",
+  "tolerances_absolute": {
+    "temperature_K": 0.0001,
+    "pressure_Pa": 0.1,
+    "mass_flow_kg_s": 1e-08,
+    "enthalpy_kJ_kg": 0.0001,
+    "density_kg_m3": 0.001,
+    "mass_fraction": 1e-08,
+    "vapor_fraction": 1e-07,
+    "heat_kW": 0.0001
+  },
+  "cases": {
+    "06": {
+      "archivo": "MulticomponentBalance",
+      "titulo": "06 · Balance multicomponente con dos mezcladores y divisor",
+      "modelo": "NRTL",
+      "corrientes_de_producto_borradas": 4,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "M1 · Mezcla ternaria": {
+          "tipo": "Mixer",
+          "simprox_kW": -0.00015676906006431568,
+          "escritorio_kW": -0.00015676906006431568,
+          "fuente": "balance de entalpía de las corrientes"
+        },
+        "D1 · Divisor 60/40": {
+          "tipo": "Splitter",
+          "simprox_kW": 0.0,
+          "escritorio_kW": 0.0,
+          "fuente": "balance de entalpía de las corrientes"
+        },
+        "M2 · Mezcla final": {
+          "tipo": "Mixer",
+          "simprox_kW": -1.042138875195775e-10,
+          "escritorio_kW": -1.042138875195775e-10,
+          "fuente": "balance de entalpía de las corrientes"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true
+    },
+    "07": {
+      "archivo": "ConversionReactor",
+      "titulo": "Formación de agua · conversión",
+      "modelo": "Peng-Robinson (PR)",
+      "corrientes_de_producto_borradas": 2,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "Reactor": {
+          "tipo": "ConversionReactor",
+          "simprox_kW": -6836.902073575027,
+          "escritorio_kW": -6836.902073575027,
+          "fuente": "DeltaQ del reactor"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true
+    },
+    "08": {
+      "archivo": "EquilibriumReactor",
+      "titulo": "Síntesis de amoníaco · equilibrio",
+      "modelo": "Peng-Robinson (PR)",
+      "corrientes_de_producto_borradas": 2,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "Reactor": {
+          "tipo": "EquilibriumReactor",
+          "simprox_kW": -999.7362159025234,
+          "escritorio_kW": -999.7362159025234,
+          "fuente": "DeltaQ del reactor"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true
+    },
+    "09": {
+      "archivo": "ThermalNetwork",
+      "titulo": "09 · Red térmica de mezcla ternaria",
+      "modelo": "NRTL",
+      "corrientes_de_producto_borradas": 6,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "M1 · Mezcla inicial": {
+          "tipo": "Mixer",
+          "simprox_kW": 1.3401947995816954e-08,
+          "escritorio_kW": 1.3401947995816954e-08,
+          "fuente": "balance de entalpía de las corrientes"
+        },
+        "D1 · Reparto 65-35": {
+          "tipo": "Splitter",
+          "simprox_kW": 0.0,
+          "escritorio_kW": 0.0,
+          "fuente": "balance de entalpía de las corrientes"
+        },
+        "H1 · Calentamiento a 70 C": {
+          "tipo": "Heater",
+          "simprox_kW": 181.52568786355434,
+          "escritorio_kW": 181.52568786355434,
+          "fuente": "balance de entalpía de las corrientes"
+        },
+        "E1 · Enfriamiento a 15 C": {
+          "tipo": "Cooler",
+          "simprox_kW": -30.589542688691214,
+          "escritorio_kW": -30.589542688691214,
+          "fuente": "balance de entalpía de las corrientes"
+        },
+        "M2 · Recombinación": {
+          "tipo": "Mixer",
+          "simprox_kW": 6.331219992716797e-10,
+          "escritorio_kW": 6.331219992716797e-10,
+          "fuente": "balance de entalpía de las corrientes"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true
+    },
+    "10": {
+      "archivo": "AmmoniaBypass",
+      "titulo": "10 · Síntesis de amoníaco con bypass",
+      "modelo": "Peng-Robinson (PR)",
+      "corrientes_de_producto_borradas": 7,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "D1 · Reacción 80-20": {
+          "tipo": "Splitter",
+          "simprox_kW": 0.0,
+          "escritorio_kW": 0.0,
+          "fuente": "balance de entalpía de las corrientes"
+        },
+        "H1 · Precalentador": {
+          "tipo": "Heater",
+          "simprox_kW": 1164.4654835421177,
+          "escritorio_kW": 1164.4654835421177,
+          "fuente": "balance de entalpía de las corrientes"
+        },
+        "R1 · Equilibrio a 450 C": {
+          "tipo": "EquilibriumReactor",
+          "simprox_kW": -1084.89120399722,
+          "escritorio_kW": -1084.89120399722,
+          "fuente": "DeltaQ del reactor"
+        },
+        "E1 · Enfriador a 80 C": {
+          "tipo": "Cooler",
+          "simprox_kW": -980.3018509530119,
+          "escritorio_kW": -980.3018509530119,
+          "fuente": "balance de entalpía de las corrientes"
+        },
+        "M1 · Mezcla con bypass": {
+          "tipo": "Mixer",
+          "simprox_kW": -1.0813295148182078e-08,
+          "escritorio_kW": -1.0813295148182078e-08,
+          "fuente": "balance de entalpía de las corrientes"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true
+    },
+    "11": {
+      "archivo": "FlashDrum",
+      "titulo": "11 · Separación flash agua–etanol · NRTL",
+      "modelo": "NRTL",
+      "corrientes_de_producto_borradas": 3,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "H1 · Calentador": {
+          "tipo": "Heater",
+          "simprox_kW": 1055.8241767609231,
+          "escritorio_kW": 1055.8241767609231,
+          "fuente": "balance de entalpía de las corrientes"
+        },
+        "V1 · Separador flash": {
+          "tipo": "Separator",
+          "simprox_kW": -0.00757375494936241,
+          "escritorio_kW": -0.00757375494936241,
+          "fuente": "balance de entalpía de las corrientes"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true
+    },
+    "12": {
+      "archivo": "PumpValve",
+      "titulo": "12 · Bombeo y expansión de agua",
+      "modelo": "Steam Tables (IAPWS-IF97)",
+      "corrientes_de_producto_borradas": 2,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "P1 · Bomba": {
+          "tipo": "Pump",
+          "simprox_kW": 0.5331405595454299,
+          "escritorio_kW": 0.5331405595454299,
+          "fuente": "balance de entalpía de las corrientes"
+        },
+        "V1 · Válvula": {
+          "tipo": "Valve",
+          "simprox_kW": 9.314170767993346e-08,
+          "escritorio_kW": 9.314170767993346e-08,
+          "fuente": "balance de entalpía de las corrientes"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true
+    },
+    "13": {
+      "archivo": "HeatExchangerWater",
+      "titulo": "13 · Intercambio de calor entre dos corrientes de agua",
+      "modelo": "Steam Tables (IAPWS-IF97)",
+      "corrientes_de_producto_borradas": 2,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "HX1 · Intercambiador": {
+          "tipo": "HeatExchanger",
+          "simprox_kW": -3.3048405612134957e-07,
+          "escritorio_kW": -3.3048405612134957e-07,
+          "fuente": "balance de entalpía de las corrientes"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true
+    },
+    "14": {
+      "archivo": "CompressorNitrogen",
+      "titulo": "14 · Compresión adiabática de nitrógeno",
+      "modelo": "Peng-Robinson (PR)",
+      "corrientes_de_producto_borradas": 1,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "K1 · Compresor": {
+          "tipo": "Compressor",
+          "simprox_kW": 152.233190001056,
+          "escritorio_kW": 152.233190001056,
+          "fuente": "balance de entalpía de las corrientes"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true
+    },
+    "15": {
+      "archivo": "TankWater",
+      "titulo": "15 · Tanque de agua y tiempo de residencia",
+      "modelo": "Steam Tables (IAPWS-IF97)",
+      "corrientes_de_producto_borradas": 1,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "TK1 Tanque": {
+          "tipo": "Tank",
+          "simprox_kW": 7.716170102867181e-08,
+          "escritorio_kW": 7.716170102867181e-08,
+          "fuente": "balance de entalpía de las corrientes"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true
+    },
+    "16": {
+      "archivo": "ExpanderNitrogen",
+      "titulo": "16 · Expansión adiabática de nitrógeno",
+      "modelo": "Peng-Robinson (PR)",
+      "corrientes_de_producto_borradas": 1,
+      "max_abs_difference": {
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "mass_flow_kg_s": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "density_kg_m3": 0.0,
+        "mass_fraction": 0.0,
+        "vapor_fraction": 0.0,
+        "heat_kW": 0.0
+      },
+      "unidades": {
+        "X1 Expansor": {
+          "tipo": "Expander",
+          "simprox_kW": -66.61794603459799,
+          "escritorio_kW": -66.61794603459799,
+          "fuente": "balance de entalpía de las corrientes"
+        }
+      },
+      "incumplimientos": [],
+      "cumple": true
+    }
+  }
+}
