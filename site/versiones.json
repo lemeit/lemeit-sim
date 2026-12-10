@@ -1850,6 +1850,13 @@
    "resumen": "Dos ejemplos nuevos para usar los reactores cinéticos por separado, tomados de las tareas de los tutoriales de DWSIM (Spoken Tutorial, IIT Bombay,…"
   },
   {
+   "id": "0.69.0",
+   "rama": "online",
+   "fecha": "2026-12-10",
+   "padre": "0.68.0",
+   "resumen": "Dos ejemplos más, 26 (CSTR) y 27 (PFR), con la hidratación de óxido de etileno a etilenglicol (primer orden, k = 0,005 s⁻¹, ley de Raoult).…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

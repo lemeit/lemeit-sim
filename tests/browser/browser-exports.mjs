@@ -55,15 +55,15 @@ test('Guía: índice completo y navegación fija en pantallas anchas y angostas'
   const pager=guide.locator('.guide-pager');
   const search=guide.getByRole('searchbox',{name:'Buscar ejercicio'});
   await index.getByRole("link").first().waitFor();
-  assert.equal(await index.getByRole('link').count(),25);
+  assert.equal(await index.getByRole('link').count(),27);
   assert.equal(await guide.getByRole('button',{name:'Redimensionar ventana'}).count(),0);
   for(const size of [{width:1280,height:800},{width:390,height:680}]){
     await page.setViewportSize(size);
     const before=await pager.boundingBox();
-    await index.getByRole('link',{name:/24 · CSTR de segundo orden/}).click();
-    assert.match(await guide.locator('#guide-current').textContent(),/^24 ·/);
+    await index.getByRole('link',{name:/26 · CSTR · etilenglicol/}).click();
+    assert.match(await guide.locator('#guide-current').textContent(),/^26 ·/);
     await guide.locator('#guide-next').click();
-    assert.match(await guide.locator('#guide-current').textContent(),/^25 ·/);
+    assert.match(await guide.locator('#guide-current').textContent(),/^27 ·/);
     assert.equal(await guide.locator('#guide-next').getAttribute('aria-disabled'),'true');
     assert.ok(await reader.evaluate(node=>node.scrollTop>0));
     assert.deepEqual(await pager.boundingBox(),before);
@@ -1572,7 +1572,7 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const numeric=page.getByText('Por número',{exact:true});
   await numeric.click();
   const numbers=await numeric.locator('..').locator('button').allTextContents();
-  assert.deepEqual(numbers.map(label=>Number(label.split(' · ')[0])),Array.from({length:25},(_,i)=>i+1));
+  assert.deepEqual(numbers.map(label=>Number(label.split(' · ')[0])),Array.from({length:27},(_,i)=>i+1));
   await page.locator('#examples-menu > summary').click();
   assert.equal(await page.locator('.app-header .command-bar').count(),1);
   assert.match(await page.locator('#simple-add').evaluate(el=>getComputedStyle(el).fontFamily),/BlinkMacSystemFont/);
