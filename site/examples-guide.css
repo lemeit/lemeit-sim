@@ -151,3 +151,12 @@ td:first-child, th:first-child { text-align: left; }
   .guide-reader h1 { font-size: 22px; }
   .exercise-content { padding-inline: 10px; }
 }
+
+.guide-download-notice {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30;
+  max-width: min(560px, calc(100vw - 24px)); margin: 0; padding: 9px 14px;
+  border: 1px solid var(--spx-border); border-radius: var(--spx-radius-sm, 6px);
+  background: var(--spx-surface); color: var(--spx-text);
+  box-shadow: var(--spx-shadow, 0 6px 20px rgba(0, 0, 0, .18)); font-size: 14px; line-height: 1.35;
+}
+.guide-download-notice[hidden] { display: none; }
