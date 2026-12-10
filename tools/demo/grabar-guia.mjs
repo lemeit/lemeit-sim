@@ -52,14 +52,14 @@ const server=createServer(async (req,res)=>{
       return json(res,r[clave].body,r[clave].status);
     }
     if(path.startsWith('/api/'))return json(res,{error:'Operación no disponible.'},404);
-    if(path.startsWith('/guia-local/')){const f=path.slice(12);if(!/^[\w.-]+$/.test(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':types[f.split('.').at(-1)]});return res.end(await readFile(new URL(f,salida)));}
+    if(path.startsWith('/guia-local/')){const f=path.slice(12);if(!/^[\w.-]+$/.test(f))return res.writeHead(404).end();const datos=await readFile(new URL(f,salida));res.writeHead(200,{'Content-Type':types[f.split('.').at(-1)]});return res.end(datos);}
     if(path==='/'){path='/portada.html';}
     if(path==='/online'){if(!estado.sesion){res.writeHead(302,{Location:'/acceso.html?next=%2Fonline'});return res.end();}path='/index.html';}
     if(!/^\/[\w./-]+$/.test(path)||path.includes('..'))return res.writeHead(404).end();
     let body=await load('site'+path);
     if(path==='/portada.html')body=body.toString().replaceAll('https://packages.lemeit.ar/guia/v2/','/guia-local/');
     res.writeHead(200,{'Content-Type':types[path.split('.').at(-1)]??'application/octet-stream'});res.end(body);
-  }catch{res.writeHead(404).end();}
+  }catch{if(!res.headersSent)res.writeHead(404);res.end();}
 });
 server.listen(0,'127.0.0.1');await once(server,'listening');
 const base=`http://127.0.0.1:${server.address().port}`;
