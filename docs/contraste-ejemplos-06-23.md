@@ -91,7 +91,7 @@ python tools/probar_modelos.py --engine-root "C:\GitHub\lemeit-sim\.local\runtim
 
 ## Casos difíciles, segunda corrida (10/12/2026)
 
-`python tools/casos_dificiles.py --engine-root .local/runtime --output .local/validation/casos-dificiles-2` (19 variantes).
+`python tools/casos_dificiles.py --engine-root .local/runtime --output .local/validation/casos-dificiles-2` (19 variantes). Informe completo: [casos-dificiles.json](validation/casos-dificiles.json), generado con SimProX 0.65.3. Los tiempos de SimProX van de 2 a 10 s, salvo D3, que no terminó.
 
 - S1–S3, R1, R3–R6, D1, D2, D4 y K1–K5: SimProX y escritorio convergen y coinciden. S4 (reflujo bajo el mínimo) falla en ambos con mensaje claro.
 - D1 (azeótropo etanol–agua con la shortcut) converge en los dos: el método abreviado asume volatilidad relativa constante, así que entrega un número aunque la pureza pedida sea inalcanzable. La coincidencia no prueba que el resultado sea realista.
