@@ -79,6 +79,9 @@ El motor DWSIM conserva su propio número de versión.
 
 - En modo Simple, el inspector usa tamaños de texto y alturas de controles uniformes.
 - En la columna rigurosa con condensador parcial, la salida 3 de vapor nace en el codo del tubo de cabeza y sale hacia la derecha.
+- En los reactores CSTR la alimentación entra por la tapa y el producto sale por la pared baja, y los puertos tocan el recipiente. Los globos de conversión de CSTR y PFR apuntan al recipiente y no se apoyan sobre las corrientes.
+- El botón de copiar del Diagnóstico y de los estados de motores pasa de la barra de título a la zona de acciones («Copiar consola», «Copiar estado»).
+- El gateway admite `--exchange-dir`: en Debian, con servicios aislados, permite calcular columnas y reactores cinéticos. Requiere configuración única (ver operación local).
 - Los globos de resultado se ubican fuera del símbolo y buscan evitar corrientes y rótulos. El globo de Qc y Qr apunta al condensador. El Ejemplo 22 alinea la corriente de destilado con su puerto.
 
 ## 0.65.3 — 2026-12-09
