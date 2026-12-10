@@ -3,7 +3,9 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 42.** La novedad de las bombas menciona Explorar proceso y la bomba alimentada solo con vapor (Online 0.68.1).
+**Portal · revisión 43.** La novedad de las bombas menciona Explorar proceso y la bomba alimentada solo con vapor (Online 0.69.1).
+
+**Portal · revisión 42.** Novedad de Online 0.69.0 sobre los ejemplos 26 y 27 de CSTR y PFR.
 
 **Portal · revisión 41.** Novedad de Online 0.68.0 sobre los ejemplos separados de CSTR y PFR y el retiro del reactor de polimerización.
 
@@ -95,10 +97,17 @@ El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
 
-## 0.68.1 — 2026-12-10
+## 0.69.1 — 2026-12-10
 
 - Modo Simple: el aviso de bomba sin caudal o con vapor también aparece en **Explorar proceso**, arriba de la etapa del equipo y antes de «Ver resultado». En Simple el panel del explorador reemplaza al inspector, por lo que el aviso no se veía al recorrer el proceso.
 - Cuando la entrada de una bomba es todo vapor, DWSIM no resuelve el proceso y devolvía un mensaje en inglés («The inlet stream carries no liquid…»). Ahora el mensaje se muestra en español y el aviso «Bomba alimentada solo con vapor» aparece también en el inspector de la bomba, en Balances y con el «!» sobre el símbolo, en ambos modos. Lo mismo para «vapor en la succión de la bomba» y «líquido en la entrada del compresor». Sin cambios en el gateway.
+
+## 0.69.0 — 2026-12-10
+
+- Dos ejemplos más, 26 (CSTR) y 27 (PFR), con la hidratación de óxido de etileno a etilenglicol (primer orden, k = 0,005 s⁻¹, ley de Raoult). Reproducen archivos DWSIM publicados por el proyecto FOSSEE del IIT Bombay, y la guía cita la fuente y compara los resultados. Complementan los casos 24 y 25, que parten de las tareas de los tutoriales de DWSIM.
+- Caso 26 · CSTR en fase líquida (experimento 6 del Process Simulation Lab de SASTRA, Lab Migration de FOSSEE): 2 m³ isotérmico a 55 °C. DWSIM 10.2.15 da 58,20 % de conversión con τ = 278,5 s; la fuente (DWSIM 5.7) informa 58,99 % con τ = 287,7 s. La diferencia viene de la densidad del líquido; con cada τ, X = kτ/(1 + kτ) reproduce cada resultado.
+- Caso 27 · PFR en fase vapor (flowsheet «Ethylene Glycol Production» de FOSSEE): 350 m³ con salida a 420 K. DWSIM 10.2.15 da 41,68 % con τ = 107,9 s; la fuente (DWSIM 5.5) informa 41,99 % con el mismo τ.
+- Las actividades proponen volúmenes, reactores en serie y el cambio de modo térmico; cada valor citado se calculó con el motor real. Sonda: `tools/probe_ejemplos_26_27.py`. Sin cambios en el gateway.
 
 ## 0.68.0 — 2026-12-10
 

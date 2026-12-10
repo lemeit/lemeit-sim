@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "title": "25 · PFR · etilenglicol en fase vapor",
+  "compounds": [
+    "Ethylene oxide",
+    "Water",
+    "Ethylene glycol"
+  ],
+  "model": "Raoult's Law",
+  "nodes": [
+    {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Alimentación",
+      "temperature_C": 116.86,
+      "pressure_kPa": 100,
+      "flow_basis": "molar",
+      "molar_flow": 100,
+      "composition": {
+        "Ethylene oxide": 0.2,
+        "Water": 0.8,
+        "Ethylene glycol": 0
+      },
+      "composition_basis": "molar",
+      "x": 60,
+      "y": 150
+    },
+    {
+      "id": "pfr",
+      "type": "PFR",
+      "name": "R-301 · PFR",
+      "stoichiometry": {
+        "Ethylene oxide": -1,
+        "Water": -1,
+        "Ethylene glycol": 1
+      },
+      "base_compound": "Ethylene oxide",
+      "phase": "Mixture",
+      "orders": {
+        "Ethylene oxide": 1,
+        "Water": 0,
+        "Ethylene glycol": 0
+      },
+      "A": 0.005,
+      "Ea_kJ_mol": 0,
+      "thermal_mode": "temperature",
+      "outlet_C": 146.85,
+      "length_m": 10,
+      "diameter_m": 6.6756,
+      "tubes": 1,
+      "x": 330,
+      "y": 150
+    },
+    {
+      "id": "prod",
+      "type": "MaterialStream",
+      "name": "P1 · Producto",
+      "x": 640,
+      "y": 150
+    }
+  ],
+  "edges": [
+    {
+      "from": "feed",
+      "to": "pfr",
+      "fromPort": "out",
+      "toPort": "in"
+    },
+    {
+      "from": "pfr",
+      "to": "prod",
+      "fromPort": "out",
+      "toPort": "in"
+    }
+  ]
+}
