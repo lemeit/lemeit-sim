@@ -1,0 +1,155 @@
+"""Contrastar los ejemplos estacionarios 06 a 16 con DWSIM de escritorio (Automation3).
+
+Para cada caso: SimProX calcula con el motor MCP, se exporta el proceso resultante a DWXML,
+DWSIM de escritorio lo abre y lo recalcula con su API, y se comparan corrientes y balances
+con las mismas variables y tolerancias de los casos 01 a 05 (tools/validate_examples.py).
+
+No reemplaza una validación independiente del modelo físico: el DWXML sale del propio caso de
+SimProX, igual que en los casos 01 a 05. Los ejemplos 17 a 23 (recirculación, tanque dinámico,
+columnas y cinética) requieren otro tratamiento y no se procesan aquí.
+
+Uso (Windows, PowerShell 7 sobre .NET 10, DWSIM 10.2.15 instalado y carpeta de salida nueva):
+    python tools/contrastar_ejemplos.py --engine-root .local/runtime --output .local/validation/contraste-06-16
+    python tools/contrastar_ejemplos.py --engine-root .local/runtime --output .local/validation/solo-11 --casos 11
+"""
+import argparse, json, math, os, subprocess, sys, xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'tools'))
+from server import IsolatedEngine, simulate  # noqa: E402
+from validate_examples import TOL, read_desktop  # noqa: E402
+
+DIRECTOS = {
+    '06': 'MulticomponentBalance', '07': 'ConversionReactor', '08': 'EquilibriumReactor',
+    '09': 'ThermalNetwork', '10': 'AmmoniaBypass', '11': 'FlashDrum', '12': 'PumpValve',
+    '13': 'HeatExchangerWater', '14': 'CompressorNitrogen', '15': 'TankWater', '16': 'ExpanderNitrogen',
+}
+HEAT_TOL_KW = 1e-4
+
+
+class CapturaXml:
+    """Envuelve el motor y guarda el DWXML del proceso justo antes de cerrarlo."""
+    def __init__(self, engine):
+        self.engine, self.xml, self.truncated = engine, None, False
+
+    def __getattr__(self, name):
+        return getattr(self.engine, name)
+
+    def call(self, tool, **arguments):
+        if tool == 'dwsim_flowsheet_close' and self.xml is None and not self.truncated:
+            exported = self.engine.call('dwsim_flowsheet_get_xml', flowsheet_id=arguments['flowsheet_id'])
+            if exported.get('truncated'): self.truncated = True
+            else: self.xml = exported['xml']
+        return self.engine.call(tool, **arguments)
+
+
+def read_units(path):
+    """Calor DeltaQ de los equipos que lo informan (reactores), por nombre visible."""
+    root = ET.parse(path).getroot()
+    tags = {g.findtext('Name'): g.findtext('Tag') for g in root.findall('./GraphicObjects/GraphicObject')}
+    units = {}
+    for obj in root.findall('./SimulationObjects/SimulationObject'):
+        if obj.find('DeltaQ') is not None and obj.findtext('Name') in tags:
+            units[tags[obj.findtext('Name')]] = float(obj.findtext('DeltaQ'))
+    return units
+
+
+def comparar(graph, engine, desktop, desktop_units):
+    """Devuelve diferencias máximas y la lista de incumplimientos; no se detiene en el primero."""
+    maxima = {key: 0.0 for key in TOL}
+    maxima['heat_kW'] = 0.0
+    fallas = []
+    for node in graph['nodes']:
+        if node['type'] != 'MaterialStream': continue
+        a, b = engine['streams'][node['id']], desktop.get(node['name'])
+        if b is None:
+            fallas.append(f"{node['name']}: no está en el archivo de DWSIM de escritorio"); continue
+        for key in ('temperature_K', 'pressure_Pa', 'mass_flow_kg_s', 'enthalpy_kJ_kg', 'density_kg_m3'):
+            value = a[key] if key in a else a['phases'][0][key]
+            difference = abs(value - b[key]); maxima[key] = max(maxima[key], difference)
+            if not math.isfinite(difference) or difference > TOL[key]:
+                fallas.append(f"{node['name']}: {key} difiere en {difference:.3g} (tolerancia {TOL[key]})")
+        vapor = next((p['fraction'] for p in a['phases'] if p.get('name') == 'Vapor'), 0)
+        difference = abs(vapor - b['vapor_fraction']); maxima['vapor_fraction'] = max(maxima['vapor_fraction'], difference)
+        if not math.isfinite(difference) or difference > TOL['vapor_fraction']:
+            fallas.append(f"{node['name']}: fracción de vapor difiere en {difference:.3g}")
+        for compound in graph['compounds']:
+            difference = abs(a['phases'][0]['compounds'][compound]['mass_fraction'] - b['composition'][compound])
+            maxima['mass_fraction'] = max(maxima['mass_fraction'], difference)
+            if not math.isfinite(difference) or difference > TOL['mass_fraction']:
+                fallas.append(f"{node['name']}: fracción másica de {compound} difiere en {difference:.3g}")
+    by_id = {n['id']: n for n in graph['nodes']}
+    unidades = {}
+    for balance in engine['balances']:
+        node = by_id[balance['id']]
+        ins = [desktop[by_id[e['from']]['name']] for e in graph['edges'] if e['to'] == node['id'] and e['from'] in by_id and by_id[e['from']]['type'] == 'MaterialStream']
+        outs = [desktop[by_id[e['to']]['name']] for e in graph['edges'] if e['from'] == node['id'] and e['to'] in by_id and by_id[e['to']]['type'] == 'MaterialStream']
+        if balance['reactive']:
+            reference = desktop_units.get(node['name'])
+            fuente = 'DeltaQ del reactor'
+            if reference is None:
+                fallas.append(f"{node['name']}: DWSIM de escritorio no informó DeltaQ"); continue
+        else:
+            reference = sum(s['mass_flow_kg_s'] * s['enthalpy_kJ_kg'] for s in outs) - sum(s['mass_flow_kg_s'] * s['enthalpy_kJ_kg'] for s in ins)
+            fuente = 'balance de entalpía de las corrientes'
+        difference = abs(reference - balance['heat_to_fluid_kW']); maxima['heat_kW'] = max(maxima['heat_kW'], difference)
+        if not math.isfinite(difference) or difference > HEAT_TOL_KW:
+            fallas.append(f"{node['name']}: potencia térmica difiere en {difference:.3g} kW ({fuente})")
+        unidades[node['name']] = {'tipo': node['type'], 'simprox_kW': balance['heat_to_fluid_kW'], 'escritorio_kW': reference, 'fuente': fuente}
+    return {'max_abs_difference': maxima, 'unidades': unidades, 'incumplimientos': fallas, 'cumple': not fallas}
+
+
+def elegir(texto):
+    if not texto: return list(DIRECTOS)
+    elegidos = []
+    for token in texto.split(','):
+        token = token.strip().zfill(2)
+        if token not in DIRECTOS: raise SystemExit(f'Caso {token} no procesable aquí. Disponibles: ' + ', '.join(DIRECTOS))
+        elegidos.append(token)
+    return elegidos
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--engine-root', required=True)
+    p.add_argument('--desktop-root', default=str(Path(os.environ.get('LOCALAPPDATA', '')) / 'Programs/DWSIM'))
+    p.add_argument('--output', required=True, help='Carpeta nueva; se rechaza si ya contiene referencias.')
+    p.add_argument('--casos', default='', help='Números separados por coma (por ejemplo 06,11). Por defecto 06 a 16.')
+    args = p.parse_args()
+    output = Path(args.output).resolve()
+    if output.exists() and any(output.iterdir()): raise SystemExit('La carpeta de salida ya existe y no está vacía; usar una nueva para no sobrescribir referencias.')
+    output.mkdir(parents=True, exist_ok=True)
+    report = {
+        'simulator': 'SimProx', 'version': json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version'],
+        'engine': 'DWSIM MCP 10.2.15', 'reference': 'DWSIM Open Source instalado 10.2.15.0 · Automation3',
+        'method': 'Procesos aislados por caso. DWXML exportado del caso de SimProX y recalculado por API de la instalación local. No son mediciones experimentales ni validación independiente del modelo físico.',
+        'utc': datetime.now(timezone.utc).isoformat(), 'tolerances_absolute': {**TOL, 'heat_kW': HEAT_TOL_KW}, 'cases': {},
+    }
+    for numero in elegir(args.casos):
+        key = DIRECTOS[numero]
+        graph = json.loads((ROOT / f'site/examples/{key}.json').read_text(encoding='utf-8'))
+        try:
+            with IsolatedEngine(args.engine_root) as engine:
+                capture = CapturaXml(engine)
+                resultado = simulate(capture, graph)
+            if capture.truncated or not capture.xml: raise RuntimeError('El motor no entregó el DWXML completo del proceso.')
+            source = output / f'{numero}-{key}.dwxml'; source.write_text(capture.xml, encoding='utf-8')
+            dest = output / f'{numero}-{key}-referencia.dwxml'
+            run = subprocess.run(['pwsh', '-NoProfile', '-File', str(ROOT / 'tools/run-desktop-reference.ps1'), '-InputFile', str(source), '-OutputFile', str(dest), '-DesktopHome', args.desktop_root], capture_output=True, text=True)
+            if run.returncode: raise RuntimeError((run.stdout + run.stderr).strip()[:600])
+            comparacion = comparar(graph, resultado, read_desktop(dest), read_units(dest))
+            report['cases'][numero] = {'archivo': key, 'titulo': graph['title'], 'modelo': graph['model'], **comparacion}
+            print(f"{numero} {key}: {'OK' if comparacion['cumple'] else 'DIFERENCIAS'}", flush=True)
+            for texto in comparacion['incumplimientos']: print('   -', texto, flush=True)
+        except Exception as error:  # el caso se informa y se sigue con el resto
+            report['cases'][numero] = {'archivo': key, 'titulo': graph.get('title', key), 'cumple': False, 'error': str(error)[:600]}
+            print(f'{numero} {key}: ERROR · {str(error)[:200]}', flush=True)
+    (output / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+    sys.exit(0 if all(c['cumple'] for c in report['cases'].values()) else 1)
+
+
+if __name__ == '__main__':
+    main()
