@@ -117,6 +117,7 @@ def local_engine_executable(root):
     return root / 'dwsim-mcp' if sys.platform == 'linux' else root / 'server' / 'dwsim-mcp.exe'
 
 
+TIMEOUT_HINT = ' Si el proceso tiene una columna rigurosa, probá con menos etapas o con menos reflujo.'
 JOB_LIMIT_S = 45  # límite total de un trabajo del motor; las herramientas de validación pueden subirlo para medir
 
 
@@ -144,8 +145,8 @@ class IsolatedEngine(Engine):
             self.process.stdin.flush()
             line = self.process.stdout.readline()
         except (OSError, ValueError) as exc:
-            raise RuntimeError(f'El trabajo terminó o alcanzó su tiempo máximo de {JOB_LIMIT_S} segundos.') from exc
-        if not line: raise RuntimeError(f'DWSIM terminó el trabajo o alcanzó el límite de {JOB_LIMIT_S} segundos.')
+            raise RuntimeError(f'El trabajo terminó o alcanzó su tiempo máximo de {JOB_LIMIT_S} segundos.' + TIMEOUT_HINT) from exc
+        if not line: raise RuntimeError(f'DWSIM terminó el trabajo o alcanzó el límite de {JOB_LIMIT_S} segundos.' + TIMEOUT_HINT)
         try: text = line.decode('utf-8')
         except UnicodeDecodeError:
             import ctypes

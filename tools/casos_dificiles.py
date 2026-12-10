@@ -93,6 +93,9 @@ VARIANTES = [
     ('D1', 'ShortcutColumn', 'Etanol–agua (azeótropo) con la shortcut: pureza inalcanzable en la práctica', azeotropo_shortcut),
     ('D2', 'RigorousColumn', 'Etanol–agua (azeótropo), NRTL, 30 etapas, destilado cerca del límite azeotrópico', azeotropo_riguroso),
     ('D3', 'RigorousColumn', 'Benceno–ciclohexano (ebullición casi igual), PR, 40 etapas, reflujo 10', ebullicion_cercana),
+    ('D3a', 'RigorousColumn', 'D3 con 20 etapas y reflujo 3 (aísla etapas y reflujo)', lambda g: (ebullicion_cercana(g), poner(g, ('RigorousColumn',), stages=20, feed_stage=10, condenser_value=3))),
+    ('D3b', 'RigorousColumn', 'D3 con reflujo 3 y 40 etapas (aísla el reflujo)', lambda g: (ebullicion_cercana(g), poner(g, ('RigorousColumn',), condenser_value=3))),
+    ('D3c', 'RigorousColumn', 'Benceno–tolueno con PR, 40 etapas y reflujo 10 (aísla la mezcla)', lambda g: (g.update(model='Peng-Robinson (PR)'), poner(g, ('RigorousColumn',), stages=40, feed_stage=20, condenser_value=10))),
     ('D4', 'RigorousColumn', 'Ternaria metanol–etanol–agua, NRTL, 30 etapas', ternaria),
     ('K1', 'KineticReactors', 'Reacción muy rápida (A = 1e3)', lambda g: cinetica(g, A=1e3)),
     ('K2', 'KineticReactors', 'Reacción muy lenta (A = 1e-9)', lambda g: cinetica(g, A=1e-9)),
@@ -158,7 +161,9 @@ def main():
             fila['simprox'] = {'estado': 'ok', 'segundos': round(time.time() - inicio, 1)}
         except Exception as error:
             fila['simprox'] = {'estado': clasificar(error), 'segundos': round(time.time() - inicio, 1), 'mensaje': str(error)[:300]}
-        if fila['simprox']['estado'] in ('ok', 'sin_convergencia', 'tiempo_agotado') and captura and captura.xml and not captura.truncated:
+        if fila['simprox']['estado'] == 'tiempo_agotado':
+            fila['escritorio_omitido'] = 'SimProX no terminó: el DWXML capturado puede estar incompleto y no sirve como referencia'
+        elif fila['simprox']['estado'] in ('ok', 'sin_convergencia') and captura and captura.xml and not captura.truncated:
             try:
                 limpio, _ = ce.borrar_salidas(captura.xml, graph)
                 entrada = output / f'{ident}.dwxml'; entrada.write_text("<?xml version='1.0' encoding='utf-8'?>\n" + limpio, encoding='utf-8')
@@ -174,7 +179,7 @@ def main():
                         fila['escritorio_ajustado'] = escritorio(entrada2, output / f'{ident}-escritorio-ajustado.dwxml', args.desktop_root)
             except Exception as error:
                 fila['escritorio'] = {'converge': False, 'mensaje': 'No se pudo preparar el archivo para escritorio: ' + str(error)[:300]}
-        if fila['simprox']['estado'] in ('ok', 'sin_convergencia', 'tiempo_agotado') and 'escritorio' not in fila:
+        if fila['simprox']['estado'] in ('ok', 'sin_convergencia') and 'escritorio' not in fila:
             fila['escritorio_omitido'] = 'DWXML truncado por el motor' if captura and captura.truncated else 'el motor no entregó el DWXML'
         informe['variantes'][ident] = fila
         escritorio_txt = ('— (' + fila['escritorio_omitido'] + ')' if 'escritorio_omitido' in fila else '—') if 'escritorio' not in fila else ('converge' if fila['escritorio']['converge'] else 'no converge')

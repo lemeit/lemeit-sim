@@ -101,6 +101,8 @@ El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
 
+- Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
+
 ## 0.70.1 — 2026-12-10
 
 - **Diagnóstico accesible en modo Simple.** El aviso de error decía «Más detalles en Herramientas → Diagnóstico», pero en Simple no existe el menú Herramientas. Ahora, cuando el cálculo falla por algo que no se explica solo (motor, conexión, convergencia), el aviso trae el enlace **Ver detalle**, que abre Diagnóstico sin cambiar de modo. Ningún mensaje pide pasar a Avanzado.
