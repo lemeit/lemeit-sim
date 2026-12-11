@@ -35,7 +35,7 @@ globalThis.SimExamplesBrowser=(()=>{
     section.addEventListener('toggle',()=>{if(section.open)for(const other of quick.querySelectorAll('details'))if(other!==section)other.open=false;});
    }
   }
-  // En Simple (0.77.0) solo se listan los ejemplos que se calculan en Simple.
+  // En Simple (0.78.0) solo se listan los ejemplos que se calculan en Simple.
   const simpleView=()=>document.body?.dataset?.workspaceView==='simple';
   function refresh(){let count=0;const visible=rows.filter(row=>!(simpleView()&&row.dataset.mode==='avanzado'));for(const row of rows){row.hidden=!visible.includes(row)||!matches({number:row.dataset.number,category:row.dataset.category,text:row.textContent},search.value,filter);if(!row.hidden)count++;}document.getElementById('examples-count').textContent=count+' de '+visible.length+' ejemplos'+(simpleView()&&visible.length<rows.length?' · los demás, en Avanzado':'');document.getElementById('examples-empty').hidden=count!==0;}
   // Los filtros de categoría sin ejemplos visibles (p. ej. Reactores en Simple) se ocultan.

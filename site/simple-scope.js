@@ -1,4 +1,4 @@
-/* Alcance del modo Simple (0.77.0): qué equipos y opciones se calculan en Simple.
+/* Alcance del modo Simple (0.78.0): qué equipos y opciones se calculan en Simple.
    Un proyecto que usa algo de afuera se abre y se ve igual, pero para calcularlo hay que pasar a Avanzado.
    Los ejemplos que lo requieren solo aparecen en Avanzado. */
 'use strict';

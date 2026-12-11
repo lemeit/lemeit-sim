@@ -1,6 +1,6 @@
 # Modo Simple y modo Avanzado
 
-Guía vigente desde SimProX Online 0.66.1, actualizada en 0.77.0. Se armó a partir de lo que el código del editor muestra u oculta en cada modo (`site/simple-view.js`, `site/simple-view.css`, `site/app.js`) y se comprobó en el navegador. La versión para estudiantes está en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
+Guía vigente desde SimProX Online 0.66.1, actualizada en 0.78.0. Se armó a partir de lo que el código del editor muestra u oculta en cada modo (`site/simple-view.js`, `site/simple-view.css`, `site/app.js`) y se comprobó en el navegador. La versión para estudiantes está en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
 
 ## En pocas palabras
 
@@ -16,7 +16,7 @@ Simple no es una versión recortada del cálculo: el motor es el mismo y los res
 - El interruptor **Simple | Avanzado** está en la cabecera, a la derecha. También se cambia con **Alt + Mayús + V**.
 - El editor abre en **Simple**. Los enlaces que abren solo el diagrama o solo los resultados en otra ventana usan Avanzado.
 - Cambiar de modo **no pierde nada**: conserva el proyecto, el zoom y la última corrida.
-- Desde 0.77.0, **Simple calcula solo lo que ofrece**. Si el proyecto tiene un equipo que no está en la biblioteca de Simple (reactores, intercambiador, expansor, columna rigurosa, bloques lógicos), régimen dinámico o un equipo con una opción avanzada (por ejemplo, un calentador especificado por calor), en Simple se ve y se edita, pero **Calcular** no lo envía al motor: avisa «Este proyecto usa funciones del modo Avanzado (…). En Simple se puede ver y editar, pero para calcularlo pasá a Avanzado.» con el botón **Pasar a Avanzado**. La ficha del equipo con opciones avanzadas muestra además «Este equipo usa opciones avanzadas. Pasá a «Avanzado» para verlas o editarlas».
+- Desde 0.78.0, **Simple calcula solo lo que ofrece**. Si el proyecto tiene un equipo que no está en la biblioteca de Simple (reactores, intercambiador, expansor, columna rigurosa, bloques lógicos), régimen dinámico o un equipo con una opción avanzada (por ejemplo, un calentador especificado por calor), en Simple se ve y se edita, pero **Calcular** no lo envía al motor: avisa «Este proyecto usa funciones del modo Avanzado (…). En Simple se puede ver y editar, pero para calcularlo pasá a Avanzado.» con el botón **Pasar a Avanzado**. La ficha del equipo con opciones avanzadas muestra además «Este equipo usa opciones avanzadas. Pasá a «Avanzado» para verlas o editarlas».
 - Una conexión que ya existe (por ejemplo, la corriente de energía de una bomba) se sigue viendo en Simple.
 
 ## Qué se ve en cada modo
@@ -49,16 +49,16 @@ En Simple, cada equipo usa la especificación de la primera columna. En Avanzado
 | Calentador y enfriador | Temperatura de salida | Calor agregado o retirado, aumento o descenso de temperatura, fracción de vapor de salida; caída de presión |
 | Válvula | Presión de salida | Caída de presión; coeficiente Kv y apertura (líquido) |
 | Divisor | Fracción hacia la salida 1 | Caudal másico o caudal molar de la salida 1 |
-| Mezclador | Presión: la menor de las entradas | Presión mínima, promedio o máxima de las entradas |
+| Mezclador | Presión: la menor de las entradas; dilución: elige el agua de dilución y la concentración de salida de sólidos, y calcula su caudal (desde 0.77.0) | Presión mínima, promedio o máxima de las entradas |
 | Bomba | Presión de salida y eficiencia | Aumento de presión o potencia requerida; **corriente de energía opcional** (potencia de eje, desde 0.66.0) |
 | Compresor | Presión de salida y eficiencia isentrópica | Aumento de presión, relación de presiones o potencia requerida; camino **politrópico**; corriente de energía |
 | Expansor | Presión de salida y eficiencia isentrópica | Caída de presión o potencia generada; corriente de energía |
 | Intercambiador | Calor intercambiado | Temperatura de salida caliente o fría, o **área y coeficiente global U** con sentido del flujo; caída de presión por lado |
-| Evaporador | Presión de operación y concentración final de sólidos (desde 0.76.0) | Calor entregado o temperatura de operación |
+| Evaporador | Presión de operación y concentración final de sólidos (desde 0.76.0) o agua evaporada (desde 0.77.0) | Calor entregado o temperatura de operación |
 | Reactores de conversión y de equilibrio | Temperatura de salida | Isotérmico; adiabático (solo conversión); caída de presión |
 | Ajuste y Especificación | No están en la biblioteca | Despejan una variable de diseño (Ajuste) o fijan y = a·x + b entre dos variables (Especificación) |
 
-Desde 0.74.0 la biblioteca de Simple ofrece solo los equipos básicos y la columna shortcut (0.77.0 suma de nuevo la corriente de energía). Un proyecto que ya tiene una columna rigurosa, un reactor, un intercambiador o un expansor se abre y se edita en Simple, pero se calcula en Avanzado. Una corriente especificada por entalpía, entropía, fracción de vapor o caudal molar muestra todos sus campos también en Simple.
+Desde 0.74.0 la biblioteca de Simple ofrece solo los equipos básicos y la columna shortcut (0.78.0 suma de nuevo la corriente de energía). Un proyecto que ya tiene una columna rigurosa, un reactor, un intercambiador o un expansor se abre y se edita en Simple, pero se calcula en Avanzado. Una corriente especificada por entalpía, entropía, fracción de vapor o caudal molar muestra todos sus campos también en Simple.
 
 ## Qué no cambia
 

@@ -1659,7 +1659,7 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   assert(await values.isVisible());
   await explorer.getByRole('button',{name:'Ocultar resultado',exact:true}).click();
   assert(!await values.isVisible());
-  // Simple (0.77.0): solo Resumen, Materia y Energía, sin reproducción automática.
+  // Simple (0.78.0): solo Resumen, Materia y Energía, sin reproducción automática.
   for(const name of ['Variables','Ecuaciones','Todo'])assert(!await explorer.getByRole('button',{name,exact:true}).isVisible(),name+' queda en Avanzado');
   for(const id of ['#process-explorer-play','#process-explorer-stop','#process-explorer-speed','#process-explorer-progress'])assert(!await page.locator(id).isVisible(),id+' queda en Avanzado');
   await explorer.getByRole('button',{name:'Materia',exact:true}).click();
@@ -2072,7 +2072,7 @@ test('El bloque Ajuste solo se ofrece en la vista Avanzada',async t=>{
  assert.equal(await page.locator('#palette [data-type="Spec"]').count(),1);
 });
 
-test('Simple 0.77.0: ejemplos de Avanzado ocultos y aviso con «Pasar a Avanzado» al calcular uno',async t=>{
+test('Simple 0.78.0: ejemplos de Avanzado ocultos y aviso con «Pasar a Avanzado» al calcular uno',async t=>{
   const page=await browserPage(t,result,undefined,'simple');
   await page.locator('#examples-menu > summary').click();
   const shown=await page.locator('#examples-quick-menu details').first().locator('button').evaluateAll(items=>items.map(item=>getComputedStyle(item).display!=='none'?item.textContent.slice(0,2):null).filter(Boolean));

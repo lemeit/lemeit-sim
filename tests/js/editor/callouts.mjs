@@ -30,3 +30,13 @@ test('invertir un tramo vertical cambia la orientación de su llamada',()=>{
  const up=context.calloutGeometry(n,{points:[{x:200,y:300},{x:200,y:100}]});
  assert.notEqual(down.side,up.side);assert.notEqual(down.vertical,up.vertical);
 });
+
+test('columnas: Qc apunta al condensador (arriba) y Qr al hervidor (abajo)',()=>{
+ context.graph.nodes=[];context.viewX=-1000;context.viewY=-1000;context.zoom=.25;
+ context.TYPES.RigorousColumn={w:180,h:225,short:'Destilación'};
+ const col={id:'c',type:'RigorousColumn',name:'DCOL-1',x:0,y:0};
+ const qc=context.calloutGeometry(col,null,null,'condenser'),qr=context.calloutGeometry(col,null,null,'reboiler');
+ assert.ok(qc.anchor.y<225/2&&qr.anchor.y>225/2);
+ assert.equal(qc.vertical,-1);assert.equal(qr.vertical,1);
+ assert.ok(qc.y<qr.y);
+});
