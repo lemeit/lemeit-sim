@@ -59,6 +59,9 @@ const SimProcessExplorer=(()=>{
   const unavailable='Sin dato de DWSIM';
   const value=(v,unit)=>Number.isFinite(v)?toNumber(v,unit,8):unavailable;
   const mixture=stream=>stream?.phases?.find(phase=>phase.name==='Mixture');
+  // Para mostrar: una corriente sin caudal no tiene propiedades de fase (0.78.1). Los balances siguen usando mixture().
+  const noFlow=stream=>Math.abs(stream?.mass_flow_kg_s)<1e-12;
+  const shownH=stream=>noFlow(stream)?'— sin caudal':value(mixture(stream)?.enthalpy_kJ_kg,'kJ/kg');
   function enthalpyFlow(ids,streams){
     const terms=ids.map(id=>{
       const state=streams?.[id], h=mixture(state)?.enthalpy_kJ_kg;
@@ -120,7 +123,7 @@ const SimProcessExplorer=(()=>{
     const evaporation=node.type==='Evaporator'?result.equipment?.[node.id]?.evaporator:null;
     if(evaporation){parent.append(row('Sólidos · alimentación → concentrado',value(evaporation.feed_solids_pct,'%')+' → '+value(evaporation.concentrate_solids_pct,'%')));parent.append(row('Vapor producido',value(evaporation.vapor_kg_s,'kg/s')));if(Number.isFinite(evaporation.boiling_point_rise_K))parent.append(row('Elevación del punto de ebullición',value(evaporation.boiling_point_rise_K,'K')));}
     if(node.type==='Valve'){
-      parent.append(row('hₑ → hₛ',value(mixture(result.streams?.[inlets[0]])?.enthalpy_kJ_kg,'kJ/kg')+' → '+value(mixture(result.streams?.[outlets[0]])?.enthalpy_kJ_kg,'kJ/kg')));
+      parent.append(row('hₑ → hₛ',shownH(result.streams?.[inlets[0]])+' → '+shownH(result.streams?.[outlets[0]])));
     }
     if(node.type==='Splitter'){
       const feed=result.streams?.[inlets[0]]?.mass_flow_kg_s;
@@ -245,7 +248,7 @@ const SimProcessExplorer=(()=>{
           row('Temperatura',value(Number.isFinite(state.temperature_K)?state.temperature_K-273.15:NaN,'°C')),
           row('Presión absoluta',value(Number.isFinite(state.pressure_Pa)?state.pressure_Pa/1000:NaN,'kPa')),
           row('Caudal molar',value(state.molar_flow_mol_s,'mol/s')),
-          row('Entalpía específica',value(mixture(state)?.enthalpy_kJ_kg,'kJ/kg')));
+          row('Entalpía específica',shownH(state)));
       }
     }else{
       const bal=result.balances?.find(b=>b.id===step.id),equipment=result.equipment?.[step.id];
