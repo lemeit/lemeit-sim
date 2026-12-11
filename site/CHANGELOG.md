@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 56.** La portada ya no muestra usuario ni clave de la demo.
+
 **Portal · revisión 55.** Novedad de Online 0.77.0 sobre evaporar por agua evaporada y diluir en el mezclador.
 
 **Portal · revisión 54.** La novedad de la demo aclara que es una hora por día.
@@ -123,6 +125,12 @@ El motor DWSIM conserva su propio número de versión.
 
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.77.1 — 2026-12-11
+
+- **Ingreso más simple.** La página de ingreso pide solo usuario y clave («Usá el usuario y la clave que te dio tu docente»). Debajo, separado, un botón secundario **Probar la demo** con una línea breve; ya no muestra usuario ni clave de demo ni un párrafo de condiciones. La portada tampoco los muestra.
+- **La demo se explica al entrar.** La primera vez que se abre el editor en una sesión de demo, una ventana cuenta qué se puede hacer, cuánto dura, que no guarda en la nube y cómo descargar el proyecto.
+- Sin cambios en el servidor ni en el gateway.
 
 ## 0.77.0 — 2026-12-11
 
