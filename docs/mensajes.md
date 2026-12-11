@@ -26,7 +26,7 @@ Las advertencias de resultado de bombas, compresores y expansores (`site/machine
 - `TRANSPORT` reemplaza errores completos del navegador, la red y el gateway (sin conexión, tiempo agotado, respuesta no JSON, almacenamiento lleno, errores internos de Python).
 - Si queda texto en inglés sin reconocer, el mensaje dice «DWSIM informó un problema que SimProX todavía no traduce» y agrega el original como «mensaje del motor». Nunca se oculta información.
 
-## Sin suponer causas (0.78.2)
+## Sin suponer causas (0.78.3)
 
 Un mensaje explica solo lo que informa DWSIM (objeto, valores numéricos del texto original pasados a °C, %, kPa) y los datos que el usuario indicó. No atribuye la falla a una variable ni lista «causas habituales»: la misma falla aparece al cambiar variables distintas. Por ejemplo, «Seawater vapor pressure did not converge at T and S» se reprodujo con el motor real cambiando solo la presión (1 kPa), solo la temperatura de alimentación (5 °C) o la temperatura de operación (105 °C); la T del mensaje es el punto que el motor estaba evaluando, no un dato del usuario.
 

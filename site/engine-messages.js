@@ -58,7 +58,7 @@ globalThis.SimMessages=(()=>{
     {id:'flash_ph',en:/P([HS]) Flash: Error calculating equilibrium temperature\.?/,es:m=>`No se encontró la temperatura de equilibrio para la presión y ${m[1]==='H'?'la entalpía':'la entropía'} indicadas.`,hint:FLASH_HINT},
     {id:'flash_tp_vapor',en:/PT Flash: Error calculating amount of the vapor phase in the mixture\.?/,es:'No se pudo calcular la fracción de vapor de la mezcla a la temperatura y presión indicadas.',hint:FLASH_HINT},
     {id:'flash_unsupported',en:/(PV|TH|TS|PSF) Flash is not supported(?: by this Property Package)?\.?/,es:m=>`El modelo termodinámico no admite la especificación ${m[1]}.`,hint:'Elegí otra especificación de la corriente (por ejemplo TP) u otro modelo.'},
-    // Agua de mar (Seawater IAPWS-08, 0.76.0). 0.78.2: el texto informa solo lo que dice DWSIM (punto T y salinidad donde se detuvo)
+    // Agua de mar (Seawater IAPWS-08, 0.76.0). 0.78.3: el texto informa solo lo que dice DWSIM (punto T y salinidad donde se detuvo)
     // y los límites verificados del modelo; no atribuye la falla a una variable. Los datos indicados por el usuario se agregan aparte (conditions).
     {id:'seawater_range',en:/Seawater vapor pressure did not converge at ([-\d.eE+]+) K and ([-\d.eE+]+) kg\/kg\.?/,es:m=>`No se pudo calcular la presión de vapor del agua de mar (modelo IAPWS-08) en el punto ${degC(m[1])} y ${num(Number(m[2])*100,3)} % de sal.`,hint:m=>['Ese punto es el estado que el motor estaba evaluando al detenerse; no es necesariamente un valor ingresado.',Number(m[2])>=SEAWATER_MAX_SALT-1e-9?'La salinidad informada coincide con el límite del modelo (12 % de sal).':'La salinidad informada está dentro del rango del modelo (hasta 12 % de sal).',C(m[1])<0?'La temperatura informada está por debajo de 0 °C.':''].filter(Boolean).join(' ')},
     {id:'seawater_salt',en:/Salt compound not found\.?/,es:'El modelo de agua de mar necesita el compuesto «Salt» (sal marina) además del agua.',hint:'Elegí el fluido «Agua de mar», o agregá Water y Salt a los compuestos.'},
@@ -227,7 +227,7 @@ globalThis.SimMessages=(()=>{
   const SELF_EXPLANATORY=/(?:^|:\s)(?:ingresá|conectá|completá|especificá|seleccioná|usá|elegí|agregá|quitalo|las fracciones deben sumar)(?=[\s,.]|$)/i;
   const selfExplanatory=message=>SELF_EXPLANATORY.test(String(message??''));
 
-  /* Datos indicados (0.78.2). Junto al error se muestran los valores que el usuario cargó en el equipo afectado y en sus
+  /* Datos indicados (0.78.3). Junto al error se muestran los valores que el usuario cargó en el equipo afectado y en sus
      alimentaciones, para analizar la falla con las variables realmente operadas, sin suponer cuál la causó.
      Se describe solo lo que figura en el proyecto: nada se deduce ni se estima. */
   const qty=(v,unit,d=4)=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'sin indicar':`${num(v,d)}${unit?' '+unit:''}`;

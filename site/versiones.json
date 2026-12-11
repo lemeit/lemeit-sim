@@ -1966,6 +1966,13 @@
    "rama": "online",
    "fecha": "2026-12-11",
    "padre": "0.78.1",
+   "resumen": "Ventana de la demo más breve. Al entrar, «Estás usando la demo de SimProX» invita a abrir un ejemplo o armar un proceso, indica que el tiempo que…"
+  },
+  {
+   "id": "0.78.3",
+   "rama": "online",
+   "fecha": "2026-12-11",
+   "padre": "0.78.2",
    "resumen": "Los errores del motor ya no suponen causas. Antes, si DWSIM no podía calcular la presión de vapor del agua de mar, SimProX pedía bajar la…"
   },
   {

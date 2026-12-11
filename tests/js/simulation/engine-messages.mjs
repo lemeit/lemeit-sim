@@ -124,8 +124,8 @@ test('agua de mar fuera de rango y sin sal quedan en español (0.76.0)',()=>{
   assert.match(M.translate('Calentador: Salt compound not found.',{names:['Calentador']}).text,/compuesto «Salt»/);
 });
 
-// 0.78.2: los errores informan lo que dice DWSIM y los datos que el usuario indicó, sin atribuir causas no validadas.
-test('agua de mar: no culpa a la concentración y muestra los datos indicados (0.78.2)',()=>{
+// 0.78.3: los errores informan lo que dice DWSIM y los datos que el usuario indicó, sin atribuir causas no validadas.
+test('agua de mar: no culpa a la concentración y muestra los datos indicados (0.78.3)',()=>{
   const graph={nodes:[{id:'f',type:'MaterialStream',name:'F1 · Agua de mar',temperature_C:25,pressure_kPa:101.325,mass_flow:1,composition:{Water:0.965,Salt:0.035}},{id:'e',type:'Evaporator',name:'EV-1 · Evaporador',pressure_kPa:1,calc_mode:'concentration',concentrate_pct:7},{id:'p',type:'MaterialStream',name:'P2 · Salmuera'}],edges:[{from:'f',to:'e'},{from:'e',to:'p',fromIndex:1}]};
   const low=M.translate('DWSIM no resolvió el proceso: EV-1 · Evaporador · válvula: Seawater vapor pressure did not converge at 265 K and 0.035 kg/kg.',{graph});
   assert.deepEqual([...low.objects],['EV-1 · Evaporador']);
@@ -142,13 +142,13 @@ test('agua de mar: no culpa a la concentración y muestra los datos indicados (0
   assert.equal(M.translate('EV-1 · Evaporador: ingresá un número entre 0.7 y 10000.',{graph}).hints.length,0);
 });
 
-test('datos indicados según el modo de cada equipo (0.78.2)',()=>{
+test('datos indicados según el modo de cada equipo (0.78.3)',()=>{
   const graph={nodes:[{id:'s',type:'MaterialStream',name:'S1',temperature_C:null,pressure_kPa:200,mass_flow:2,composition:{Water:1}},{id:'h',type:'Heater',name:'Calentador 1',calc_mode:'duty',duty_kW:50,outlet_C:70},{id:'b',type:'Pump',name:'Bomba 1',outlet_pressure_kPa:500,efficiency_pct:75},{id:'m',type:'MaterialStream',name:'S2'}],edges:[{from:'s',to:'h'},{from:'h',to:'m'},{from:'m',to:'b'}]};
   assert.equal(M.conditions(graph,'Calentador 1'),'Datos indicados en «Calentador 1»: calor agregado 50 kW. Alimentación «S1»: sin indicar, 200 kPa, 2 kg/s, Water 1 kg/kg.');
   assert.equal(M.conditions(graph,'Bomba 1'),'Datos indicados en «Bomba 1»: presión de descarga 500 kPa, eficiencia 75 %. Alimentación «S2» (sale de «Calentador 1»; la calcula el motor).');
   assert.equal(M.conditions(graph,'Desconocido'),'');
 });
 
-test('ninguna sugerencia del catálogo afirma causas habituales sin casos validados (0.78.2)',()=>{
+test('ninguna sugerencia del catálogo afirma causas habituales sin casos validados (0.78.3)',()=>{
   for(const rule of M.ENGINE)if(typeof rule.hint==='string')assert.doesNotMatch(rule.hint,/\bsuele\b|causas habituales|suele indicar/i,rule.id);
 });
