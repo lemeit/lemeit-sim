@@ -25,14 +25,25 @@ test('referencias a elementos de menú existentes',()=>{
     assert.ok(html.includes('id="'+id+'"'),id+' no existe en index.html');
   }
 });
-test('Diagnóstico se abre desde Ayuda (visible en modo Simple) y desde el aviso de error',()=>{
-  assert.match(html,/<summary>Ayuda<\/summary>[^]*?id="help-diagnostics-button"/);
-  assert.match(js,/\$\('help-diagnostics-button'\)\.onclick=openDiagnostics/);
+test('Herramientas reúne Gráficas, Balances y Diagnóstico, también en modo Simple',()=>{
+  const tools=html.slice(html.indexOf('id="tools-menu"'),html.indexOf('id="help-menu"'));
+  for (const id of ['charts-menu-open','tools-balances','diagnostics-button']) assert.match(tools,new RegExp('id="'+id+'"'));
+  assert.ok(html.indexOf('id="tools-menu"')<html.indexOf('id="help-menu"'),'Ayuda queda al final de los menús');
+  assert.ok(html.indexOf('id="examples-menu"')<html.indexOf('id="tools-menu"'));
+  assert.doesNotMatch(html,/help-diagnostics-button/);
   assert.match(js,/link\.textContent='Ver detalle'/);
-  assert.doesNotMatch(js,/Más detalles en Herramientas/);
   const simple=read('simple-view.css');
-  assert.match(simple,/\.app-menus > :not\([^)]*#help-menu/);
+  assert.match(simple,/\.app-menus > :not\([^)]*#tools-menu[^)]*#help-menu/);
+  assert.match(simple,/#tools-menu \.tools-advanced/);
+  const view=read('simple-view.js');
+  assert.doesNotMatch(view,/headerActions\.append\(helpMenu\)/,'Ayuda ya no se muda al extremo derecho en Simple');
 });
-test('Desktop también ofrece Diagnóstico en su menú Ayuda',()=>{
-  assert.match(read('desktop-shell.js'),/button\('Diagnóstico del proyecto…',\(\)=>\$\('diagnostics-button'\)\.click\(\)\)/);
+test('Desktop deja Diagnóstico en Herramientas y no lo repite en Ayuda',()=>{
+  assert.doesNotMatch(read('desktop-shell.js'),/Diagnóstico del proyecto/);
+});
+test('Simple ofrece Nuevo proyecto y Compuestos y modelo en la barra',()=>{
+  assert.match(html,/class="simple-only simple-setup"[^]*?id="simple-new"[^]*?id="simple-compounds"[^]*?id="simple-add"/);
+  assert.match(html,/id="compounds-model-select"/);
+  assert.match(js,/\$\('simple-new'\)\.onclick=newProject/);
+  assert.match(js,/\$\('compound-button'\)\.onclick=\$\('simple-compounds'\)\.onclick=/);
 });

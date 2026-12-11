@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 46.** Novedad de Online 0.71.0 sobre el menú Herramientas y la barra de modo Simple.
+
 **Portal · revisión 45.** La novedad de los mensajes en español menciona el enlace «Ver detalle» y Diagnóstico en Ayuda (Online 0.70.1).
 
 **Portal · revisión 44.** Novedad de Online 0.70.0 sobre los mensajes de error y advertencia en español.
@@ -102,6 +104,13 @@ El motor DWSIM conserva su propio número de versión.
 ## Cambios para la próxima versión
 
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
+
+## 0.71.0 — 2026-12-10
+
+- **Menú Herramientas también en modo Simple.** Reúne **Gráficas**, **Balances y corrientes** y **Diagnóstico del proyecto…**, que salen de la barra y de Ayuda. Balances se habilita cuando hay resultados vigentes, como antes. En Avanzado el mismo menú suma esas tres entradas arriba de Configuración, Calculadora y Estado de motores (Gráficas deja el menú Simulación; el ícono de la barra sigue). Desktop deja de repetir Diagnóstico en Ayuda.
+- **Ayuda al final de los menús** (Archivo · Ejemplos · Herramientas · Ayuda) en Simple; ya no se muda al extremo derecho.
+- **Barra de Simple centrada en el proceso:** Nuevo proyecto, **Compuestos y modelo** y Equipos y corrientes a la izquierda; **Calcular** y **Explorar proceso** al centro. En pantallas angostas Nuevo proyecto queda como ícono y Compuestos y Equipos acortan su texto; desde 1280 px todo entra en una fila.
+- **Compuestos y modelo termodinámico en una sola ventana:** el diálogo de compuestos suma el selector de modelo (el mismo de Simulación → Termodinámica) con su nota de adecuación. Sin cambios en el gateway.
 
 ## 0.70.1 — 2026-12-10
 
