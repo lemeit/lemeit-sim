@@ -135,3 +135,7 @@ footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2
 .guia-capitulos button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .guia-capitulos button[aria-pressed="true"]::before { color: #fff; }
 .guia-capitulos button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.portada-acciones { display: flex; flex-wrap: wrap; gap: .6rem; }
+.action.action-secundaria { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.action.action-secundaria:hover { background: var(--accent); color: #fff; }

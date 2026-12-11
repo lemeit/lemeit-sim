@@ -36,14 +36,33 @@ async function decryptClassCode(env,id,value){
   const code=new TextDecoder().decode(raw);return /^[A-HJ-NP-Z2-9]{12}$/.test(code)?code:null;
  }catch{return null;}
 }
-function cookie(request){const m=(request.headers.get('Cookie')||'').match(/(?:^|;\s*)sim_session=(m?[a-f0-9]{64})(?:;|$)/);return m?.[1]||null;}
+function cookie(request){const m=(request.headers.get('Cookie')||'').match(/(?:^|;\s*)sim_session=([md]?[a-f0-9]{64})(?:;|$)/);return m?.[1]||null;}
 function randomSession(){return hex(crypto.getRandomValues(new Uint8Array(32)));}
 function randomClassCode(){const buf=crypto.getRandomValues(new Uint8Array(12));return [...buf].map(b=>chars[b%chars.length]).join('');}
 function sessionCookie(session,maxAge){return 'sim_session='+session+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age='+maxAge;}
 function clearCookie(){return 'sim_session=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0';}
+// Demo pública: usuario y clave visibles en la página de acceso. Sesión firmada sin filas en D1,
+// sin nube, sin clases y con cuota propia. SIM_DEMO=off la desactiva sin publicar otra versión.
+export const DEMO_USERNAME='demo',DEMO_PASSWORD='simprox';
+const DEMO_LIFETIME=3600,DEMO_PER_MINUTE=6,DEMO_PER_HOUR_ALL=120;
+const demoEnabled=env=>String(env.SIM_DEMO||'on').toLowerCase()!=='off';
+const isDemoCookie=raw=>/^d[a-f0-9]{64}$/.test(raw);
+async function demoSession(env,raw){
+ if(!demoEnabled(env)||!isDemoCookie(raw))return null;
+ const expires=parseInt(raw.slice(1,9),16),mac=raw.slice(33);
+ if(mac!==(await digest(env.SIM_SESSION_SECRET,'demo:'+raw.slice(1,33))).slice(0,32))return null;
+ if(!(expires>now())||expires>now()+DEMO_LIFETIME+60)return null;
+ return {role:'demo',class_id:null,class_name:null,class_expires_at:null,student_id:null,student_name:null,expires_at:expires,session_digest:await digest(env.SIM_SESSION_SECRET,'session:'+raw)};
+}
+async function issueDemo(env){
+ const body=(now()+DEMO_LIFETIME).toString(16).padStart(8,'0')+hex(crypto.getRandomValues(new Uint8Array(12)));
+ return {raw:'d'+body+(await digest(env.SIM_SESSION_SECRET,'demo:'+body)).slice(0,32),lifetime:DEMO_LIFETIME};
+}
 async function sessionFor(request,env){
   if(!configured(env))return null;
   const raw=cookie(request);if(!raw)return null;
+  // Las sesiones de clase son 64 hex sin prefijo y pueden empezar con «d»: la demo se reconoce por su largo (65).
+  if(isDemoCookie(raw))return demoSession(env,raw);
   const key=await digest(env.SIM_SESSION_SECRET,'session:'+raw);
   const managed=raw.startsWith('m');
   const sql=managed
@@ -122,7 +141,7 @@ export async function authorize(request,env,role='student'){
 }
 const normalizeUsername=value=>typeof value==='string'?value.trim().toLowerCase():'';
 const adminUsername=env=>normalizeUsername(env.SIM_ADMIN_USERNAME||'admin');
-const validClassUsername=(username,env)=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(username)&&username.length>=3&&username.length<=32&&username!=='admin'&&username!==adminUsername(env);
+const validClassUsername=(username,env)=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(username)&&username.length>=3&&username.length<=32&&username!=='admin'&&username!==DEMO_USERNAME&&username!==adminUsername(env);
 const classUsernameTaken=async(env,username,id)=>!!(await env.SIM_AUTH_DB.prepare(
  'SELECT id FROM classes WHERE username=? AND id<>? UNION ALL SELECT id FROM managed_accounts WHERE username=?'
 ).bind(username,id,username).first());
@@ -194,7 +213,7 @@ export async function authRoute(request,env){
  if(!sameOrigin(request))return json({error:'Origen o formato de solicitud no autorizado.'},403);
  if(path==='/api/auth/logout'&&request.method==='POST'){
   const raw=cookie(request);
-  if(raw){
+  if(raw&&!isDemoCookie(raw)){
    const sql=raw.startsWith('m')?'DELETE FROM managed_sessions WHERE session_digest=?':'DELETE FROM sessions WHERE session_digest=?';
    await env.SIM_AUTH_DB.prepare(sql).bind(await digest(env.SIM_SESSION_SECRET,'session:'+raw)).run();
   }
@@ -205,6 +224,10 @@ export async function authRoute(request,env){
  if(path==='/api/auth/login'){
   const unified=body.role===undefined;
   const username=normalizeUsername(body.username);
+  if(unified&&username===DEMO_USERNAME&&body.password===DEMO_PASSWORD){
+   if(!demoEnabled(env))return json({error:'La demo no está disponible en este momento.'},403);
+   const s=await issueDemo(env);return json({ok:true,role:'demo',expires_at:now()+s.lifetime},200,{'Set-Cookie':sessionCookie(s.raw,s.lifetime)});
+  }
   const kind=(unified?username===adminUsername(env):body.role==='admin')?'admin':'student';
   // Alumnado: 5 fallos por IP y usuario (un error no bloquea a todo un colegio que comparte IP) y un tope amplio por IP.
   // Administración conserva el límite estricto por IP.
@@ -404,8 +427,15 @@ export async function authorizeCalculation(env,session){
   const row=await env.SIM_AUTH_DB.prepare(
    'INSERT INTO calculation_usage(session_digest,window_start,requests) VALUES(?,?,1) ON CONFLICT(session_digest,window_start) DO UPDATE SET requests=requests+1 RETURNING requests'
   ).bind(session.session_digest,window).first();
-  const maxPerMinute=12; // Cuota por alumno: protege los motores sin interrumpir la práctica habitual.
+  const maxPerMinute=session.role==='demo'?DEMO_PER_MINUTE:12; // Cuota por alumno: protege los motores sin interrumpir la práctica habitual.
   if(!row||row.requests>maxPerMinute)return {ok:false,response:json({error:'Se alcanzó el máximo de '+maxPerMinute+' cálculos por minuto para esta sesión. Podés continuar en el próximo minuto.'},429)};
+  if(session.role==='demo'){
+   // Tope conjunto de todas las demos por hora (ventana en minutos del inicio de la hora): las clases nunca se quedan sin motor.
+   const all=await env.SIM_AUTH_DB.prepare(
+    'INSERT INTO calculation_usage(session_digest,window_start,requests) VALUES(?,?,1) ON CONFLICT(session_digest,window_start) DO UPDATE SET requests=requests+1 RETURNING requests'
+   ).bind('demo:all',window-window%60).first();
+   if(!all||all.requests>DEMO_PER_HOUR_ALL)return {ok:false,response:json({error:'La demo alcanzó su límite de cálculos de esta hora. Probá más tarde o pedí un acceso de clase.'},429)};
+  }
   return {ok:true};
  }catch{
   return {ok:false,response:json({error:'No se pudo comprobar la cuota de cálculo.'},503)};

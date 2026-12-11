@@ -1,6 +1,6 @@
 # Acceso por clase y seguridad
 
-Estado vigente: portal 0.56.11 · revisión 04/12/2026. Las secciones sobre códigos de clase describen el acceso por curso, que sigue operativo junto con las cuentas individuales (0.55.0). Para el uso cotidiano del panel, ver [Administración de clases](administracion-clases.md).
+Estado vigente: portal 0.56.11 · revisión 04/12/2026; acceso de demo desde 0.75.0. Las secciones sobre códigos de clase describen el acceso por curso, que sigue operativo junto con las cuentas individuales (0.55.0). Para el uso cotidiano del panel, ver [Administración de clases](administracion-clases.md).
 
 ## Roles y sesiones
 
@@ -8,6 +8,7 @@ Estado vigente: portal 0.56.11 · revisión 04/12/2026. Las secciones sobre cód
 | --- | --- | --- | --- |
 | Alumno | Cuenta individual o usuario del curso con su código | Editor, ejemplos, catálogo, cálculo y monitor de consulta | Hasta 4 h, sin superar el vencimiento o desactivación del curso |
 | Docente | Cuenta individual con clave | Lo del alumno, más Mis clases: padrón, grupos y proyectos de los cursos asignados | Hasta 8 h |
+| Demo pública | Usuario `demo` y clave `simprox`, visibles en la portada y en el ingreso | Editor, ejemplos, catálogo y cálculo (6 por minuto por sesión, 120 por hora entre todas las demos). Sin nube, sin identidad de alumno, sin clases ni administración | 1 h; sesión firmada sin filas en D1. `SIM_DEMO=off` la apaga y corta las abiertas |
 | Administrador general | Usuario `admin` (`SIM_ADMIN_USERNAME`) y contraseña independiente | Editor y panel privado: cursos, docentes, cuentas y motores | Hasta 8 h; no muestra contador en pantalla |
 
 No se pide correo; las cuentas individuales las crea la administración o el docente y su clave se muestra una sola vez. La vigencia de clase empieza al crear el código. La interfaz ofrece 2, 4, 8 y 24 horas, o 7 días; la API administrativa admite horas enteras entre 1 y 720. Son plazos de clase, no una extensión automática de cada sesión individual.
