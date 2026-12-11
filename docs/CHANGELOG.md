@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 54.** La novedad de la demo aclara que es una hora por día.
+
 **Portal · revisión 53.** El ingreso a SimProX Online queda como botón principal y la demo pasa a un renglón secundario; los botones y los capítulos de la guía en video se centran. El texto de la demo ya no habla de instalar.
 
 **Portal · revisión 52.** Novedad de Online 0.76.0 sobre el evaporador y las soluciones con sal y azúcar.
@@ -119,6 +121,11 @@ El motor DWSIM conserva su propio número de versión.
 
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.76.1 — 2026-12-11
+
+- **La hora de demo es por conexión.** Salir y volver a entrar, o abrir otra ventana, ya no reinicia el contador: la sesión nueva termina a la misma hora que la primera. Cada conexión (dirección IP) tiene una hora por día, contada desde la primera entrada; al terminar, el ingreso avisa desde cuándo se puede volver a probar. Las clases no cambian.
+- Sin migraciones ni cambios en el gateway.
 
 ## 0.76.0 — 2026-12-11
 

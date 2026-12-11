@@ -1920,6 +1920,13 @@
    "resumen": "Evaporador. Equipo nuevo, en Simple y en Avanzado (biblioteca «Mezclar y separar»): una alimentación y dos salidas, vapor (puerto 1) y concentrado…"
   },
   {
+   "id": "0.76.1",
+   "rama": "online",
+   "fecha": "2026-12-11",
+   "padre": "0.76.0",
+   "resumen": "La hora de demo es por conexión. Salir y volver a entrar, o abrir otra ventana, ya no reinicia el contador: la sesión nueva termina a la misma…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

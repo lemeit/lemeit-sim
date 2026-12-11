@@ -112,3 +112,27 @@ test('demo: una sesión de clase cuyo identificador empieza con «d» sigue sien
     }
   }finally{f.close();}
 });
+
+test('demo: la hora se cuenta por conexión; salir y volver a entrar no la reinicia',async()=>{
+  const f=fixture();
+  const ip=(path,payload,addr)=>handle(new Request('https://sim.test'+path,{method:'POST',headers:{Origin:'https://sim.test','Content-Type':'application/json','CF-Connecting-IP':addr},body:JSON.stringify(payload)}),f.env);
+  try{
+    const first=await ip('/api/auth/login',{username:DEMO_USERNAME,password:DEMO_PASSWORD},'203.0.113.7');
+    assert.equal(first.status,200);const end=(await first.json()).expires_at;
+    // Simula que ya pasaron 50 minutos desde la primera entrada.
+    f.db.prepare('UPDATE login_attempts SET window_start=window_start-3000').run();
+    const again=await ip('/api/auth/login',{username:DEMO_USERNAME,password:DEMO_PASSWORD},'203.0.113.7');
+    assert.equal(again.status,200);
+    const left=(await again.json()).expires_at-Math.floor(Date.now()/1000);
+    assert.ok(left<=600&&left>500,'quedan unos 10 minutos, no una hora: '+left);
+    assert.match(again.headers.get('Set-Cookie'),/Max-Age=(5\d\d|600)$/);
+    const other=await ip('/api/auth/login',{username:DEMO_USERNAME,password:DEMO_PASSWORD},'198.51.100.9');
+    assert.equal((await other.json()).expires_at>=end,true,'otra conexión tiene su propia hora');
+    f.db.prepare('UPDATE login_attempts SET window_start=window_start-700').run();
+    const used=await ip('/api/auth/login',{username:DEMO_USERNAME,password:DEMO_PASSWORD},'203.0.113.7');
+    assert.equal(used.status,429);assert.match((await used.json()).error,/ya se usó.*volver a probar desde el/);
+    f.db.prepare('UPDATE login_attempts SET window_start=window_start-86400').run();
+    const renewed=await ip('/api/auth/login',{username:DEMO_USERNAME,password:DEMO_PASSWORD},'203.0.113.7');
+    assert.equal(renewed.status,200,'al día siguiente vuelve a tener una hora');
+  }finally{f.close();}
+});
