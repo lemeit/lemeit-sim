@@ -3,7 +3,9 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 60.** La guía en video se rehace para la interfaz actual y se divide como el programa: un selector Simple / Avanzado arriba del video, siete capítulos cortos de Simple (entrar o probar la demo, abrir un ejemplo, armar un proceso, balances y gráficas, explorar, cambiar de fluido, guardar y exportar) y seis de Avanzado (pasar a Avanzado, compuestos y modelo, equipos de Avanzado, caso dinámico, explorar con ecuaciones, reporte y tablas). Resultados calculados por DWSIM 0.78.2; los videos se sirven desde packages.lemeit.ar/guia/v3.
+**Portal · revisión 61.** La guía en video se rehace para la interfaz actual y se divide como el programa: un selector Simple / Avanzado arriba del video, siete capítulos cortos de Simple (entrar o probar la demo, abrir un ejemplo, armar un proceso, balances y gráficas, explorar, cambiar de fluido, guardar y exportar) y seis de Avanzado (pasar a Avanzado, compuestos y modelo, equipos de Avanzado, caso dinámico, explorar con ecuaciones, reporte y tablas). Resultados calculados por DWSIM 0.78.2; los videos se sirven desde packages.lemeit.ar/guia/v3.
+
+**Portal · revisión 60.** Novedad de Online 0.78.3 sobre los mensajes de error que no suponen causas.
 
 **Portal · revisión 59.** Novedad de Online 0.78.1 sobre el aviso del evaporador que no hierve.
 
@@ -131,6 +133,13 @@ El motor DWSIM conserva su propio número de versión.
 
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.78.3 — 2026-12-11
+
+- **Los errores del motor ya no suponen causas.** Antes, si DWSIM no podía calcular la presión de vapor del agua de mar, SimProX pedía bajar la concentración final aunque solo se hubiera cambiado la presión o la temperatura. Ahora el mensaje informa lo que dice DWSIM con sus valores en °C y % («…en el punto -8,15 °C y 3,5 % de sal»), aclara que ese punto es el que evaluaba el motor y no necesariamente un dato ingresado, y compara solo con los límites verificados del modelo (12 % de sal). La falla se reprodujo con el motor real cambiando solo la presión (1 kPa), solo la temperatura de alimentación (5 °C) o la temperatura de operación (105 °C).
+- **Datos indicados junto al error.** En todos los equipos, el aviso, Balances, la ficha del equipo y Diagnóstico agregan los datos que se cargaron en el equipo que falló, según su modo de cálculo, y en sus alimentaciones: por ejemplo «Datos indicados en «EV-1 · Evaporador»: presión de operación 1 kPa, concentración final 7 %. Alimentación «F1 · Agua de mar»: 25 °C, 101,325 kPa, 1 kg/s…». Si el error nombra una corriente de salida, se describe el equipo que la produce. Los errores de carga de datos («ingresá…») no la llevan.
+- **Catálogo revisado.** Las sugerencias que listaban causas «habituales» sin casos validados (entradas sin calcular, caudales negativos, composición en reactores, convergencia de columnas) ahora dicen solo lo que se deduce del mensaje de DWSIM. Un test impide volver a escribir «suele…» o «causas habituales». La guía `docs/mensajes.md` explica la regla.
+- Solo editor: sin cambios en el gateway.
 
 ## 0.78.2 — 2026-12-11
 

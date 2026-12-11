@@ -12,6 +12,7 @@ globalThis.SimMessages=(()=>{
   const degC=k=>num(C(k),2)+' °C';
   const PRESSURE=pa=>num(Number(pa)/1000,3)+' kPa';
   const NODE_HINT='Revisá las conexiones del equipo en el diagrama: cada puerto de entrada y de salida necesita su corriente.';
+  const SEAWATER_MAX_SALT=0.12;
   const FLASH_HINT='Revisá temperatura, presión y composición de las corrientes, y que el modelo termodinámico sea adecuado para la mezcla.';
   /* Mensajes conocidos del motor DWSIM y del servidor MCP. `en` reconoce el texto original; `es` da el texto en español. */
   const ENGINE=[
@@ -27,7 +28,7 @@ globalThis.SimMessages=(()=>{
     {id:'energy_required',en:/The current calculation mode requires an Energy Stream to be connected to the Unit Operation\.?/,es:'El modo de cálculo elegido necesita una corriente de energía conectada al equipo.',hint:'Conectá una corriente de energía o elegí un modo de cálculo que no la requiera.'},
     {id:'energy_primary',en:/This calculation mode requires an energy stream connected to the (primary|secondary) port\.?/,es:m=>`El modo de cálculo elegido necesita una corriente de energía en el puerto ${m[1]==='primary'?'principal':'secundario'}.`},
     {id:'heat_out',en:/Heat-Out energy stream needs to be connected\.?/,es:'Falta conectar la corriente de energía de calor retirado.'},
-    {id:'inputs_not_calculated',en:/One or more streams in the input are not calculated\.?/,es:'Alguna corriente de entrada todavía no está calculada.',hint:'Suele ser consecuencia de un error anterior aguas arriba: corregí primero el equipo que alimenta a este.'},
+    {id:'inputs_not_calculated',en:/One or more streams in the input are not calculated\.?/,es:'Alguna corriente de entrada todavía no está calculada.',hint:'DWSIM no calcula un equipo mientras alguna de sus entradas no tenga resultado. Si hay otro error en un equipo anterior, resolvé ese primero.'},
     {id:'second_liquid',en:/A second liquid phase was found, please connect another stream to the second liquid phase vessel outlet\.?/,es:'Apareció una segunda fase líquida y el separador no tiene salida para ella.',hint:'Hay dos líquidos inmiscibles. Revisá la composición y el modelo, o usá un separador que admita dos fases líquidas.'},
     {id:'column_connection',en:/One or more (?:of the stream connections to the column is missing|streams specified in the column connections window is (missing|not calculated))\. Please check input data and try again\.?/,es:m=>m[1]==='not calculated'?'Alguna corriente conectada a la columna todavía no está calculada.':'Falta conectar alguna corriente de la columna.',hint:'La columna necesita alimentación, destilado y fondo conectados en sus puertos.'},
     // Bombas, compresores y expansores
@@ -57,15 +58,16 @@ globalThis.SimMessages=(()=>{
     {id:'flash_ph',en:/P([HS]) Flash: Error calculating equilibrium temperature\.?/,es:m=>`No se encontró la temperatura de equilibrio para la presión y ${m[1]==='H'?'la entalpía':'la entropía'} indicadas.`,hint:FLASH_HINT},
     {id:'flash_tp_vapor',en:/PT Flash: Error calculating amount of the vapor phase in the mixture\.?/,es:'No se pudo calcular la fracción de vapor de la mezcla a la temperatura y presión indicadas.',hint:FLASH_HINT},
     {id:'flash_unsupported',en:/(PV|TH|TS|PSF) Flash is not supported(?: by this Property Package)?\.?/,es:m=>`El modelo termodinámico no admite la especificación ${m[1]}.`,hint:'Elegí otra especificación de la corriente (por ejemplo TP) u otro modelo.'},
-    // Agua de mar (Seawater IAPWS-08, 0.76.0): vale hasta 0,12 kg/kg de sal; con salmuera más concentrada el motor no converge.
-    {id:'seawater_range',en:/Seawater vapor pressure did not converge at ([-\d.eE+]+) K and ([-\d.eE+]+) kg\/kg\.?/,es:'La salmuera quedó fuera del rango del modelo de agua de mar y el motor no pudo calcular su presión de vapor.',hint:'El modelo de agua de mar (IAPWS-08) vale hasta 12 % de sal en la salmuera. Pedí una concentración final menor o evaporá menos agua; para salmueras más concentradas usá «Salmuera de NaCl».'},
+    // Agua de mar (Seawater IAPWS-08, 0.76.0). 0.78.3: el texto informa solo lo que dice DWSIM (punto T y salinidad donde se detuvo)
+    // y los límites verificados del modelo; no atribuye la falla a una variable. Los datos indicados por el usuario se agregan aparte (conditions).
+    {id:'seawater_range',en:/Seawater vapor pressure did not converge at ([-\d.eE+]+) K and ([-\d.eE+]+) kg\/kg\.?/,es:m=>`No se pudo calcular la presión de vapor del agua de mar (modelo IAPWS-08) en el punto ${degC(m[1])} y ${num(Number(m[2])*100,3)} % de sal.`,hint:m=>['Ese punto es el estado que el motor estaba evaluando al detenerse; no es necesariamente un valor ingresado.',Number(m[2])>=SEAWATER_MAX_SALT-1e-9?'La salinidad informada coincide con el límite del modelo (12 % de sal).':'La salinidad informada está dentro del rango del modelo (hasta 12 % de sal).',C(m[1])<0?'La temperatura informada está por debajo de 0 °C.':''].filter(Boolean).join(' ')},
     {id:'seawater_salt',en:/Salt compound not found\.?/,es:'El modelo de agua de mar necesita el compuesto «Salt» (sal marina) además del agua.',hint:'Elegí el fluido «Agua de mar», o agregá Water y Salt a los compuestos.'},
     {id:'flash_spec_unsupported',en:/Flash spec(?:ification set)? not supported\.?/,es:'El modelo termodinámico no admite esa especificación de la corriente.'},
     {id:'z_error',en:/Error calculating compressibility factor\.?/,es:'No se pudo calcular el factor de compresibilidad.',hint:FLASH_HINT},
     {id:'negative_fractions',en:/Solution led to negative mole fractions\.?/,es:'La solución dio fracciones molares negativas.',hint:FLASH_HINT},
-    {id:'negative_flow',en:/Calculated negative (mass|molar) flow for stream (.+?), compound (.+?) \[([-\d.eE+]+) (?:kg|mol)\/s\]\.?/,es:m=>`Se calculó un caudal ${m[1]==='mass'?'másico':'molar'} negativo de ${m[3]} en la corriente «${m[2]}» (${num(m[4])} ${m[1]==='mass'?'kg/s':'mol/s'}).`,hint:'Revisá las especificaciones del equipo: suele indicar una conversión, un caudal fijo o una fracción imposibles.'},
+    {id:'negative_flow',en:/Calculated negative (mass|molar) flow for stream (.+?), compound (.+?) \[([-\d.eE+]+) (?:kg|mol)\/s\]\.?/,es:m=>`Se calculó un caudal ${m[1]==='mass'?'másico':'molar'} negativo de ${m[3]} en la corriente «${m[2]}» (${num(m[4])} ${m[1]==='mass'?'kg/s':'mol/s'}).`,hint:'Con los datos indicados, el balance de materia de ese compuesto da una salida negativa: el equipo debería sacar más de lo que recibe.'},
     {id:'formation_data',en:/(Enthalpy|Gibbs Energy) of Formation data for compound '([^']+)' is missing or equal to 0(?:, may impact equilibrium\/composition calculations)?\.?/,es:m=>`Falta el dato de ${m[1]==='Enthalpy'?'entalpía':'energía de Gibbs'} de formación de «${m[2]}» (o vale 0); puede afectar el equilibrio químico.`},
-    {id:'stream_composition',en:/The composition of stream ?(.*?) is not defined: the mole fractions? (?:add up to ([^.]+?)|of (.+?) is not a number)\. Enter the composition and normali[sz]e it\./,es:m=>`La composición de ${m[1]?`la corriente «${m[1]}»`:'una corriente'} no está definida${m[2]?` (las fracciones molares suman ${m[2]==='NaN'?'un valor no numérico':m[2]==='zero'?'cero':m[2]})`:''}.`,hint:'Revisá la composición de las alimentaciones. Si ocurre en un reactor, suele indicar que la corriente no tiene la fase de reacción elegida: revisá la fase y la temperatura.'},
+    {id:'stream_composition',en:/The composition of stream ?(.*?) is not defined: the mole fractions? (?:add up to ([^.]+?)|of (.+?) is not a number)\. Enter the composition and normali[sz]e it\./,es:m=>`La composición de ${m[1]?`la corriente «${m[1]}»`:'una corriente'} no está definida${m[2]?` (las fracciones molares suman ${m[2]==='NaN'?'un valor no numérico':m[2]==='zero'?'cero':m[2]})`:''}.`,hint:'Revisá la composición de las alimentaciones: las fracciones de cada corriente deben sumar 1.'},
     {id:'params_valid',en:/Check if the parameters are valid \(T, P, composition\)\.[^]*?Unit Operation properties\./,es:'Revisá que temperatura, presión y composición sean válidas; si el error persiste, probá con otro modelo termodinámico.'},
     {id:'tp_not_set',en:/Temperature and\/or Pressure not set\.?/,es:'Falta la temperatura o la presión de la corriente.'},
     {id:'supercritical',en:/Temperature is supercritical\.?/,es:'La temperatura es supercrítica.'},
@@ -73,7 +75,7 @@ globalThis.SimMessages=(()=>{
     {id:'pressure_direction',en:/(?:The |A )?(pump|compressor|valve|expander) (raises|lowers) the pressure; [^]*?use (?:a pump or a compressor|a valve or an expander)\./i,es:m=>`${({pump:'La bomba',compressor:'El compresor',valve:'La válvula',expander:'El expansor'})[m[1].toLowerCase()]} ${m[2]==='raises'?'sube':'baja'} la presión: la presión de salida debe quedar ${m[2]==='raises'?'por encima':'por debajo'} de la de entrada.`,hint:m=>m[2]==='raises'?'Para bajar una presión usá una válvula o un expansor.':'Para subir una presión usá una bomba o un compresor.'},
     {id:'feed_no_flow',en:/A boundary feed carries no flow\.?/,es:'Una alimentación tiene caudal cero.'},
     {id:'feed_no_pressure',en:/A feed stream has no pressure, so its state cannot be computed\.?/,es:'Una alimentación no tiene presión: no se puede calcular su estado.'},
-    {id:'stream_negative',en:/A (?:solved )?stream carries a negative (?:mass )?flow\.?/,es:'Una corriente quedó con caudal negativo.',hint:'Un caudal negativo indica que un equipo saca más de lo que entra: una fracción de división mayor que 1 o un caudal de producto mayor que la alimentación.'},
+    {id:'stream_negative',en:/A (?:solved )?stream carries a negative (?:mass )?flow\.?/,es:'Una corriente quedó con caudal negativo.',hint:'Con los datos indicados, algún equipo debería sacar más de lo que recibe (balance de materia negativo).'},
     {id:'temperature_calc',en:/Error (?:calculating|in the calculation of the) temperature\.?/,es:'No se pudo calcular la temperatura.',hint:FLASH_HINT},
     {id:'pressure_calc',en:/Error calculating pressure\.?/,es:'No se pudo calcular la presión.'},
     {id:'iterations_p',en:/The calculator exceeded the number of iterations in (pressure|temperature)\.?/,es:m=>`El cálculo superó el número máximo de iteraciones en ${m[1]==='pressure'?'la presión':'la temperatura'}.`},
@@ -106,8 +108,8 @@ globalThis.SimMessages=(()=>{
     {id:'must_be_reactant',en:/'([^']+)' must be a reactant \(negative coefficient\)\.?/,es:m=>`«${m[1]}» debe ser un reactivo (coeficiente negativo).`},
     // Columnas
     {id:'reflux_min',en:/Defined Reflux Ratio \(([-\d.eE+]+)\) lower than calculated minimum \(([-\d.eE+]+)\)/,es:m=>`La relación de reflujo (${num(m[1])}) es menor que la mínima calculada (Rmín = ${num(m[2])}).`,hint:'Aumentá la relación de reflujo por encima de la mínima.'},
-    {id:'column_converge',en:/Could not converge to a valid solution\. Please check the column specs\.?/,es:'La columna no convergió a una solución válida.',hint:'Revisá las especificaciones: caudales de destilado o fondo mayores que la alimentación, reflujo muy bajo o muy pocas etapas.'},
-    {id:'column_general',en:/A convergence error was found while trying to solve the column\.[^]*?mixtures\.?/,es:'La columna no convergió.',hint:'Las causas habituales son especificaciones imposibles, estimaciones iniciales lejanas o mezclas muy no ideales (azeótropos, puntos de ebullición muy distintos).'},
+    {id:'column_converge',en:/Could not converge to a valid solution\. Please check the column specs\.?/,es:'La columna no convergió a una solución válida.',hint:'DWSIM no informa qué especificación impidió la convergencia. Revisá que cada una sea alcanzable: destilado y fondo juntos no pueden superar la alimentación.'},
+    {id:'column_general',en:/A convergence error was found while trying to solve the column\.[^]*?mixtures\.?/,es:'La columna no convergió.',hint:'DWSIM no informa qué especificación impidió la convergencia. Revisá que cada especificación sea alcanzable con esa alimentación.'},
     {id:'column_mass_balance',en:/The specifications provided violate the mass balance of the column\.?/,es:'Las especificaciones de la columna violan el balance de masa.',hint:'El destilado más el fondo no pueden superar la alimentación.'},
     {id:'column_bp',en:/The Bubble Point method of Wang and Henke doesn't support the defined specifications\.[^]*?support\./,es:'El método del punto de burbuja no admite esas especificaciones; usá el método Inside-Out.'},
     {id:'column_stage_t',en:/Converged to an invalid temperature at stage (\d+) \(Tcalc = ([-\d.eE+]+) K\)\.?/,es:m=>`La columna convergió a una temperatura inválida en la etapa ${m[1]} (${degC(m[2])}).`},
@@ -170,7 +172,8 @@ globalThis.SimMessages=(()=>{
   const SEP=/;\s+(?=[^;:]{1,60}:\s)/;
   /* Traduce un mensaje y devuelve {text, hints, original, ids, objects, engineText}.
      `names` (opcional) son los nombres de objetos del proceso, para saber qué equipo marcar en el diagrama. */
-  function translate(message,{names=[]}={}){
+  function translate(message,{names=[],graph=null}={}){
+    if(graph&&!names.length)names=(graph.nodes||[]).map(n=>n.name);
     const raw=String(message??'').trim();let original=raw;
     // El servidor MCP a veces devuelve el error como JSON: {"error":"…","type":"ArgumentException"}.
     original=original.replace(/\{"error":\s*"((?:[^"\\]|\\.)*)"(?:,\s*"type":\s*"[^"]*")?\}/g,(all,text)=>{try{return JSON.parse('"'+text+'"');}catch{return text;}});
@@ -201,6 +204,8 @@ globalThis.SimMessages=(()=>{
     const lead=head?head.replace(/\.?$/,'.'):'';
     let text=(lead&&translated.length?lead+' ':lead)+translated.join(' · ');
     text=text.replace(/\.{2,}/g,'.').replace(/\s+\./g,'.');
+    // Con el proyecto, cada objeto que nombra DWSIM suma los datos que el usuario indicó en él (sin suponer causas).
+    if(graph&&!selfExplanatory(original))for(const o of [...new Set(state.objects)].slice(0,2)){const c=conditions(graph,o);if(c)state.hints.push(c);}
     if(untranslated.length)state.hints.push('El texto original de DWSIM aparece como «mensaje del motor» en Ayuda → Diagnóstico del proyecto.');
     return {text:text||original,hints:[...new Set(state.hints)],original:raw,ids:state.ids,objects:[...new Set(state.objects)],engineText:untranslated.length>0,untranslated,translated:text!==raw};
   }
@@ -213,13 +218,54 @@ globalThis.SimMessages=(()=>{
   const fromError=(error,options)=>display(error?.message??String(error??''),options);
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // Bloque HTML homogéneo para paneles (inspector, Explorar proceso, Diagnóstico).
-  function html(message,{title='Error de cálculo',names,showOriginal=true}={}){
-    const t=translate(message,{names});if(!t.text)return '';
+  function html(message,{title='Error de cálculo',names,graph,showOriginal=true}={}){
+    const t=translate(message,{names,graph});if(!t.text)return '';
     return `<div class="sim-message sim-message-error" role="alert"><strong>✖ ${esc(title)}</strong><span>${esc(t.text)}</span>${t.hints.map(h=>`<span class="sim-message-hint">${esc(h)}</span>`).join('')}${showOriginal&&t.translated&&t.original!==t.text?`<details class="sim-message-original"><summary>Mensaje del motor</summary><code>${esc(t.original)}</code></details>`:''}</div>`;
   }
   /* Errores de validación de datos que ya dicen qué corregir («ingresá un número entre…», «conectá…», «completá…»).
      El aviso no les agrega «Ver detalle»: el diagnóstico no suma nada para quien está cargando datos. */
   const SELF_EXPLANATORY=/(?:^|:\s)(?:ingresá|conectá|completá|especificá|seleccioná|usá|elegí|agregá|quitalo|las fracciones deben sumar)(?=[\s,.]|$)/i;
   const selfExplanatory=message=>SELF_EXPLANATORY.test(String(message??''));
-  return {translate,display,fromError,html,looksEnglish,selfExplanatory,ENGINE,TRANSPORT};
+
+  /* Datos indicados (0.78.3). Junto al error se muestran los valores que el usuario cargó en el equipo afectado y en sus
+     alimentaciones, para analizar la falla con las variables realmente operadas, sin suponer cuál la causó.
+     Se describe solo lo que figura en el proyecto: nada se deduce ni se estima. */
+  const qty=(v,unit,d=4)=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'sin indicar':`${num(v,d)}${unit?' '+unit:''}`;
+  const SPECS={
+    Heater:n=>{const h=n.type==='Heater',m=n.calc_mode||'temperature';return [m==='temperature'&&`temperatura de salida ${qty(n.outlet_C,'°C')}`,m==='duty'&&`${h?'calor agregado':'calor retirado'} ${qty(n.duty_kW,'kW')}`,m==='delta_t'&&`${h?'aumento':'descenso'} de temperatura ${qty(n.delta_t_K,'K')}`,m==='vapor_fraction'&&`fracción de vapor de salida ${qty(n.outlet_vf,'')}`,Number(n.pressure_drop_kPa)>0&&`caída de presión ${qty(n.pressure_drop_kPa,'kPa')}`];},
+    Pump:n=>{const m=n.calc_mode||'outlet_pressure',exp=n.type==='Expander';return [m==='outlet_pressure'&&`presión de descarga ${qty(n.outlet_pressure_kPa,'kPa')}`,m==='delta_p'&&`${exp?'caída':'aumento'} de presión ${qty(n.delta_p_kPa,'kPa')}`,m==='pressure_ratio'&&`relación de presiones ${qty(n.pressure_ratio,'')}`,m==='power'&&`potencia ${qty(n.power_kW,'kW')}`,`eficiencia ${qty(n.efficiency_pct,'%')}`,n.process_path==='polytropic'&&'camino politrópico'];},
+    Valve:n=>{const m=n.calc_mode||'outlet_pressure';return [m==='outlet_pressure'&&`presión de salida ${qty(n.outlet_pressure_kPa,'kPa')}`,m==='delta_p'&&`caída de presión ${qty(n.delta_p_kPa,'kPa')}`,m==='kv'&&`Kv ${qty(n.kv,'m³/h')} y apertura ${qty(n.opening_pct,'%')}`];},
+    Splitter:n=>{const m=n.split_mode||'ratio';return [m==='ratio'&&`fracción hacia la salida 1 ${qty(n.split,'')}`,m==='mass_flow'&&`caudal de la salida 1 ${qty(n.outlet1_mass_kg_s,'kg/s')}`,m==='molar_flow'&&`caudal de la salida 1 ${qty(n.outlet1_mol_s,'mol/s')}`];},
+    Tank:n=>[`volumen ${qty(n.volume_m3,'m³')}`,`caída de presión ${qty(n.pressure_drop_kPa,'kPa')}`],
+    HeatExchanger:n=>{const m=n.calc_mode||'duty';return [m==='duty'&&`calor transferido ${qty(n.heat_duty_kW,'kW')}`,m==='hot_out'&&`temperatura de salida caliente ${qty(n.hot_out_C,'°C')}`,m==='cold_out'&&`temperatura de salida fría ${qty(n.cold_out_C,'°C')}`];},
+    Evaporator:n=>{const m=n.calc_mode||'concentration';return [`presión de operación ${qty(n.pressure_kPa,'kPa')}`,m==='concentration'&&`concentración final ${qty(n.concentrate_pct,'%')}`,m==='evaporated'&&`agua evaporada ${qty(n.evaporated_kg_s,'kg/s')}`,m==='duty'&&`calor entregado ${qty(n.duty_kW,'kW')}`,m==='temperature'&&`temperatura de operación ${qty(n.outlet_C,'°C')}`];},
+    Mixer:n=>[n.dilute_with&&`dilución hasta ${qty(n.dilute_pct,'%')}`]
+  };
+  SPECS.Cooler=SPECS.Heater;SPECS.Compressor=SPECS.Pump;SPECS.Expander=SPECS.Pump;
+  function streamData(s){
+    const basis=s.composition_basis==='molar'?'mol/mol':'kg/kg';
+    const comp=Object.entries(s.composition||{}).filter(([,v])=>Number(v)>0).map(([c,v])=>`${c} ${num(v,4)}`);
+    return [qty(s.temperature_C,'°C'),qty(s.pressure_kPa,'kPa'),qty(s.mass_flow,'kg/s'),comp.length?`${comp.join(', ')} ${basis}`:'composición sin indicar'].join(', ');
+  }
+  // `name` puede ser un objeto interno del gateway («EV-1 · Evaporador · válvula»): se busca el objeto del proyecto más largo que lo encabeza.
+  function conditions(graph,name){
+    const nodes=graph?.nodes||[],edges=graph?.edges||[];
+    const node=nodes.filter(n=>n.name===name||String(name).startsWith(n.name+' · ')).sort((a,b)=>b.name.length-a.name.length)[0];
+    if(!node)return '';
+    const byId=id=>nodes.find(n=>n.id===id);
+    const feedText=s=>edges.some(e=>e.to===s.id)?`«${s.name}» (sale de «${byId(edges.find(e=>e.to===s.id).from)?.name||'otro equipo'}»; la calcula el motor)`:`«${s.name}»: ${streamData(s)}`;
+    if(node.type==='MaterialStream'){
+      const source=edges.find(e=>e.to===node.id);
+      if(!source)return `Datos indicados en ${feedText(node)}.`;
+      const eq=byId(source.from);
+      return eq&&eq.type!=='MaterialStream'?`«${node.name}» es una salida de «${eq.name}». `+conditions(graph,eq.name):'';
+    }
+    const specs=(SPECS[node.type]?.(node)||[]).filter(Boolean);
+    const feeds=edges.filter(e=>e.to===node.id).map(e=>byId(e.from)).filter(n=>n?.type==='MaterialStream');
+    const parts=[];
+    if(specs.length)parts.push(`Datos indicados en «${node.name}»: ${specs.join(', ')}.`);
+    if(feeds.length)parts.push(`${feeds.length>1?'Alimentaciones':'Alimentación'} ${feeds.map(feedText).join('; ')}.`);
+    return parts.join(' ');
+  }
+  return {translate,display,fromError,html,looksEnglish,selfExplanatory,conditions,ENGINE,TRANSPORT};
 })();
