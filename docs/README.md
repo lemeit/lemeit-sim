@@ -16,6 +16,7 @@ Revisión del 28/11/2026 · Guías para Online 0.53.4 y Desktop 0.53.4-alpha.1 �
 | Distinguir transferencia de calor de cierre energético | [Balances de intercambiadores](interpretacion-intercambiadores.md) |
 | Guardar proyectos individuales en Online | [Manual de la wiki](https://wiki.lemeit.ar/sim/manual-de-uso/) y [acceso](acceso-clases-admin.md) |
 | Guardar copias .sim y trabajar con motor local | [Guía de Desktop](../desktop/README.md) · [Formato .sim](../desktop/DISTRIBUTION.md) |
+| Trabajar con agua de mar, azúcar o sal y evaporadores | [Soluciones con sal y azúcar](soluciones-salinas.md) |
 | Revisar ejemplos y referencias | [Ejemplos validados](ejemplos-validados.md) y [guía web](../site/ejemplos.html) |
 
 ## Operación y mantenimiento

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "title": "29 · Concentración de jugo azucarado al vacío",
+  "compounds": [
+    "Water",
+    "Sucrose"
+  ],
+  "model": "NRTL",
+  "nodes": [
+    {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Jugo (15 % de azúcar)",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+        "Water": 0.85,
+        "Sucrose": 0.15
+      },
+      "x": 90,
+      "y": 250
+    },
+    {
+      "id": "evap",
+      "type": "Evaporator",
+      "name": "EV-1 · Evaporador al vacío",
+      "pressure_kPa": 20,
+      "calc_mode": "concentration",
+      "concentrate_pct": 60,
+      "x": 430,
+      "y": 170
+    },
+    {
+      "id": "vapor",
+      "type": "MaterialStream",
+      "name": "P1 · Vapor",
+      "x": 720,
+      "y": 40
+    },
+    {
+      "id": "concentrate",
+      "type": "MaterialStream",
+      "name": "P2 · Jarabe (60 %)",
+      "x": 720,
+      "y": 330
+    }
+  ],
+  "edges": [
+    {
+      "from": "feed",
+      "to": "evap"
+    },
+    {
+      "from": "evap",
+      "to": "vapor",
+      "fromIndex": 0
+    },
+    {
+      "from": "evap",
+      "to": "concentrate",
+      "fromIndex": 1
+    }
+  ],
+  "learning": "Concentrá 1 kg/s de una solución de azúcar en agua del 15 % al 60 % en un evaporador que opera al vacío (20 kPa). Con el balance de azúcar anticipá cuánta agua se evapora; leé la temperatura de operación y el calor necesario, y compará con lo que haría falta a presión atmosférica."
+}

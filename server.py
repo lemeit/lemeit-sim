@@ -3,6 +3,7 @@ import argparse
 from column import ColumnError, column_values, is_rigorous, is_shortcut, read_rigorous, read_summary, reload_with_patches, rigorous_patch, validate_rigorous, validate_shortcut
 from reactor import KINETIC_TYPES, ReactorError, apply_patches, is_kinetic, reaction_patch, read_kinetic, reactor_patch, validate_kinetic
 from adjust import AdjustError, is_adjust, solve_adjusts, split_adjusts, validate_adjusts
+from evaporator import EvaporatorError, heater_properties as evaporator_heater, internal_names as evaporator_parts, is_evaporator, needs_passes as evaporator_needs_passes, solve_concentration as solve_evaporators, summary as evaporator_summary, tighten_flash, validate_evaporator, valve_properties as evaporator_valve
 from dynamic_tank_mcp import capabilities as dynamic_capabilities, run_tank as run_real_tank, DynamicInputError
 import hmac
 import json
@@ -31,7 +32,7 @@ DESKTOP_CAPABILITIES_LOCK = threading.Lock()
 LOCK = threading.Lock()  # El motor tiene estado global: serializar una simulación completa.
 REACTORS = {'ConversionReactor', 'EquilibriumReactor'}
 REACTIVE = REACTORS | set(KINETIC_TYPES)
-KINDS = {'MaterialStream', 'EnergyStream', 'Mixer', 'Splitter', 'Heater', 'Cooler', 'Separator', 'Pump', 'Compressor', 'Expander', 'Tank', 'Valve', 'HeatExchanger', 'ShortcutColumn', 'RigorousColumn'} | REACTIVE
+KINDS = {'MaterialStream', 'EnergyStream', 'Mixer', 'Splitter', 'Heater', 'Cooler', 'Separator', 'Pump', 'Compressor', 'Expander', 'Tank', 'Valve', 'HeatExchanger', 'ShortcutColumn', 'RigorousColumn', 'Evaporator'} | REACTIVE
 MODELS = ['Steam Tables (IAPWS-IF97)', "Raoult's Law", 'NRTL', 'Peng-Robinson (PR)', 'Soave-Redlich-Kwong (SRK)', 'UNIQUAC', 'UNIFAC', 'Modified UNIFAC (Dortmund)', 'Modified UNIFAC (NIST)', 'Wilson', 'Peng-Robinson 1978 (PR78)', 'Peng-Robinson / Lee-Kesler (PR/LK)', 'Lee-Kesler-Plöcker', 'Chao-Seader', 'Grayson-Streed', 'CoolProp', 'Seawater IAPWS-08', 'PC-SAFT (with Association Support) (.NET Code)']
 
 
@@ -281,7 +282,7 @@ def ports(kind):
         return {'in': ('material', 1), 'out': ('material', 1)}
     if kind == 'EnergyStream':
         return {'in': ('energy', 1), 'out': ('energy', 1)}
-    result = {'in': ('material', 3 if kind == 'Mixer' else 2 if kind == 'HeatExchanger' else 1), 'out': ('material', 3 if kind == 'RigorousColumn' else 2 if kind in ('Splitter', 'Separator', 'HeatExchanger', 'ShortcutColumn') or kind in REACTORS else 1)}
+    result = {'in': ('material', 3 if kind == 'Mixer' else 2 if kind == 'HeatExchanger' else 1), 'out': ('material', 3 if kind == 'RigorousColumn' else 2 if kind in ('Splitter', 'Separator', 'HeatExchanger', 'ShortcutColumn', 'Evaporator') or kind in REACTORS else 1)}
     # Bomba (desde 0.66): la corriente de energía es opcional y se ofrece en modo avanzado, como en DWSIM.
     if kind in ('Heater', 'Compressor', 'Pump'): result['energy-in'] = ('energy', 1)
     if kind in ('Cooler', 'Expander'): result['energy-out'] = ('energy', 1)
@@ -298,6 +299,11 @@ EXPANDER_MODES = ('outlet_pressure', 'delta_p', 'power')
 MACHINE_MODES = {'Pump': PUMP_MODES, 'Compressor': COMPRESSOR_MODES, 'Expander': EXPANDER_MODES}
 REACTOR_MODES = ('temperature', 'adiabatic', 'isothermal')
 HX_MODES = ('duty', 'hot_out', 'cold_out', 'ua')
+# Agua de mar (0.76.0): IAPWS-08 vale hasta 0,12 kg/kg de sal. Más allá DWSIM no avisa siempre: a veces calcula
+# temperaturas de ebullición sin sentido (95 °C a 101 kPa con 15 % de sal), por eso se rechaza el resultado.
+SEAWATER = 'Seawater IAPWS-08'
+SEAWATER_MAX_SALT = 0.12
+SEAWATER_LIMIT_TEXT = 'el modelo de agua de mar (IAPWS-08) vale hasta 12 % de sal en la salmuera.'
 MIXER_PRESSURE = {'average': 'Average', 'maximum': 'Maximum', 'minimum': 'Minimum'}
 
 
@@ -430,6 +436,13 @@ def validate_graph(graph, catalog):
                 raise InputError(f'{name}: presión de salida del mezclador inválida.')
             if kind == 'Separator' and (len(ins) != 1 or len(outs) != 2):
                 raise InputError(f'{name}: conectá una entrada, salida de vapor (1) y salida de líquido (2).')
+            if kind == 'Evaporator':
+                if len(ins) != 1 or len(outs) != 2:
+                    raise InputError(f'{name}: conectá una alimentación, la salida de vapor (1) y la de concentrado (2).')
+                if graph['model'] == SEAWATER and node.get('calc_mode', 'concentration') == 'concentration' and isinstance(node.get('concentrate_pct'), (int, float)) and node['concentrate_pct'] > SEAWATER_MAX_SALT * 100:
+                    raise InputError(f'{name}: {SEAWATER_LIMIT_TEXT} Pedí una concentración final de hasta 12 %.')
+                try: validate_evaporator(node, compounds)
+                except EvaporatorError as error: raise InputError(str(error)) from error
             if kind == 'Splitter':
                 if len(outs) != 2: raise InputError(f'{name}: conectá las dos salidas del divisor.')
                 mode = node.get('split_mode', 'ratio')
@@ -503,6 +516,9 @@ def simulate(engine, graph):
             return solve_simple_recycle(graph, recycle_shape, lambda opened: simulate(engine, opened))
         except RecycleError as error:
             raise InputError(str(error)) from error
+    if evaporator_needs_passes(graph):
+        try: return solve_evaporators(graph, lambda opened: simulate(engine, opened))
+        except EvaporatorError as error: raise InputError(str(error)) from error
     started = time.monotonic()
     fid = engine.call('dwsim_flowsheet_create', name='Proceso pedagógico')['flowsheet_id']
     def call(tool, **kw): return engine.call(tool, flowsheet_id=fid, **kw)
@@ -547,12 +563,25 @@ def simulate(engine, graph):
                     prop, key, mode = ('PROP_MS_7', 'enthalpy_kJ_kg', 'Pressure_and_Enthalpy') if spec == 'PH' else ('PROP_MS_8', 'entropy_kJ_kgK', 'Pressure_and_Entropy')
                     call('dwsim_unitop_set', name=node['name'], properties={'SpecType': mode, prop: node[key]})
             elif kind == 'EnergyStream': call('dwsim_stream_add_energy', name=node['name'])
+            elif kind == 'Evaporator':
+                # Válvula → calentador → recipiente flash; el recipiente lleva el nombre del evaporador (evaporator.py).
+                parts = evaporator_parts(node)
+                call('dwsim_unitop_add', type='Valve', name=parts['valve'])
+                call('dwsim_unitop_add', type='Heater', name=parts['heater'])
+                call('dwsim_unitop_add', type='Vessel', name=node['name'])
+                call('dwsim_stream_add_material', name=parts['expanded'])
+                call('dwsim_stream_add_material', name=parts['heated'])
+                call('dwsim_stream_add_energy', name=parts['heat'])
+                call('dwsim_unitop_connect', unitop=parts['valve'], product_stream=parts['expanded'])
+                call('dwsim_unitop_connect', unitop=parts['heater'], feed_stream=parts['expanded'], product_stream=parts['heated'], energy_feed=parts['heat'])
+                call('dwsim_unitop_connect', unitop=node['name'], feed_stream=parts['heated'])
             else: call('dwsim_unitop_add', type='Vessel' if kind == 'Separator' else 'DistillationColumn' if kind == 'RigorousColumn' else kind, name=node['name'])
         for edge in graph['edges']:
             a, b = by_id[edge['from']], by_id[edge['to']]
             if a['type'].endswith('Stream'):
                 key = 'energy_feed' if a['type'] == 'EnergyStream' else 'feed_stream'
-                call('dwsim_unitop_connect', unitop=b['name'], **{key: a['name'],
+                target = evaporator_parts(b)['valve'] if is_evaporator(b) else b['name']
+                call('dwsim_unitop_connect', unitop=target, **{key: a['name'],
                     'energy_feed_port' if key == 'energy_feed' else 'feed_port': edge.get('toIndex', 0)})
             else:
                 key = 'energy_product' if b['type'] == 'EnergyStream' else 'product_stream'
@@ -620,6 +649,10 @@ def simulate(engine, graph):
                 elif rmode == 'isothermal': props['ReactorOperationMode'] = 'Isothermic'
                 else: props.update({'ReactorOperationMode': 'OutletTemperature', 'OutletTemperature': node['outlet_C'] + 273.15})
                 if node.get('pressure_drop_kPa'): props['DeltaP'] = node['pressure_drop_kPa'] * 1000
+            if is_evaporator(node):
+                parts = evaporator_parts(node)
+                call('dwsim_unitop_set', name=parts['valve'], properties=evaporator_valve(node))
+                call('dwsim_unitop_set', name=parts['heater'], properties=evaporator_heater(node))
             if props: call('dwsim_unitop_set', name=node['name'], properties=props)
         columns = [n for n in graph['nodes'] if is_shortcut(n) or is_rigorous(n)]
         kinetics = [n for n in graph['nodes'] if is_kinetic(n)]
@@ -655,6 +688,13 @@ def simulate(engine, graph):
                 patches['reaction:' + n['id'] + '-reaction'] = reaction_patch(n)
             try: fid = reload_with_patches(call, close_current, load, patches, apply_patches, EXCHANGE_DIR)
             except (ColumnError, ReactorError) as error: raise InputError(str(error)) from error
+        if any(is_evaporator(n) for n in graph['nodes']):
+            # Soluciones con sólidos disueltos: el flash necesita una tolerancia más fina para cerrar los balances (evaporator.py).
+            def load_tight(path):
+                try: return engine.call('dwsim_flowsheet_load', filepath=path)['flowsheet_id']
+                except InputError as error: raise InputError('El motor no pudo cargar el evaporador: ' + str(error)) from error
+            try: fid = reload_with_patches(call, lambda: engine.call('dwsim_flowsheet_close', flowsheet_id=fid), load_tight, {}, tighten_flash, EXCHANGE_DIR)
+            except (ColumnError, EvaporatorError) as error: raise InputError(str(error)) from error
         solved = call('dwsim_solve_run', timeout_s=30)
         if not solved.get('ok'):
             text = '; '.join(str(e) for e in solved.get('errors', []))
@@ -694,6 +734,22 @@ def simulate(engine, graph):
             product = streams[next(e['to'] for e in graph['edges'] if e['from'] == node['id'])]
             try: unit['kinetic'] = read_kinetic(unit, node, feed, product)
             except ReactorError as error: raise InputError(node['name'] + ': ' + str(error)) from error
+        if graph['model'] == SEAWATER:
+            for node in graph['nodes']:
+                if node['type'] != 'MaterialStream': continue
+                liquid = next((p for p in streams[node['id']]['phases'] if p.get('name') == 'OverallLiquid' and p.get('fraction', 0) > 1e-9), None)
+                salt = liquid['compounds'].get('Salt', {}).get('mass_fraction', 0) if liquid else 0
+                if salt > SEAWATER_MAX_SALT + 1e-6:
+                    raise InputError(f"{node['name']}: la salmuera llega a {salt * 100:.3g} % de sal y {SEAWATER_LIMIT_TEXT} Evaporá menos agua; para salmueras más concentradas usá agua y cloruro de sodio con NRTL.")
+        for node in graph['nodes']:
+            if not is_evaporator(node): continue
+            outlet = {e.get('fromIndex', 0): streams[e['to']] for e in graph['edges'] if e['from'] == node['id']}
+            feed = streams[next(e['from'] for e in graph['edges'] if e['to'] == node['id'])]
+            unit = equipment[node['id']]
+            if not unit.get('calculated') or unit.get('error'):
+                raise InputError(node['name'] + ': el evaporador no terminó de calcularse. ' + str(unit.get('error') or ''))
+            try: unit['evaporator'] = evaporator_summary(node, feed, outlet[0], outlet[1])
+            except EvaporatorError as error: raise InputError(str(error)) from error
         for node in graph['nodes']:
             if node['type'] != 'Tank': continue
             feed = streams[next(e['from'] for e in graph['edges'] if e['to'] == node['id'] and by_id[e['from']]['type'] == 'MaterialStream')]
