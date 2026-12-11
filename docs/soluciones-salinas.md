@@ -1,0 +1,35 @@
+# Soluciones con sal y azúcar, evaporador y cristalizador
+
+Estado en SimProX Online 0.75.0, con el motor DWSIM 10.2.15 (dwsim-mcp, probado el 11/12/2026). Las cifras salen de `tools/probe_evaporador.py` y de sondas con el motor real.
+
+## Qué modelo usar
+
+| Solución | Fluido tipo en Simple | Modelo y compuestos | Qué da bien | Límites |
+| --- | --- | --- | --- | --- |
+| Agua de mar | Agua de mar | Seawater IAPWS-08 · Water y **Salt** (sal marina) | Elevación del punto de ebullición real (+0,5 K al 3,5 %; +1,1 K al 7 %) | Vale hasta 12 % de sal. Más allá DWSIM falla («Seawater vapor pressure did not converge») o da temperaturas sin sentido; SimProX rechaza esas salmueras. Con «Sodium Chloride» en lugar de «Salt» no funciona. |
+| Azúcar | Agua y azúcar | NRTL · Water y Sucrose | Soluto no volátil en solución ideal: +1,4 K al 50 %, cerca del valor medido | No limita la solubilidad del azúcar (puede concentrar a 90 %). |
+| Cloruro de sodio | Salmuera de NaCl | NRTL · Water y Sodium Chloride | Sal no volátil; balances correctos | Sin disociación: la elevación del punto de ebullición es más o menos la mitad de la real (+2,7 K al 25 % frente a unos 6–7 K). La sal no precipita. |
+
+Descartados por ahora:
+
+- **Ideal Solution (Aqueous Electrolytes)**: precipita NaCl cerca de su solubilidad real, pero con KNO3, KCl, NH4Cl, Na2SO4, CuSO4, sacarosa y Na2CO3 da solubilidades muy erradas (sacarosa y carbonato casi insolubles, CuSO4 invertido).
+- **Reaktoro (Aqueous Electrolytes)**: no está en esta compilación de DWSIM.
+
+## Evaporador (0.75.0)
+
+DWSIM no trae un evaporador. El gateway (`evaporator.py`) lo arma con objetos nativos: válvula a la presión de operación → calentador → recipiente flash, que lleva el nombre del evaporador (puerto 1 vapor, puerto 2 concentrado). El calor se calcula; no hace falta conectar una corriente de energía.
+
+- **Concentración final** (Simple y Avanzado): se despeja la fracción molar vaporizada con el balance de sólidos, suponiendo vapor de agua pura, y se calcula en pasadas hasta que no cambia (una más que la cantidad de evaporadores en serie). Al final se comprueba la concentración (±0,05 puntos).
+- **Calor entregado** o **temperatura de operación** (Avanzado).
+- La tolerancia del flash PH/PT del flowsheet se lleva de 10⁻⁴ a 10⁻⁸ (recarga del XML, como en columnas y reactores cinéticos). Con la de fábrica, la sacarosa dejaba residuos de masa de 10⁻⁵ kg/s y el calor difería 0,2 %; con 10⁻⁸ cierran en 10⁻¹¹.
+- La válvula interna de DWSIM sube la presión sin avisar si la alimentación llega por debajo de la de operación; SimProX lo detecta y pide bajar la presión o agregar una bomba.
+- La elevación del punto de ebullición se informa contra el agua pura a la misma presión (IAPWS-IF97, región 4).
+- Varios efectos se arman encadenando evaporadores; el aprovechamiento del vapor de un efecto para calentar el siguiente todavía no se representa.
+
+## Cristalizador (próximo paso)
+
+DWSIM 10.2.15 trae la operación **Crystallizer** y dwsim-mcp la expone (`dwsim_unitop_add type=Crystallizer`). Probado con el motor real:
+
+- Propiedades por nombre del XML: `Mode` como número (0 enfriamiento, 1 evaporativo, 2 antisolvente), `SoluteCompound`, `SolventCompound`, `OperatingT_K`, `Sol_A`, `Sol_B`, `Sol_C` (Csat en g/g de solvente = A + B(T − 298,15) + C(T − 298,15)²), `EvaporationFraction`.
+- Puertos: entrada 0 alimentación, entrada 1 antisolvente (opcional); salida 0 cristales, 1 aguas madres, 2 vapor. Sin puerto de energía; informa el calor.
+- Es un balance de masa con la curva de solubilidad que se le da: KNO3 al 40 % enfriado de 60 a 20 °C dio 0,2104 kg/s de cristales (52,6 %), igual que la cuenta a mano. Es coherente con NRTL; con el paquete de electrolitos las aguas madres se recalculan y quedan inconsistentes. El modo antisolvente ignora la temperatura de operación: conviene dejarlo afuera.

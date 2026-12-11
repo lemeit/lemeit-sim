@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![SimProX Online 0.74.0](https://img.shields.io/badge/online-0.74.0-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
+[![SimProX Online 0.75.0](https://img.shields.io/badge/online-0.75.0-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -26,7 +26,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 
 SimProX tiene **dos niveles de uso** sobre el mismo proyecto y el mismo motor DWSIM. El interruptor **Simple | Avanzado** de la cabecera (o **Alt + Mayús + V**) cambia de nivel sin perder el proyecto, el zoom ni la corrida vigente. La guía completa, armada a partir de lo que el código muestra en cada modo, está en [docs/modos-simple-avanzado.md](docs/modos-simple-avanzado.md) y en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
 
-- **Simple** es el primer nivel, pensado para el aula y para empezar: biblioteca con los equipos básicos agrupados por acción (mezclar y separar, calentar y enfriar, cambiar la presión, destilar con la columna shortcut); menús Archivo, Ejemplos y Ayuda; barra con **＋ Equipos y corrientes**, **Calcular**, **Explorar**, **Balances** y **Gráficas**; un proyecto nuevo empieza eligiendo un fluido tipo (agua, agua y etanol, aire, benceno y tolueno o gas natural liviano) con el modelo termodinámico ya elegido, y «Otro…» abre el catálogo; letra y controles más grandes; Explorar pide predecir antes de mostrar el resultado; Gráficas exporta PNG. Cada equipo se especifica de una sola forma, la habitual.
+- **Simple** es el primer nivel, pensado para el aula y para empezar: biblioteca con los equipos básicos agrupados por acción (mezclar y separar, calentar y enfriar, cambiar la presión, destilar con la columna shortcut) y el **evaporador**; menús Archivo, Ejemplos y Ayuda; barra con **＋ Equipos y corrientes**, **Calcular**, **Explorar**, **Balances** y **Gráficas**; un proyecto nuevo empieza eligiendo un fluido tipo (agua, agua y etanol, aire, benceno y tolueno, gas natural liviano, agua de mar, agua y azúcar o salmuera de NaCl) con el modelo termodinámico ya elegido, y «Otro…» abre el catálogo; letra y controles más grandes; Explorar pide predecir antes de mostrar el resultado; Gráficas exporta PNG. Cada equipo se especifica de una sola forma, la habitual.
 - **Avanzado** es el editor completo y agrega mucho más: menús Proyecto, Simulación, Diagrama, Ver y Herramientas; régimen **dinámico**; **bloques lógicos** Ajuste y Especificación; **modos de especificación** y caídas de presión en los equipos; **corriente de energía** en bomba, compresor y expansor; opciones de Gráficas (fuentes de datos, importar datos, modelo físico, reproducción, SVG, JPG y CSV); ficha, rótulo y reporte PDF; calculadora de unidades, estado de motores y diagnóstico; paneles acoplables y temas extra.
 
 | Equipo | Simple | Avanzado agrega |
@@ -39,6 +39,7 @@ SimProX tiene **dos niveles de uso** sobre el mismo proyecto y el mismo motor DW
 | Compresor | Presión de salida y eficiencia isentrópica | Aumento, relación de presiones o potencia; camino politrópico; corriente de energía |
 | Expansor | Presión de salida y eficiencia isentrópica | Caída de presión o potencia generada; corriente de energía |
 | Intercambiador | Calor intercambiado | Temperatura de salida caliente o fría, o área y U; sentido del flujo y caída por lado |
+| Evaporador | Presión de operación y concentración final de sólidos | Calor entregado o temperatura de operación |
 | Reactores (conversión y equilibrio) | Temperatura de salida | Isotérmico o adiabático (solo conversión) y caída de presión |
 | Ajuste y Especificación | — | Bloques lógicos para despejar una variable de diseño o vincular dos variables |
 
@@ -55,7 +56,7 @@ Los proyectos guardados y la vista Simple no cambian: los modos avanzados son ca
 | Acceso | [sim.lemeit.ar/online](https://sim.lemeit.ar/online) (el simulador; [sim.lemeit.ar](https://sim.lemeit.ar) es la portada y las descargas) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.74.0 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
+| Estado | SimProX Online 0.75.0 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
@@ -169,6 +170,7 @@ original y sugerencias orientativas, que no prueban su causa.
 | 0.67.0 | Advertencias de bomba sin caudal o alimentada con vapor (todos los procesos, ambos modos) | — |
 | 0.69.0 | Ejemplos de CSTR y PFR que reproducen casos publicados con DWSIM (FOSSEE, IIT Bombay), con comparación contra la fuente | 26, 27 |
 | 0.69.1 | El aviso de bomba también se ve en Explorar proceso; el error de DWSIM por bomba con solo vapor se muestra en español y sobre el equipo | — |
+| 0.75.0 | Evaporador de simple efecto (concentración final, calor o temperatura) con elevación del punto de ebullición; fluidos agua de mar, agua y azúcar y salmuera de NaCl | 28, 29 |
 | 0.74.0 | Modo Simple con equipos básicos agrupados por acción y columna shortcut con lo mínimo; fichas sin tamaño del símbolo, corriente con temperatura, presión y caudal, y unidades de clase; botón Cuadrícula en el panel del diagrama | — |
 | 0.73.0 | Modo Simple guiado: Nuevo proyecto y Compuestos y modelo ofrecen fluidos tipo (agua, agua y etanol, aire, benceno y tolueno, gas natural liviano) con el modelo termodinámico ya elegido; «Otro…» abre el catálogo completo | — |
 | 0.72.0 | Barra de proyecto sin duplicados: «Ficha del proyecto» única en Avanzado; en Simple, nombre del proyecto en la barra, Nuevo proyecto en Archivo y cuadrícula en Herramientas; Explorar proceso con ícono de lupa | — |

@@ -114,6 +114,7 @@ Columnas (shortcut y rigurosa, 0.63) y reactores cinéticos CSTR/PFR (0.64) se r
 
 | Equipo | Estado | Versión | Notas |
 |---|---|---|---|
+| Evaporador de simple efecto | Hecho | 0.75.0 | DWSIM no lo trae: válvula + calentador + flash nativos, concentración final en pasadas y flash con tolerancia 10⁻⁸ (`evaporator.py`). Casos 28 y 29. Ver [soluciones-salinas.md](soluciones-salinas.md). |
 | Columna rigurosa: condensador parcial, eficiencia y subenfriamiento | Hecho | 0.65.0 | Salida 3 de vapor de cabeza con condensador parcial; eficiencia de Murphree y subenfriamiento (`column.py`). |
 | Reactores CSTR y PFR cinéticos | Hecho | 0.64.0 | Ley de potencias con Arrhenius; reacción cinética vía XML del flowsheet (`reactor.py`). Caso 23 validado con soluciones analíticas. |
 | Columna rigurosa (etapa por etapa) | Hecho | 0.63.1 | Etapas, alimentación y especificaciones vía XML del flowsheet (`column.py`). Caso 22 benceno–tolueno validado. |

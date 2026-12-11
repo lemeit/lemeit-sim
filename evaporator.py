@@ -1,4 +1,4 @@
-"""Evaporador de simple efecto (0.74.0).
+"""Evaporador de simple efecto (0.75.0).
 
 DWSIM 10.2.15 no trae un evaporador. El gateway lo arma por dentro con tres objetos nativos:
 válvula (lleva la alimentación a la presión de operación) → calentador (aporta el calor) →
