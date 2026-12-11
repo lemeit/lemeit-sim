@@ -8,6 +8,7 @@ const TYPES = {
   Splitter: {label:'Divisor',short:'Divisor',icon:'splitter',prefix:'D',w:80,h:80},
   Separator: {label:'Separador flash',short:'Flash',icon:'separator',prefix:'V',w:140,h:140},
   Tank: {label:'Tanque',short:'Tanque',icon:'tank',prefix:'TK',w:80,h:80},
+  Evaporator: {label:'Evaporador',short:'Evaporador',prefix:'EV-',w:100,h:140},
   Expander: {label:'Expansor',short:'Expansor',icon:'expander',prefix:'X',w:80,h:80},
   Compressor: {label:'Compresor',short:'Compresor',icon:'compressor',prefix:'K',w:80,h:80},
   Pump: {label:'Bomba',short:'Bomba',icon:'pump',prefix:'P',w:80,h:80},
@@ -36,7 +37,7 @@ const LOGIC_GROUP=['Bloques lógicos',['Adjust','Spec']];
 // los tiene se sigue abriendo, editando y calculando en Simple.
 const SIMPLE_STREAM_GROUPS=[['Corrientes',['MaterialStream']]];
 const SIMPLE_EQUIPMENT_GROUPS=[
-  ['Mezclar y separar',['Mixer','Splitter','Separator','Tank']],
+  ['Mezclar y separar',['Mixer','Splitter','Separator','Evaporator','Tank']],
   ['Calentar y enfriar',['Heater','Cooler']],
   ['Cambiar la presión',['Pump','Valve','Compressor']],
   ['Destilar',['ShortcutColumn']]
@@ -45,7 +46,7 @@ const equipmentGroups=()=>document.body.dataset.workspaceView==='complete'?[...E
 const streamGroups=()=>document.body.dataset.workspaceView==='complete'?STREAM_GROUPS:SIMPLE_STREAM_GROUPS;
 const EQUIPMENT_GROUPS=[
   ['Mezcla y división',['Mixer','Splitter']],
-  ['Separación y almacenamiento',['Separator','ShortcutColumn','RigorousColumn','AbsorptionColumn','Tank']],
+  ['Separación y almacenamiento',['Separator','Evaporator','ShortcutColumn','RigorousColumn','AbsorptionColumn','Tank']],
   ['Presión y transporte',['Pump','Compressor','Expander','Valve','ReliefValve']],
   ['Intercambio térmico',['HeatExchanger','Heater','Cooler']],
   ['Reacción',['ConversionReactor','EquilibriumReactor','CSTR','PFR']]
@@ -219,6 +220,7 @@ const equipmentPorts = {
   Splitter: [[0,.5],[1,.2],[1,.8]],
   Separator: [[.25,.2],[.5,0,'up'],[.75,5/7]],
   Tank: [[.1,.5],[.9,.5]], // paredes del símbolo SVG (10% y 90%)
+  Evaporator: [[.15,.62],[.5,0,'up'],[.85,.82]], // alimentación a la calandria, vapor arriba, concentrado por la pared baja
   Adjust: [], // bloque lógico: sin puertos
   Spec: [],
   Expander: [[0,.5],[1,.5],[1,.85,'right']],
@@ -501,13 +503,13 @@ function diagramMarkup(nodes=graph.nodes,exporting=false){
     html+=renderCallout(n,g,r,feed,exportRoutes);
     for(const raw of portList(n)){
       const p=isStream(n)?{...raw,x:raw.x+n.x,y:raw.y+n.y}:raw;
-      const label=`${p.side.endsWith('in')?'Entrada':'Salida'} ${p.medium==='energy'?'de energía':p.index+1}${n.type==='HeatExchanger'?(p.index===0?' · lado caliente':' · lado frío'):(isReactor(n)||n.type==='Separator')&&p.side==='out'?(p.index===0?' · vapor':' · líquido'):n.type==='ShortcutColumn'&&p.side==='out'?(p.index===0?' · destilado':' · fondo'):''}`;
+      const label=`${p.side.endsWith('in')?'Entrada':'Salida'} ${p.medium==='energy'?'de energía':p.index+1}${n.type==='HeatExchanger'?(p.index===0?' · lado caliente':' · lado frío'):(isReactor(n)||n.type==='Separator')&&p.side==='out'?(p.index===0?' · vapor':' · líquido'):n.type==='Evaporator'&&p.side==='out'?(p.index===0?' · vapor':' · concentrado'):n.type==='ShortcutColumn'&&p.side==='out'?(p.index===0?' · destilado':' · fondo'):''}`;
       const connected=graph.edges.some(e=>p.side.endsWith('in')?e.to===n.id&&(e.toPort||'in')===p.side&&(e.toIndex||0)===p.index:e.from===n.id&&(e.fromPort||'out')===p.side&&(e.fromIndex||0)===p.index);
       if(exporting){
         if(!connected&&!isStream(n))html+=`<circle class="port export-port ${p.medium==='energy'?'energy':''}" cx="${p.x}" cy="${p.y}" r="3"><title>${label}</title></circle>`;
         continue;
       }
-      const flashLabel=n.type==='Separator'?(p.side==='in'?'Alimentación':p.index===0?'Vapor':'Líquido'):'';
+      const flashLabel=n.type==='Separator'?(p.side==='in'?'Alimentación':p.index===0?'Vapor':'Líquido'):n.type==='Evaporator'?(p.side==='in'?'Alimentación':p.index===0?'Vapor':'Concentrado'):'';
       const flashText=flashLabel?`<text class="flash-port-label" x="${p.x}" y="${p.y}" dx="${p.side==='in'?-12:12}" dy=".35em" text-anchor="${p.side==='in'?'end':'start'}" aria-hidden="true">${flashLabel}</text>`:'';
       html+=`<g class="${connected?'connected-port':''}" data-port="${p.side}" data-index="${p.index}" data-owner="${n.id}" tabindex="0" role="button" aria-label="${esc(n.name)}: ${flashLabel||label}, ${connected?'conectado':'libre'}"><circle class="port-target" cx="${p.x}" cy="${p.y}" r="13"/><circle class="port ${p.medium==='energy'?'energy':''} ${pending?.node===n.id&&pending.side===p.side&&pending.index===p.index?'pending':''}" cx="${p.x}" cy="${p.y}" r="5"/><title>${flashLabel||label}${connected?' · conectado':' · libre'}</title>${flashText}</g>`;
     }
@@ -534,7 +536,7 @@ const isAdvancedView=()=>document.body?.dataset?.workspaceView==='complete';
 const advancedSection=(title,body)=>`<details class="advanced-section" open><summary>${esc(title)} · avanzado</summary>${body}</details>`;
 const advancedNote=()=>'<p class="mini advanced-note">Este equipo usa opciones avanzadas. Pasá a «Avanzado» para verlas o editarlas.</p>';
 const ADVANCED_SELECTS=['calc_mode','split_mode','pressure_mode','process_path','flow_dir','thermal_mode'];
-const usesAdvanced=n=>(isReactor(n)&&((n.thermal_mode&&n.thermal_mode!=='temperature')||n.pressure_drop_kPa>0))||(['Pump','Compressor','Expander'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='outlet_pressure')||n.process_path==='polytropic'))||(n.type==='HeatExchanger'&&((n.calc_mode&&n.calc_mode!=='duty')||n.hot_dp_kPa>0||n.cold_dp_kPa>0))||(['Heater','Cooler'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='temperature')||n.pressure_drop_kPa>0))||(n.type==='Valve'&&n.calc_mode&&n.calc_mode!=='outlet_pressure')||(n.type==='Splitter'&&n.split_mode&&n.split_mode!=='ratio')||(n.type==='Mixer'&&!!n.pressure_mode);
+const usesAdvanced=n=>(isReactor(n)&&((n.thermal_mode&&n.thermal_mode!=='temperature')||n.pressure_drop_kPa>0))||(['Pump','Compressor','Expander'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='outlet_pressure')||n.process_path==='polytropic'))||(n.type==='HeatExchanger'&&((n.calc_mode&&n.calc_mode!=='duty')||n.hot_dp_kPa>0||n.cold_dp_kPa>0))||(['Heater','Cooler'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='temperature')||n.pressure_drop_kPa>0))||(n.type==='Valve'&&n.calc_mode&&n.calc_mode!=='outlet_pressure')||(n.type==='Splitter'&&n.split_mode&&n.split_mode!=='ratio')||(n.type==='Mixer'&&!!n.pressure_mode)||(n.type==='Evaporator'&&(n.calc_mode||'concentration')!=='concentration');
 function heaterAdvanced(n){
   const heater=n.type==='Heater',mode=n.calc_mode||'temperature';
   let body=selectField('calc_mode','Modo de cálculo',[['temperature','Temperatura de salida'],['duty',heater?'Calor agregado':'Calor retirado'],['delta_t',heater?'Aumento de temperatura':'Descenso de temperatura'],['vapor_fraction','Fracción de vapor de salida']],mode);
@@ -660,6 +662,7 @@ function renderInspector(){
   if(['Pump','Compressor','Expander'].includes(n.type))html+=isAdvancedView()?machineAdvanced(n):usesAdvanced(n)?advancedNote():'';
   if(SimColumn.isColumn(n))html+=SimColumn.inspector(n,graph,{simple:!isAdvancedView()});
   if(SimKinetic.isKinetic(n))html+=SimKinetic.inspector(n,graph);
+  if(SimEvaporator.isEvaporator(n))html+=SimEvaporator.inspector(n,graph,{advanced:isAdvancedView(),advancedNote});
   if(n.type==='Adjust'||n.type==='Spec')html+=isAdvancedView()?SimAdjust.inspector(n,graph):advancedNote();
   if(TYPES[n.type].diagramOnly)html+=TYPES[n.type].retired?'<p class="inspector-description">Equipo retirado de la paleta: queda para una versión futura. Se conserva en este proyecto solo como dibujo; quitalo para poder calcular.</p>':'<p class="inspector-description">Disponible para dibujar y conectar en el PFD. Cálculo sin implementar en SimProx.</p>';
   if(n.type==='Tank'&&SimDynamics.regime(graph)==='dynamic')html+=`<p class="inspector-description">Tanque dinámico: nivel y caudales variables con el tiempo. El estado inicial lo define DWSIM.</p>${field('volume_m3','Volumen útil','m³',n.volume_m3,{min:0.000001})}`;
@@ -708,6 +711,7 @@ function addNode(type,pos){
   if(type==='Splitter')node.split=.5;
   if(type==='HeatExchanger')node.heat_duty_kW=40;
   if(type==='Tank')Object.assign(node,{volume_m3:5,pressure_drop_kPa:10});
+  if(type==='Evaporator')Object.assign(node,SimEvaporator.defaults());
   if(type==='Expander')Object.assign(node,{outlet_pressure_kPa:100,efficiency_pct:80});
   if(type==='Compressor')Object.assign(node,{outlet_pressure_kPa:300,efficiency_pct:75});
   if(type==='Pump')Object.assign(node,{outlet_pressure_kPa:500,efficiency_pct:75});
@@ -875,7 +879,7 @@ function renderResults(){
     </article>`;
   }).join('');
   const recycleNote=result.recycle?`<p class="results-note"><strong>Recirculación estacionaria:</strong> ${esc(result.recycle.iterations)} iteraciones · residuo del caudal de retorno: ${shown('mass_flow',result.recycle.mass_residual_kg_s,null,9)} · residuo de temperatura: ${fmt(result.recycle.temperature_residual_K,4)} K · residuo de presión: ${fmt(result.recycle.pressure_residual_kPa,4)} kPa. El método usa una alimentación virtual de corte, que no forma parte del proyecto.</p>`:'';
-  $('results').innerHTML=`<section class="balance-grid" data-results-content="balances">${SimMachineWarnings.html(warnings)}${balances||'<p class="results-note">Sin balances de equipos.</p>'}${SimColumn.resultsHtml(graph,result)}${SimKinetic.resultsHtml(graph,result)}${recycleNote}${SimAdjust.resultsHtml(result)}
+  $('results').innerHTML=`<section class="balance-grid" data-results-content="balances">${SimMachineWarnings.html(warnings)}${balances||'<p class="results-note">Sin balances de equipos.</p>'}${SimColumn.resultsHtml(graph,result)}${SimKinetic.resultsHtml(graph,result)}${SimEvaporator.resultsHtml(graph,result)}${recycleNote}${SimAdjust.resultsHtml(result)}
     <p class="results-note">Régimen estacionario. El trabajo de eje negativo indica potencia producida.</p></section>
     <section class="stream-results" data-results-content="streams">${(streamCards+energyCards)||'<p class="results-note">Sin corrientes calculadas.</p>'}</section>`;
   selectResultsView(resultsView);
@@ -938,7 +942,7 @@ async function calculateProject(){
    delete payload.learning;delete payload.exercise;delete payload.annotations;delete payload.simulation;delete payload.saved_run;delete payload.chart_settings;let calculationHttp=null,simulationRequested=false,transportFailed=false;
   lastCalculation={time:new Date().toISOString(),engine:calculationEngine,ok:null,state:'running',message:'Cálculo iniciado'};recordActivity('Cálculo iniciado');debugEvent('INFO','Preparación del cálculo',{engine:selectedEngine,stage:'preflight'});renderServerDetails();
   try{
-    const newEquipment=payload.nodes.filter(n=>['Compressor','Expander','Tank'].includes(n.type));
+    const newEquipment=payload.nodes.filter(n=>['Compressor','Expander','Tank','Evaporator'].includes(n.type));
     const hasRecirculation=diagramHasRecirculation(payload);
     const hasAdjust=payload.nodes.some(n=>n.type==='Adjust'||n.type==='Spec');
     const hasPumpEnergy=SimEngineRouting.requirements(payload).pumpEnergy;
@@ -1762,6 +1766,9 @@ function equipmentSpecificationIssues(node){
     case 'PFR':
       issues.push(...SimKinetic.issues(node,graph.compounds));
       break;
+    case 'Evaporator':
+      issues.push(...SimEvaporator.issues(node,graph.compounds));
+      break;
     case 'Tank':
       requireNumber('volume_m3','el volumen útil en m³',0.000001,1000000);
       requireNumber('pressure_drop_kPa','la pérdida de presión en kPa',0,1000000);
@@ -1803,7 +1810,7 @@ function reviewGraph(){
       // Reflejar las cantidades exigidas por validate_graph() en el gateway.
       // El mezclador admite de una a tres entradas; el resto tiene aridad fija.
       const expectedFeeds=n.type==='HeatExchanger'?2:1;
-      const expectedProducts=n.type==='RigorousColumn'&&n.condenser_type==='partial'?3:['Splitter','Separator','HeatExchanger','ShortcutColumn','RigorousColumn'].includes(n.type)||isReactor(n)?2:1;
+      const expectedProducts=n.type==='RigorousColumn'&&n.condenser_type==='partial'?3:['Splitter','Separator','Evaporator','HeatExchanger','ShortcutColumn','RigorousColumn'].includes(n.type)||isReactor(n)?2:1;
       if(n.type==='Mixer'){
         if(feeds.length<1||feeds.length>3)issues.push(`${n.name}: conectá entre una y tres alimentaciones de materia.`);
       }else if(feeds.length!==expectedFeeds){

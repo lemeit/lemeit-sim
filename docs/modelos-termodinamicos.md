@@ -18,7 +18,7 @@ El motor informa 30 paquetes de propiedades y SimProX ofrece 18. La prueba calie
 | Peng-Robinson / Lee-Kesler (PR/LK) | Sí | coincide | coincide | coincide | 1,00 |  |
 | Peng-Robinson 1978 (PR78) | Sí | coincide | coincide | coincide | 1,00 |  |
 | Raoult's Law | Sí | coincide | coincide | coincide | 0,69 | Mezcla ideal: da 0,69 de vapor en agua–etanol, donde los modelos de actividad dan 1,0. |
-| Seawater IAPWS-08 | Sí | falla | falla | falla | — | Falla sin un compuesto de sal («Salt compound not found»). Falta probarlo con agua y una sal. |
+| Seawater IAPWS-08 | Sí | falla | falla | falla | — | Falla sin un compuesto de sal («Salt compound not found»). Con Water y **Salt** funciona hasta 12 % de sal (0.76.0, fluido «Agua de mar»; ver [soluciones-salinas.md](soluciones-salinas.md)). |
 | Soave-Redlich-Kwong (SRK) | Sí | coincide | coincide | coincide | 1,00 |  |
 | Steam Tables (IAPWS-IF97) | Sí | coincide | rechazado | rechazado | — | Solo agua pura; SimProX rechaza las mezclas a propósito. |
 | UNIFAC | Sí | coincide | coincide | coincide | 1,00 |  |

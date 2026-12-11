@@ -115,3 +115,11 @@ test('ningún mensaje manda a un menú que no existe en modo Simple',()=>{
   for(const hint of all)assert.doesNotMatch(hint,/Herramientas|modo avanzado/i,hint);
   assert.doesNotMatch(M.display('DWSIM no resolvió el proceso: X: Something completely unknown happened in the engine.'),/Herramientas/);
 });
+
+test('agua de mar fuera de rango y sin sal quedan en español (0.76.0)',()=>{
+  const t=M.translate('DWSIM no resolvió el proceso: Evaporador 1: Seawater vapor pressure did not converge at 380.3767462890414 K and 0.035 kg/kg.',{names:['Evaporador 1']});
+  assert.match(t.text,/Evaporador 1: La salmuera quedó fuera del rango del modelo de agua de mar/);
+  assert.match(t.hints[0],/12 %/);
+  assert.equal(t.engineText,false);
+  assert.match(M.translate('Calentador: Salt compound not found.',{names:['Calentador']}).text,/compuesto «Salt»/);
+});

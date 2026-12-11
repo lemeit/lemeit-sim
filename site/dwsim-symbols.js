@@ -47,6 +47,9 @@ const DwsimSymbols = (() => {
     Separator: path('M25 20 A25 20 0 0 1 75 20 V80 A25 20 0 0 1 25 80 Z') +
       line('M25 20 H75 M25 80 H75'),
     Tank: tank,
+    // Símbolo propio (DWSIM no trae evaporador): cuerpo vertical con calandria de tubos y cámara de vapor arriba.
+    Evaporator: path('M15 15 A35 12 0 0 1 85 15 V85 A35 12 0 0 1 15 85 Z') +
+      line('M15 50 H85 M15 75 H85 M30 50 V75 M43 50 V75 M57 50 V75 M70 50 V75'),
     Expander: path('M100 0 L0 30 V70 L100 100 Z'),
     Compressor: path('M0 0 L100 30 V70 L0 100 Z'),
     Pump: path('M50 100 L70 98 L80 90 L90 100 H10 L20 90 L30 98 Z') +

@@ -57,6 +57,9 @@ globalThis.SimMessages=(()=>{
     {id:'flash_ph',en:/P([HS]) Flash: Error calculating equilibrium temperature\.?/,es:m=>`No se encontró la temperatura de equilibrio para la presión y ${m[1]==='H'?'la entalpía':'la entropía'} indicadas.`,hint:FLASH_HINT},
     {id:'flash_tp_vapor',en:/PT Flash: Error calculating amount of the vapor phase in the mixture\.?/,es:'No se pudo calcular la fracción de vapor de la mezcla a la temperatura y presión indicadas.',hint:FLASH_HINT},
     {id:'flash_unsupported',en:/(PV|TH|TS|PSF) Flash is not supported(?: by this Property Package)?\.?/,es:m=>`El modelo termodinámico no admite la especificación ${m[1]}.`,hint:'Elegí otra especificación de la corriente (por ejemplo TP) u otro modelo.'},
+    // Agua de mar (Seawater IAPWS-08, 0.76.0): vale hasta 0,12 kg/kg de sal; con salmuera más concentrada el motor no converge.
+    {id:'seawater_range',en:/Seawater vapor pressure did not converge at ([-\d.eE+]+) K and ([-\d.eE+]+) kg\/kg\.?/,es:'La salmuera quedó fuera del rango del modelo de agua de mar y el motor no pudo calcular su presión de vapor.',hint:'El modelo de agua de mar (IAPWS-08) vale hasta 12 % de sal en la salmuera. Pedí una concentración final menor o evaporá menos agua; para salmueras más concentradas usá «Salmuera de NaCl».'},
+    {id:'seawater_salt',en:/Salt compound not found\.?/,es:'El modelo de agua de mar necesita el compuesto «Salt» (sal marina) además del agua.',hint:'Elegí el fluido «Agua de mar», o agregá Water y Salt a los compuestos.'},
     {id:'flash_spec_unsupported',en:/Flash spec(?:ification set)? not supported\.?/,es:'El modelo termodinámico no admite esa especificación de la corriente.'},
     {id:'z_error',en:/Error calculating compressibility factor\.?/,es:'No se pudo calcular el factor de compresibilidad.',hint:FLASH_HINT},
     {id:'negative_fractions',en:/Solution led to negative mole fractions\.?/,es:'La solución dio fracciones molares negativas.',hint:FLASH_HINT},
