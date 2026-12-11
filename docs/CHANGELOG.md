@@ -132,6 +132,11 @@ El motor DWSIM conserva su propio número de versión.
 - Comprobado con el motor real (`tools/probe_evaporador.py`, `docs/validation/evaporator-0.77.0-debian.json`): 0,75 kg/s evaporados de jugo al 15 % dejan el jarabe al 60 % (igual que el ejemplo 29); jarabe al 60 % diluido al 20 % pide 2 kg/s de agua por kg/s; salmuera de NaCl al 25 % diluida al 10 %, 1,5 kg/s; evaporar al 60 % y diluir al 40 %, 0,125 kg/s.
 - **Gateway 0.77.0.** Cambian `server.py` y `evaporator.py`: hay que actualizar los gateways de Windows y Debian y reconstruir la imagen de la nube. Un gateway anterior rechaza el modo agua evaporada y la dilución.
 
+## 0.76.2 — 2026-12-11
+
+- **Qc y Qr en su lugar.** En el diagrama de las columnas (shortcut y rigurosa, en Simple y en Avanzado) cada carga térmica tiene su propio globo: **Qc** apunta al condensador, arriba, y **Qr** al hervidor (reboiler), abajo. Antes ambas aparecían juntas junto al condensador. Al pasar el mouse, el globo dice «Carga del condensador» o «Carga del hervidor».
+- Sin cambios en el gateway.
+
 ## 0.76.1 — 2026-12-11
 
 - **La hora de demo es por conexión.** Salir y volver a entrar, o abrir otra ventana, ya no reinicia el contador: la sesión nueva termina a la misma hora que la primera. Cada conexión (dirección IP) tiene una hora por día, contada desde la primera entrada; al terminar, el ingreso avisa desde cuándo se puede volver a probar. Las clases no cambian.

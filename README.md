@@ -171,6 +171,7 @@ original y sugerencias orientativas, que no prueban su causa.
 | 0.69.0 | Ejemplos de CSTR y PFR que reproducen casos publicados con DWSIM (FOSSEE, IIT Bombay), con comparación contra la fuente | 26, 27 |
 | 0.69.1 | El aviso de bomba también se ve en Explorar proceso; el error de DWSIM por bomba con solo vapor se muestra en español y sobre el equipo | — |
 | 0.77.0 | Evaporador por agua evaporada; dilución en el mezclador hasta una concentración de salida; sólidos disueltos en las corrientes | — |
+| 0.76.2 | Qc apunta al condensador y Qr al hervidor en el diagrama de las columnas | 21, 22 |
 | 0.76.1 | La hora de demo se cuenta por conexión: salir y volver a entrar continúa la misma hora, que se renueva al día siguiente | — |
 | 0.76.0 | Evaporador de simple efecto (concentración final, calor o temperatura) con elevación del punto de ebullición; fluidos agua de mar, agua y azúcar y salmuera de NaCl | 28, 29 |
 | 0.75.0 | Acceso de demo: usuario `demo` y clave `simprox`, visibles en la portada y en el ingreso; una hora para armar procesos, abrir ejemplos y calcular, sin nube, sin clases y con cuota propia | — |
