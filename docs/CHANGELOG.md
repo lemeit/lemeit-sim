@@ -128,6 +128,11 @@ El motor DWSIM conserva su propio número de versión.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
 
+## 0.78.1 — 2026-12-11
+
+- **Ventana de la demo más breve.** Al entrar, «Estás usando la demo de SimProX» invita a abrir un ejemplo o armar un proceso, indica que el tiempo que queda se ve en la barra inferior y recuerda descargar la copia del proyecto porque la demo no guarda en la nube. Ya no muestra usuario y clave.
+- **Tiempo de demo en la barra inferior.** En una sesión de demo, la barra dice «Demo · Tiempo restante» junto a la cuenta regresiva.
+
 ## 0.78.0 — 2026-12-11
 
 - **Simple calcula lo que muestra.** En Simple, Ejemplos y la biblioteca de casos listan solo los 17 ejemplos que se calculan en Simple (01–06, 09, 11, 12, 14, 15, 17–19, 21, 28 y 29); los de reactores, intercambiador, expansor, columna rigurosa y dinámica quedan en Avanzado. Si un proyecto abierto en Simple usa equipos u opciones de Avanzado, Calcular no lo envía al motor: avisa qué lo requiere y ofrece «Pasar a Avanzado». El proyecto se puede ver y editar igual.
