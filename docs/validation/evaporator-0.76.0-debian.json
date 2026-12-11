@@ -1,5 +1,5 @@
 {
- "portal": "0.75.0",
+ "portal": "0.76.0",
  "engine": "DWSIM 10.2.15 (dwsim-mcp, Debian amd64)",
  "cases": {
   "seawater_7pct": {

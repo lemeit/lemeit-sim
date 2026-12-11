@@ -1,6 +1,6 @@
 # Soluciones con sal y azúcar, evaporador y cristalizador
 
-Estado en SimProX Online 0.75.0, con el motor DWSIM 10.2.15 (dwsim-mcp, probado el 11/12/2026). Las cifras salen de `tools/probe_evaporador.py` y de sondas con el motor real.
+Estado en SimProX Online 0.76.0, con el motor DWSIM 10.2.15 (dwsim-mcp, probado el 11/12/2026). Las cifras salen de `tools/probe_evaporador.py` y de sondas con el motor real.
 
 ## Qué modelo usar
 
@@ -15,7 +15,7 @@ Descartados por ahora:
 - **Ideal Solution (Aqueous Electrolytes)**: precipita NaCl cerca de su solubilidad real, pero con KNO3, KCl, NH4Cl, Na2SO4, CuSO4, sacarosa y Na2CO3 da solubilidades muy erradas (sacarosa y carbonato casi insolubles, CuSO4 invertido).
 - **Reaktoro (Aqueous Electrolytes)**: no está en esta compilación de DWSIM.
 
-## Evaporador (0.75.0)
+## Evaporador (0.76.0)
 
 DWSIM no trae un evaporador. El gateway (`evaporator.py`) lo arma con objetos nativos: válvula a la presión de operación → calentador → recipiente flash, que lleva el nombre del evaporador (puerto 1 vapor, puerto 2 concentrado). El calor se calcula; no hace falta conectar una corriente de energía.
 

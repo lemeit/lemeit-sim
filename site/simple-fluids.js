@@ -1,5 +1,5 @@
 /* Fluidos tipo del modo Simple (0.73.0): cada uno trae sus compuestos y el modelo termodinámico
-   que ya usan los ejemplos validados (las soluciones acuosas, desde 0.75.0, se comprobaron con el motor real). «Otro…» abre el catálogo completo del motor.
+   que ya usan los ejemplos validados (las soluciones acuosas, desde 0.76.0, se comprobaron con el motor real). «Otro…» abre el catálogo completo del motor.
    Solo cambia cómo se eligen compuestos y modelo; el proyecto guardado es el mismo que en Avanzado. */
 'use strict';
 globalThis.SimFluids=(()=>{
@@ -9,7 +9,7 @@ globalThis.SimFluids=(()=>{
     {id:'aire',label:'Aire',detail:'Nitrógeno y oxígeno · Peng-Robinson',compounds:['Nitrogen','Oxygen'],model:'Peng-Robinson (PR)'},
     {id:'benceno-tolueno',label:'Benceno y tolueno',detail:'Hidrocarburos aromáticos · Peng-Robinson',compounds:['Benzene','Toluene'],model:'Peng-Robinson (PR)'},
     {id:'gas-natural',label:'Gas natural liviano',detail:'Metano, etano y propano · Peng-Robinson',compounds:['Methane','Ethane','Propane'],model:'Peng-Robinson (PR)'},
-    // Soluciones acuosas (0.75.0), comprobadas con el motor real: ver docs/soluciones-salinas.md.
+    // Soluciones acuosas (0.76.0), comprobadas con el motor real: ver docs/soluciones-salinas.md.
     {id:'agua-de-mar',label:'Agua de mar',detail:'Agua y sal marina · IAPWS-08, hasta 12 % de sal',compounds:['Water','Salt'],model:'Seawater IAPWS-08'},
     {id:'agua-azucar',label:'Agua y azúcar',detail:'Solución de sacarosa · NRTL',compounds:['Water','Sucrose'],model:'NRTL'},
     {id:'salmuera-nacl',label:'Salmuera de NaCl',detail:'Agua y cloruro de sodio · NRTL, sin disociación',compounds:['Water','Sodium Chloride'],model:'NRTL'}

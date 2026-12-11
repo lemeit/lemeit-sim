@@ -117,7 +117,8 @@ function example(){return {version:1,title:'Mezcla de agua',compounds:['Water'],
 
 // Alumnado: avisos escuetos sobre el servicio de cálculo, sin nombres de equipos ni códigos técnicos.
 const isStudentView=()=>!globalThis.SimDesktop&&document.body?.dataset?.sessionRole==='student';
-const ENGINE_DETAIL=/\b(Windows|Debian|Nube|gateway|túnel|HTTP\s*\d{3})\b|motor (principal|alternativo|de nube|elegido|fijado)|no hay un motor|motor no disponible/i;
+// «Nube» con mayúscula es el motor de respaldo; «la nube» de proyectos no es un detalle técnico.
+const ENGINE_DETAIL={test:message=>/\b(Windows|Debian|gateway|túnel|HTTP\s*\d{3})\b|motor (principal|alternativo|de nube|elegido|fijado)|no hay un motor|motor no disponible/i.test(message)||/\bNube\b/.test(message)};
 const studentMessage=message=>isStudentView()&&message&&ENGINE_DETAIL.test(message)?'El servicio de cálculo no está disponible en este momento. Probá de nuevo en unos minutos.':message;
 // Todos los errores pasan por el catálogo central (engine-messages.js): español homogéneo y sugerencia didáctica.
 const processNames=()=>graph?.nodes?.map(n=>n.name)||[];

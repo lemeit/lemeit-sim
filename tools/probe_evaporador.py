@@ -1,11 +1,11 @@
-"""Sonda del evaporador (0.75.0) con el motor DWSIM real por HTTP (servicio dwsim-mcp de Debian o del contenedor).
+"""Sonda del evaporador (0.76.0) con el motor DWSIM real por HTTP (servicio dwsim-mcp de Debian o del contenedor).
 
 Calcula los ejemplos 28 y 29 y variantes (modos calor y temperatura, dos efectos en serie, agua de mar fuera de rango),
 comprueba balances y concentraciones, y guarda los resultados para las pruebas sin motor.
 
 Uso:
     dwsim-mcp --http --host 127.0.0.1 --port 5901 --token-file <token>
-    python tools/probe_evaporador.py --token-file <token> --out docs/validation/evaporator-0.75.0-debian.json
+    python tools/probe_evaporador.py --token-file <token> --out docs/validation/evaporator-0.76.0-debian.json
 """
 import argparse, copy, json, math, sys
 from pathlib import Path
@@ -47,7 +47,7 @@ def cases():
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--token-file', required=True); p.add_argument('--url', default='http://127.0.0.1:5901/mcp')
-    p.add_argument('--out', type=Path, default=ROOT / 'docs/validation/evaporator-0.75.0-debian.json')
+    p.add_argument('--out', type=Path, default=ROOT / 'docs/validation/evaporator-0.76.0-debian.json')
     args = p.parse_args()
     engine = RemoteMcpEngine(args.token_file, args.url)
     out = {}
@@ -73,7 +73,7 @@ def main():
                   f"vapor {e['vapor_kg_s']:.4f} kg/s, concentrado {e['concentrate_kg_s']:.4f} kg/s al {e['concentrate_solids_pct']:.3f} %, Q {e['heat_kW']:.1f} kW", flush=True)
         out[name] = {'graph': graph, 'result': result}
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps({'portal': '0.75.0', 'engine': 'DWSIM 10.2.15 (dwsim-mcp, Debian amd64)', 'cases': out}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    args.out.write_text(json.dumps({'portal': '0.76.0', 'engine': 'DWSIM 10.2.15 (dwsim-mcp, Debian amd64)', 'cases': out}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print('Guardado en', args.out)
 
 

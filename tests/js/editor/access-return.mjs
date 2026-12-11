@@ -29,3 +29,15 @@ test('las rutas de retorno nueva y anterior abren Online',async()=>{
   assert.deepEqual(h.destinations,['/online']);
  }
 });
+
+test('«Probar la demo» entra con la clave pública y abre Online aunque haya retorno pedido',async()=>{
+ const sent=[];
+ const nodes=new Map(),events={},destinations=[];
+ const el=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,value:'',textContent:'',addEventListener:(name,fn)=>events[id+':'+name]=fn});return nodes.get(id)};
+ const location={search:'?next=%2Fejemplos.html',assign:p=>destinations.push(p),replace:p=>destinations.push(p)};
+ vm.runInNewContext(source,{document:{getElementById:el},location,URLSearchParams,Map,encodeURIComponent,fetch:async(url,options)=>{if(options?.body)sent.push(JSON.parse(options.body));return {ok:true,json:async()=>url.endsWith('/me')?{authenticated:false}:{role:'demo'}};}});
+ await settle();
+ events['access-demo-button:click']();await settle();await settle();
+ assert.deepEqual(sent,[{username:'demo',password:'simprox'}]);
+ assert.deepEqual(destinations,['/online']);
+});

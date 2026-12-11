@@ -3,7 +3,9 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 51.** Novedad de Online 0.75.0 sobre el evaporador y las soluciones con sal y azúcar.
+**Portal · revisión 52.** Novedad de Online 0.76.0 sobre el evaporador y las soluciones con sal y azúcar.
+
+**Portal · revisión 51.** Novedad de Online 0.75.0: acceso de demo desde la portada.
 
 **Portal · revisión 50.** Novedad de Online 0.74.0 sobre el modo Simple con lo esencial.
 
@@ -116,13 +118,21 @@ El motor DWSIM conserva su propio número de versión.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
 
-## 0.75.0 — 2026-12-11
+## 0.76.0 — 2026-12-11
 
 - **Evaporador.** Equipo nuevo, en Simple y en Avanzado (biblioteca «Mezclar y separar»): una alimentación y dos salidas, vapor (puerto 1) y concentrado (puerto 2). Se fija la **presión de operación** y la **concentración final de sólidos** del concentrado (% másico de todo lo que no es agua); en Avanzado también se puede fijar el **calor entregado** o la **temperatura de operación**. Los resultados muestran temperatura, temperatura de ebullición del agua pura a esa presión (IAPWS-IF97), **elevación del punto de ebullición**, vapor, concentrado, sólidos y calor. DWSIM no trae evaporador: el gateway lo arma con una válvula, un calentador y un separador flash del motor, resuelve la concentración pedida en pasadas y ajusta la tolerancia del flash a 10⁻⁸ para que los balances cierren (residuo de masa menor que 10⁻¹¹ kg/s). La alimentación debe llegar con una presión mayor o igual que la de operación.
 - **Fluidos tipo nuevos (Simple):** **Agua de mar** (Water y Salt, Seawater IAPWS-08, hasta 12 % de sal), **Agua y azúcar** (sacarosa, NRTL) y **Salmuera de NaCl** (NRTL, sin disociación). Comprobados con el motor real; detalle en `docs/soluciones-salinas.md`.
 - **Agua de mar fuera de rango.** Si una salmuera supera el 12 % de sal, SimProX lo rechaza con un mensaje en español en lugar de mostrar temperaturas sin sentido; el error «Seawater vapor pressure did not converge» y la falta del compuesto Salt también se traducen.
 - **Ejemplos 28 y 29:** desalación de agua de mar por evaporación (3,5 % → 7 %) y concentración de jugo azucarado al vacío (15 % → 60 % a 20 kPa), con resolución paso a paso y resultados de referencia.
-- **Gateway 0.75.0.** Cambia `server.py` y se suma `evaporator.py` (también en los paquetes Desktop y la imagen de la nube): hay que actualizar los gateways de Windows y Debian y reconstruir la imagen de la nube. Un gateway anterior rechaza el evaporador con un aviso; el resto sigue igual.
+- **Gateway 0.76.0.** Cambia `server.py` y se suma `evaporator.py` (también en los paquetes Desktop y la imagen de la nube): hay que actualizar los gateways de Windows y Debian y reconstruir la imagen de la nube. Un gateway anterior rechaza el evaporador con un aviso; el resto sigue igual.
+
+## 0.75.0 — 2026-12-11
+
+- **Acceso de demo.** Usuario `demo` y clave `simprox`, a la vista en la portada («Probar la demo») y en la página de ingreso, que entra con un clic. La sesión dura una hora y permite el editor, los ejemplos, el catálogo, calcular con DWSIM, Explorar, Gráficas y exportar (PDF, imagen, Excel/CSV y copia .json). El pie la identifica como «Demo · sin guardado en la nube».
+- **Sin nube ni clases en la demo.** El servidor rechaza la biblioteca en la nube, la identidad de alumno, la administración de clases, equipos y cuentas. En el editor, Abrir biblioteca y Guardar en la nube explican que la demo no guarda en la nube y ofrecen la copia .json o la biblioteca del navegador.
+- **Cuota propia.** 6 cálculos por minuto por sesión de demo y 120 por hora entre todas las demos juntas, aparte de las cuotas de clase. La sesión es firmada y no ocupa filas en la base; no hay datos que limpiar. La variable `SIM_DEMO=off` del Worker la apaga y corta las sesiones abiertas sin publicar otra versión.
+- El nombre de usuario `demo` queda reservado: no se puede asignar a una clase ni a una cuenta.
+- Sin cambios en el gateway ni migraciones de base.
 
 ## 0.74.0 — 2026-12-11
 

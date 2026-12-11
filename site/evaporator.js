@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Evaporador de simple efecto (0.75.0): ficha, revisión previa y tarjeta de resultados.
+ * Evaporador de simple efecto (0.76.0): ficha, revisión previa y tarjeta de resultados.
  * El gateway (evaporator.py) lo arma con equipos nativos de DWSIM: válvula a la presión de operación,
  * calentador y recipiente flash. Puerto 1: vapor. Puerto 2: concentrado.
  */

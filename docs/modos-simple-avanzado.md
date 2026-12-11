@@ -1,6 +1,6 @@
 # Modo Simple y modo Avanzado
 
-Guía vigente desde SimProX Online 0.66.1, actualizada en 0.75.0. Se armó a partir de lo que el código del editor muestra u oculta en cada modo (`site/simple-view.js`, `site/simple-view.css`, `site/app.js`) y se comprobó en el navegador. La versión para estudiantes está en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
+Guía vigente desde SimProX Online 0.66.1, actualizada en 0.76.0. Se armó a partir de lo que el código del editor muestra u oculta en cada modo (`site/simple-view.js`, `site/simple-view.css`, `site/app.js`) y se comprobó en el navegador. La versión para estudiantes está en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
 
 ## En pocas palabras
 
@@ -54,7 +54,7 @@ En Simple, cada equipo usa la especificación de la primera columna. En Avanzado
 | Compresor | Presión de salida y eficiencia isentrópica | Aumento de presión, relación de presiones o potencia requerida; camino **politrópico**; corriente de energía |
 | Expansor | Presión de salida y eficiencia isentrópica | Caída de presión o potencia generada; corriente de energía |
 | Intercambiador | Calor intercambiado | Temperatura de salida caliente o fría, o **área y coeficiente global U** con sentido del flujo; caída de presión por lado |
-| Evaporador | Presión de operación y concentración final de sólidos (desde 0.75.0) | Calor entregado o temperatura de operación |
+| Evaporador | Presión de operación y concentración final de sólidos (desde 0.76.0) | Calor entregado o temperatura de operación |
 | Reactores de conversión y de equilibrio | Temperatura de salida | Isotérmico; adiabático (solo conversión); caída de presión |
 | Ajuste y Especificación | No están en la biblioteca | Despejan una variable de diseño (Ajuste) o fijan y = a·x + b entre dos variables (Especificación) |
 

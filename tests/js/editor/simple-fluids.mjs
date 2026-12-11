@@ -54,7 +54,7 @@ test('Simple: fichas sin tamaño del símbolo, corriente con temperatura, presi�
   assert.match(column,/if \(simple && !custom\)/);
 });
 
-test('fluidos tipo: soluciones acuosas para evaporadores (0.75.0)',()=>{
+test('fluidos tipo: soluciones acuosas para evaporadores (0.76.0)',()=>{
   assert.equal(fluids.match(['Salt','Water'],'Seawater IAPWS-08')?.id,'agua-de-mar');
   assert.equal(fluids.byId('agua-azucar').model,'NRTL');
   assert.deepEqual([...fluids.byId('salmuera-nacl').compounds],['Water','Sodium Chloride']);

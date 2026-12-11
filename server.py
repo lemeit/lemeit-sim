@@ -299,7 +299,7 @@ EXPANDER_MODES = ('outlet_pressure', 'delta_p', 'power')
 MACHINE_MODES = {'Pump': PUMP_MODES, 'Compressor': COMPRESSOR_MODES, 'Expander': EXPANDER_MODES}
 REACTOR_MODES = ('temperature', 'adiabatic', 'isothermal')
 HX_MODES = ('duty', 'hot_out', 'cold_out', 'ua')
-# Agua de mar (0.75.0): IAPWS-08 vale hasta 0,12 kg/kg de sal. Más allá DWSIM no avisa siempre: a veces calcula
+# Agua de mar (0.76.0): IAPWS-08 vale hasta 0,12 kg/kg de sal. Más allá DWSIM no avisa siempre: a veces calcula
 # temperaturas de ebullición sin sentido (95 °C a 101 kPa con 15 % de sal), por eso se rechaza el resultado.
 SEAWATER = 'Seawater IAPWS-08'
 SEAWATER_MAX_SALT = 0.12

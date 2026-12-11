@@ -1,11 +1,11 @@
-"""Contrato del evaporador (0.75.0). tools/probe_evaporador.py grabó los resultados del motor real que se reproducen acá."""
+"""Contrato del evaporador (0.76.0). tools/probe_evaporador.py grabó los resultados del motor real que se reproducen acá."""
 import copy, json, math, unittest
 from pathlib import Path
 from evaporator import EvaporatorError, required_vapor_fraction, saturation_temperature_C, tighten_flash
 from server import InputError, ports, simulate, validate_graph
 
 ROOT = Path(__file__).resolve().parents[3]
-RECORDED = json.loads((ROOT / 'docs/validation/evaporator-0.75.0-debian.json').read_text(encoding='utf-8'))['cases']
+RECORDED = json.loads((ROOT / 'docs/validation/evaporator-0.76.0-debian.json').read_text(encoding='utf-8'))['cases']
 CATALOG = {'compounds': ['Water', 'Salt', 'Sucrose', 'Sodium Chloride', 'Ethanol'], 'models': ['NRTL', 'Seawater IAPWS-08'], 'engine': 'DWSIM 10.2.15'}
 XML = '<Flowsheet><FlashSettings><Setting Name="PHFlash_External_Loop_Tolerance" Value="0.0001" /><Setting Name="PHFlash_Internal_Loop_Tolerance" Value="0.0001" /><Setting Name="PTFlash_External_Loop_Tolerance" Value="0.0001" /><Setting Name="PTFlash_Internal_Loop_Tolerance" Value="0.0001" /></FlashSettings></Flowsheet>'
 
