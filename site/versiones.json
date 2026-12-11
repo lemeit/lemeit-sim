@@ -1945,6 +1945,13 @@
    "rama": "online",
    "fecha": "2026-12-11",
    "padre": "0.77.0",
+   "resumen": "Ingreso más simple. La página de ingreso pide solo usuario y clave («Usá el usuario y la clave que te dio tu docente»). Debajo, separado, un botón…"
+  },
+  {
+   "id": "0.77.2",
+   "rama": "online",
+   "fecha": "2026-12-11",
+   "padre": "0.77.1",
    "resumen": "Aviso cuando el evaporador no evapora. Con temperatura o calor fijados (Avanzado), si la solución no llega a hervir a la presión de operación no…"
   },
   {

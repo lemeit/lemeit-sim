@@ -56,7 +56,7 @@ test('dilución: elige una alimentación del mezclador, avisa en la corriente de
   assert.match(E.resultsHtml(graph, result), /data-dilution-results.*Agua de dilución \(F2 · Agua\)/s);
 });
 
-test('0.77.1: temperatura de ebullición en la ficha y aviso cuando el evaporador no evapora', () => {
+test('0.77.2: temperatura de ebullición en la ficha y aviso cuando el evaporador no evapora', () => {
   assert.equal(E.waterBoilingC(20).toFixed(2), '60.06');
   assert.equal(E.waterBoilingC(101.325).toFixed(2), '99.97');
   assert.equal(E.waterBoilingC(0.1), null);

@@ -849,7 +849,7 @@ function renderResults(){
   const residual=value=>shown('mass_flow',value,null,9);
   const precisePower=value=>Number.isFinite(value)?(value!==0&&Math.abs(value)<0.0005?value.toExponential(3).replace('e',' × 10^').replace(/\^([+-]?)0*(\d+)/,(_,sign,d)=>'^'+(sign==='-'?'-':'')+d).replace(/\^(-?\d+)/,(_,power)=>'<sup>'+power+'</sup>'):fmt(value,resultDigits))+' kW':'—';
   const streamCards=Object.entries(result.streams).map(([id,r])=>{
-    // Sin caudal (0.77.1): DWSIM igual informa entalpía y densidad de una fase que no existe; se muestran como «—».
+    // Sin caudal (0.77.2): DWSIM igual informa entalpía y densidad de una fase que no existe; se muestran como «—».
     const empty=noFlow(r);
     const mixture=empty?null:r.phases?.find(p=>p.name==='Mixture')??r.phases?.[0];
     const properties=[

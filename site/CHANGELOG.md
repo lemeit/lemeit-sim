@@ -3,7 +3,9 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 56.** Novedad de Online 0.77.1 sobre el aviso del evaporador que no hierve.
+**Portal · revisión 57.** Novedad de Online 0.77.2 sobre el aviso del evaporador que no hierve.
+
+**Portal · revisión 56.** La portada ya no muestra usuario ni clave de la demo.
 
 **Portal · revisión 55.** Novedad de Online 0.77.0 sobre evaporar por agua evaporada y diluir en el mezclador.
 
@@ -126,13 +128,19 @@ El motor DWSIM conserva su propio número de versión.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
 
-## 0.77.1 — 2026-12-11
+## 0.77.2 — 2026-12-11
 
 - **Aviso cuando el evaporador no evapora.** Con temperatura o calor fijados (Avanzado), si la solución no llega a hervir a la presión de operación no sale vapor. Ahora SimProX lo avisa en la barra, en Balances y en la ficha del evaporador: «A 50 °C y 20 kPa la solución no hierve: el agua pura hierve a 60,06 °C a esa presión…», con qué cambiar según el modo (subir la temperatura, aumentar el calor o bajar la presión).
 - **Temperatura de ebullición en la ficha.** La ficha del evaporador (Simple y Avanzado) muestra a qué temperatura hierve el agua pura a la presión escrita (IAPWS-IF97) y se actualiza al cambiarla.
 - **Corrientes sin caudal, en cualquier proceso.** DWSIM le asigna a una corriente con 0 kg/s la temperatura y la presión del equipo de origen y además una entalpía, una densidad y una composición de una fase que no existe (pasa con el vapor de un evaporador que no hierve, la salida vacía de un separador o un divisor, el líquido de un flash que vaporiza todo, etc.). Ahora, para todos los equipos y en Simple y Avanzado, esas propiedades se muestran como «—» en las tarjetas de corrientes, en su ficha de resultados (con una nota que lo explica), en Explorar proceso, en Gráficas y en las exportaciones (Excel/CSV, PDF). Los balances no cambian: una corriente vacía aporta 0 kg/s y 0 kW.
 - **Ejemplo 29 sin valores en los nombres.** Las corrientes se llaman «F1 · Jugo» y «P2 · Jarabe»: la concentración calculada se lee en «Sólidos disueltos», en lugar de un rótulo fijo que no cambiaba con el resultado.
 - Solo editor: sin cambios en el gateway.
+
+## 0.77.1 — 2026-12-11
+
+- **Ingreso más simple.** La página de ingreso pide solo usuario y clave («Usá el usuario y la clave que te dio tu docente»). Debajo, separado, un botón secundario **Probar la demo** con una línea breve; ya no muestra usuario ni clave de demo ni un párrafo de condiciones. La portada tampoco los muestra.
+- **La demo se explica al entrar.** La primera vez que se abre el editor en una sesión de demo, una ventana cuenta qué se puede hacer, cuánto dura, que no guarda en la nube y cómo descargar el proyecto.
+- Sin cambios en el servidor ni en el gateway.
 
 ## 0.77.0 — 2026-12-11
 

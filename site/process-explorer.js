@@ -59,7 +59,7 @@ const SimProcessExplorer=(()=>{
   const unavailable='Sin dato de DWSIM';
   const value=(v,unit)=>Number.isFinite(v)?toNumber(v,unit,8):unavailable;
   const mixture=stream=>stream?.phases?.find(phase=>phase.name==='Mixture');
-  // Para mostrar: una corriente sin caudal no tiene propiedades de fase (0.77.1). Los balances siguen usando mixture().
+  // Para mostrar: una corriente sin caudal no tiene propiedades de fase (0.77.2). Los balances siguen usando mixture().
   const noFlow=stream=>Math.abs(stream?.mass_flow_kg_s)<1e-12;
   const shownH=stream=>noFlow(stream)?'— sin caudal':value(mixture(stream)?.enthalpy_kJ_kg,'kJ/kg');
   function enthalpyFlow(ids,streams){
