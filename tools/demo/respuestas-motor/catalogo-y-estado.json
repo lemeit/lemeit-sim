@@ -1,42 +1,6 @@
 {
- "GET /api/status": {
-  "status": 200,
-  "request": null,
-  "body": {
-   "gateway_version": "0.65.3",
-   "started_at": "2026-12-10T15:44:34.023115Z",
-   "uptime_s": 60,
-   "state": "ready",
-   "supported_equipment": [
-    "CSTR",
-    "Compressor",
-    "ConversionReactor",
-    "Cooler",
-    "EnergyStream",
-    "EquilibriumReactor",
-    "Expander",
-    "HeatExchanger",
-    "Heater",
-    "MaterialStream",
-    "Mixer",
-    "PFR",
-    "Pump",
-    "RigorousColumn",
-    "Separator",
-    "ShortcutColumn",
-    "Splitter",
-    "Tank",
-    "Valve"
-   ],
-   "supported_features": [
-    "simple_material_recycle",
-    "adjust_block"
-   ]
-  }
- },
  "GET /api/catalog": {
   "status": 200,
-  "request": null,
   "body": {
    "compounds": [
     "(1Z,3Z)-Cycloocta-1,3-Diene",
@@ -1682,6 +1646,42 @@
    ],
    "engine": "DWSIM 10.2.15",
    "compound_count": 1620
+  }
+ },
+ "GET /api/status": {
+  "status": 200,
+  "body": {
+   "gateway_version": "0.78.2",
+   "started_at": "2026-12-11T20:29:41.330906Z",
+   "uptime_s": 12,
+   "state": "ready",
+   "supported_equipment": [
+    "CSTR",
+    "Compressor",
+    "ConversionReactor",
+    "Cooler",
+    "EnergyStream",
+    "EquilibriumReactor",
+    "Evaporator",
+    "Expander",
+    "HeatExchanger",
+    "Heater",
+    "MaterialStream",
+    "Mixer",
+    "PFR",
+    "Pump",
+    "RigorousColumn",
+    "Separator",
+    "ShortcutColumn",
+    "Splitter",
+    "Tank",
+    "Valve"
+   ],
+   "supported_features": [
+    "simple_material_recycle",
+    "adjust_block",
+    "pump_energy_stream"
+   ]
   }
  }
 }
