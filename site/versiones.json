@@ -1948,6 +1948,13 @@
    "resumen": "Ingreso más simple. La página de ingreso pide solo usuario y clave («Usá el usuario y la clave que te dio tu docente»). Debajo, separado, un botón…"
   },
   {
+   "id": "0.78.0",
+   "rama": "online",
+   "fecha": "2026-12-11",
+   "padre": "0.77.1",
+   "resumen": "Simple calcula lo que muestra. En Simple, Ejemplos y la biblioteca de casos listan solo los 17 ejemplos que se calculan en Simple (01–06, 09, 11,…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

@@ -1,6 +1,6 @@
 # Modo Simple y modo Avanzado
 
-Guía vigente desde SimProX Online 0.66.1, actualizada en 0.77.0. Se armó a partir de lo que el código del editor muestra u oculta en cada modo (`site/simple-view.js`, `site/simple-view.css`, `site/app.js`) y se comprobó en el navegador. La versión para estudiantes está en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
+Guía vigente desde SimProX Online 0.66.1, actualizada en 0.78.0. Se armó a partir de lo que el código del editor muestra u oculta en cada modo (`site/simple-view.js`, `site/simple-view.css`, `site/app.js`) y se comprobó en el navegador. La versión para estudiantes está en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
 
 ## En pocas palabras
 
@@ -16,29 +16,29 @@ Simple no es una versión recortada del cálculo: el motor es el mismo y los res
 - El interruptor **Simple | Avanzado** está en la cabecera, a la derecha. También se cambia con **Alt + Mayús + V**.
 - El editor abre en **Simple**. Los enlaces que abren solo el diagrama o solo los resultados en otra ventana usan Avanzado.
 - Cambiar de modo **no pierde nada**: conserva el proyecto, el zoom y la última corrida.
-- Si un equipo usa una opción avanzada (por ejemplo, un calentador especificado por calor), en Simple se sigue calculando igual y su ficha muestra el aviso «Este equipo usa opciones avanzadas. Pasá a «Avanzado» para verlas o editarlas».
-- Una conexión avanzada que ya existe (por ejemplo, la corriente de energía de una bomba) se sigue viendo en Simple.
+- Desde 0.78.0, **Simple calcula solo lo que ofrece**. Si el proyecto tiene un equipo que no está en la biblioteca de Simple (reactores, intercambiador, expansor, columna rigurosa, bloques lógicos), régimen dinámico o un equipo con una opción avanzada (por ejemplo, un calentador especificado por calor), en Simple se ve y se edita, pero **Calcular** no lo envía al motor: avisa «Este proyecto usa funciones del modo Avanzado (…). En Simple se puede ver y editar, pero para calcularlo pasá a Avanzado.» con el botón **Pasar a Avanzado**. La ficha del equipo con opciones avanzadas muestra además «Este equipo usa opciones avanzadas. Pasá a «Avanzado» para verlas o editarlas».
+- Una conexión que ya existe (por ejemplo, la corriente de energía de una bomba) se sigue viendo en Simple.
 
 ## Qué se ve en cada modo
 
 | Área | Simple | Avanzado |
 | --- | --- | --- |
-| Menús | Archivo · Ejemplos · Herramientas (Gráficas, Balances, Diagnóstico) · Ayuda | Archivo · Proyecto · Simulación · Diagrama · Ver · Ejemplos · Herramientas · Ayuda |
+| Menús | Archivo (sin Reporte PDF ni biblioteca del navegador) · Ejemplos · Herramientas (Gráficas, Balances y corrientes) · Ayuda (Acerca de, Manual, Simple y Avanzado, Tecito) | Archivo · Proyecto · Simulación · Diagrama · Ver · Ejemplos · Herramientas · Ayuda |
 | Nuevo proyecto y compuestos | Se elige un **fluido tipo**: Agua (IAPWS-IF97), Agua y etanol (NRTL), Aire, Benceno y tolueno o Gas natural liviano (Peng-Robinson), Agua de mar (Seawater IAPWS-08, hasta 12 % de sal), Agua y azúcar o Salmuera de NaCl (NRTL). El modelo viene con el fluido. **Otro…** abre el catálogo de compuestos y el selector de modelo. **Compuestos y modelo** muestra el fluido del proyecto y permite cambiarlo | Catálogo completo de compuestos (hasta 8) y los 18 modelos del motor |
-| Barra | Nombre del proyecto (editable), **Compuestos y modelo** (compuestos y modelo termodinámico en una ventana), **＋ Equipos y corrientes**; luego **Calcular** y **Explorar proceso** (lupa). Nuevo proyecto está en Archivo y en la pantalla inicial | Además: nuevo, abrir y guardar en nube; ficha y rótulo; régimen de simulación; agregar equipos o corrientes por separado; insertar texto; exportar diagrama; cuadrícula; zoom; encuadrar; solo diagrama; pantalla completa |
-| Biblioteca de equipos | Equipos básicos agrupados por acción: **Corriente de materia**; **Mezclar y separar** (mezclador, divisor, separador flash, evaporador, tanque); **Calentar y enfriar** (calentador, enfriador); **Cambiar la presión** (bomba, válvula, compresor); **Destilar** (columna shortcut) | Todo el catálogo: corriente de energía, columna rigurosa, intercambiador, expansor, reactores de conversión, equilibrio, CSTR y PFR, objetos de diagrama y **Bloques lógicos** (Ajuste y Especificación) |
+| Barra | Nombre del proyecto (campo con fondo claro y lápiz: se escribe ahí), **Compuestos y modelo** (compuestos y modelo termodinámico en una ventana), **＋ Equipos y corrientes**; luego **Calcular** y **Explorar proceso** (lupa). Nuevo proyecto está en Archivo y en la pantalla inicial | Además: nuevo, abrir y guardar en nube; ficha y rótulo; régimen de simulación; agregar equipos o corrientes por separado; insertar texto; exportar diagrama; cuadrícula; zoom; encuadrar; solo diagrama; pantalla completa |
+| Biblioteca de equipos | Equipos básicos agrupados por acción: **Corrientes** (materia y energía); **Mezclar y separar** (mezclador, divisor, separador flash, evaporador, tanque); **Calentar y enfriar** (calentador, enfriador); **Cambiar la presión** (bomba, válvula, compresor); **Destilar** (columna shortcut) | Todo el catálogo: columna rigurosa, intercambiador, expansor, reactores de conversión, equilibrio, CSTR y PFR, objetos de diagrama y **Bloques lógicos** (Ajuste y Especificación) |
 | Fichas de los equipos | Una especificación por equipo, la habitual. Sin tamaño del símbolo. Corriente de alimentación con temperatura, presión y caudal másico; unidades de clase (°C y K; kPa, bar y atm; kg/s y kg/h). Columna shortcut con condensador total a 1 atm | Sección **«· avanzado»** con modo de cálculo, caídas de presión y opciones (tabla de abajo) |
 | Corriente de energía de la bomba | No se ofrece el conector (salvo que el proyecto ya la tenga) | Conector inferior para ver la potencia de eje, como en compresor y expansor |
 | Régimen | Estacionario | Estacionario o **dinámico**, con la integración temporal (paso, duración) |
-| Explorar proceso | Primero se pide **predecir** y después se pulsa **Ver resultado** | Lecturas, conexiones y resumen siempre visibles, panel ampliable y línea guía al equipo |
+| Explorar proceso | Pestañas **Resumen**, **Materia** y **Energía**, etapa por etapa con anterior y siguiente; primero se pide **predecir** y después se pulsa **Ver resultado** | Además: pestañas Variables, Ecuaciones y Todo, reproducción automática con velocidad, lecturas siempre visibles, panel ampliable y línea guía al equipo |
 | Balances y corrientes | Panel de balances desde **Herramientas → Balances y corrientes** | Además: abrir balances en otra ventana y acomodar paneles |
 | Gráficas | Gráfica lista, **Editar gráfica** para ejes y formato, y exportación PNG | Además: elegir la fuente de datos, navegar series, importar o ingresar datos, comparar con un modelo físico, lectura de puntos, notas, reproducción de la dinámica y exportación SVG, JPG y CSV |
-| Diagrama | Diagrama, zoom con rueda o pinza; botón **Cuadrícula** en el panel del diagrama | Además: menús **Diagrama** y **Ver**: cuadrícula y ajuste a la cuadrícula, anotaciones de texto, seleccionar todo, solo diagrama, pantalla completa, diagrama en otra ventana |
+| Diagrama | Diagrama, zoom con rueda o pinza; interruptor **Cuadrícula** abajo a la derecha del diagrama | Además: menús **Diagrama** y **Ver**: cuadrícula y ajuste a la cuadrícula, anotaciones de texto, seleccionar todo, solo diagrama, pantalla completa, diagrama en otra ventana |
 | Paneles | Ubicación fija, pensada para pantallas chicas y táctiles | Paneles acoplables: mover, flotar, redimensionar y reordenar |
 | Proyecto | Nombre del proyecto en la barra | Además: **Ficha del proyecto…** (barra y menú Proyecto; pestañas Actividad, Anotaciones y Rótulo e informe) y **Preparar reporte PDF** |
-| Simulación y herramientas | Calcular desde la barra; **Herramientas → Diagnóstico del proyecto** y el enlace **Ver detalle** del aviso de error | **Simulación → Configurar dinámica** y **Editar compuestos**; además, en **Herramientas**: **Configuración**, **Calculadora de unidades y composición**, **Estado de motores** |
+| Simulación y herramientas | Calcular desde la barra; el enlace **Ver detalle** del aviso de error abre el diagnóstico | **Simulación → Configurar dinámica** y **Editar compuestos**; además, en **Herramientas**: **Configuración**, **Calculadora de unidades y composición**, **Estado de motores** |
 | Apariencia | Claro u oscuro (sol y luna) | Además, en **Ver → Apariencia**: Papel cálido, Petróleo y Rojo y negro original |
-| Archivo y Ejemplos | Completos | Completos |
+| Ejemplos | Los 17 que se calculan en Simple: 01–06, 09, 11, 12, 14, 15, 17–19, 21, 28 y 29 | Los 29 (suma reactores 07, 08, 10 y 23–27, intercambiador 13, expansor 16, dinámica 20 y columna rigurosa 22) |
 
 ## Qué agrega Avanzado en cada equipo
 
@@ -58,12 +58,13 @@ En Simple, cada equipo usa la especificación de la primera columna. En Avanzado
 | Reactores de conversión y de equilibrio | Temperatura de salida | Isotérmico; adiabático (solo conversión); caída de presión |
 | Ajuste y Especificación | No están en la biblioteca | Despejan una variable de diseño (Ajuste) o fijan y = a·x + b entre dos variables (Especificación) |
 
-Desde 0.74.0 la biblioteca de Simple ofrece solo los equipos básicos y la columna shortcut. Un proyecto o ejemplo que ya tiene una columna rigurosa, un reactor, un intercambiador, un expansor o una corriente de energía se abre, se edita y se calcula igual en Simple. Una corriente especificada por entalpía, entropía, fracción de vapor o caudal molar muestra todos sus campos también en Simple.
+Desde 0.74.0 la biblioteca de Simple ofrece solo los equipos básicos y la columna shortcut (0.78.0 suma de nuevo la corriente de energía). Un proyecto que ya tiene una columna rigurosa, un reactor, un intercambiador o un expansor se abre y se edita en Simple, pero se calcula en Avanzado. Una corriente especificada por entalpía, entropía, fracción de vapor o caudal molar muestra todos sus campos también en Simple.
 
 ## Qué no cambia
 
 - El motor, los resultados y los archivos: un proyecto guardado en un modo se abre igual en el otro.
 - Los modos avanzados son campos opcionales: si no se usan, el proyecto es idéntico al de Simple.
+- El aviso de Simple para proyectos avanzados no cambia el archivo: al pasar a Avanzado se calcula igual.
 - El diagnóstico previo al cálculo avisa en los dos modos si una especificación es incompatible (por ejemplo, una bomba con presión de salida menor que la de entrada).
 
 ## Cuándo usar cada uno

@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 58.** Novedad de Online 0.78.0: un modo Simple más simple.
+
 **Portal · revisión 56.** La portada ya no muestra usuario ni clave de la demo.
 
 **Portal · revisión 55.** Novedad de Online 0.77.0 sobre evaporar por agua evaporada y diluir en el mezclador.
@@ -126,6 +128,13 @@ El motor DWSIM conserva su propio número de versión.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
 
+## 0.78.0 — 2026-12-11
+
+- **Simple calcula lo que muestra.** En Simple, Ejemplos y la biblioteca de casos listan solo los 17 ejemplos que se calculan en Simple (01–06, 09, 11, 12, 14, 15, 17–19, 21, 28 y 29); los de reactores, intercambiador, expansor, columna rigurosa y dinámica quedan en Avanzado. Si un proyecto abierto en Simple usa equipos u opciones de Avanzado, Calcular no lo envía al motor: avisa qué lo requiere y ofrece «Pasar a Avanzado». El proyecto se puede ver y editar igual.
+- **Menús más cortos en Simple.** Archivo sin Reporte PDF ni biblioteca del navegador; Herramientas con Gráficas y Balances y corrientes (Diagnóstico queda en Avanzado y en «Ver detalle» de los avisos); Ayuda con Acerca de, Manual, Simple y Avanzado y Tecito.
+- **Explorar proceso en Simple** con tres pestañas (Resumen, Materia y Energía) y sin reproducción automática. En ambos modos estrena un ícono propio con la paleta de SimProX: una lupa sobre un equipo.
+- **Barra de Simple:** el nombre del proyecto se ve como un campo para escribir (fondo claro, borde y lápiz) y el botón «Equipos y corrientes» muestra el texto completo. La corriente de energía vuelve a la biblioteca de Simple.
+- **Cuadrícula:** el botón del panel pasa a ser un interruptor discreto abajo a la derecha del diagrama, lejos de la barra de avisos.
 ## 0.77.1 — 2026-12-11
 
 - **Ingreso más simple.** La página de ingreso pide solo usuario y clave («Usá el usuario y la clave que te dio tu docente»). Debajo, separado, un botón secundario **Probar la demo** con una línea breve; ya no muestra usuario ni clave de demo ni un párrafo de condiciones. La portada tampoco los muestra.

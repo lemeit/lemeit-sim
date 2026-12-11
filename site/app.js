@@ -35,7 +35,7 @@ const LOGIC_GROUP=['Bloques lógicos',['Adjust','Spec']];
 // Modo Simple (0.74.0): solo los equipos básicos, agrupados por lo que hacen. Columnas rigurosas, reactores,
 // intercambiador, expansor, corriente de energía y objetos sin cálculo quedan en Avanzado; un proyecto que ya
 // los tiene se sigue abriendo, editando y calculando en Simple.
-const SIMPLE_STREAM_GROUPS=[['Corrientes',['MaterialStream']]];
+const SIMPLE_STREAM_GROUPS=[['Corrientes',['MaterialStream','EnergyStream']]];
 const SIMPLE_EQUIPMENT_GROUPS=[
   ['Mezclar y separar',['Mixer','Splitter','Separator','Evaporator','Tank']],
   ['Calentar y enfriar',['Heater','Cooler']],
@@ -76,7 +76,7 @@ const GRID_STEP=20;
 const snapCoordinate=value=>gridSnap&&Number.isFinite(value)?Math.round(value/GRID_STEP)*GRID_STEP:value;
 function saveCanvasPreferences(){try{localStorage.setItem('sim-canvas-preferences',JSON.stringify({gridVisible,gridSnap}));}catch{}}
 function showGrid(){return `<defs><pattern id="canvas-grid-pattern" width="${GRID_STEP}" height="${GRID_STEP}" patternUnits="userSpaceOnUse"><path d="M ${GRID_STEP} 0 L 0 0 0 ${GRID_STEP}" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width=".7"/></pattern></defs><rect x="-100000" y="-100000" width="200000" height="200000" fill="url(#canvas-grid-pattern)" pointer-events="none" aria-hidden="true"/>`;}
-function refreshCanvasButtons(){for(const [id,on] of [['view-grid',gridVisible],['view-snap',gridSnap],['diagram-grid',gridVisible],['tools-grid',gridVisible]]){const button=$(id);if(button)button.setAttribute('aria-pressed',String(on));}}
+function refreshCanvasButtons(){for(const [id,on] of [['view-grid',gridVisible],['view-snap',gridSnap],['diagram-grid',gridVisible],['tools-grid',gridVisible]]){const button=$(id);if(button){button.setAttribute('aria-pressed',String(on));if(button.getAttribute?.('role')==='switch')button.setAttribute('aria-checked',String(on));}}}
 
 let dynamicResult=null;
 let graph, catalog, selection=null, pending=null, dragging=null, zoom=1, result=null, busy=false, revision=0;
@@ -129,6 +129,8 @@ const messageText=message=>globalThis.SimMessages?SimMessages.translate(message,
 function openDiagnostics(){$('diagnostics-dialog').showModal();renderDiagnostics();closeMenus();}
 function notice(message,error=false,{diagnostics=false}={}){message=studentMessage(message);const original=message;if(error&&message&&globalThis.SimMessages)message=SimMessages.display(message,{names:processNames()});const box=$('notice');box.hidden=!message;box.textContent=message;box.classList.toggle('error',error);
   if(diagnostics&&error&&message&&!(globalThis.SimMessages?.selfExplanatory?.(original))&&typeof document.createElement==='function'&&typeof box.append==='function'){const link=document.createElement('button');link.type='button';link.className='notice-detail';link.textContent='Ver detalle';link.title='Abrir el diagnóstico del proyecto: etapas del cálculo y mensaje original del motor';link.onclick=openDiagnostics;box.append(' ',link);}}
+// En Simple, un proyecto con funciones avanzadas se puede ver y editar, pero se calcula en Avanzado.
+function advancedNotice(message){notice(message,true);const box=$('notice');if(typeof document.createElement!=='function'||typeof box.append!=='function')return;const link=document.createElement('button');link.type='button';link.className='notice-detail notice-advanced';link.textContent='Pasar a Avanzado';link.onclick=()=>{if(!isAdvancedView())$('workspace-view').click();notice('');};box.append(' ',link);}
 function persist(){try{localStorage.setItem('lemeit-process-v1',JSON.stringify(graph));}catch{/* Guardar archivo sigue disponible. */}}
 function updateResultValidity(){
   const element=$('result-validity');if(!element||!element.dataset)return;
@@ -938,6 +940,7 @@ async function calculate(){
 async function calculateProject(){
   const incomplete=graph.nodes.filter(isFeed).map(n=>[n,SimproxStreams.missing(n,graph.compounds)]).filter(([,list])=>list.length);
   if(incomplete.length){const [first,list]=incomplete[0];return notice(`«${first.name}» está sin especificar: falta ${list.join(', ')}.${incomplete.length>1?` Hay ${incomplete.length-1} corriente${incomplete.length>2?'s':''} más por completar.`:''}`,true);}
+  if(!isAdvancedView()&&globalThis.SimSimpleScope){const scope=SimSimpleScope.requirements(graph,{usesAdvanced,label:t=>TYPES[t]?.label||t});if(!scope.simple)return advancedNotice(SimSimpleScope.message(scope.reasons));}
   if(SimDynamics.regime(graph)==='dynamic')return calculateDynamic();
   const adjustProblem=SimAdjust.missing(graph);
   if(adjustProblem)return notice(adjustProblem,true);
