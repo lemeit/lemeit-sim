@@ -1562,7 +1562,8 @@ test('Equipos y corrientes en Simple adapta las fichas al ancho de la biblioteca
   await openProject(page,example);
   await page.getByRole('button',{name:'Equipos y corrientes',exact:true}).click();
   const palette=page.locator('#palette');
-  const cards=palette.locator('.palette-item');
+  // Mezclador y divisor comparten grupo (en Simple, «Corrientes» solo tiene la corriente de materia).
+  const cards=palette.locator('.palette-item:is([data-type="Mixer"],[data-type="Splitter"])');
   const layout=()=>cards.evaluateAll(items=>items.map(item=>{
     const card=item.getBoundingClientRect();
     const label=item.querySelector('span').getBoundingClientRect();
@@ -1743,7 +1744,7 @@ test('Simple: Herramientas abre Balances después de calcular y la barra arma un
   assert.equal(await page.locator('#simple-new').count(),0,'Nuevo proyecto queda en Archivo');
   assert(await page.locator('#project-title').isVisible(),'el nombre del proyecto se ve en la barra de Simple');
   assert.equal(await page.locator('#diagram #canvas-grid-pattern').count(),0);
-  await page.locator('#tools-menu > summary').click();
+  assert(await page.locator('.diagram-toolbar #tools-grid').isVisible(),'la cuadrícula se activa desde el panel del diagrama');
   await page.locator('#tools-grid').click();
   assert.equal(await page.locator('#tools-grid').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('#diagram #canvas-grid-pattern').count(),1);
@@ -2006,7 +2007,7 @@ test('Modo Simple: Ayuda cierra los menús después de Herramientas, Acerca de l
   assert.deepEqual(order,['file-menu','examples-menu','tools-menu','help-menu']);
   await page.locator('#tools-menu > summary').click();
   const tools=await page.locator('#tools-menu .menu-panel :is(button)').evaluateAll(items=>items.filter(item=>item.offsetParent).map(item=>item.textContent.trim()));
-  assert.deepEqual(tools,['Gráficas','Balances y corrientes','Diagnóstico del proyecto…','Mostrar cuadrícula']);
+  assert.deepEqual(tools,['Gráficas','Balances y corrientes','Diagnóstico del proyecto…']);
   await page.locator('#diagnostics-button').click();
   assert(await page.locator('#diagnostics-dialog').isVisible(),'Diagnóstico se abre desde Herramientas en Simple');
   await page.keyboard.press('Escape');

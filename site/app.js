@@ -31,7 +31,18 @@ const TYPES = {
 const STREAM_GROUPS=[['Corrientes',['MaterialStream','EnergyStream']]];
 // Los bloques lógicos (0.62) aparecen solo en la vista Avanzado.
 const LOGIC_GROUP=['Bloques lógicos',['Adjust','Spec']];
-const equipmentGroups=()=>document.body.dataset.workspaceView==='complete'?[...EQUIPMENT_GROUPS,LOGIC_GROUP]:EQUIPMENT_GROUPS;
+// Modo Simple (0.74.0): solo los equipos básicos, agrupados por lo que hacen. Columnas rigurosas, reactores,
+// intercambiador, expansor, corriente de energía y objetos sin cálculo quedan en Avanzado; un proyecto que ya
+// los tiene se sigue abriendo, editando y calculando en Simple.
+const SIMPLE_STREAM_GROUPS=[['Corrientes',['MaterialStream']]];
+const SIMPLE_EQUIPMENT_GROUPS=[
+  ['Mezclar y separar',['Mixer','Splitter','Separator','Tank']],
+  ['Calentar y enfriar',['Heater','Cooler']],
+  ['Cambiar la presión',['Pump','Valve','Compressor']],
+  ['Destilar',['ShortcutColumn']]
+];
+const equipmentGroups=()=>document.body.dataset.workspaceView==='complete'?[...EQUIPMENT_GROUPS,LOGIC_GROUP]:SIMPLE_EQUIPMENT_GROUPS;
+const streamGroups=()=>document.body.dataset.workspaceView==='complete'?STREAM_GROUPS:SIMPLE_STREAM_GROUPS;
 const EQUIPMENT_GROUPS=[
   ['Mezcla y división',['Mixer','Splitter']],
   ['Separación y almacenamiento',['Separator','ShortcutColumn','RigorousColumn','AbsorptionColumn','Tank']],
@@ -327,7 +338,7 @@ async function selectCalculationEngine(mode){
 }
 async function readCatalogResponse(response){try{return await response.json();}catch{throw new Error(`La API del motor no devolvió una respuesta válida (HTTP ${response.status}).`);}}
 function renderPalette(){
-  $('palette').innerHTML=objectButtons([...STREAM_GROUPS,...equipmentGroups()]);
+  $('palette').innerHTML=objectButtons([...streamGroups(),...equipmentGroups()]);
   if($('palette').dataset.bound)return;
   $('palette').dataset.bound='true';
   $('palette').addEventListener('click',e=>{if(performance.now()<suppressPaletteUntil||dragging||endpointDrag||resizing||bending)return;const b=e.target.closest('button[data-type]');if(b){suppressPaletteUntil=performance.now()+300;addNode(b.dataset.type);}});
@@ -580,15 +591,21 @@ function exchangerAdvanced(n){
 function selectField(key,label,values,value){return `<label class="field"><span class="field-label">${esc(label)}</span><select data-field="${key}">${values.map(([v,l])=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;}
 const streamTabs=new Map();
 const streamLabels={temperature_C:'Temperatura',pressure_kPa:'Presión absoluta',mass_flow:'Caudal másico',molar_flow:'Caudal molar',enthalpy_kJ_kg:'Entalpía específica',entropy_kJ_kgK:'Entropía específica',vapor_fraction:'Fracción molar de vapor'};
-function streamField(n,key){const unit=SimproxStreams.unit(n,key),value=SimproxStreams.fromCanonical(key,n[key],unit),label=streamLabels[key]||'Temperatura de salida';return `<label class="field stream-field"><span class="field-label">${label}</span><span class="stream-value-unit"><input type="number" step="any" data-field="${key}" data-stream-value="true" aria-label="${label}" value="${value===null?'':esc(Number(value.toPrecision(12)))}"><select data-field="unit:${key}" aria-label="Unidad de ${label}">${Object.keys(SimproxStreams.units[key]).map(u=>`<option ${u===unit?'selected':''}>${esc(u)}</option>`).join('')}</select></span></label>`;}
+// En Simple cada magnitud ofrece las unidades de clase; la unidad que ya use el proyecto se conserva.
+const SIMPLE_UNITS=[['°C','K'],['kPa','bar','atm'],['kg/s','kg/h'],['mol/s','kmol/h']];
+function unitChoices(key,unit){const all=Object.keys(SimproxStreams.units[key]);if(isAdvancedView())return all;const group=SIMPLE_UNITS.find(g=>g.some(u=>all.includes(u)));return group?all.filter(u=>group.includes(u)||u===unit):all;}
+function streamField(n,key){const unit=SimproxStreams.unit(n,key),value=SimproxStreams.fromCanonical(key,n[key],unit),label=streamLabels[key]||'Temperatura de salida';return `<label class="field stream-field"><span class="field-label">${label}</span><span class="stream-value-unit"><input type="number" step="any" data-field="${key}" data-stream-value="true" aria-label="${label}" value="${value===null?'':esc(Number(value.toPrecision(12)))}"><select data-field="unit:${key}" aria-label="Unidad de ${label}">${unitChoices(key,unit).map(u=>`<option ${u===unit?'selected':''}>${esc(u)}</option>`).join('')}</select></span></label>`;}
 function shown(key,value,n=null,digits=resultDigits){const unit=n?SimproxStreams.unit(n,key):SimproxStreams.defaultUnit(key),v=SimproxStreams.fromCanonical(key,value,unit);return `${v===null?'—':fmt(v,digits)} ${esc(unit)}`;}
 function streamReading(n,key,value){const unit=SimproxStreams.unit(n,key),converted=SimproxStreams.fromCanonical(key,value,unit);return `<div class="reading-row"><span>${streamLabels[key]}</span><b>${converted===null?'—':fmt(converted,5)} ${esc(unit)}</b></div>`;}
 function renderStreamInspector(n,r){
   const tab=streamTabs.get(n.id)||(dynamicResult?'results':'conditions'),feed=isFeed(n);
   let html=`<div class="stream-tabs" role="group" aria-label="Propiedades de la corriente">${[['conditions','Condiciones'],['composition','Composición'],['results','Resultados']].map(([key,label])=>`<button type="button" data-stream-tab="${key}" aria-pressed="${tab===key}">${label}</button>`).join('')}</div>`;
   if(tab==='conditions'){
-    html+=`<p class="mini">Paquete de propiedades: <strong>${esc(graph.model)}</strong></p>`;
-    if(feed){html+='<p class="mini">Datos de entrada: dos propiedades independientes, un caudal y la composición. El motor calcula las demás propiedades.</p>';
+    const basic=!isAdvancedView()&&(n.flash_spec||'TP')==='TP'&&(n.flow_basis||'mass')==='mass';
+    if(basic&&feed)html+='<p class="mini">Fijá temperatura, presión y caudal; la composición va en la pestaña de al lado. DWSIM calcula el resto.</p>'+['temperature_C','pressure_kPa','mass_flow'].map(key=>streamField(n,key)).join('');
+    else if(basic)html+='<p class="inspector-description">Corriente calculada por el equipo de origen. Sus condiciones se consultan en Resultados.</p>';
+    else html+=`<p class="mini">Paquete de propiedades: <strong>${esc(graph.model)}</strong></p>`;
+    if(basic){}else if(feed){html+='<p class="mini">Datos de entrada: dos propiedades independientes, un caudal y la composición. El motor calcula las demás propiedades.</p>';
       html+=selectField('flash_spec','Especificación flash',[['TP','Temperatura y presión (TP)'],['PH','Presión y entalpía (PH)'],['PS','Presión y entropía (PS)'],['PV','Presión y fracción de vapor (PV)'],['TV','Temperatura y fracción de vapor (TV)']],n.flash_spec||'TP').replace('<option value="PS"',graph.model==='Steam Tables (IAPWS-IF97)'?'<option disabled value="PS"':'<option value="PS"');
       if(graph.model==='Steam Tables (IAPWS-IF97)')html+='<p class="mini">PS no está habilitado con IAPWS-IF97: detectamos una discrepancia del motor en esa combinación.</p>';
       for(const key of SimproxStreams.specs[n.flash_spec||'TP']||[])html+=streamField(n,key);
@@ -634,13 +651,13 @@ function renderInspector(){
   const t=TYPES[n.type],r=result?.streams[n.id];
   let html=`<p class="inspector-type">${esc(t.label.toUpperCase())}</p><h3 class="inspector-title">${esc(n.name)}</h3>${field('name','Nombre','',n.name,{text:true})}`;
   html+=SimContextHelp.link(n.type);
-  if(!isStream(n))html+=`<p class="inspector-section">DISEÑO</p><label class="field"><span class="field-label">Tamaño del símbolo · %</span><input data-field="scale" type="number" min="50" max="300" step="10" value="${Math.round(symbolScale(n)*100)}"></label><p class="mini">Tamaño gráfico; no modifica las dimensiones físicas del equipo.</p>`;
+  if(!isStream(n)&&isAdvancedView())html+=`<p class="inspector-section">DISEÑO</p><label class="field"><span class="field-label">Tamaño del símbolo · %</span><input data-field="scale" type="number" min="50" max="300" step="10" value="${Math.round(symbolScale(n)*100)}"></label><p class="mini">Tamaño gráfico; no modifica las dimensiones físicas del equipo.</p>`;
   if(n.type==='MaterialStream')html+=renderStreamInspector(n,r);
   if(n.type==='Heater'||n.type==='Cooler')html+=`<p class="inspector-description">Especificación: temperatura de salida. El motor calcula el calor transferido al fluido. Caída de presión nula.</p>${(n.calc_mode||'temperature')==='temperature'||!isAdvancedView()?streamField(n,'outlet_C'):''}`+(isAdvancedView()?heaterAdvanced(n):usesAdvanced(n)?advancedNote():'');
   if(n.type==='HeatExchanger')html+=`<p class="inspector-description">Intercambiador de dos corrientes sin mezcla. Puerto 1: caliente, puerto 2: frío. Se especifica únicamente la potencia térmica transferida del caliente al frío (kW); DWSIM calcula ambas temperaturas de salida. El modelo inicial no incluye pérdidas externas ni caídas de presión.</p>${((n.calc_mode||'duty')==='duty'||!isAdvancedView())?field('heat_duty_kW','Calor transferido','kW',n.heat_duty_kW,{min:0.000001}):''}`;
   if(n.type==='HeatExchanger')html+=isAdvancedView()?exchangerAdvanced(n):usesAdvanced(n)?advancedNote():'';
   if(['Pump','Compressor','Expander'].includes(n.type))html+=isAdvancedView()?machineAdvanced(n):usesAdvanced(n)?advancedNote():'';
-  if(SimColumn.isColumn(n))html+=SimColumn.inspector(n,graph);
+  if(SimColumn.isColumn(n))html+=SimColumn.inspector(n,graph,{simple:!isAdvancedView()});
   if(SimKinetic.isKinetic(n))html+=SimKinetic.inspector(n,graph);
   if(n.type==='Adjust'||n.type==='Spec')html+=isAdvancedView()?SimAdjust.inspector(n,graph):advancedNote();
   if(TYPES[n.type].diagramOnly)html+=TYPES[n.type].retired?'<p class="inspector-description">Equipo retirado de la paleta: queda para una versión futura. Se conserva en este proyecto solo como dibujo; quitalo para poder calcular.</p>':'<p class="inspector-description">Disponible para dibujar y conectar en el PFD. Cálculo sin implementar en SimProx.</p>';

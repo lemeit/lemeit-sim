@@ -54,8 +54,10 @@ test('Ficha del proyecto: un solo botón y una sola entrada de menú (sin «Dato
   assert.match(html,/id="exercise-open"[^>]*>Ficha del proyecto…</);
   assert.match(html,/data-project-tab="report"[^>]*>Rótulo e informe</);
 });
-test('Simple: Herramientas permite mostrar u ocultar la cuadrícula',()=>{
-  assert.match(html,/<div class="simple-only">[^]*?id="tools-grid"[^>]*>Mostrar cuadrícula</);
+test('Simple: la cuadrícula se activa con un botón del panel del diagrama, no desde Herramientas',()=>{
+  assert.match(html,/<div class="diagram-toolbar">[^]*?id="tools-grid" class="simple-only diagram-grid-toggle"/);
+  const tools=html.slice(html.indexOf('id="tools-menu"'),html.indexOf('id="help-menu"'));
+  assert.doesNotMatch(tools,/tools-grid|Mostrar cuadrícula/);
   assert.match(js,/\$\('tools-grid'\)\.onclick=\(\)=>\$\('view-grid'\)\.click\(\)/);
   assert.match(js,/\['tools-grid',gridVisible\]/);
 });
