@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 48.** Las novedades del proyecto muestran la fecha como una hoja de calendario (mes, día y año) con los colores de SimProX, también en el celular.
+
 **Portal · revisión 47.** Novedad de Online 0.72.0 sobre la barra de proyecto ordenada.
 
 **Portal · revisión 46.** Novedad de Online 0.71.0 sobre el menú Herramientas y la barra de modo Simple.
