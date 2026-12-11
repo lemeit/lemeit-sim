@@ -3,6 +3,7 @@
  * Evaporador de simple efecto (0.76.0): ficha, revisión previa y tarjeta de resultados.
  * 0.77.0: modo «agua evaporada», sólidos disueltos en las corrientes y dilución en el mezclador
  * (una alimentación elegida, por lo general agua, ajusta su caudal para llegar a la concentración de salida).
+ * 0.78.1: temperatura de ebullición del agua a la presión elegida en la ficha y aviso cuando no sale vapor.
  * El gateway (evaporator.py) lo arma con equipos nativos de DWSIM: válvula a la presión de operación,
  * calentador y recipiente flash. Puerto 1: vapor. Puerto 2: concentrado.
  */
@@ -16,6 +17,17 @@ const SimEvaporator = (() => {
   const SOLUTES = ['Salt', 'Sodium Chloride', 'Sucrose', 'Glucose', 'Fructose', 'Potassium Chloride', 'Calcium Chloride', 'Sodium Sulfate', 'Potassium Nitrate'];
   const number = (value, digits = 4) => Number.isFinite(value) ? value.toLocaleString('es-AR', {maximumFractionDigits: digits}) : '—';
   const mode = node => node.calc_mode || 'concentration';
+
+  // Temperatura de saturación del agua pura, IAPWS-IF97 región 4 (la misma ecuación que evaporator.py), en °C.
+  function waterBoilingC(pressure_kPa) {
+    const p = pressure_kPa * 1000;
+    if (!(p >= 611.213 && p <= 22.064e6)) return null;
+    const n = [0.11670521452767e4, -0.72421316703206e6, -0.17073846940092e2, 0.12020824702470e5, -0.32325550322333e7,
+      0.14915108613530e2, -0.48232657361591e4, 0.40511340542057e6, -0.23855557567849, 0.65017534844798e3];
+    const beta = (p / 1e6) ** 0.25, e = beta ** 2 + n[2] * beta + n[5], f = n[0] * beta ** 2 + n[3] * beta + n[6], g = n[1] * beta ** 2 + n[4] * beta + n[7];
+    const d = 2 * g / (-f - Math.sqrt(f ** 2 - 4 * e * g));
+    return (n[9] + d - Math.sqrt((n[9] + d) ** 2 - 4 * (n[8] + n[9] * d))) / 2 - 273.15;
+  }
 
   function defaults() {
     return {pressure_kPa: 101.325, calc_mode: 'concentration', concentrate_pct: 50};
@@ -37,6 +49,8 @@ const SimEvaporator = (() => {
     let html = '<p class="inspector-description">Evaporador de simple efecto: calienta una solución a la presión de operación y separa el vapor de agua del concentrado. Puerto 1: vapor. Puerto 2: concentrado. Los sólidos disueltos son todo lo que no es agua.</p>';
     if (!graph.compounds.includes('Water')) html += '<p class="mini">Agregá agua (Water) a los compuestos: el evaporador concentra soluciones acuosas.</p>';
     html += field('pressure_kPa', 'Presión de operación', 'kPa abs', node.pressure_kPa, {min: 0.7});
+    const boiling = waterBoilingC(node.pressure_kPa);
+    if (boiling !== null) html += `<p class="mini" data-water-boiling>A esta presión el agua pura hierve a <strong>${number(boiling, 2)} °C</strong>; la solución, un poco más.</p>`;
     html += '<p class="mini">Al vacío (menos de 101,325 kPa) la solución hierve a menor temperatura. La alimentación debe llegar con una presión mayor o igual.</p>';
     if (advanced) html += selectField('calc_mode', 'Qué se especifica', MODES, mode(node));
     else if (!usesAdvanced(node)) html += selectField('calc_mode', 'Qué se especifica', MODES.filter(([value]) => SIMPLE_MODES.includes(value)), mode(node));
@@ -63,6 +77,19 @@ const SimEvaporator = (() => {
     else if (m === 'duty') { if (!valid(node.duty_kW, 0.000001, 1000000)) out.push('especificá el calor entregado en kW.'); }
     else if (!valid(node.outlet_C, 1, 370)) out.push('especificá la temperatura de operación en °C (entre 1 y 370).');
     return out;
+  }
+
+  // Aviso de resultado: con temperatura o calor fijados, la solución puede no llegar a hervir y no sale vapor.
+  function warnings(graph, result) {
+    return (graph?.nodes || []).filter(isEvaporator).flatMap(node => {
+      const e = result?.equipment?.[node.id]?.evaporator;
+      if (!e || !(e.vapor_kg_s < 1e-9)) return [];
+      const boiling = Number.isFinite(e.water_boiling_C) ? `el agua pura hierve a ${number(e.water_boiling_C, 2)} °C a esa presión y la solución, un poco más` : 'la solución no llega a su temperatura de ebullición';
+      const hint = mode(node) === 'temperature' ? 'Subí la temperatura de operación por encima de la de ebullición o bajá la presión.'
+        : mode(node) === 'duty' ? 'Aumentá el calor entregado o bajá la presión.' : 'Revisá la presión y lo que se especifica.';
+      return [{id: node.id, name: node.name, type: node.type, kind: 'no_boiling', title: 'El evaporador no evapora',
+        message: `A ${number(e.temperature_C, 2)} °C y ${number(e.pressure_kPa, 3)} kPa la solución de «${node.name}» no hierve: ${boiling}. No sale vapor y el concentrado sale igual que la alimentación.`, hint}];
+    });
   }
 
   const isDiluting = node => node?.type === 'Mixer' && !!node.dilute_with;
@@ -132,10 +159,12 @@ const SimEvaporator = (() => {
         row('Vapor producido', number(e.vapor_kg_s, 4), 'kg/s') + row('Concentrado', number(e.concentrate_kg_s, 4), 'kg/s') +
         row('Sólidos en la alimentación', number(e.feed_solids_pct, 3), '%') + row('Sólidos en el concentrado', number(e.concentrate_solids_pct, 3), '%') +
         row('Calor entregado', number(e.heat_kW, 1), 'kW') +
-        `</dl><p class="mini">Balance de sólidos: ṁ<sub>F</sub>·x<sub>F</sub> = ṁ<sub>C</sub>·x<sub>C</sub>; el vapor es agua. La temperatura de ebullición del agua pura sale de IAPWS-IF97 a la misma presión.</p></article>`;
+        `</dl><p class="mini">Balance de sólidos: ṁ<sub>F</sub>·x<sub>F</sub> = ṁ<sub>C</sub>·x<sub>C</sub>; el vapor es agua. La temperatura de ebullición del agua pura sale de IAPWS-IF97 a la misma presión.</p>` +
+        // Vapor y concentrado salen en equilibrio del mismo recipiente (0.78.1): el vapor queda recalentado tanto como la elevación.
+        (Number.isFinite(e.boiling_point_rise_K) && e.boiling_point_rise_K > 0.005 ? `<p class="mini" data-vapor-superheat>Vapor y concentrado salen en equilibrio, a la misma temperatura y presión. Por eso el vapor sale recalentado ${number(e.boiling_point_rise_K, 2)} K respecto del vapor saturado de agua pura a esa presión.</p>` : '') + '</article>';
     }).join('') + dilutions;
   }
 
-  return Object.freeze({isEvaporator, isDiluting, defaults, ensure, usesAdvanced, inspector, issues, resultsHtml,
+  return Object.freeze({isEvaporator, isDiluting, waterBoilingC, warnings, defaults, ensure, usesAdvanced, inspector, issues, resultsHtml,
     showsSolids, solidsPct, dilutionInspector, dilutionIssues, diluentNote});
 })();

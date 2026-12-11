@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 59.** Novedad de Online 0.78.1 sobre el aviso del evaporador que no hierve.
+
 **Portal · revisión 58.** Novedad de Online 0.78.0: un modo Simple más simple.
 
 **Portal · revisión 56.** La portada ya no muestra usuario ni clave de la demo.
@@ -127,6 +129,21 @@ El motor DWSIM conserva su propio número de versión.
 
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.78.2 — 2026-12-11
+
+- **Ventana de la demo más breve.** Al entrar, «Estás usando la demo de SimProX» invita a abrir un ejemplo o armar un proceso, indica que el tiempo que queda se ve en la barra inferior y recuerda descargar la copia del proyecto porque la demo no guarda en la nube. Ya no muestra usuario y clave.
+- **Tiempo de demo en la barra inferior.** En una sesión de demo, la barra dice «Demo · Tiempo restante» junto a la cuenta regresiva.
+
+## 0.78.1 — 2026-12-11
+
+- **Aviso cuando el evaporador no evapora.** Con temperatura o calor fijados (Avanzado), si la solución no llega a hervir a la presión de operación no sale vapor. Ahora SimProX lo avisa en la barra, en Balances y en la ficha del evaporador: «A 50 °C y 20 kPa la solución no hierve: el agua pura hierve a 60,06 °C a esa presión…», con qué cambiar según el modo (subir la temperatura, aumentar el calor o bajar la presión).
+- **Temperatura de ebullición en la ficha.** La ficha del evaporador (Simple y Avanzado) muestra a qué temperatura hierve el agua pura a la presión escrita (IAPWS-IF97) y se actualiza al cambiarla.
+- **Corrientes sin caudal, en cualquier proceso.** DWSIM le asigna a una corriente con 0 kg/s la temperatura y la presión del equipo de origen y además una entalpía, una densidad y una composición de una fase que no existe (pasa con el vapor de un evaporador que no hierve, la salida vacía de un separador o un divisor, el líquido de un flash que vaporiza todo, etc.). Ahora, para todos los equipos y en Simple y Avanzado, esas propiedades se muestran como «—» en las tarjetas de corrientes, en su ficha de resultados (con una nota que lo explica), en Explorar proceso, en Gráficas y en las exportaciones (Excel/CSV, PDF). Los balances no cambian: una corriente vacía aporta 0 kg/s y 0 kW.
+- **Vapor recalentado en la ficha del evaporador.** La tarjeta de resultados explica que vapor y concentrado salen en equilibrio a la misma temperatura, así que el vapor queda recalentado tanto como la elevación del punto de ebullición (1,14 K en el ejemplo 28 al 7 %, 2,25 K al 12 %). La guía del ejemplo 28 lo menciona y suma las cifras del caso al 12 %, el borde del modelo de agua de mar.
+- **Sin «Líquido 1» repetido.** En los resultados de una corriente, «Líquido 1» y «Líquido 2» aparecen solo cuando hay dos fases líquidas; con una sola, «Líquido 1» era idéntico a «Líquido total». Vale para todos los procesos.
+- **La concentración calculada, en el diagrama.** En proyectos de soluciones, el globo de cada corriente calculada suma los sólidos disueltos (por ejemplo «61,15 °C · 20 kPa · 0,3 kg/s · 50 % sólidos»), así un cambio en la concentración pedida se ve en la corriente. El ejemplo 29 deja de llevar el % en los nombres («F1 · Jugo», «P2 · Jarabe»), que era un rótulo fijo y no cambiaba con el resultado.
+- Solo editor: sin cambios en el gateway.
 
 ## 0.78.0 — 2026-12-11
 

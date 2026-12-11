@@ -617,7 +617,7 @@
      {
       "id": "feed",
       "type": "MaterialStream",
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_C": 25,
       "pressure_kPa": 101.325,
       "mass_flow": 1,
@@ -648,7 +648,7 @@
      {
       "id": "concentrate",
       "type": "MaterialStream",
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "x": 720,
       "y": 330
      }
@@ -674,7 +674,7 @@
    "result": {
     "streams": {
      "feed": {
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_K": 298.15,
       "pressure_Pa": 101325.0,
       "mass_flow_kg_s": 1.0,
@@ -996,7 +996,7 @@
       ]
      },
      "concentrate": {
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "temperature_K": 334.8345802836338,
       "pressure_Pa": 20000.0,
       "mass_flow_kg_s": 0.24999999311492546,
@@ -1219,7 +1219,7 @@
      {
       "id": "feed",
       "type": "MaterialStream",
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_C": 25,
       "pressure_kPa": 101.325,
       "mass_flow": 1,
@@ -1250,7 +1250,7 @@
      {
       "id": "concentrate",
       "type": "MaterialStream",
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "x": 720,
       "y": 330
      }
@@ -1276,7 +1276,7 @@
    "result": {
     "streams": {
      "feed": {
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_K": 298.15,
       "pressure_Pa": 101325.0,
       "mass_flow_kg_s": 1.0,
@@ -1598,7 +1598,7 @@
       ]
      },
      "concentrate": {
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "temperature_K": 375.2761170114857,
       "pressure_Pa": 101325.0,
       "mass_flow_kg_s": 0.25000000694839003,
@@ -1821,7 +1821,7 @@
      {
       "id": "feed",
       "type": "MaterialStream",
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_C": 25,
       "pressure_kPa": 101.325,
       "mass_flow": 1,
@@ -1853,7 +1853,7 @@
      {
       "id": "concentrate",
       "type": "MaterialStream",
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "x": 720,
       "y": 330
      }
@@ -1879,7 +1879,7 @@
    "result": {
     "streams": {
      "feed": {
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_K": 298.15,
       "pressure_Pa": 101325.0,
       "mass_flow_kg_s": 1.0,
@@ -2201,7 +2201,7 @@
       ]
      },
      "concentrate": {
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "temperature_K": 333.5323458231535,
       "pressure_Pa": 20000.0,
       "mass_flow_kg_s": 0.6341640298378987,
@@ -2424,7 +2424,7 @@
      {
       "id": "feed",
       "type": "MaterialStream",
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_C": 25,
       "pressure_kPa": 101.325,
       "mass_flow": 1,
@@ -2456,7 +2456,7 @@
      {
       "id": "concentrate",
       "type": "MaterialStream",
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "x": 720,
       "y": 330
      }
@@ -2482,7 +2482,7 @@
    "result": {
     "streams": {
      "feed": {
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_K": 298.15,
       "pressure_Pa": 101325.0,
       "mass_flow_kg_s": 1.0,
@@ -2804,7 +2804,7 @@
       ]
      },
      "concentrate": {
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "temperature_K": 334.15,
       "pressure_Pa": 20000.0,
       "mass_flow_kg_s": 0.32305462499431353,
@@ -3166,7 +3166,7 @@
      {
       "id": "feed",
       "type": "MaterialStream",
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_C": 25,
       "pressure_kPa": 101.325,
       "mass_flow": 1,
@@ -3197,7 +3197,7 @@
      {
       "id": "concentrate",
       "type": "MaterialStream",
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "x": 720,
       "y": 330
      }
@@ -3235,7 +3235,7 @@
      {
       "id": "feed",
       "type": "MaterialStream",
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_C": 25,
       "pressure_kPa": 101.325,
       "mass_flow": 1,
@@ -3266,7 +3266,7 @@
      {
       "id": "concentrate",
       "type": "MaterialStream",
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "x": 720,
       "y": 330
      },
@@ -3330,7 +3330,7 @@
    "result": {
     "streams": {
      "feed": {
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_K": 298.15,
       "pressure_Pa": 101325.0,
       "mass_flow_kg_s": 1.0,
@@ -3652,7 +3652,7 @@
       ]
      },
      "concentrate": {
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "temperature_K": 359.643329853427,
       "pressure_Pa": 60000.0,
       "mass_flow_kg_s": 0.49999999943824114,
@@ -4237,7 +4237,7 @@
      {
       "id": "feed",
       "type": "MaterialStream",
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_C": 25,
       "pressure_kPa": 101.325,
       "mass_flow": 1,
@@ -4269,7 +4269,7 @@
      {
       "id": "concentrate",
       "type": "MaterialStream",
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "x": 720,
       "y": 330
      }
@@ -4295,7 +4295,7 @@
    "result": {
     "streams": {
      "feed": {
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_K": 298.15,
       "pressure_Pa": 101325.0,
       "mass_flow_kg_s": 1.0,
@@ -4617,7 +4617,7 @@
       ]
      },
      "concentrate": {
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "temperature_K": 334.8345802836338,
       "pressure_Pa": 20000.0,
       "mass_flow_kg_s": 0.24999999311492546,
@@ -4840,7 +4840,7 @@
      {
       "id": "feed",
       "type": "MaterialStream",
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_C": 25,
       "pressure_kPa": 101.325,
       "mass_flow": 1,
@@ -4872,7 +4872,7 @@
      {
       "id": "concentrate",
       "type": "MaterialStream",
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "x": 720,
       "y": 330
      }
@@ -6155,7 +6155,7 @@
      {
       "id": "feed",
       "type": "MaterialStream",
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_C": 25,
       "pressure_kPa": 101.325,
       "mass_flow": 1,
@@ -6186,7 +6186,7 @@
      {
       "id": "concentrate",
       "type": "MaterialStream",
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "x": 720,
       "y": 330
      },
@@ -6249,7 +6249,7 @@
    "result": {
     "streams": {
      "feed": {
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_K": 298.15,
       "pressure_Pa": 101325.0,
       "mass_flow_kg_s": 1.0,
@@ -6571,7 +6571,7 @@
       ]
      },
      "concentrate": {
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "temperature_K": 334.8345802836338,
       "pressure_Pa": 20000.0,
       "mass_flow_kg_s": 0.24999999311492546,
