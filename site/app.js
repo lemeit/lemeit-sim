@@ -612,6 +612,7 @@ function unitChoices(key,unit){const all=Object.keys(SimproxStreams.units[key]);
 function streamField(n,key){const unit=SimproxStreams.unit(n,key),value=SimproxStreams.fromCanonical(key,n[key],unit),label=streamLabels[key]||'Temperatura de salida';return `<label class="field stream-field"><span class="field-label">${label}</span><span class="stream-value-unit"><input type="number" step="any" data-field="${key}" data-stream-value="true" aria-label="${label}" value="${value===null?'':esc(Number(value.toPrecision(12)))}"><select data-field="unit:${key}" aria-label="Unidad de ${label}">${unitChoices(key,unit).map(u=>`<option ${u===unit?'selected':''}>${esc(u)}</option>`).join('')}</select></span></label>`;}
 function shown(key,value,n=null,digits=resultDigits){const unit=n?SimproxStreams.unit(n,key):SimproxStreams.defaultUnit(key),v=SimproxStreams.fromCanonical(key,value,unit);return `${v===null?'—':fmt(v,digits)} ${esc(unit)}`;}
 function streamReading(n,key,value){const unit=SimproxStreams.unit(n,key),converted=SimproxStreams.fromCanonical(key,value,unit);return `<div class="reading-row"><span>${streamLabels[key]}</span><b>${converted===null?'—':fmt(converted,5)} ${esc(unit)}</b></div>`;}
+const noFlow=r=>Number.isFinite(r?.mass_flow_kg_s)&&Math.abs(r.mass_flow_kg_s)<1e-12;
 function renderStreamInspector(n,r){
   const tab=streamTabs.get(n.id)||(dynamicResult?'results':'conditions'),feed=isFeed(n);
   let html=`<div class="stream-tabs" role="group" aria-label="Propiedades de la corriente">${[['conditions','Condiciones'],['composition','Composición'],['results','Resultados']].map(([key,label])=>`<button type="button" data-stream-tab="${key}" aria-pressed="${tab===key}">${label}</button>`).join('')}</div>`;
@@ -641,6 +642,10 @@ function renderStreamInspector(n,r){
       return html+(rows?renderDynamicReadings(rows):'<p class="mini">La integración dinámica no registró propiedades de esta corriente.</p>');
     }
     if(!r)return html+'<p class="mini">Sin resultados vigentes. Ejecutá Calcular para obtener las propiedades reales de DWSIM.</p>';
+    if(noFlow(r)){
+      html+='<p class="inspector-section">ESTADO GLOBAL · CALCULADO POR DWSIM</p><div class="inspector-readings">'+streamReading(n,'temperature_C',r.temperature_K-273.15)+streamReading(n,'pressure_kPa',r.pressure_Pa/1000)+streamReading(n,'mass_flow',0)+'</div>';
+      return html+'<p class="mini" data-no-flow>Esta corriente no lleva caudal: solo hereda la temperatura y la presión del equipo de origen. La entalpía, la densidad y la composición no tienen sentido sin materia y no se muestran.</p>';
+    }
     const mixture=r.phases?.find(p=>p.name==='Mixture')||r.phases?.[0];
     html+='<details class="stream-phase"><summary>Unidades de los resultados</summary>'+Object.keys(streamLabels).filter(k=>k!=='vapor_fraction').map(k=>selectField('unit:'+k,streamLabels[k],Object.keys(SimproxStreams.units[k]).map(u=>[u,u]),SimproxStreams.unit(n,k))).join('')+'</details>';
     html+='<p class="inspector-section">ESTADO GLOBAL · CALCULADO POR DWSIM</p><div class="inspector-readings">'+streamReading(n,'temperature_C',r.temperature_K-273.15)+streamReading(n,'pressure_kPa',r.pressure_Pa/1000)+streamReading(n,'mass_flow',r.mass_flow_kg_s)+streamReading(n,'molar_flow',r.molar_flow_mol_s)+streamReading(n,'vapor_fraction',r.phases?.find(p=>p.name==='Vapor')?.fraction??0)+streamReading(n,'enthalpy_kJ_kg',mixture?.enthalpy_kJ_kg)+streamReading(n,'entropy_kJ_kgK',mixture?.entropy_kJ_kgK)+`<div class="reading-row"><span>Densidad</span><b>${Number.isFinite(mixture?.density_kg_m3)&&mixture.density_kg_m3>0?shown('density_kg_m3',mixture.density_kg_m3,n,5):'—'}</b></div>`+`<div class="reading-row"><span>Caudal volumétrico</span><b>${mixture?.density_kg_m3>0?shown('volume_flow',r.mass_flow_kg_s/mixture.density_kg_m3,n,6):'—'}</b></div>`+(()=>{const solids=SimEvaporator.solidsPct(graph,r);return solids===null?'':`<div class="reading-row" data-stream-solids><span>Sólidos disueltos</span><b>${fmt(solids,5)} %</b></div>`;})()+'</div>';
@@ -704,7 +709,7 @@ function renderInspector(){
     const transfer=SimproxFiles.energyTransfer(graph,result,n.id);
     if(transfer)html+=`<p class="inspector-section">RESULTADOS</p><div class="inspector-readings"><div class="reading-row"><span>${transfer.kind==='shaft'?'Potencia de eje':'Potencia térmica'}</span><b>${shown('power_kW',transfer.power_kW)}</b></div></div><p class="mini">Signo positivo en el sentido de la flecha.</p>`;
   }
-  if(SimMachineWarnings.MACHINES[n.type])html+=SimMachineWarnings.html(machineWarnings().filter(w=>w.id===n.id),{compact:true});
+  if(SimMachineWarnings.MACHINES[n.type]||n.type==='Evaporator')html+=SimMachineWarnings.html(machineWarnings().filter(w=>w.id===n.id),{compact:true});
   if(globalThis.SimMessages&&failedObjects().has(n.id))html+=SimMessages.html(lastCalculation.message,{title:'Error del último cálculo',names:processNames()});
   if(r&&n.type!=='MaterialStream')html+=`<p class="inspector-section">RESULTADOS DE DWSIM</p><div class="inspector-readings"><div class="reading-row">Temperatura <b>${fmt(r.temperature_K-273.15)} °C</b></div><div class="reading-row">Presión <b>${fmt(r.pressure_Pa/1000)} kPa</b></div><div class="reading-row">Caudal <b>${fmt(r.mass_flow_kg_s)} kg/s</b></div></div>`;
   if(dynamicResult&&!isStream(n)){
@@ -844,7 +849,9 @@ function renderResults(){
   const residual=value=>shown('mass_flow',value,null,9);
   const precisePower=value=>Number.isFinite(value)?(value!==0&&Math.abs(value)<0.0005?value.toExponential(3).replace('e',' × 10^').replace(/\^([+-]?)0*(\d+)/,(_,sign,d)=>'^'+(sign==='-'?'-':'')+d).replace(/\^(-?\d+)/,(_,power)=>'<sup>'+power+'</sup>'):fmt(value,resultDigits))+' kW':'—';
   const streamCards=Object.entries(result.streams).map(([id,r])=>{
-    const mixture=r.phases?.find(p=>p.name==='Mixture')??r.phases?.[0];
+    // Sin caudal (0.77.1): DWSIM igual informa entalpía y densidad de una fase que no existe; se muestran como «—».
+    const empty=noFlow(r);
+    const mixture=empty?null:r.phases?.find(p=>p.name==='Mixture')??r.phases?.[0];
     const properties=[
       ['Caudal másico','mass_flow',r.mass_flow_kg_s],
       ['Caudal molar','molar_flow',r.molar_flow_mol_s],
@@ -854,7 +861,7 @@ function renderResults(){
       ['Densidad','density_kg_m3',mixture?.density_kg_m3]
     ];
     const value=(key,number)=>Number.isFinite(number)?shown(key,number,null,resultDigits):'—';
-    const solids=SimEvaporator.solidsPct(graph,r);
+    const solids=empty?null:SimEvaporator.solidsPct(graph,r);
     return `<details class="results-card stream-result">
       <summary><span>${esc(nodeById(id)?.name||r.name)}</span><strong>${value('mass_flow',r.mass_flow_kg_s)}</strong></summary>
       <dl>${properties.map(([label,key,number])=>reading(label,value(key,number))).join('')}${solids===null?'':reading('Sólidos disueltos',fmt(solids,resultDigits)+' %','stream-solids')}</dl>

@@ -55,3 +55,20 @@ test('dilución: elige una alimentación del mezclador, avisa en la corriente de
   mixer.dilute_with = 'water';
   assert.match(E.resultsHtml(graph, result), /data-dilution-results.*Agua de dilución \(F2 · Agua\)/s);
 });
+
+test('0.77.1: temperatura de ebullición en la ficha y aviso cuando el evaporador no evapora', () => {
+  assert.equal(E.waterBoilingC(20).toFixed(2), '60.06');
+  assert.equal(E.waterBoilingC(101.325).toFixed(2), '99.97');
+  assert.equal(E.waterBoilingC(0.1), null);
+  const node = {id: 'evap', type: 'Evaporator', name: 'EV-1', ...plain(E.defaults()), pressure_kPa: 20, calc_mode: 'temperature', outlet_C: 50};
+  assert.match(E.inspector(node, {compounds: ['Water', 'Sucrose']}, {advanced: true, advancedNote: () => ''}), /data-water-boiling>.*60,06 °C/);
+  const graph = {nodes: [node]};
+  const result = evaporator => ({equipment: {evap: {evaporator}}});
+  const [w] = plain(E.warnings(graph, result({temperature_C: 50, pressure_kPa: 20, vapor_kg_s: 0, water_boiling_C: 60.0586})));
+  assert.equal(w.kind, 'no_boiling');
+  assert.match(w.message, /A 50 °C y 20 kPa .* no hierve: el agua pura hierve a 60,06 °C/);
+  assert.match(w.hint, /Subí la temperatura/);
+  node.calc_mode = 'duty';
+  assert.match(plain(E.warnings(graph, result({temperature_C: 50, pressure_kPa: 20, vapor_kg_s: 0, water_boiling_C: 60}))[0]).hint, /calor entregado/);
+  assert.deepEqual(plain(E.warnings(graph, result({temperature_C: 61.7, pressure_kPa: 20, vapor_kg_s: 0.75, water_boiling_C: 60}))), []);
+});

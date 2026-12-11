@@ -38,6 +38,8 @@ globalThis.SimMachineWarnings=(()=>{
           hint:'Enfriá o condensá la corriente antes de bombearla, por ejemplo con un enfriador hasta líquido subenfriado, o tomá la salida de líquido de un separador. Para gases se usa un compresor.'});
       }
     }
+    // Evaporador sin evaporación (0.77.1): lo arma SimEvaporator, que conoce la temperatura de ebullición.
+    if(typeof SimEvaporator!=='undefined')warnings.push(...SimEvaporator.warnings(graph,result));
     return warnings;
   }
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

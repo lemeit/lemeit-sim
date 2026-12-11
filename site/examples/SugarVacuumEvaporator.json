@@ -10,7 +10,7 @@
     {
       "id": "feed",
       "type": "MaterialStream",
-      "name": "F1 · Jugo (15 % de azúcar)",
+      "name": "F1 · Jugo",
       "temperature_C": 25,
       "pressure_kPa": 101.325,
       "mass_flow": 1,
@@ -41,7 +41,7 @@
     {
       "id": "concentrate",
       "type": "MaterialStream",
-      "name": "P2 · Jarabe (60 %)",
+      "name": "P2 · Jarabe",
       "x": 720,
       "y": 330
     }

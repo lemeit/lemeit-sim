@@ -1,6 +1,6 @@
 # Soluciones con sal y azúcar, evaporador y cristalizador
 
-Estado en SimProX Online 0.77.0, con el motor DWSIM 10.2.15 (dwsim-mcp, probado el 11/12/2026). Las cifras salen de `tools/probe_evaporador.py` y de sondas con el motor real.
+Estado en SimProX Online 0.77.1, con el motor DWSIM 10.2.15 (dwsim-mcp, probado el 11/12/2026). Las cifras salen de `tools/probe_evaporador.py` y de sondas con el motor real.
 
 ## Qué modelo usar
 
@@ -25,6 +25,7 @@ DWSIM no trae un evaporador. El gateway (`evaporator.py`) lo arma con objetos na
 - La tolerancia del flash PH/PT del flowsheet se lleva de 10⁻⁴ a 10⁻⁸ (recarga del XML, como en columnas y reactores cinéticos). Con la de fábrica, la sacarosa dejaba residuos de masa de 10⁻⁵ kg/s y el calor difería 0,2 %; con 10⁻⁸ cierran en 10⁻¹¹.
 - La válvula interna de DWSIM sube la presión sin avisar si la alimentación llega por debajo de la de operación; SimProX lo detecta y pide bajar la presión o agregar una bomba.
 - La elevación del punto de ebullición se informa contra el agua pura a la misma presión (IAPWS-IF97, región 4).
+- Con temperatura o calor fijados, la solución puede no llegar a hervir (por ejemplo, 50 °C a 20 kPa, donde el agua pura hierve a 60,06 °C): no sale vapor y DWSIM igual le asigna a la corriente de vapor la temperatura y la presión del recipiente, más una entalpía y una densidad de una fase inexistente. Desde 0.77.1 el editor lo avisa, muestra la temperatura de ebullición del agua en la ficha y deja en «—» las propiedades de las corrientes sin caudal.
 - Varios efectos se arman encadenando evaporadores; el aprovechamiento del vapor de un efecto para calentar el siguiente todavía no se representa.
 
 ## Dilución en el mezclador (0.77.0)
