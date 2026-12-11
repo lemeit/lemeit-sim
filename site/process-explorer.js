@@ -59,7 +59,7 @@ const SimProcessExplorer=(()=>{
   const unavailable='Sin dato de DWSIM';
   const value=(v,unit)=>Number.isFinite(v)?toNumber(v,unit,8):unavailable;
   const mixture=stream=>stream?.phases?.find(phase=>phase.name==='Mixture');
-  // Para mostrar: una corriente sin caudal no tiene propiedades de fase (0.77.2). Los balances siguen usando mixture().
+  // Para mostrar: una corriente sin caudal no tiene propiedades de fase (0.78.1). Los balances siguen usando mixture().
   const noFlow=stream=>Math.abs(stream?.mass_flow_kg_s)<1e-12;
   const shownH=stream=>noFlow(stream)?'— sin caudal':value(mixture(stream)?.enthalpy_kJ_kg,'kJ/kg');
   function enthalpyFlow(ids,streams){
@@ -351,6 +351,8 @@ const SimProcessExplorer=(()=>{
     $('process-explorer-speed').addEventListener('change',()=>{if(timer!==null){pause();play();}});
     $('process-explorer-expand').addEventListener('click',()=>{expanded=!expanded;panel.classList.toggle('explorer-detail',expanded);$('process-explorer-expand').textContent=expanded?'−':'+';$('process-explorer-expand').setAttribute('aria-pressed',String(expanded));if(!expanded)setView('summary');else setView('all');positionCard();});
     document.querySelectorAll('[data-explorer-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.explorerView)));
+    // Simple (0.78.0): solo Resumen, Materia y Energía, sin reproducción automática.
+    document.addEventListener('simprox-view',()=>{if(document.body.dataset.workspaceView!=='simple')return;if(timer!==null)pause();if(!['summary','mass','energy'].includes(view))setView('summary');});
     render();
     if(document.body.dataset.workspaceView==='simple')document.dispatchEvent(new Event('simprox-view'));
   }

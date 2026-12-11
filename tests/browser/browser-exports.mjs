@@ -1659,13 +1659,15 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   assert(await values.isVisible());
   await explorer.getByRole('button',{name:'Ocultar resultado',exact:true}).click();
   assert(!await values.isVisible());
-  await explorer.getByRole('button',{name:'Variables',exact:true}).click();
-  assert(await explorer.locator('#process-explorer-readings .explorer-reading').first().isVisible());
+  // Simple (0.78.0): solo Resumen, Materia y Energía, sin reproducción automática.
+  for(const name of ['Variables','Ecuaciones','Todo'])assert(!await explorer.getByRole('button',{name,exact:true}).isVisible(),name+' queda en Avanzado');
+  for(const id of ['#process-explorer-play','#process-explorer-stop','#process-explorer-speed','#process-explorer-progress'])assert(!await page.locator(id).isVisible(),id+' queda en Avanzado');
+  await explorer.getByRole('button',{name:'Materia',exact:true}).click();
+  assert.equal(await explorer.getAttribute('data-view'),'mass');
+  await explorer.getByRole('button',{name:'Energía',exact:true}).click();
+  assert.equal(await explorer.getAttribute('data-view'),'energy');
   await explorer.getByRole('button',{name:'Resumen',exact:true}).click();
   assert(await values.isVisible());
-  const equations=explorer.getByRole('button',{name:'Ecuaciones',exact:true});
-  await equations.click();
-  assert(await explorer.locator('[data-explorer-section="equations"]').isVisible());
   await page.locator('#process-explorer-next').click();
   const stage=await page.locator('#process-explorer-counter').innerText();
   const diagram=await page.locator('#diagram').getAttribute('viewBox');
@@ -1744,9 +1746,9 @@ test('Simple: Herramientas abre Balances después de calcular y la barra arma un
   assert.equal(await page.locator('#simple-new').count(),0,'Nuevo proyecto queda en Archivo');
   assert(await page.locator('#project-title').isVisible(),'el nombre del proyecto se ve en la barra de Simple');
   assert.equal(await page.locator('#diagram #canvas-grid-pattern').count(),0);
-  assert(await page.locator('.diagram-toolbar #tools-grid').isVisible(),'la cuadrícula se activa desde el panel del diagrama');
+  assert(await page.locator('#canvas-wrap #tools-grid').isVisible(),'la cuadrícula se activa con un interruptor dentro del diagrama');
   await page.locator('#tools-grid').click();
-  assert.equal(await page.locator('#tools-grid').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#tools-grid').getAttribute('aria-checked'),'true');
   assert.equal(await page.locator('#diagram #canvas-grid-pattern').count(),1);
 });
 
@@ -2007,9 +2009,7 @@ test('Modo Simple: Ayuda cierra los menús después de Herramientas, Acerca de l
   assert.deepEqual(order,['file-menu','examples-menu','tools-menu','help-menu']);
   await page.locator('#tools-menu > summary').click();
   const tools=await page.locator('#tools-menu .menu-panel :is(button)').evaluateAll(items=>items.filter(item=>item.offsetParent).map(item=>item.textContent.trim()));
-  assert.deepEqual(tools,['Gráficas','Balances y corrientes','Diagnóstico del proyecto…']);
-  await page.locator('#diagnostics-button').click();
-  assert(await page.locator('#diagnostics-dialog').isVisible(),'Diagnóstico se abre desde Herramientas en Simple');
+  assert.deepEqual(tools,['Gráficas','Balances y corrientes'],'Diagnóstico queda en Avanzado (o en «Ver detalle» de un aviso)');
   await page.keyboard.press('Escape');
   await page.locator('#workspace-view').click();
   assert.equal(await page.locator('.app-menus #help-menu').count(),1,'En Avanzado Ayuda sigue en el menú principal');
@@ -2070,4 +2070,21 @@ test('El bloque Ajuste solo se ofrece en la vista Avanzada',async t=>{
  assert.equal(await page.evaluate(()=>document.body.dataset.workspaceView),'complete');
  assert.equal(await page.locator('#palette [data-type="Adjust"]').count(),1);
  assert.equal(await page.locator('#palette [data-type="Spec"]').count(),1);
+});
+
+test('Simple 0.78.0: ejemplos de Avanzado ocultos y aviso con «Pasar a Avanzado» al calcular uno',async t=>{
+  const page=await browserPage(t,result,undefined,'simple');
+  await page.locator('#examples-menu > summary').click();
+  const shown=await page.locator('#examples-quick-menu details').first().locator('button').evaluateAll(items=>items.map(item=>getComputedStyle(item).display!=='none'?item.textContent.slice(0,2):null).filter(Boolean));
+  assert.deepEqual(shown,['01','02','03','04','05','06','09','11','12','14','15','17','18','19','21','28','29']);
+  await page.locator('#examples-menu > summary').click();
+  await page.evaluate(()=>document.querySelector('#examples-dialog [data-example="HeatExchangerWater"]').click());
+  await page.locator('#calculate-button:not([disabled])').waitFor();
+  await page.locator('#calculate-button').click();
+  await page.locator('#notice .notice-advanced').waitFor();
+  assert.match(await page.locator('#notice').textContent(),/usa funciones del modo Avanzado \(Intercambiador\)/);
+  await page.locator('#notice .notice-advanced').click();
+  assert.equal(await page.evaluate(()=>document.body.dataset.workspaceView),'complete');
+  await page.locator('#examples-menu > summary').click();
+  assert.equal(await page.locator('#examples-quick-menu details').first().locator('button').evaluateAll(items=>items.filter(item=>getComputedStyle(item).display!=='none').length),29,'en Avanzado vuelven todos los ejemplos');
 });

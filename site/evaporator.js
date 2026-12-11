@@ -3,7 +3,7 @@
  * Evaporador de simple efecto (0.76.0): ficha, revisión previa y tarjeta de resultados.
  * 0.77.0: modo «agua evaporada», sólidos disueltos en las corrientes y dilución en el mezclador
  * (una alimentación elegida, por lo general agua, ajusta su caudal para llegar a la concentración de salida).
- * 0.77.2: temperatura de ebullición del agua a la presión elegida en la ficha y aviso cuando no sale vapor.
+ * 0.78.1: temperatura de ebullición del agua a la presión elegida en la ficha y aviso cuando no sale vapor.
  * El gateway (evaporator.py) lo arma con equipos nativos de DWSIM: válvula a la presión de operación,
  * calentador y recipiente flash. Puerto 1: vapor. Puerto 2: concentrado.
  */
@@ -159,7 +159,9 @@ const SimEvaporator = (() => {
         row('Vapor producido', number(e.vapor_kg_s, 4), 'kg/s') + row('Concentrado', number(e.concentrate_kg_s, 4), 'kg/s') +
         row('Sólidos en la alimentación', number(e.feed_solids_pct, 3), '%') + row('Sólidos en el concentrado', number(e.concentrate_solids_pct, 3), '%') +
         row('Calor entregado', number(e.heat_kW, 1), 'kW') +
-        `</dl><p class="mini">Balance de sólidos: ṁ<sub>F</sub>·x<sub>F</sub> = ṁ<sub>C</sub>·x<sub>C</sub>; el vapor es agua. La temperatura de ebullición del agua pura sale de IAPWS-IF97 a la misma presión.</p></article>`;
+        `</dl><p class="mini">Balance de sólidos: ṁ<sub>F</sub>·x<sub>F</sub> = ṁ<sub>C</sub>·x<sub>C</sub>; el vapor es agua. La temperatura de ebullición del agua pura sale de IAPWS-IF97 a la misma presión.</p>` +
+        // Vapor y concentrado salen en equilibrio del mismo recipiente (0.78.1): el vapor queda recalentado tanto como la elevación.
+        (Number.isFinite(e.boiling_point_rise_K) && e.boiling_point_rise_K > 0.005 ? `<p class="mini" data-vapor-superheat>Vapor y concentrado salen en equilibrio, a la misma temperatura y presión. Por eso el vapor sale recalentado ${number(e.boiling_point_rise_K, 2)} K respecto del vapor saturado de agua pura a esa presión.</p>` : '') + '</article>';
     }).join('') + dilutions;
   }
 

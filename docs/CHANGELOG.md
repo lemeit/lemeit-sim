@@ -3,7 +3,9 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 57.** Novedad de Online 0.77.2 sobre el aviso del evaporador que no hierve.
+**Portal · revisión 59.** Novedad de Online 0.78.1 sobre el aviso del evaporador que no hierve.
+
+**Portal · revisión 58.** Novedad de Online 0.78.0: un modo Simple más simple.
 
 **Portal · revisión 56.** La portada ya no muestra usuario ni clave de la demo.
 
@@ -128,14 +130,22 @@ El motor DWSIM conserva su propio número de versión.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
 
-## 0.77.2 — 2026-12-11
+## 0.78.1 — 2026-12-11
 
 - **Aviso cuando el evaporador no evapora.** Con temperatura o calor fijados (Avanzado), si la solución no llega a hervir a la presión de operación no sale vapor. Ahora SimProX lo avisa en la barra, en Balances y en la ficha del evaporador: «A 50 °C y 20 kPa la solución no hierve: el agua pura hierve a 60,06 °C a esa presión…», con qué cambiar según el modo (subir la temperatura, aumentar el calor o bajar la presión).
 - **Temperatura de ebullición en la ficha.** La ficha del evaporador (Simple y Avanzado) muestra a qué temperatura hierve el agua pura a la presión escrita (IAPWS-IF97) y se actualiza al cambiarla.
 - **Corrientes sin caudal, en cualquier proceso.** DWSIM le asigna a una corriente con 0 kg/s la temperatura y la presión del equipo de origen y además una entalpía, una densidad y una composición de una fase que no existe (pasa con el vapor de un evaporador que no hierve, la salida vacía de un separador o un divisor, el líquido de un flash que vaporiza todo, etc.). Ahora, para todos los equipos y en Simple y Avanzado, esas propiedades se muestran como «—» en las tarjetas de corrientes, en su ficha de resultados (con una nota que lo explica), en Explorar proceso, en Gráficas y en las exportaciones (Excel/CSV, PDF). Los balances no cambian: una corriente vacía aporta 0 kg/s y 0 kW.
+- **Vapor recalentado en la ficha del evaporador.** La tarjeta de resultados explica que vapor y concentrado salen en equilibrio a la misma temperatura, así que el vapor queda recalentado tanto como la elevación del punto de ebullición (1,14 K en el ejemplo 28 al 7 %, 2,25 K al 12 %). La guía del ejemplo 28 lo menciona y suma las cifras del caso al 12 %, el borde del modelo de agua de mar.
 - **Ejemplo 29 sin valores en los nombres.** Las corrientes se llaman «F1 · Jugo» y «P2 · Jarabe»: la concentración calculada se lee en «Sólidos disueltos», en lugar de un rótulo fijo que no cambiaba con el resultado.
 - Solo editor: sin cambios en el gateway.
 
+## 0.78.0 — 2026-12-11
+
+- **Simple calcula lo que muestra.** En Simple, Ejemplos y la biblioteca de casos listan solo los 17 ejemplos que se calculan en Simple (01–06, 09, 11, 12, 14, 15, 17–19, 21, 28 y 29); los de reactores, intercambiador, expansor, columna rigurosa y dinámica quedan en Avanzado. Si un proyecto abierto en Simple usa equipos u opciones de Avanzado, Calcular no lo envía al motor: avisa qué lo requiere y ofrece «Pasar a Avanzado». El proyecto se puede ver y editar igual.
+- **Menús más cortos en Simple.** Archivo sin Reporte PDF ni biblioteca del navegador; Herramientas con Gráficas y Balances y corrientes (Diagnóstico queda en Avanzado y en «Ver detalle» de los avisos); Ayuda con Acerca de, Manual, Simple y Avanzado y Tecito.
+- **Explorar proceso en Simple** con tres pestañas (Resumen, Materia y Energía) y sin reproducción automática. En ambos modos estrena un ícono propio con la paleta de SimProX: una lupa sobre un equipo.
+- **Barra de Simple:** el nombre del proyecto se ve como un campo para escribir (fondo claro, borde y lápiz) y el botón «Equipos y corrientes» muestra el texto completo. La corriente de energía vuelve a la biblioteca de Simple.
+- **Cuadrícula:** el botón del panel pasa a ser un interruptor discreto abajo a la derecha del diagrama, lejos de la barra de avisos.
 ## 0.77.1 — 2026-12-11
 
 - **Ingreso más simple.** La página de ingreso pide solo usuario y clave («Usá el usuario y la clave que te dio tu docente»). Debajo, separado, un botón secundario **Probar la demo** con una línea breve; ya no muestra usuario ni clave de demo ni un párrafo de condiciones. La portada tampoco los muestra.
