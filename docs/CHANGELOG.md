@@ -3,7 +3,9 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 47.** Las novedades del proyecto muestran la fecha como una hoja de calendario (mes, día y año) con los colores de SimProX, también en el celular.
+**Portal · revisión 48.** Las novedades del proyecto muestran la fecha como una hoja de calendario (mes, día y año) con los colores de SimProX, también en el celular.
+
+**Portal · revisión 47.** Novedad de Online 0.72.0 sobre la barra de proyecto ordenada.
 
 **Portal · revisión 46.** Novedad de Online 0.71.0 sobre el menú Herramientas y la barra de modo Simple.
 
@@ -107,6 +109,16 @@ El motor DWSIM conserva su propio número de versión.
 
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.72.0 — 2026-12-10
+
+- **Ficha del proyecto, sin botones repetidos (Avanzado).** «Editar proyecto» y «Rótulo» abrían la misma ventana; ahora hay un solo botón **Ficha del proyecto…** en la barra y una sola entrada en el menú Proyecto (junto a Preparar reporte PDF). La ventana conserva sus pestañas Actividad, Anotaciones y **Rótulo e informe**. El nombre del proyecto se sigue editando en la barra.
+- **Barra de Simple sin duplicados.** **Nuevo proyecto** sale de la barra (pedía compuestos y modelo, igual que el botón vecino) y queda en **Archivo → Nuevo proyecto** y en la pantalla inicial. **Compuestos y modelo** sigue en la barra para cambiar compuestos o modelo de un proyecto abierto.
+- **Nombre del proyecto en la barra de Simple.** Ocupa el espacio que quedaba vacío entre los menús y los botones, se edita con un clic y se acorta con «…» en pantallas angostas.
+- **Cuadrícula en Simple.** **Herramientas → Mostrar cuadrícula** la muestra u oculta (es la misma preferencia que Ver → Mostrar cuadrícula de Avanzado).
+- **Explorar proceso con lupa.** El botón usaba un triángulo parecido al de Calcular; ahora muestra una lupa en los dos modos, así Calcular (▶) es el único botón de ejecutar.
+- **Explorar proceso: ícono de Cerrar y controles alineados.** En Avanzado la cruz de Cerrar quedaba fuera de su botón (se veía un recuadro vacío) y el botón Siguiente quedaba desalineado; los cuatro controles (Anterior, Reproducir/Pausar, Detener, Siguiente) usan ahora íconos del mismo tamaño y centrados.
+- Sin cambios en el gateway.
 
 ## 0.71.0 — 2026-12-10
 

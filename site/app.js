@@ -64,7 +64,7 @@ const GRID_STEP=20;
 const snapCoordinate=value=>gridSnap&&Number.isFinite(value)?Math.round(value/GRID_STEP)*GRID_STEP:value;
 function saveCanvasPreferences(){try{localStorage.setItem('sim-canvas-preferences',JSON.stringify({gridVisible,gridSnap}));}catch{}}
 function showGrid(){return `<defs><pattern id="canvas-grid-pattern" width="${GRID_STEP}" height="${GRID_STEP}" patternUnits="userSpaceOnUse"><path d="M ${GRID_STEP} 0 L 0 0 0 ${GRID_STEP}" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width=".7"/></pattern></defs><rect x="-100000" y="-100000" width="200000" height="200000" fill="url(#canvas-grid-pattern)" pointer-events="none" aria-hidden="true"/>`;}
-function refreshCanvasButtons(){for(const [id,on] of [['view-grid',gridVisible],['view-snap',gridSnap],['diagram-grid',gridVisible]]){const button=$(id);if(button)button.setAttribute('aria-pressed',String(on));}}
+function refreshCanvasButtons(){for(const [id,on] of [['view-grid',gridVisible],['view-snap',gridSnap],['diagram-grid',gridVisible],['tools-grid',gridVisible]]){const button=$(id);if(button)button.setAttribute('aria-pressed',String(on));}}
 
 let dynamicResult=null;
 let graph, catalog, selection=null, pending=null, dragging=null, zoom=1, result=null, busy=false, revision=0;
@@ -179,7 +179,6 @@ function updateControls(){
   $('simple-add').disabled=!hasProject||busy;
   $('simple-balances').disabled=resultValidity!=='valid'||busy;
   document.querySelectorAll('[data-insert-type]').forEach(button=>button.disabled=!hasProject||busy);
-  $('report-label-tool').disabled=!hasProject;
   $('diagram-note-insert').disabled=!hasProject||busy;
   $('calculate-button').disabled=busy||!engineOnline||!hasProject||graph.nodes.length<2;
   $('process-explorer-open').disabled=busy||!hasProject||!(result||dynamicResult?.points?.length)||resultValidity!=='valid';
@@ -1386,7 +1385,7 @@ function bindProjectEvents(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=menus.find(menu=>menu.open);closeMenus();if(active)menuAnchor?.focus();}});
   window.addEventListener('resize',closeMenus);
   $('open-project-toolbar').onclick=()=>$('open-button').click();
-  $('new-project-button').onclick=newProject;$('new-project-toolbar').onclick=newProject;$('simple-new').onclick=newProject;
+  $('new-project-button').onclick=newProject;$('new-project-toolbar').onclick=newProject;
   $('cancel-project').onclick=()=>$('new-project-dialog').close();$('cancel-project-bottom').onclick=()=>$('new-project-dialog').close();
   $('new-component-search').oninput=()=>{newComponentDisplayLimit=35;renderNewProject();};$('new-project-model').onchange=renderNewProject;
   $('new-project-dialog').addEventListener('click',e=>{if(e.target.closest('#new-compounds-more')){newComponentDisplayLimit+=35;renderNewProject();return;}const add=e.target.closest('[data-new-add]'),remove=e.target.closest('[data-new-remove]');if(add&&draftCompounds.length<8&&!draftCompounds.includes(add.dataset.newAdd))draftCompounds.push(add.dataset.newAdd);if(remove)draftCompounds=draftCompounds.filter(c=>c!==remove.dataset.newRemove);renderNewProject();});
@@ -1443,7 +1442,7 @@ function toolIcon(name){
 }
 function bindDiagramWindow(){
   const focus=$('diagram-focus');
-  for(const [id,icon,label] of [['diagram-focus','focus','Solo diagrama'],['diagram-library','library','Biblioteca'],['diagram-popout','popout','Abrir diagrama en otra ventana'],['fit-button','fit','Encuadrar todo el proceso'],['diagram-grid','grid','Mostrar cuadrícula'],['diagram-note-insert','text','Insertar texto en el diagrama'],['report-label-tool','label','Datos del rótulo'],['exercise-open','edit','Editar ficha y actividad'],['zoom-in','zoomIn','Acercar'],['zoom-out','zoomOut','Alejar'],['diagram-fullscreen','fullscreen','Pantalla completa'],['new-project-toolbar','new','Nuevo proyecto'],['open-project-toolbar','open','Abrir proyecto']]){const button=$(id);button.innerHTML=toolIcon(icon);button.setAttribute('aria-label',label);button.title=label;}
+  for(const [id,icon,label] of [['diagram-focus','focus','Solo diagrama'],['diagram-library','library','Biblioteca'],['diagram-popout','popout','Abrir diagrama en otra ventana'],['fit-button','fit','Encuadrar todo el proceso'],['diagram-grid','grid','Mostrar cuadrícula'],['diagram-note-insert','text','Insertar texto en el diagrama'],['exercise-open','edit','Ficha del proyecto'],['zoom-in','zoomIn','Acercar'],['zoom-out','zoomOut','Alejar'],['diagram-fullscreen','fullscreen','Pantalla completa'],['new-project-toolbar','new','Nuevo proyecto'],['open-project-toolbar','open','Abrir proyecto']]){const button=$(id);button.innerHTML=toolIcon(icon);button.setAttribute('aria-label',label);button.title=label;}
   for(const [id,icon] of [['file-menu','open'],['examples-menu','examples'],['tools-menu','chart'],['help-menu','help']]){
     const summary=$(id).querySelector('summary');
     const symbol=document.createElement('span');
@@ -1451,7 +1450,7 @@ function bindDiagramWindow(){
     symbol.innerHTML=toolIcon(icon);
     summary.prepend(symbol);
   }
-  for(const [id,icon] of [['simple-new','new'],['simple-compounds','flask']]){const symbol=document.createElement('span');symbol.setAttribute('aria-hidden','true');symbol.innerHTML=toolIcon(icon);$(id).prepend(symbol);}
+  for(const [id,icon] of [['simple-compounds','flask']]){const symbol=document.createElement('span');symbol.setAttribute('aria-hidden','true');symbol.innerHTML=toolIcon(icon);$(id).prepend(symbol);}
   const balanceIcon=document.createElement('span');
   balanceIcon.setAttribute('aria-hidden','true');
   balanceIcon.innerHTML=toolIcon('grid');
@@ -1462,7 +1461,6 @@ function bindDiagramWindow(){
   exportButton.innerHTML=toolIcon('export');
   exportButton.setAttribute('aria-label','Exportar diagrama');
   exportButton.title='Exportar diagrama';
-  $('report-label-tool').onclick=()=>SimExerciseEditor.open('report');
   updateResultValidity();
   const setFocus=enabled=>{document.body.classList.toggle('diagram-focus',enabled);focus.innerHTML=toolIcon(enabled?'panels':'focus');focus.setAttribute('aria-label',enabled?'Volver a paneles':'Solo diagrama');focus.title=enabled?'Volver a paneles':'Solo diagrama';focus.setAttribute('aria-pressed',String(enabled));$('view-focus').setAttribute('aria-pressed',String(enabled));};
   const equipment=document.querySelector('.equipment-panel');
@@ -1933,7 +1931,7 @@ function bindWorkspaceTools(){
   }
   try{const prefs=JSON.parse(localStorage.getItem('sim-canvas-preferences')||'{}');gridVisible=prefs.gridVisible===true;gridSnap=prefs.gridSnap===true;}catch{}
   $('view-grid').onclick=()=>{gridVisible=!gridVisible;saveCanvasPreferences();renderDiagram();refreshCanvasButtons();closeMenus();};
-  $('diagram-grid').onclick=()=>$('view-grid').click();
+  $('diagram-grid').onclick=$('tools-grid').onclick=()=>$('view-grid').click();
   $('view-snap').onclick=()=>{gridSnap=!gridSnap;saveCanvasPreferences();refreshCanvasButtons();closeMenus();};
   refreshCanvasButtons();
   $('menu-calculate').onclick=calculate;$('diagnostics-button').onclick=openDiagnostics;
