@@ -396,3 +396,10 @@ body[data-workspace-view="simple"] .app-header .command-bar #project-title:disab
 body[data-workspace-view="simple"] #new-project-dialog:not([data-fluid="otro"]) #new-catalog,
 body[data-workspace-view="simple"] #compounds-dialog:not([data-fluid="otro"]) #compounds-catalog{display:none}
 body[data-workspace-view="simple"] #compounds-dialog[data-fluid="otro"] #compounds-catalog{margin-top:14px;padding-top:12px;border-top:1px solid var(--spx-border)}
+
+/* Paquete 2 (0.74.0): la cuadrícula se activa desde el propio panel del diagrama. */
+body[data-workspace-view="simple"] .diagram-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.diagram-grid-toggle{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:2px 9px;font:500 12px var(--spx-font-sans);
+  color:var(--spx-text-dim);background:transparent;border:1px solid var(--spx-border);border-radius:6px;cursor:pointer}
+.diagram-grid-toggle:hover{border-color:var(--spx-accent);color:var(--spx-text)}
+.diagram-grid-toggle[aria-pressed="true"]{background:var(--spx-accent-dim);border-color:var(--spx-accent);color:var(--spx-text)}

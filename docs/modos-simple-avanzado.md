@@ -1,6 +1,6 @@
 # Modo Simple y modo Avanzado
 
-Guía vigente desde SimProX Online 0.66.1, actualizada en 0.73.0. Se armó a partir de lo que el código del editor muestra u oculta en cada modo (`site/simple-view.js`, `site/simple-view.css`, `site/app.js`) y se comprobó en el navegador. La versión para estudiantes está en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
+Guía vigente desde SimProX Online 0.66.1, actualizada en 0.74.0. Se armó a partir de lo que el código del editor muestra u oculta en cada modo (`site/simple-view.js`, `site/simple-view.css`, `site/app.js`) y se comprobó en el navegador. La versión para estudiantes está en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
 
 ## En pocas palabras
 
@@ -23,17 +23,17 @@ Simple no es una versión recortada del cálculo: el motor es el mismo y los res
 
 | Área | Simple | Avanzado |
 | --- | --- | --- |
-| Menús | Archivo · Ejemplos · Herramientas (Gráficas, Balances, Diagnóstico, Mostrar cuadrícula) · Ayuda | Archivo · Proyecto · Simulación · Diagrama · Ver · Ejemplos · Herramientas · Ayuda |
+| Menús | Archivo · Ejemplos · Herramientas (Gráficas, Balances, Diagnóstico) · Ayuda | Archivo · Proyecto · Simulación · Diagrama · Ver · Ejemplos · Herramientas · Ayuda |
 | Nuevo proyecto y compuestos | Se elige un **fluido tipo**: Agua (IAPWS-IF97), Agua y etanol (NRTL), Aire, Benceno y tolueno o Gas natural liviano (Peng-Robinson). El modelo viene con el fluido. **Otro…** abre el catálogo de compuestos y el selector de modelo. **Compuestos y modelo** muestra el fluido del proyecto y permite cambiarlo | Catálogo completo de compuestos (hasta 8) y los 18 modelos del motor |
 | Barra | Nombre del proyecto (editable), **Compuestos y modelo** (compuestos y modelo termodinámico en una ventana), **＋ Equipos y corrientes**; luego **Calcular** y **Explorar proceso** (lupa). Nuevo proyecto está en Archivo y en la pantalla inicial | Además: nuevo, abrir y guardar en nube; ficha y rótulo; régimen de simulación; agregar equipos o corrientes por separado; insertar texto; exportar diagrama; cuadrícula; zoom; encuadrar; solo diagrama; pantalla completa |
-| Biblioteca de equipos | Corrientes, mezcla y división, separación y almacenamiento, presión y transporte, intercambio térmico, reacción (con columnas y reactores cinéticos) | Lo mismo más **Bloques lógicos**: Ajuste y Especificación |
-| Fichas de los equipos | Una especificación por equipo, la habitual | Sección **«· avanzado»** con modo de cálculo, caídas de presión y opciones (tabla de abajo) |
+| Biblioteca de equipos | Equipos básicos agrupados por acción: **Corriente de materia**; **Mezclar y separar** (mezclador, divisor, separador flash, tanque); **Calentar y enfriar** (calentador, enfriador); **Cambiar la presión** (bomba, válvula, compresor); **Destilar** (columna shortcut) | Todo el catálogo: corriente de energía, columna rigurosa, intercambiador, expansor, reactores de conversión, equilibrio, CSTR y PFR, objetos de diagrama y **Bloques lógicos** (Ajuste y Especificación) |
+| Fichas de los equipos | Una especificación por equipo, la habitual. Sin tamaño del símbolo. Corriente de alimentación con temperatura, presión y caudal másico; unidades de clase (°C y K; kPa, bar y atm; kg/s y kg/h). Columna shortcut con condensador total a 1 atm | Sección **«· avanzado»** con modo de cálculo, caídas de presión y opciones (tabla de abajo) |
 | Corriente de energía de la bomba | No se ofrece el conector (salvo que el proyecto ya la tenga) | Conector inferior para ver la potencia de eje, como en compresor y expansor |
 | Régimen | Estacionario | Estacionario o **dinámico**, con la integración temporal (paso, duración) |
 | Explorar proceso | Primero se pide **predecir** y después se pulsa **Ver resultado** | Lecturas, conexiones y resumen siempre visibles, panel ampliable y línea guía al equipo |
 | Balances y corrientes | Panel de balances desde **Herramientas → Balances y corrientes** | Además: abrir balances en otra ventana y acomodar paneles |
 | Gráficas | Gráfica lista, **Editar gráfica** para ejes y formato, y exportación PNG | Además: elegir la fuente de datos, navegar series, importar o ingresar datos, comparar con un modelo físico, lectura de puntos, notas, reproducción de la dinámica y exportación SVG, JPG y CSV |
-| Diagrama | Diagrama, zoom con rueda o pinza; **Herramientas → Mostrar cuadrícula** | Además: menús **Diagrama** y **Ver**: cuadrícula y ajuste a la cuadrícula, anotaciones de texto, seleccionar todo, solo diagrama, pantalla completa, diagrama en otra ventana |
+| Diagrama | Diagrama, zoom con rueda o pinza; botón **Cuadrícula** en el panel del diagrama | Además: menús **Diagrama** y **Ver**: cuadrícula y ajuste a la cuadrícula, anotaciones de texto, seleccionar todo, solo diagrama, pantalla completa, diagrama en otra ventana |
 | Paneles | Ubicación fija, pensada para pantallas chicas y táctiles | Paneles acoplables: mover, flotar, redimensionar y reordenar |
 | Proyecto | Nombre del proyecto en la barra | Además: **Ficha del proyecto…** (barra y menú Proyecto; pestañas Actividad, Anotaciones y Rótulo e informe) y **Preparar reporte PDF** |
 | Simulación y herramientas | Calcular desde la barra; **Herramientas → Diagnóstico del proyecto** y el enlace **Ver detalle** del aviso de error | **Simulación → Configurar dinámica** y **Editar compuestos**; además, en **Herramientas**: **Configuración**, **Calculadora de unidades y composición**, **Estado de motores** |
@@ -57,7 +57,7 @@ En Simple, cada equipo usa la especificación de la primera columna. En Avanzado
 | Reactores de conversión y de equilibrio | Temperatura de salida | Isotérmico; adiabático (solo conversión); caída de presión |
 | Ajuste y Especificación | No están en la biblioteca | Despejan una variable de diseño (Ajuste) o fijan y = a·x + b entre dos variables (Especificación) |
 
-Las columnas (shortcut y rigurosa) y los reactores cinéticos (CSTR y PFR) están en los dos modos con sus mismos datos.
+Desde 0.74.0 la biblioteca de Simple ofrece solo los equipos básicos y la columna shortcut. Un proyecto o ejemplo que ya tiene una columna rigurosa, un reactor, un intercambiador, un expansor o una corriente de energía se abre, se edita y se calcula igual en Simple. Una corriente especificada por entalpía, entropía, fracción de vapor o caudal molar muestra todos sus campos también en Simple.
 
 ## Qué no cambia
 
