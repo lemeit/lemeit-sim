@@ -126,8 +126,8 @@ footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2
 .guia figcaption p { margin: .3rem 0 .75rem; max-width: none; color: #4c433c; font-size: .95rem; }
 .guia-pantalla { background: #102322; aspect-ratio: 16 / 9; box-shadow: 0 1px 0 var(--rule); }
 .guia video { display: block; width: 100%; height: 100%; object-fit: contain; }
-.guia-actual { margin: .5rem 0 .6rem; max-width: none; color: #655c55; font-size: .9rem; }
-.guia-capitulos { list-style: none; counter-reset: capitulo; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; }
+.guia-actual { margin: .5rem 0 .6rem; max-width: none; color: #655c55; font-size: .9rem; text-align: center; }
+.guia-capitulos { list-style: none; counter-reset: capitulo; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0; padding: 0; }
 .guia-capitulos li { counter-increment: capitulo; }
 .guia-capitulos button { font: inherit; font-size: .88rem; line-height: 1.3; padding: .35em .7em; background: #fff; color: #2a211a; border: 1px solid var(--rule); cursor: pointer; text-align: start; }
 .guia-capitulos button::before { content: counter(capitulo) " · "; color: var(--accent); font-weight: 650; }
@@ -136,6 +136,8 @@ footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2
 .guia-capitulos button[aria-pressed="true"]::before { color: #fff; }
 .guia-capitulos button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.portada-acciones { display: flex; flex-wrap: wrap; gap: .6rem; }
-.action.action-secundaria { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
-.action.action-secundaria:hover { background: var(--accent); color: #fff; }
+.portada-acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+/* La demo es secundaria: un renglón más chico debajo del ingreso. */
+.edition p.portada-demo { margin-top: .55rem; font-size: .9rem; color: #4c433c; }
+.portada-demo a { font-weight: 650; }
+.portada-demo span { white-space: nowrap; }
