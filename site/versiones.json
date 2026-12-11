@@ -1960,6 +1960,7 @@
    "fecha": "2026-12-11",
    "padre": "0.78.0",
    "resumen": "Ventana de la demo más breve. Al entrar, «Estás usando la demo de SimProX» invita a abrir un ejemplo o armar un proceso, indica que el tiempo que…"
+   "resumen": "Aviso cuando el evaporador no evapora. Con temperatura o calor fijados (Avanzado), si la solución no llega a hervir a la presión de operación no…"
   },
   {
    "id": "0.1.0-alpha.1",
