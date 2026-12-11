@@ -1,0 +1,4228 @@
+{
+ "portal": "0.74.0",
+ "engine": "DWSIM 10.2.15 (dwsim-mcp, Debian amd64)",
+ "cases": {
+  "seawater_7pct": {
+   "graph": {
+    "version": 1,
+    "title": "28 · Desalación por evaporación · agua de mar",
+    "compounds": [
+     "Water",
+     "Salt"
+    ],
+    "model": "Seawater IAPWS-08",
+    "nodes": [
+     {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Agua de mar",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+       "Water": 0.965,
+       "Salt": 0.035
+      },
+      "x": 90,
+      "y": 250
+     },
+     {
+      "id": "evap",
+      "type": "Evaporator",
+      "name": "EV-1 · Evaporador",
+      "pressure_kPa": 101.325,
+      "calc_mode": "concentration",
+      "concentrate_pct": 7,
+      "x": 430,
+      "y": 170
+     },
+     {
+      "id": "vapor",
+      "type": "MaterialStream",
+      "name": "P1 · Vapor (agua dulce)",
+      "x": 720,
+      "y": 40
+     },
+     {
+      "id": "concentrate",
+      "type": "MaterialStream",
+      "name": "P2 · Salmuera",
+      "x": 720,
+      "y": 330
+     }
+    ],
+    "edges": [
+     {
+      "from": "feed",
+      "to": "evap"
+     },
+     {
+      "from": "evap",
+      "to": "vapor",
+      "fromIndex": 0
+     },
+     {
+      "from": "evap",
+      "to": "concentrate",
+      "fromIndex": 1
+     }
+    ],
+    "learning": "Evaporá agua de mar (3,5 % de sal, 1 kg/s, 25 °C) a presión atmosférica hasta que la salmuera tenga 7 % de sal. Con el balance de sal anticipá cuánta agua dulce se obtiene, y compará la temperatura de ebullición con los 99,97 °C del agua pura: la sal eleva el punto de ebullición."
+   },
+   "result": {
+    "streams": {
+     "feed": {
+      "name": "F1 · Agua de mar",
+      "temperature_K": 298.15,
+      "pressure_Pa": 101325.0,
+      "mass_flow_kg_s": 1.0,
+      "molar_flow_mol_s": 54.164544694314415,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 298.15,
+        "pressure_Pa": 101325.0,
+        "enthalpy_kJ_kg": 99.82136914307246,
+        "entropy_kJ_kgK": 0.34970719407035084,
+        "density_kg_m3": 1023.2195382376398,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9889428617361199,
+          "mass_fraction": 0.965
+         },
+         "Salt": {
+          "mole_fraction": 0.011057138263880089,
+          "mass_fraction": 0.035
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 99.82136914307246,
+        "entropy_kJ_kgK": 0.34970719407035084,
+        "density_kg_m3": 1023.2195382376398,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9889428617361199,
+          "mass_fraction": 0.965
+         },
+         "Salt": {
+          "mole_fraction": 0.011057138263880089,
+          "mass_fraction": 0.035
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1e-10,
+          "mass_fraction": 0.23563160059056748
+         },
+         "Salt": {
+          "mole_fraction": 1e-10,
+          "mass_fraction": 0.7643683994094326
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 99.82136914307246,
+        "entropy_kJ_kgK": 0.34970719407035084,
+        "density_kg_m3": 1023.2195382376398,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9889428617361199,
+          "mass_fraction": 0.965
+         },
+         "Salt": {
+          "mole_fraction": 0.011057138263880089,
+          "mass_fraction": 0.035
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1e-10,
+          "mass_fraction": 0.23563160059056748
+         },
+         "Salt": {
+          "mole_fraction": 1e-10,
+          "mass_fraction": 0.7643683994094326
+         }
+        }
+       }
+      ]
+     },
+     "vapor": {
+      "name": "P1 · Vapor (agua dulce)",
+      "temperature_K": 374.26135428557325,
+      "pressure_Pa": 101325.0,
+      "mass_flow_kg_s": 0.4999999996525528,
+      "molar_flow_mol_s": 27.754217511609745,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 374.26135428557325,
+        "pressure_Pa": 101325.0,
+        "enthalpy_kJ_kg": 2677.8913428962687,
+        "entropy_kJ_kgK": 7.360748035069952,
+        "density_kg_m3": 0.5956596858370617,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         },
+         "Salt": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 2677.8913428962687,
+        "entropy_kJ_kgK": 7.360748035069952,
+        "density_kg_m3": 0.5956596858370617,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "concentrate": {
+      "name": "P2 · Salmuera",
+      "temperature_K": 374.26135428557325,
+      "pressure_Pa": 101325.0,
+      "mass_flow_kg_s": 0.5000000003474472,
+      "molar_flow_mol_s": 26.410327182704673,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 374.26135428557325,
+        "pressure_Pa": 101325.0,
+        "enthalpy_kJ_kg": 388.2229671506494,
+        "entropy_kJ_kgK": 1.1963628186388453,
+        "density_kg_m3": 995.5156289045411,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9773230806440992,
+          "mass_fraction": 0.9300000000486425
+         },
+         "Salt": {
+          "mole_fraction": 0.02267691935590075,
+          "mass_fraction": 0.0699999999513574
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 388.2229671506494,
+        "entropy_kJ_kgK": 1.1963628186388453,
+        "density_kg_m3": 995.5156289045411,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9773230806440992,
+          "mass_fraction": 0.9300000000486425
+         },
+         "Salt": {
+          "mole_fraction": 0.02267691935590075,
+          "mass_fraction": 0.0699999999513574
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 388.2229671506494,
+        "entropy_kJ_kgK": 1.1963628186388453,
+        "density_kg_m3": 995.5156289045411,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9773230806440992,
+          "mass_fraction": 0.9300000000486425
+         },
+         "Salt": {
+          "mole_fraction": 0.02267691935590075,
+          "mass_fraction": 0.0699999999513574
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Salt": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "equipment": {
+     "evap": {
+      "name": "EV-1 · Evaporador",
+      "type": "Vessel",
+      "calculated": true,
+      "error": "",
+      "properties": {},
+      "evaporator": {
+       "pressure_kPa": 101.325,
+       "temperature_C": 101.11135428557327,
+       "vapor_kg_s": 0.4999999996525528,
+       "concentrate_kg_s": 0.5000000003474472,
+       "feed_solids_pct": 3.500000000000003,
+       "concentrate_solids_pct": 6.999999995135752,
+       "heat_kW": 1433.235785084848,
+       "water_boiling_C": 99.97430000048058,
+       "boiling_point_rise_K": 1.1370542850926881
+      }
+     }
+    },
+    "balances": [
+     {
+      "id": "evap",
+      "name": "EV-1 · Evaporador",
+      "mass_in": 1.0,
+      "mass_out": 1.0,
+      "mass_residual": 0.0,
+      "heat_to_fluid_kW": 1433.235785084848,
+      "components": {
+       "Water": {
+        "in_kg_s": 0.965,
+        "out_kg_s": 0.9649999999999999,
+        "residual_kg_s": 1.1102230246251565e-16
+       },
+       "Salt": {
+        "in_kg_s": 0.035,
+        "out_kg_s": 0.035,
+        "residual_kg_s": 0.0
+       }
+      },
+      "reactive": false,
+      "energy_kind": "heat"
+     }
+    ],
+    "elapsed_s": 0.75,
+    "engine": "DWSIM 10.2.15",
+    "model": "Seawater IAPWS-08"
+   }
+  },
+  "sugar_vacuum_60pct": {
+   "graph": {
+    "version": 1,
+    "title": "29 · Concentración de jugo azucarado al vacío",
+    "compounds": [
+     "Water",
+     "Sucrose"
+    ],
+    "model": "NRTL",
+    "nodes": [
+     {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Jugo (15 % de azúcar)",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+       "Water": 0.85,
+       "Sucrose": 0.15
+      },
+      "x": 90,
+      "y": 250
+     },
+     {
+      "id": "evap",
+      "type": "Evaporator",
+      "name": "EV-1 · Evaporador al vacío",
+      "pressure_kPa": 20,
+      "calc_mode": "concentration",
+      "concentrate_pct": 60,
+      "x": 430,
+      "y": 170
+     },
+     {
+      "id": "vapor",
+      "type": "MaterialStream",
+      "name": "P1 · Vapor",
+      "x": 720,
+      "y": 40
+     },
+     {
+      "id": "concentrate",
+      "type": "MaterialStream",
+      "name": "P2 · Jarabe (60 %)",
+      "x": 720,
+      "y": 330
+     }
+    ],
+    "edges": [
+     {
+      "from": "feed",
+      "to": "evap"
+     },
+     {
+      "from": "evap",
+      "to": "vapor",
+      "fromIndex": 0
+     },
+     {
+      "from": "evap",
+      "to": "concentrate",
+      "fromIndex": 1
+     }
+    ],
+    "learning": "Concentrá 1 kg/s de una solución de azúcar en agua del 15 % al 60 % en un evaporador que opera al vacío (20 kPa). Con el balance de azúcar anticipá cuánta agua se evapora; leé la temperatura de operación y el calor necesario, y compará con lo que haría falta a presión atmosférica."
+   },
+   "result": {
+    "streams": {
+     "feed": {
+      "name": "F1 · Jugo (15 % de azúcar)",
+      "temperature_K": 298.15,
+      "pressure_Pa": 101325.0,
+      "mass_flow_kg_s": 1.0,
+      "molar_flow_mol_s": 47.620381897177005,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 298.15,
+        "pressure_Pa": 101325.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 2.0190485350589288e-38,
+          "mass_fraction": 3.836300704461275e-37
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "vapor": {
+      "name": "P1 · Vapor",
+      "temperature_K": 334.8345802836338,
+      "pressure_Pa": 20000.0,
+      "mass_flow_kg_s": 0.7500000062104506,
+      "molar_flow_mol_s": 41.631326641076384,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 334.8345802836338,
+        "pressure_Pa": 20000.0,
+        "enthalpy_kJ_kg": 2510.0616551512767,
+        "entropy_kJ_kgK": 8.245248675419477,
+        "density_kg_m3": 0.1294287295552093,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 1.891528414605102e-32,
+          "mass_fraction": 3.5940056236668335e-31
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         },
+         "Sucrose": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 2510.0616551512767,
+        "entropy_kJ_kgK": 8.245248675419477,
+        "density_kg_m3": 0.1294287295552093,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 1.891528414605102e-32,
+          "mass_fraction": 3.5940056236668335e-31
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "concentrate": {
+      "name": "P2 · Jarabe (60 %)",
+      "temperature_K": 334.8345802836338,
+      "pressure_Pa": 20000.0,
+      "mass_flow_kg_s": 0.24999999311492546,
+      "molar_flow_mol_s": 5.989055256100618,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 334.8345802836338,
+        "pressure_Pa": 20000.0,
+        "enthalpy_kJ_kg": 106.49735764653929,
+        "entropy_kJ_kgK": 0.31805961485915474,
+        "density_kg_m3": 1376.5438982615349,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9268311822424592,
+          "mass_fraction": 0.39999998632422845
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0731688177575408,
+          "mass_fraction": 0.6000000136757716
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 106.49735764653929,
+        "entropy_kJ_kgK": 0.31805961485915474,
+        "density_kg_m3": 1376.5438982615349,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9268311822424592,
+          "mass_fraction": 0.39999998632422845
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0731688177575408,
+          "mass_fraction": 0.6000000136757716
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 106.49735764653929,
+        "entropy_kJ_kgK": 0.31805961485915474,
+        "density_kg_m3": 1376.5438982615349,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9268311822424592,
+          "mass_fraction": 0.39999998632422845
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0731688177575408,
+          "mass_fraction": 0.6000000136757716
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "equipment": {
+     "evap": {
+      "name": "EV-1 · Evaporador al vacío",
+      "type": "Vessel",
+      "calculated": true,
+      "error": "",
+      "properties": {},
+      "evaporator": {
+       "pressure_kPa": 20.0,
+       "temperature_C": 61.68458028363381,
+       "vapor_kg_s": 0.7500000062104506,
+       "concentrate_kg_s": 0.24999999311492546,
+       "feed_solids_pct": 15.000000000000002,
+       "concentrate_solids_pct": 60.00000136757715,
+       "heat_kW": 1909.077164454798,
+       "water_boiling_C": 60.05864266005824,
+       "boiling_point_rise_K": 1.6259376235755667
+      }
+     }
+    },
+    "balances": [
+     {
+      "id": "evap",
+      "name": "EV-1 · Evaporador al vacío",
+      "mass_in": 1.0,
+      "mass_out": 0.9999999993253761,
+      "mass_residual": 6.746239122890074e-10,
+      "heat_to_fluid_kW": 1909.077164454798,
+      "components": {
+       "Water": {
+        "in_kg_s": 0.85,
+        "out_kg_s": 0.850000000037478,
+        "residual_kg_s": -3.7478020686876334e-11
+       },
+       "Sucrose": {
+        "in_kg_s": 0.15,
+        "out_kg_s": 0.1499999992878981,
+        "residual_kg_s": 7.121019052203081e-10
+       }
+      },
+      "reactive": false,
+      "energy_kind": "heat"
+     }
+    ],
+    "elapsed_s": 0.58,
+    "engine": "DWSIM 10.2.15",
+    "model": "NRTL"
+   }
+  },
+  "sugar_atmospheric_60pct": {
+   "graph": {
+    "version": 1,
+    "title": "29 · Concentración de jugo azucarado al vacío",
+    "compounds": [
+     "Water",
+     "Sucrose"
+    ],
+    "model": "NRTL",
+    "nodes": [
+     {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Jugo (15 % de azúcar)",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+       "Water": 0.85,
+       "Sucrose": 0.15
+      },
+      "x": 90,
+      "y": 250
+     },
+     {
+      "id": "evap",
+      "type": "Evaporator",
+      "name": "EV-1 · Evaporador al vacío",
+      "pressure_kPa": 101.325,
+      "calc_mode": "concentration",
+      "concentrate_pct": 60,
+      "x": 430,
+      "y": 170
+     },
+     {
+      "id": "vapor",
+      "type": "MaterialStream",
+      "name": "P1 · Vapor",
+      "x": 720,
+      "y": 40
+     },
+     {
+      "id": "concentrate",
+      "type": "MaterialStream",
+      "name": "P2 · Jarabe (60 %)",
+      "x": 720,
+      "y": 330
+     }
+    ],
+    "edges": [
+     {
+      "from": "feed",
+      "to": "evap"
+     },
+     {
+      "from": "evap",
+      "to": "vapor",
+      "fromIndex": 0
+     },
+     {
+      "from": "evap",
+      "to": "concentrate",
+      "fromIndex": 1
+     }
+    ],
+    "learning": "Concentrá 1 kg/s de una solución de azúcar en agua del 15 % al 60 % en un evaporador que opera al vacío (20 kPa). Con el balance de azúcar anticipá cuánta agua se evapora; leé la temperatura de operación y el calor necesario, y compará con lo que haría falta a presión atmosférica."
+   },
+   "result": {
+    "streams": {
+     "feed": {
+      "name": "F1 · Jugo (15 % de azúcar)",
+      "temperature_K": 298.15,
+      "pressure_Pa": 101325.0,
+      "mass_flow_kg_s": 1.0,
+      "molar_flow_mol_s": 47.620381897177005,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 298.15,
+        "pressure_Pa": 101325.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 2.0190485350589288e-38,
+          "mass_fraction": 3.836300704461275e-37
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "vapor": {
+      "name": "P1 · Vapor",
+      "temperature_K": 375.2761170114857,
+      "pressure_Pa": 101325.0,
+      "mass_flow_kg_s": 0.7499999930238728,
+      "molar_flow_mol_s": 41.63132590911008,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 375.2761170114857,
+        "pressure_Pa": 101325.0,
+        "enthalpy_kJ_kg": 2580.7810899297,
+        "entropy_kJ_kgK": 6.87704974160811,
+        "density_kg_m3": 0.5850549826740936,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 4.8983006239422075e-28,
+          "mass_fraction": 9.307034381788224e-27
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         },
+         "Sucrose": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 2580.7810899297,
+        "entropy_kJ_kgK": 6.87704974160811,
+        "density_kg_m3": 0.5850549826740936,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 4.8983006239422075e-28,
+          "mass_fraction": 9.307034381788224e-27
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "concentrate": {
+      "name": "P2 · Jarabe (60 %)",
+      "temperature_K": 375.2761170114857,
+      "pressure_Pa": 101325.0,
+      "mass_flow_kg_s": 0.25000000694839003,
+      "molar_flow_mol_s": 5.989055988066916,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 375.2761170114857,
+        "pressure_Pa": 101325.0,
+        "enthalpy_kJ_kg": 225.04306323505568,
+        "entropy_kJ_kgK": 0.5996732886366121,
+        "density_kg_m3": 1340.8321130933434,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.926831190851879,
+          "mass_fraction": 0.400000016793248
+         },
+         "Sucrose": {
+          "mole_fraction": 0.07316880914812093,
+          "mass_fraction": 0.5999999832067521
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 225.04306323505568,
+        "entropy_kJ_kgK": 0.5996732886366121,
+        "density_kg_m3": 1340.8321130933434,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.926831190851879,
+          "mass_fraction": 0.400000016793248
+         },
+         "Sucrose": {
+          "mole_fraction": 0.07316880914812093,
+          "mass_fraction": 0.5999999832067521
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 225.04306323505568,
+        "entropy_kJ_kgK": 0.5996732886366121,
+        "density_kg_m3": 1340.8321130933434,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.926831190851879,
+          "mass_fraction": 0.400000016793248
+         },
+         "Sucrose": {
+          "mole_fraction": 0.07316880914812093,
+          "mass_fraction": 0.5999999832067521
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "equipment": {
+     "evap": {
+      "name": "EV-1 · Evaporador al vacío",
+      "type": "Vessel",
+      "calculated": true,
+      "error": "",
+      "properties": {},
+      "evaporator": {
+       "pressure_kPa": 101.325,
+       "temperature_C": 102.12611701148575,
+       "vapor_kg_s": 0.7499999930238728,
+       "concentrate_kg_s": 0.25000000694839003,
+       "feed_solids_pct": 15.000000000000002,
+       "concentrate_solids_pct": 59.999998320675196,
+       "heat_kW": 1991.7531356402026,
+       "water_boiling_C": 99.97430000048058,
+       "boiling_point_rise_K": 2.151817011005164
+      }
+     }
+    },
+    "balances": [
+     {
+      "id": "evap",
+      "name": "EV-1 · Evaporador al vacío",
+      "mass_in": 1.0,
+      "mass_out": 0.9999999999722629,
+      "mass_residual": 2.7737145913420136e-11,
+      "heat_to_fluid_kW": 1991.7531356402026,
+      "components": {
+       "Water": {
+        "in_kg_s": 0.85,
+        "out_kg_s": 0.8500000000015409,
+        "residual_kg_s": -1.5408785358772548e-12
+       },
+       "Sucrose": {
+        "in_kg_s": 0.15,
+        "out_kg_s": 0.14999999997072191,
+        "residual_kg_s": 2.927807996044862e-11
+       }
+      },
+      "reactive": false,
+      "energy_kind": "heat"
+     }
+    ],
+    "elapsed_s": 0.45,
+    "engine": "DWSIM 10.2.15",
+    "model": "NRTL"
+   }
+  },
+  "sugar_vacuum_duty_1000kW": {
+   "graph": {
+    "version": 1,
+    "title": "29 · Concentración de jugo azucarado al vacío",
+    "compounds": [
+     "Water",
+     "Sucrose"
+    ],
+    "model": "NRTL",
+    "nodes": [
+     {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Jugo (15 % de azúcar)",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+       "Water": 0.85,
+       "Sucrose": 0.15
+      },
+      "x": 90,
+      "y": 250
+     },
+     {
+      "id": "evap",
+      "type": "Evaporator",
+      "name": "EV-1 · Evaporador al vacío",
+      "pressure_kPa": 20,
+      "calc_mode": "duty",
+      "concentrate_pct": 60,
+      "x": 430,
+      "y": 170,
+      "duty_kW": 1000
+     },
+     {
+      "id": "vapor",
+      "type": "MaterialStream",
+      "name": "P1 · Vapor",
+      "x": 720,
+      "y": 40
+     },
+     {
+      "id": "concentrate",
+      "type": "MaterialStream",
+      "name": "P2 · Jarabe (60 %)",
+      "x": 720,
+      "y": 330
+     }
+    ],
+    "edges": [
+     {
+      "from": "feed",
+      "to": "evap"
+     },
+     {
+      "from": "evap",
+      "to": "vapor",
+      "fromIndex": 0
+     },
+     {
+      "from": "evap",
+      "to": "concentrate",
+      "fromIndex": 1
+     }
+    ],
+    "learning": "Concentrá 1 kg/s de una solución de azúcar en agua del 15 % al 60 % en un evaporador que opera al vacío (20 kPa). Con el balance de azúcar anticipá cuánta agua se evapora; leé la temperatura de operación y el calor necesario, y compará con lo que haría falta a presión atmosférica."
+   },
+   "result": {
+    "streams": {
+     "feed": {
+      "name": "F1 · Jugo (15 % de azúcar)",
+      "temperature_K": 298.15,
+      "pressure_Pa": 101325.0,
+      "mass_flow_kg_s": 1.0,
+      "molar_flow_mol_s": 47.620381897177005,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 298.15,
+        "pressure_Pa": 101325.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 2.0190485350589288e-38,
+          "mass_fraction": 3.836300704461275e-37
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "vapor": {
+      "name": "P1 · Vapor",
+      "temperature_K": 333.5323458231535,
+      "pressure_Pa": 20000.0,
+      "mass_flow_kg_s": 0.3658359701353991,
+      "molar_flow_mol_s": 20.306982191528476,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 333.5323458231535,
+        "pressure_Pa": 20000.0,
+        "enthalpy_kJ_kg": 2507.6808327404187,
+        "entropy_kJ_kgK": 8.2673792965334,
+        "density_kg_m3": 0.1299340675049275,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 2.703202544842839e-33,
+          "mass_fraction": 5.13623008412694e-32
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         },
+         "Sucrose": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 2507.6808327404187,
+        "entropy_kJ_kgK": 8.2673792965334,
+        "density_kg_m3": 0.1299340675049275,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 2.703202544842839e-33,
+          "mass_fraction": 5.13623008412694e-32
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "concentrate": {
+      "name": "P2 · Jarabe (60 %)",
+      "temperature_K": 333.5323458231535,
+      "pressure_Pa": 20000.0,
+      "mass_flow_kg_s": 0.6341640298378987,
+      "molar_flow_mol_s": 27.31339970564854,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 333.5323458231535,
+        "pressure_Pa": 20000.0,
+        "enthalpy_kJ_kg": 130.39782867323825,
+        "entropy_kJ_kgK": 0.3909600682099306,
+        "density_kg_m3": 1105.634025519495,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9839561497545527,
+          "mass_fraction": 0.76346813613797
+         },
+         "Sucrose": {
+          "mole_fraction": 0.01604385024544731,
+          "mass_fraction": 0.2365318638620299
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 130.39782867323825,
+        "entropy_kJ_kgK": 0.3909600682099306,
+        "density_kg_m3": 1105.634025519495,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9839561497545527,
+          "mass_fraction": 0.76346813613797
+         },
+         "Sucrose": {
+          "mole_fraction": 0.01604385024544731,
+          "mass_fraction": 0.2365318638620299
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 130.39782867323825,
+        "entropy_kJ_kgK": 0.3909600682099306,
+        "density_kg_m3": 1105.634025519495,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9839561497545527,
+          "mass_fraction": 0.76346813613797
+         },
+         "Sucrose": {
+          "mole_fraction": 0.01604385024544731,
+          "mass_fraction": 0.2365318638620299
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "equipment": {
+     "evap": {
+      "name": "EV-1 · Evaporador al vacío",
+      "type": "Vessel",
+      "calculated": true,
+      "error": "",
+      "properties": {},
+      "evaporator": {
+       "pressure_kPa": 20.0,
+       "temperature_C": 60.382345823153514,
+       "vapor_kg_s": 0.3658359701353991,
+       "concentrate_kg_s": 0.6341640298378987,
+       "feed_solids_pct": 15.000000000000002,
+       "concentrate_solids_pct": 23.653186386202997,
+       "heat_kW": 1000.0000315734032,
+       "water_boiling_C": 60.05864266005824,
+       "boiling_point_rise_K": 0.32370316309527425
+      }
+     }
+    },
+    "balances": [
+     {
+      "id": "evap",
+      "name": "EV-1 · Evaporador al vacío",
+      "mass_in": 1.0,
+      "mass_out": 0.9999999999732978,
+      "mass_residual": 2.6702196009864565e-11,
+      "heat_to_fluid_kW": 1000.0000315734032,
+      "components": {
+       "Water": {
+        "in_kg_s": 0.85,
+        "out_kg_s": 0.8500000000014836,
+        "residual_kg_s": -1.4835910278065967e-12
+       },
+       "Sucrose": {
+        "in_kg_s": 0.15,
+        "out_kg_s": 0.14999999997181412,
+        "residual_kg_s": 2.818587030439801e-11
+       }
+      },
+      "reactive": false,
+      "energy_kind": "heat"
+     }
+    ],
+    "elapsed_s": 0.61,
+    "engine": "DWSIM 10.2.15",
+    "model": "NRTL"
+   }
+  },
+  "sugar_vacuum_61C": {
+   "graph": {
+    "version": 1,
+    "title": "29 · Concentración de jugo azucarado al vacío",
+    "compounds": [
+     "Water",
+     "Sucrose"
+    ],
+    "model": "NRTL",
+    "nodes": [
+     {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Jugo (15 % de azúcar)",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+       "Water": 0.85,
+       "Sucrose": 0.15
+      },
+      "x": 90,
+      "y": 250
+     },
+     {
+      "id": "evap",
+      "type": "Evaporator",
+      "name": "EV-1 · Evaporador al vacío",
+      "pressure_kPa": 20,
+      "calc_mode": "temperature",
+      "concentrate_pct": 60,
+      "x": 430,
+      "y": 170,
+      "outlet_C": 61
+     },
+     {
+      "id": "vapor",
+      "type": "MaterialStream",
+      "name": "P1 · Vapor",
+      "x": 720,
+      "y": 40
+     },
+     {
+      "id": "concentrate",
+      "type": "MaterialStream",
+      "name": "P2 · Jarabe (60 %)",
+      "x": 720,
+      "y": 330
+     }
+    ],
+    "edges": [
+     {
+      "from": "feed",
+      "to": "evap"
+     },
+     {
+      "from": "evap",
+      "to": "vapor",
+      "fromIndex": 0
+     },
+     {
+      "from": "evap",
+      "to": "concentrate",
+      "fromIndex": 1
+     }
+    ],
+    "learning": "Concentrá 1 kg/s de una solución de azúcar en agua del 15 % al 60 % en un evaporador que opera al vacío (20 kPa). Con el balance de azúcar anticipá cuánta agua se evapora; leé la temperatura de operación y el calor necesario, y compará con lo que haría falta a presión atmosférica."
+   },
+   "result": {
+    "streams": {
+     "feed": {
+      "name": "F1 · Jugo (15 % de azúcar)",
+      "temperature_K": 298.15,
+      "pressure_Pa": 101325.0,
+      "mass_flow_kg_s": 1.0,
+      "molar_flow_mol_s": 47.620381897177005,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 298.15,
+        "pressure_Pa": 101325.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 2.0190485350589288e-38,
+          "mass_fraction": 3.836300704461275e-37
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "vapor": {
+      "name": "P1 · Vapor",
+      "temperature_K": 334.15,
+      "pressure_Pa": 20000.0,
+      "mass_flow_kg_s": 0.6769453750055994,
+      "molar_flow_mol_s": 37.57617838887874,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 334.15,
+        "pressure_Pa": 20000.0,
+        "enthalpy_kJ_kg": 2508.8108522936104,
+        "entropy_kJ_kgK": 8.256863520665114,
+        "density_kg_m3": 0.12969389297400105,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 9.009587611582111e-33,
+          "mass_fraction": 1.7118700566655398e-31
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         },
+         "Sucrose": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 2508.8108522936104,
+        "entropy_kJ_kgK": 8.256863520665114,
+        "density_kg_m3": 0.12969389297400105,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 9.009587611582111e-33,
+          "mass_fraction": 1.7118700566655398e-31
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "concentrate": {
+      "name": "P2 · Jarabe (60 %)",
+      "temperature_K": 334.15,
+      "pressure_Pa": 20000.0,
+      "mass_flow_kg_s": 0.32305462499431353,
+      "molar_flow_mol_s": 10.04420350829826,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 334.15,
+        "pressure_Pa": 20000.0,
+        "enthalpy_kJ_kg": 115.02050832226456,
+        "entropy_kJ_kgK": 0.344218190400313,
+        "density_kg_m3": 1261.3796943400503,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.956371643177928,
+          "mass_fraction": 0.5356822394895338
+         },
+         "Sucrose": {
+          "mole_fraction": 0.04362835682207201,
+          "mass_fraction": 0.4643177605104661
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 115.02050832226456,
+        "entropy_kJ_kgK": 0.344218190400313,
+        "density_kg_m3": 1261.3796943400503,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.956371643177928,
+          "mass_fraction": 0.5356822394895338
+         },
+         "Sucrose": {
+          "mole_fraction": 0.04362835682207201,
+          "mass_fraction": 0.4643177605104661
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 115.02050832226456,
+        "entropy_kJ_kgK": 0.344218190400313,
+        "density_kg_m3": 1261.3796943400503,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.956371643177928,
+          "mass_fraction": 0.5356822394895338
+         },
+         "Sucrose": {
+          "mole_fraction": 0.04362835682207201,
+          "mass_fraction": 0.4643177605104661
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "equipment": {
+     "evap": {
+      "name": "EV-1 · Evaporador al vacío",
+      "type": "Vessel",
+      "calculated": true,
+      "error": "",
+      "properties": {},
+      "evaporator": {
+       "pressure_kPa": 20.0,
+       "temperature_C": 61.0,
+       "vapor_kg_s": 0.6769453750055994,
+       "concentrate_kg_s": 0.32305462499431353,
+       "feed_solids_pct": 15.000000000000002,
+       "concentrate_solids_pct": 46.431776051046626,
+       "heat_kW": 1735.392379231054,
+       "water_boiling_C": 60.05864266005824,
+       "boiling_point_rise_K": 0.9413573399417601
+      }
+     }
+    },
+    "balances": [
+     {
+      "id": "evap",
+      "name": "EV-1 · Evaporador al vacío",
+      "mass_in": 1.0,
+      "mass_out": 0.999999999999913,
+      "mass_residual": 8.704148513061227e-14,
+      "heat_to_fluid_kW": 1735.392379231054,
+      "components": {
+       "Water": {
+        "in_kg_s": 0.85,
+        "out_kg_s": 0.8500000000000048,
+        "residual_kg_s": -4.773959005888173e-15
+       },
+       "Sucrose": {
+        "in_kg_s": 0.15,
+        "out_kg_s": 0.1499999999999081,
+        "residual_kg_s": 9.189871086334733e-14
+       }
+      },
+      "reactive": false,
+      "energy_kind": "heat"
+     }
+    ],
+    "elapsed_s": 0.62,
+    "engine": "DWSIM 10.2.15",
+    "model": "NRTL"
+   }
+  },
+  "seawater_target_out_of_range": {
+   "graph": {
+    "version": 1,
+    "title": "28 · Desalación por evaporación · agua de mar",
+    "compounds": [
+     "Water",
+     "Salt"
+    ],
+    "model": "Seawater IAPWS-08",
+    "nodes": [
+     {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Agua de mar",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+       "Water": 0.965,
+       "Salt": 0.035
+      },
+      "x": 90,
+      "y": 250
+     },
+     {
+      "id": "evap",
+      "type": "Evaporator",
+      "name": "EV-1 · Evaporador",
+      "pressure_kPa": 101.325,
+      "calc_mode": "concentration",
+      "concentrate_pct": 20,
+      "x": 430,
+      "y": 170
+     },
+     {
+      "id": "vapor",
+      "type": "MaterialStream",
+      "name": "P1 · Vapor (agua dulce)",
+      "x": 720,
+      "y": 40
+     },
+     {
+      "id": "concentrate",
+      "type": "MaterialStream",
+      "name": "P2 · Salmuera",
+      "x": 720,
+      "y": 330
+     }
+    ],
+    "edges": [
+     {
+      "from": "feed",
+      "to": "evap"
+     },
+     {
+      "from": "evap",
+      "to": "vapor",
+      "fromIndex": 0
+     },
+     {
+      "from": "evap",
+      "to": "concentrate",
+      "fromIndex": 1
+     }
+    ],
+    "learning": "Evaporá agua de mar (3,5 % de sal, 1 kg/s, 25 °C) a presión atmosférica hasta que la salmuera tenga 7 % de sal. Con el balance de sal anticipá cuánta agua dulce se obtiene, y compará la temperatura de ebullición con los 99,97 °C del agua pura: la sal eleva el punto de ebullición."
+   },
+   "error": "EV-1 · Evaporador: el modelo de agua de mar (IAPWS-08) vale hasta 12 % de sal en la salmuera. Pedí una concentración final de hasta 12 %."
+  },
+  "seawater_duty_out_of_range": {
+   "graph": {
+    "version": 1,
+    "title": "28 · Desalación por evaporación · agua de mar",
+    "compounds": [
+     "Water",
+     "Salt"
+    ],
+    "model": "Seawater IAPWS-08",
+    "nodes": [
+     {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Agua de mar",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+       "Water": 0.965,
+       "Salt": 0.035
+      },
+      "x": 90,
+      "y": 250
+     },
+     {
+      "id": "evap",
+      "type": "Evaporator",
+      "name": "EV-1 · Evaporador",
+      "pressure_kPa": 101.325,
+      "calc_mode": "duty",
+      "concentrate_pct": 7,
+      "x": 430,
+      "y": 170,
+      "duty_kW": 2500
+     },
+     {
+      "id": "vapor",
+      "type": "MaterialStream",
+      "name": "P1 · Vapor (agua dulce)",
+      "x": 720,
+      "y": 40
+     },
+     {
+      "id": "concentrate",
+      "type": "MaterialStream",
+      "name": "P2 · Salmuera",
+      "x": 720,
+      "y": 330
+     }
+    ],
+    "edges": [
+     {
+      "from": "feed",
+      "to": "evap"
+     },
+     {
+      "from": "evap",
+      "to": "vapor",
+      "fromIndex": 0
+     },
+     {
+      "from": "evap",
+      "to": "concentrate",
+      "fromIndex": 1
+     }
+    ],
+    "learning": "Evaporá agua de mar (3,5 % de sal, 1 kg/s, 25 °C) a presión atmosférica hasta que la salmuera tenga 7 % de sal. Con el balance de sal anticipá cuánta agua dulce se obtiene, y compará la temperatura de ebullición con los 99,97 °C del agua pura: la sal eleva el punto de ebullición."
+   },
+   "error": "DWSIM no resolvió el proceso: P2 · Salmuera: Seawater vapor pressure did not converge at 233.38113295556286 K and 0.12 kg/kg."
+  },
+  "feed_below_operating_pressure": {
+   "graph": {
+    "version": 1,
+    "title": "29 · Concentración de jugo azucarado al vacío",
+    "compounds": [
+     "Water",
+     "Sucrose"
+    ],
+    "model": "NRTL",
+    "nodes": [
+     {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Jugo (15 % de azúcar)",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+       "Water": 0.85,
+       "Sucrose": 0.15
+      },
+      "x": 90,
+      "y": 250
+     },
+     {
+      "id": "evap",
+      "type": "Evaporator",
+      "name": "EV-1 · Evaporador al vacío",
+      "pressure_kPa": 200,
+      "calc_mode": "concentration",
+      "concentrate_pct": 60,
+      "x": 430,
+      "y": 170
+     },
+     {
+      "id": "vapor",
+      "type": "MaterialStream",
+      "name": "P1 · Vapor",
+      "x": 720,
+      "y": 40
+     },
+     {
+      "id": "concentrate",
+      "type": "MaterialStream",
+      "name": "P2 · Jarabe (60 %)",
+      "x": 720,
+      "y": 330
+     }
+    ],
+    "edges": [
+     {
+      "from": "feed",
+      "to": "evap"
+     },
+     {
+      "from": "evap",
+      "to": "vapor",
+      "fromIndex": 0
+     },
+     {
+      "from": "evap",
+      "to": "concentrate",
+      "fromIndex": 1
+     }
+    ],
+    "learning": "Concentrá 1 kg/s de una solución de azúcar en agua del 15 % al 60 % en un evaporador que opera al vacío (20 kPa). Con el balance de azúcar anticipá cuánta agua se evapora; leé la temperatura de operación y el calor necesario, y compará con lo que haría falta a presión atmosférica."
+   },
+   "error": "EV-1 · Evaporador al vacío: la alimentación llega a 101.3 kPa, menos que la presión de operación (200 kPa). Bajá la presión de operación o agregá una bomba antes."
+  },
+  "sugar_two_effects": {
+   "graph": {
+    "version": 1,
+    "title": "29 · Concentración de jugo azucarado al vacío",
+    "compounds": [
+     "Water",
+     "Sucrose"
+    ],
+    "model": "NRTL",
+    "nodes": [
+     {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Jugo (15 % de azúcar)",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+       "Water": 0.85,
+       "Sucrose": 0.15
+      },
+      "x": 90,
+      "y": 250
+     },
+     {
+      "id": "evap",
+      "type": "Evaporator",
+      "name": "EV-1 · Evaporador al vacío",
+      "pressure_kPa": 60,
+      "calc_mode": "concentration",
+      "concentrate_pct": 30,
+      "x": 430,
+      "y": 170
+     },
+     {
+      "id": "vapor",
+      "type": "MaterialStream",
+      "name": "P1 · Vapor",
+      "x": 720,
+      "y": 40
+     },
+     {
+      "id": "concentrate",
+      "type": "MaterialStream",
+      "name": "P2 · Jarabe (60 %)",
+      "x": 720,
+      "y": 330
+     },
+     {
+      "id": "evap2",
+      "type": "Evaporator",
+      "name": "EV-2 · Segundo efecto",
+      "pressure_kPa": 20,
+      "calc_mode": "concentration",
+      "concentrate_pct": 60,
+      "x": 900,
+      "y": 300
+     },
+     {
+      "id": "vapor2",
+      "type": "MaterialStream",
+      "name": "P3 · Vapor 2",
+      "x": 1100,
+      "y": 200
+     },
+     {
+      "id": "syrup",
+      "type": "MaterialStream",
+      "name": "P4 · Jarabe",
+      "x": 1100,
+      "y": 450
+     }
+    ],
+    "edges": [
+     {
+      "from": "feed",
+      "to": "evap"
+     },
+     {
+      "from": "evap",
+      "to": "vapor",
+      "fromIndex": 0
+     },
+     {
+      "from": "evap",
+      "to": "concentrate",
+      "fromIndex": 1
+     },
+     {
+      "from": "concentrate",
+      "to": "evap2"
+     },
+     {
+      "from": "evap2",
+      "to": "vapor2",
+      "fromIndex": 0
+     },
+     {
+      "from": "evap2",
+      "to": "syrup",
+      "fromIndex": 1
+     }
+    ],
+    "learning": "Concentrá 1 kg/s de una solución de azúcar en agua del 15 % al 60 % en un evaporador que opera al vacío (20 kPa). Con el balance de azúcar anticipá cuánta agua se evapora; leé la temperatura de operación y el calor necesario, y compará con lo que haría falta a presión atmosférica."
+   },
+   "result": {
+    "streams": {
+     "feed": {
+      "name": "F1 · Jugo (15 % de azúcar)",
+      "temperature_K": 298.15,
+      "pressure_Pa": 101325.0,
+      "mass_flow_kg_s": 1.0,
+      "molar_flow_mol_s": 47.620381897177005,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 298.15,
+        "pressure_Pa": 101325.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 2.0190485350589288e-38,
+          "mass_fraction": 3.836300704461275e-37
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.09343117566595457,
+        "entropy_kJ_kgK": 0.00031336969869513525,
+        "density_kg_m3": 1084.488119493094,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9907978038563401,
+          "mass_fraction": 0.85
+         },
+         "Sucrose": {
+          "mole_fraction": 0.009202196143659868,
+          "mass_fraction": 0.15
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "vapor": {
+      "name": "P1 · Vapor",
+      "temperature_K": 359.643329853427,
+      "pressure_Pa": 60000.0,
+      "mass_flow_kg_s": 0.5000000005514915,
+      "molar_flow_mol_s": 27.754217561508423,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 359.643329853427,
+        "pressure_Pa": 60000.0,
+        "enthalpy_kJ_kg": 2554.082421104138,
+        "entropy_kJ_kgK": 7.3435286527816945,
+        "density_kg_m3": 0.36150161067848446,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 3.618326238412608e-30,
+          "mass_fraction": 6.875014273486928e-29
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         },
+         "Sucrose": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 2554.082421104138,
+        "entropy_kJ_kgK": 7.3435286527816945,
+        "density_kg_m3": 0.36150161067848446,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 3.618326238412608e-30,
+          "mass_fraction": 6.875014273486928e-29
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "concentrate": {
+      "name": "P2 · Jarabe (60 %)",
+      "temperature_K": 359.643329853427,
+      "pressure_Pa": 60000.0,
+      "mass_flow_kg_s": 0.49999999943824114,
+      "molar_flow_mol_s": 19.866164335668582,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 359.643329853427,
+        "pressure_Pa": 60000.0,
+        "enthalpy_kJ_kg": 218.58669073980386,
+        "entropy_kJ_kgK": 0.6077874176865425,
+        "density_kg_m3": 1122.5132832662796,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9779417864859112,
+          "mass_fraction": 0.6999999996846202
+         },
+         "Sucrose": {
+          "mole_fraction": 0.022058213514088664,
+          "mass_fraction": 0.3000000003153799
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 218.58669073980386,
+        "entropy_kJ_kgK": 0.6077874176865425,
+        "density_kg_m3": 1122.5132832662796,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9779417864859112,
+          "mass_fraction": 0.6999999996846202
+         },
+         "Sucrose": {
+          "mole_fraction": 0.022058213514088664,
+          "mass_fraction": 0.3000000003153799
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 218.58669073980386,
+        "entropy_kJ_kgK": 0.6077874176865425,
+        "density_kg_m3": 1122.5132832662796,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9779417864859112,
+          "mass_fraction": 0.6999999996846202
+         },
+         "Sucrose": {
+          "mole_fraction": 0.022058213514088664,
+          "mass_fraction": 0.3000000003153799
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "vapor2": {
+      "name": "P3 · Vapor 2",
+      "temperature_K": 334.8345802853622,
+      "pressure_Pa": 20000.0,
+      "mass_flow_kg_s": 0.24999999809830042,
+      "molar_flow_mol_s": 13.87710865988763,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 334.8345802853622,
+        "pressure_Pa": 20000.0,
+        "enthalpy_kJ_kg": 2510.0616551544326,
+        "entropy_kJ_kgK": 8.245248675390206,
+        "density_kg_m3": 0.12942872955454116,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 1.8915282818008427e-32,
+          "mass_fraction": 3.594005371331605e-31
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         },
+         "Sucrose": {
+          "mole_fraction": "NaN",
+          "mass_fraction": "NaN"
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 2510.0616551544326,
+        "entropy_kJ_kgK": 8.245248675390206,
+        "density_kg_m3": 0.12942872955454116,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 1.0,
+          "mass_fraction": 1.0
+         },
+         "Sucrose": {
+          "mole_fraction": 1.8915282818008427e-32,
+          "mass_fraction": 3.594005371331605e-31
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     },
+     "syrup": {
+      "name": "P4 · Jarabe",
+      "temperature_K": 334.8345802853622,
+      "pressure_Pa": 20000.0,
+      "mass_flow_kg_s": 0.2500000013222266,
+      "molar_flow_mol_s": 5.989055675780948,
+      "phases": [
+       {
+        "name": "Mixture",
+        "fraction": 0.0,
+        "temperature_K": 334.8345802853622,
+        "pressure_Pa": 20000.0,
+        "enthalpy_kJ_kg": 106.497358991619,
+        "entropy_kJ_kgK": 0.31805961887465983,
+        "density_kg_m3": 1376.5438825307228,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9268311870367804,
+          "mass_fraction": 0.40000000329148766
+         },
+         "Sucrose": {
+          "mole_fraction": 0.07316881296321973,
+          "mass_fraction": 0.5999999967085123
+         }
+        }
+       },
+       {
+        "name": "OverallLiquid",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 106.497358991619,
+        "entropy_kJ_kgK": 0.31805961887465983,
+        "density_kg_m3": 1376.5438825307228,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9268311870367804,
+          "mass_fraction": 0.40000000329148766
+         },
+         "Sucrose": {
+          "mole_fraction": 0.07316881296321973,
+          "mass_fraction": 0.5999999967085123
+         }
+        }
+       },
+       {
+        "name": "Vapor",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid1",
+        "fraction": 1.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 106.497358991619,
+        "entropy_kJ_kgK": 0.31805961887465983,
+        "density_kg_m3": 1376.5438825307228,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.9268311870367804,
+          "mass_fraction": 0.40000000329148766
+         },
+         "Sucrose": {
+          "mole_fraction": 0.07316881296321973,
+          "mass_fraction": 0.5999999967085123
+         }
+        }
+       },
+       {
+        "name": "Liquid2",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Liquid3",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Aqueous",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       },
+       {
+        "name": "Solid",
+        "fraction": 0.0,
+        "temperature_K": 0.0,
+        "pressure_Pa": 0.0,
+        "enthalpy_kJ_kg": 0.0,
+        "entropy_kJ_kgK": 0.0,
+        "density_kg_m3": 0.0,
+        "compounds": {
+         "Water": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         },
+         "Sucrose": {
+          "mole_fraction": 0.0,
+          "mass_fraction": 0.0
+         }
+        }
+       }
+      ]
+     }
+    },
+    "equipment": {
+     "evap": {
+      "name": "EV-1 · Evaporador al vacío",
+      "type": "Vessel",
+      "calculated": true,
+      "error": "",
+      "properties": {},
+      "evaporator": {
+       "pressure_kPa": 60.0,
+       "temperature_C": 86.49332985342704,
+       "vapor_kg_s": 0.5000000005514915,
+       "concentrate_kg_s": 0.49999999943824114,
+       "feed_solids_pct": 15.000000000000002,
+       "concentrate_solids_pct": 30.000000031537976,
+       "heat_kW": 1386.2411260320666,
+       "water_boiling_C": 85.92577749050952,
+       "boiling_point_rise_K": 0.5675523629175245
+      }
+     },
+     "evap2": {
+      "name": "EV-2 · Segundo efecto",
+      "type": "Vessel",
+      "calculated": true,
+      "error": "",
+      "properties": {},
+      "evaporator": {
+       "pressure_kPa": 20.0,
+       "temperature_C": 61.684580285362244,
+       "vapor_kg_s": 0.24999999809830042,
+       "concentrate_kg_s": 0.2500000013222266,
+       "feed_solids_pct": 30.000000031537976,
+       "concentrate_solids_pct": 59.99999967085123,
+       "heat_kW": 544.8464036568344,
+       "water_boiling_C": 60.05864266005824,
+       "boiling_point_rise_K": 1.6259376253040045
+      }
+     }
+    },
+    "balances": [
+     {
+      "id": "evap",
+      "name": "EV-1 · Evaporador al vacío",
+      "mass_in": 1.0,
+      "mass_out": 0.9999999999897327,
+      "mass_residual": 1.0267342531733448e-11,
+      "heat_to_fluid_kW": 1386.2411260320666,
+      "components": {
+       "Water": {
+        "in_kg_s": 0.85,
+        "out_kg_s": 0.8500000000005704,
+        "residual_kg_s": -5.704325900524054e-13
+       },
+       "Sucrose": {
+        "in_kg_s": 0.15,
+        "out_kg_s": 0.14999999998916227,
+        "residual_kg_s": 1.0837719610634622e-11
+       }
+      },
+      "reactive": false,
+      "energy_kind": "heat"
+     },
+     {
+      "id": "evap2",
+      "name": "EV-2 · Segundo efecto",
+      "mass_in": 0.49999999943824114,
+      "mass_out": 0.49999999942052703,
+      "mass_residual": 1.7714107958255454e-11,
+      "heat_to_fluid_kW": 544.8464036568344,
+      "components": {
+       "Water": {
+        "in_kg_s": 0.3499999994490789,
+        "out_kg_s": 0.349999999450063,
+        "residual_kg_s": -9.841016890277388e-13
+       },
+       "Sucrose": {
+        "in_kg_s": 0.14999999998916227,
+        "out_kg_s": 0.14999999997046404,
+        "residual_kg_s": 1.8698237402858808e-11
+       }
+      },
+      "reactive": false,
+      "energy_kind": "heat"
+     }
+    ],
+    "elapsed_s": 0.66,
+    "engine": "DWSIM 10.2.15",
+    "model": "NRTL"
+   }
+  }
+ }
+}

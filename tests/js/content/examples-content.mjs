@@ -24,7 +24,7 @@ test('el índice enlaza todos los ejercicios en orden',()=>{
   const links=[...index.matchAll(/href="#([^"]+)"/g)].map(match=>match[1]);
   const sections=[...guide.matchAll(/<section id="([^"]+)"><details/g)].map(match=>match[1]);
   assert.deepEqual(links,sections);
-  assert.deepEqual(links.slice(-7),['ShortcutColumn','RigorousColumn','KineticReactors','CstrButylAcetate','PfrEthyleneGlycol','EthyleneGlycolCSTR','EthyleneGlycolPFR']);
+  assert.deepEqual(links.slice(-9),['ShortcutColumn','RigorousColumn','KineticReactors','CstrButylAcetate','PfrEthyleneGlycol','EthyleneGlycolCSTR','EthyleneGlycolPFR','SeawaterEvaporator','SugarVacuumEvaporator']);
 });
 
 test('caso 06 utiliza operaciones admitidas y conexiones únicas',()=>{
@@ -219,4 +219,19 @@ test('casos 26 y 27 · CSTR y PFR de casos publicados y datos coherentes',()=>{
   const cstr=c.nodes.find(n=>n.type==='CSTR'),pfr=p.nodes.find(n=>n.type==='PFR');
   assert.equal(cstr.volume_m3,2);assert.equal(cstr.thermal_mode,'isothermal');assert.equal(cstr.phase,'Liquid');
   assert.ok(Math.abs(Math.PI/4*pfr.diameter_m**2*pfr.length_m*pfr.tubes-350)<0.01);assert.equal(pfr.thermal_mode,'temperature');close(pfr.outlet_C,146.85,1e-9);
+});
+
+test('casos 28 y 29 · evaporadores con soluciones acuosas',()=>{
+  const index=read('index.html'),guide=read('ejemplos.html');
+  for(const id of ['SeawaterEvaporator','SugarVacuumEvaporator']){
+    assert.ok(index.includes(`<option value="${id}">`));assert.ok(index.includes(`data-example="${id}"`));
+    assert.ok(guide.includes(`href="examples/${id}.json"`));assert.ok(guide.includes(`id="${id}"`));
+    const g=JSON.parse(read(`examples/${id}.json`));const evap=g.nodes.filter(n=>n.type==='Evaporator');
+    assert.equal(evap.length,1);assert.equal(evap[0].calc_mode,'concentration');assert.equal(g.edges.length,3);
+    assert.deepEqual(g.edges.filter(e=>e.from===evap[0].id).map(e=>e.fromIndex),[0,1]);
+  }
+  const sea=JSON.parse(read('examples/SeawaterEvaporator.json')),sugar=JSON.parse(read('examples/SugarVacuumEvaporator.json'));
+  assert.equal(sea.model,'Seawater IAPWS-08');assert.deepEqual(sea.compounds,['Water','Salt']);
+  assert.equal(sugar.model,'NRTL');assert.equal(sugar.nodes.find(n=>n.type==='Evaporator').pressure_kPa,20);
+  assert.ok(index.indexOf('data-example="EthyleneGlycolPFR"')<index.indexOf('data-example="SeawaterEvaporator"'));
 });

@@ -10,6 +10,7 @@ globalThis.SimContextHelp = (() => {
     Adjust: ['grados-libertad-especificaciones/', 'Ajuste: despejar una variable de diseño'],
     Spec: ['grados-libertad-especificaciones/', 'Especificación: variable dependiente y = a·x + b'],
     Separator: ['equilibrio-fases-flash/', 'Equilibrio de fases y flash'],
+    Evaporator: ['equilibrio-fases-flash/', 'Evaporación y elevación del punto de ebullición'],
     Heater: ['energia-operaciones-termicas/', 'Calentamiento y balance energético'],
     Cooler: ['energia-operaciones-termicas/', 'Enfriamiento y balance energético'],
     HeatExchanger: ['energia-operaciones-termicas/', 'Intercambiadores de calor'],

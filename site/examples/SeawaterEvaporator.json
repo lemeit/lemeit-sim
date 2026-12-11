@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "title": "28 · Desalación por evaporación · agua de mar",
+  "compounds": [
+    "Water",
+    "Salt"
+  ],
+  "model": "Seawater IAPWS-08",
+  "nodes": [
+    {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Agua de mar",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 1,
+      "composition": {
+        "Water": 0.965,
+        "Salt": 0.035
+      },
+      "x": 90,
+      "y": 250
+    },
+    {
+      "id": "evap",
+      "type": "Evaporator",
+      "name": "EV-1 · Evaporador",
+      "pressure_kPa": 101.325,
+      "calc_mode": "concentration",
+      "concentrate_pct": 7,
+      "x": 430,
+      "y": 170
+    },
+    {
+      "id": "vapor",
+      "type": "MaterialStream",
+      "name": "P1 · Vapor (agua dulce)",
+      "x": 720,
+      "y": 40
+    },
+    {
+      "id": "concentrate",
+      "type": "MaterialStream",
+      "name": "P2 · Salmuera",
+      "x": 720,
+      "y": 330
+    }
+  ],
+  "edges": [
+    {
+      "from": "feed",
+      "to": "evap"
+    },
+    {
+      "from": "evap",
+      "to": "vapor",
+      "fromIndex": 0
+    },
+    {
+      "from": "evap",
+      "to": "concentrate",
+      "fromIndex": 1
+    }
+  ],
+  "learning": "Evaporá agua de mar (3,5 % de sal, 1 kg/s, 25 °C) a presión atmosférica hasta que la salmuera tenga 7 % de sal. Con el balance de sal anticipá cuánta agua dulce se obtiene, y compará la temperatura de ebullición con los 99,97 °C del agua pura: la sal eleva el punto de ebullición."
+}

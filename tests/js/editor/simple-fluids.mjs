@@ -9,7 +9,7 @@ const html=readFileSync(new URL('../../../site/index.html',import.meta.url),'utf
 const css=readFileSync(new URL('../../../site/simple-view.css',import.meta.url),'utf8');
 
 test('fluidos tipo: todos existen en el catálogo del motor y usan modelos de los ejemplos validados',()=>{
-  assert.deepEqual([...fluids.available(catalog)].map(f=>f.id),['agua','agua-etanol','aire','benceno-tolueno','gas-natural']);
+  assert.deepEqual([...fluids.available(catalog)].map(f=>f.id),['agua','agua-etanol','aire','benceno-tolueno','gas-natural','agua-de-mar','agua-azucar','salmuera-nacl']);
   for(const f of fluids.FLUIDS)assert.ok(catalog.models.includes(f.model),f.model);
   assert.equal(fluids.byId('agua').model,'Steam Tables (IAPWS-IF97)');
   assert.deepEqual([...fluids.byId('agua').compounds],['Water']);
@@ -35,4 +35,11 @@ test('Simple: catálogo y modelo se ocultan salvo con «Otro…»; Avanzado no c
   assert.ok(html.indexOf('simple-fluids.js')<html.indexOf('src="app.js'));
   assert.match(css,/#new-project-dialog:not\(\[data-fluid="otro"\]\) #new-catalog/);
   assert.match(css,/#compounds-dialog:not\(\[data-fluid="otro"\]\) #compounds-catalog/);
+});
+
+test('fluidos tipo: soluciones acuosas para evaporadores (0.74.0)',()=>{
+  assert.equal(fluids.match(['Salt','Water'],'Seawater IAPWS-08')?.id,'agua-de-mar');
+  assert.equal(fluids.byId('agua-azucar').model,'NRTL');
+  assert.deepEqual([...fluids.byId('salmuera-nacl').compounds],['Water','Sodium Chloride']);
+  for(const id of ['agua-de-mar','agua-azucar','salmuera-nacl'])assert.ok(fluids.byId(id).compounds.every(c=>catalog.compounds.includes(c)),id);
 });
