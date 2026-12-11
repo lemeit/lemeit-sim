@@ -41,9 +41,26 @@ test('Herramientas reúne Gráficas, Balances y Diagnóstico, también en modo S
 test('Desktop deja Diagnóstico en Herramientas y no lo repite en Ayuda',()=>{
   assert.doesNotMatch(read('desktop-shell.js'),/Diagnóstico del proyecto/);
 });
-test('Simple ofrece Nuevo proyecto y Compuestos y modelo en la barra',()=>{
-  assert.match(html,/class="simple-only simple-setup"[^]*?id="simple-new"[^]*?id="simple-compounds"[^]*?id="simple-add"/);
+test('Simple: nombre, Compuestos y modelo y Equipos en la barra; Nuevo proyecto solo en Archivo',()=>{
+  assert.match(html,/class="simple-only simple-setup"[^]*?id="simple-compounds"[^]*?id="simple-add"/);
+  assert.doesNotMatch(html,/id="simple-new"/,'Nuevo proyecto no se repite en la barra de Simple');
+  assert.match(html,/id="new-project-button">Nuevo proyecto</);
   assert.match(html,/id="compounds-model-select"/);
-  assert.match(js,/\$\('simple-new'\)\.onclick=newProject/);
   assert.match(js,/\$\('compound-button'\)\.onclick=\$\('simple-compounds'\)\.onclick=/);
+});
+test('Ficha del proyecto: un solo botón y una sola entrada de menú (sin «Datos del rótulo» duplicado)',()=>{
+  assert.doesNotMatch(html,/report-label-tool|Datos del rótulo…|Editar ficha y actividad/);
+  assert.match(html,/id="project-editor-menu"[^>]*>Ficha del proyecto…</);
+  assert.match(html,/id="exercise-open"[^>]*>Ficha del proyecto…</);
+  assert.match(html,/data-project-tab="report"[^>]*>Rótulo e informe</);
+});
+test('Simple: Herramientas permite mostrar u ocultar la cuadrícula',()=>{
+  assert.match(html,/<div class="simple-only">[^]*?id="tools-grid"[^>]*>Mostrar cuadrícula</);
+  assert.match(js,/\$\('tools-grid'\)\.onclick=\(\)=>\$\('view-grid'\)\.click\(\)/);
+  assert.match(js,/\['tools-grid',gridVisible\]/);
+});
+test('Explorar proceso usa lupa y no el triángulo de Calcular',()=>{
+  const button=html.match(/<button id="process-explorer-open"[^]*?<\/button>/)[0];
+  assert.match(button,/class="explorer-icon"[^]*?<circle/);
+  assert.doesNotMatch(button,/M4 2\.5 12\.5 8 4 13\.5Z/);
 });

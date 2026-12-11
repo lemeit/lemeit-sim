@@ -333,31 +333,31 @@ body[data-workspace-view="simple"] #inspector :is(input,select){font-size:15px;m
 body[data-workspace-view="simple"] #inspector select option{font-size:15px}
 body[data-workspace-view="simple"] #inspector .numeric-control>input[type="number"]{min-height:36px}
 
-/* Barra de Simple (0.71.0): Archivo · Ejemplos · Herramientas · Ayuda | Nuevo proyecto · Compuestos y modelo · Equipos y corrientes | Calcular · Explorar proceso (centro).
+/* Barra de Simple (0.72.0): Archivo · Ejemplos · Herramientas · Ayuda | nombre del proyecto · Compuestos y modelo · Equipos y corrientes | Calcular · Explorar proceso.
+   Nuevo proyecto queda en Archivo y en la pantalla inicial (no se repite en la barra).
    Gráficas, Balances y Diagnóstico viven en Herramientas. */
 body[data-workspace-view="simple"] .command-bar .simple-setup{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
 body[data-workspace-view="simple"] .command-bar .simple-setup #simple-add{white-space:nowrap;margin-inline-start:4px}
 body[data-workspace-view="simple"] .app-header .command-bar{justify-content:center}
 body[data-workspace-view="simple"] .app-header .command-bar .simulation-tools{padding-inline-start:10px;border-left:1px solid var(--spx-border)}
-body[data-workspace-view="simple"] .app-header :is(#simple-new,#simple-compounds){
+body[data-workspace-view="simple"] .app-header #simple-compounds{
   display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:5px 9px;font:600 14px var(--spx-font-sans);
   color:var(--spx-text-dim);background:transparent;border:1px solid transparent;border-radius:6px;cursor:pointer;
   width:auto;flex:0 0 auto;white-space:nowrap
 }
-body[data-workspace-view="simple"] .app-header :is(#simple-new,#simple-compounds):not(:disabled):hover{background:var(--spx-surface-2);color:var(--spx-text)}
-body[data-workspace-view="simple"] .app-header :is(#simple-new,#simple-compounds):disabled{opacity:.5;cursor:default}
+body[data-workspace-view="simple"] .app-header #simple-compounds:not(:disabled):hover{background:var(--spx-surface-2);color:var(--spx-text)}
+body[data-workspace-view="simple"] .app-header #simple-compounds:disabled{opacity:.5;cursor:default}
 body[data-workspace-view="simple"] #tools-menu>.menu-panel{min-width:230px}
 @media (1151px <= width <= 1399px) {
-  body[data-workspace-view="simple"] .app-header :is(#simple-new,#simple-compounds){font-size:12px;padding-inline:5px}
+  body[data-workspace-view="simple"] .app-header #simple-compounds{font-size:12px;padding-inline:5px}
 }
 .compounds-model{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--spx-border)}
 .compounds-model label{font-weight:600}
 .compounds-model .mini{grid-column:1/-1;margin:0}
-/* Anchos menores: primero se ocultan los íconos de los menús y el texto de Nuevo proyecto,
+/* Anchos menores: primero se ocultan los íconos de los menús,
    después se acortan Compuestos y Equipos; Calcular y Explorar proceso conservan su texto. */
 @media (max-width:1699px) {
   body[data-workspace-view="simple"] .app-header .simple-menu-icon{display:none!important}
-  body[data-workspace-view="simple"] .app-header #simple-new .simple-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media (max-width:1549px) {
   body[data-workspace-view="simple"] .app-header :is(#simple-compounds,#simple-add) .simple-label{display:none}
@@ -365,3 +365,16 @@ body[data-workspace-view="simple"] #tools-menu>.menu-panel{min-width:230px}
 @media (1151px <= width <= 1279px) {
   body[data-workspace-view="simple"] .app-header .command-bar{order:1;flex:1 1 100%;border-left:0;padding-inline:0}
 }
+
+/* 0.72.0: el nombre del proyecto ocupa el espacio libre entre los menús y los botones,
+   alineado a la izquierda, sin borde hasta que se lo señala o edita. */
+@media (min-width:1151px){body[data-workspace-view="simple"] .app-header .command-bar{justify-content:flex-start;flex:1 1 0;min-width:0;flex-wrap:nowrap}}
+body[data-workspace-view="simple"] .app-header .command-bar .project-tools{display:flex;flex:1 1 140px;min-width:90px;max-width:420px}
+body[data-workspace-view="simple"] .app-header .command-bar #project-title{
+  width:100%;min-height:36px;padding:4px 8px;border:1px solid transparent;border-radius:6px;background:transparent;
+  font:600 14px var(--spx-font-sans);color:var(--spx-text);text-overflow:ellipsis
+}
+body[data-workspace-view="simple"] .app-header .command-bar #project-title:not(:disabled):hover{border-color:var(--spx-border)}
+body[data-workspace-view="simple"] .app-header .command-bar #project-title:focus{border-color:var(--spx-accent);background:var(--spx-surface);outline:0}
+body[data-workspace-view="simple"] .app-header .command-bar #project-title:disabled{color:var(--spx-text-dim);font-weight:500}
+@media (max-width:1150px){body[data-workspace-view="simple"] .app-header .command-bar{flex-wrap:wrap}body[data-workspace-view="simple"] .app-header .command-bar .project-tools{flex-basis:100%;max-width:none}}
