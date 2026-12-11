@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 55.** Novedad de Online 0.77.0 sobre evaporar por agua evaporada y diluir en el mezclador.
+
 **Portal · revisión 54.** La novedad de la demo aclara que es una hora por día.
 
 **Portal · revisión 53.** El ingreso a SimProX Online queda como botón principal y la demo pasa a un renglón secundario; los botones y los capítulos de la guía en video se centran. El texto de la demo ya no habla de instalar.
@@ -121,6 +123,14 @@ El motor DWSIM conserva su propio número de versión.
 
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.77.0 — 2026-12-11
+
+- **Evaporador por agua evaporada.** Además de la concentración final, el evaporador se puede especificar por el **agua evaporada** (kg/s); las dos opciones están en Simple y en Avanzado («Qué se especifica»). Calor entregado y temperatura de operación siguen solo en Avanzado. Se resuelve con las mismas pasadas que la concentración final y se comprueba que el vapor coincida con lo pedido; si se pide más agua de la que trae la alimentación, el aviso lo dice en español.
+- **Dilución en el mezclador.** En la ficha del mezclador (Simple y Avanzado), «Agua de dilución» elige una de sus alimentaciones y «Concentración de salida de sólidos» fija el % másico de la salida. SimProX despeja el caudal de esa alimentación del balance de sólidos, ṁ = (S − x·M)/(x − x<sub>agua</sub>), y lo recalcula en pasadas si aguas arriba hay un evaporador. Los resultados muestran el agua de dilución necesaria; la corriente de agua avisa que su caudal es solo el de partida. Si la concentración pedida no queda entre la del agua y la de las otras entradas, se rechaza con un mensaje en español.
+- **Sólidos disueltos en las corrientes.** En proyectos con agua y un soluto no volátil (sal, cloruro de sodio, azúcar) o con evaporador o dilución, la tarjeta de cada corriente y su ficha de resultados muestran «Sólidos disueltos, %» (todo lo que no es agua), calculado.
+- Comprobado con el motor real (`tools/probe_evaporador.py`, `docs/validation/evaporator-0.77.0-debian.json`): 0,75 kg/s evaporados de jugo al 15 % dejan el jarabe al 60 % (igual que el ejemplo 29); jarabe al 60 % diluido al 20 % pide 2 kg/s de agua por kg/s; salmuera de NaCl al 25 % diluida al 10 %, 1,5 kg/s; evaporar al 60 % y diluir al 40 %, 0,125 kg/s.
+- **Gateway 0.77.0.** Cambian `server.py` y `evaporator.py`: hay que actualizar los gateways de Windows y Debian y reconstruir la imagen de la nube. Un gateway anterior rechaza el modo agua evaporada y la dilución.
 
 ## 0.76.1 — 2026-12-11
 
