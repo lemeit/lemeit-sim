@@ -96,7 +96,7 @@ Comprobación de que DWSIM de escritorio calculó las salidas: en el compresor (
 
 Primera corrida y corrección: una primera versión de la herramienta no borraba las salidas y también dio diferencia cero, pero ese resultado no demostraba nada porque el archivo ya traía los resultados. Se corrigió y la corrida válida es la que se informa aquí.
 
-Quedan fuera de este contraste los casos 17 a 23: recirculación, tanque dinámico, columnas y reactores cinéticos (ver el plan).
+Quedan fuera de este contraste los casos 17 a 27: recirculación, tanque dinámico, columnas y reactores cinéticos (ver el plan). Los casos 21 a 23 se contrastaron después con DWSIM de escritorio, y los 24 a 27 con otras referencias (secciones siguientes).
 
 ## Casos 21 a 23 · columnas y reactores cinéticos con DWSIM de escritorio
 
@@ -117,6 +117,16 @@ Alcances y límites:
 - La columna rigurosa parte de las estimaciones por etapa guardadas en el archivo, por lo que un perfil idéntico no demuestra por sí solo que haya reconvergido. Lo demuestra que las corrientes de producto entraron en cero y fueron recalculadas.
 - Para los reactores cinéticos no se comparan variables internas (conversión, perfil axial del PFR), solo las corrientes y el calor.
 - Convergencia en casos exigentes: `tools/casos_dificiles.py`; de las 14 variantes probadas en ambos (la de 80 etapas no pudo probarse en escritorio) no apareció ninguna que converja en escritorio y no en SimProX. No es una validación del modelo físico.
+
+## Casos 24 y 25 · CSTR y PFR contra el balance de diseño
+
+Calculados con el motor DWSIM MCP 10.2.15 de SimProX 0.68.0 (PR #355) y comprobados en el editor real; no se contrastaron con DWSIM de escritorio. Los datos salen de las tareas de los tutoriales «Continuous Stirred Tank Reactor» y «Plug Flow Reactor» de DWSIM (Spoken Tutorial, IIT Bombay, FOSSEE), con los ajustes explicados en la guía.
+
+| Caso | DWSIM 10.2.15 | Balance de diseño |
+| --- | --- | --- |
+| 24 · CSTR, segundo orden, 4 m³ | τ = 3208,7 s · X = 92,52 % | X/(1 − X)² = Da = 165,7 → 92,52 % |
+| 25 · PFR, primer orden, 1 m³ (1,2 m) | τ = 3303,8 s · X = 100 % | 1 − e^(−kτ) ≈ 1 |
+| 25 · variante de 0,167 m | τ = 459,8 s · X = 91,6 % | 89,96 % (el motor integra con el cambio real de densidad y de moles) |
 
 ## Casos 26 y 27 · CSTR y PFR contra casos publicados con DWSIM
 
