@@ -130,6 +130,11 @@ El motor DWSIM conserva su propio número de versión.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
 
+## 0.78.2 — 2026-12-11
+
+- **Ventana de la demo más breve.** Al entrar, «Estás usando la demo de SimProX» invita a abrir un ejemplo o armar un proceso, indica que el tiempo que queda se ve en la barra inferior y recuerda descargar la copia del proyecto porque la demo no guarda en la nube. Ya no muestra usuario y clave.
+- **Tiempo de demo en la barra inferior.** En una sesión de demo, la barra dice «Demo · Tiempo restante» junto a la cuenta regresiva.
+
 ## 0.78.1 — 2026-12-11
 
 - **Aviso cuando el evaporador no evapora.** Con temperatura o calor fijados (Avanzado), si la solución no llega a hervir a la presión de operación no sale vapor. Ahora SimProX lo avisa en la barra, en Balances y en la ficha del evaporador: «A 50 °C y 20 kPa la solución no hierve: el agua pura hierve a 60,06 °C a esa presión…», con qué cambiar según el modo (subir la temperatura, aumentar el calor o bajar la presión).
