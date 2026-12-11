@@ -3,7 +3,9 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 56.** Novedad de Online 0.78.0: un modo Simple más simple.
+**Portal · revisión 58.** Novedad de Online 0.78.0: un modo Simple más simple.
+
+**Portal · revisión 56.** La portada ya no muestra usuario ni clave de la demo.
 
 **Portal · revisión 55.** Novedad de Online 0.77.0 sobre evaporar por agua evaporada y diluir en el mezclador.
 
@@ -133,6 +135,11 @@ El motor DWSIM conserva su propio número de versión.
 - **Explorar proceso en Simple** con tres pestañas (Resumen, Materia y Energía) y sin reproducción automática. En ambos modos estrena un ícono propio con la paleta de SimProX: una lupa sobre un equipo.
 - **Barra de Simple:** el nombre del proyecto se ve como un campo para escribir (fondo claro, borde y lápiz) y el botón «Equipos y corrientes» muestra el texto completo. La corriente de energía vuelve a la biblioteca de Simple.
 - **Cuadrícula:** el botón del panel pasa a ser un interruptor discreto abajo a la derecha del diagrama, lejos de la barra de avisos.
+## 0.77.1 — 2026-12-11
+
+- **Ingreso más simple.** La página de ingreso pide solo usuario y clave («Usá el usuario y la clave que te dio tu docente»). Debajo, separado, un botón secundario **Probar la demo** con una línea breve; ya no muestra usuario ni clave de demo ni un párrafo de condiciones. La portada tampoco los muestra.
+- **La demo se explica al entrar.** La primera vez que se abre el editor en una sesión de demo, una ventana cuenta qué se puede hacer, cuánto dura, que no guarda en la nube y cómo descargar el proyecto.
+- Sin cambios en el servidor ni en el gateway.
 
 ## 0.77.0 — 2026-12-11
 

@@ -44,7 +44,11 @@
 .access-page main { padding-top: clamp(1.25rem, 5vw, 3rem); }
 .access-footer nav { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .65rem 1.2rem; padding: 0; }
 
-.access-demo { max-width: 33rem; margin: 1.6rem auto 0; padding-top: 1.1rem; border-top: 1px solid #d9d2ca; text-align: start; }
-.access-demo h3 { margin: 0 0 .35rem; font-size: 1rem; }
-.access-demo p { margin: 0 0 .7rem; font-size: .9rem; }
-.access-login #access-demo-button { padding: .5em .85em; font-size: .875rem; font-weight: 650; }
+.access-lead { color: #4c433c; }
+/* Demo: opción secundaria, centrada y breve; la explicación aparece al entrar. */
+.access-demo { max-width: 33rem; margin: 1.5rem auto 0; text-align: center; }
+.access-or { display: flex; align-items: center; gap: .8rem; margin: 0 0 .75rem; color: #655c55; font-size: .9rem; }
+.access-or::before, .access-or::after { content: ""; flex: 1; border-top: 1px solid #d9d2ca; }
+.access-login .access-demo-button { padding: .45em 1.1em; font-size: .875rem; font-weight: 650; background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.access-login .access-demo-button:hover { background: var(--accent); color: #fff; }
+.access-demo-note { margin: .5rem 0 0; color: #655c55; font-size: .85rem; }

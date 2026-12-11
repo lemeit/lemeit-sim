@@ -171,6 +171,7 @@ original y sugerencias orientativas, que no prueban su causa.
 | 0.69.0 | Ejemplos de CSTR y PFR que reproducen casos publicados con DWSIM (FOSSEE, IIT Bombay), con comparación contra la fuente | 26, 27 |
 | 0.69.1 | El aviso de bomba también se ve en Explorar proceso; el error de DWSIM por bomba con solo vapor se muestra en español y sobre el equipo | — |
 | 0.78.0 | Simple acotado: solo ejemplos que se calculan en Simple y aviso «Pasar a Avanzado» al calcular un proyecto con equipos u opciones de Avanzado; menús más cortos, Explorar con Resumen, Materia y Energía, corriente de energía en la biblioteca, nombre editable visible, cuadrícula como interruptor en el diagrama e ícono propio de Explorar | — |
+| 0.77.1 | Ingreso más simple: la demo es un botón secundario sin usuario ni clave a la vista, y su explicación aparece una vez al entrar al editor | — |
 | 0.77.0 | Evaporador por agua evaporada; dilución en el mezclador hasta una concentración de salida; sólidos disueltos en las corrientes | — |
 | 0.76.2 | Qc apunta al condensador y Qr al hervidor en el diagrama de las columnas | 21, 22 |
 | 0.76.1 | La hora de demo se cuenta por conexión: salir y volver a entrar continúa la misma hora, que se renueva al día siguiente | — |

@@ -7,7 +7,7 @@
   <link rel="icon" href="/assets/favicon.svg?v=0.61.1" type="image/svg+xml">
   <link rel="stylesheet" href="/portada.css?v=portal-01">
   <link rel="stylesheet" href="/lemeit-signature.css?v=0.61.1">
-  <link rel="stylesheet" href="/acceso.css?v=portal-03">
+  <link rel="stylesheet" href="/acceso.css?v=portal-04">
   <script src="/engine-messages.js?v=0.70.0" defer></script><script src="/acceso.js?v=portal-17" defer></script>
 </head>
 <body class="access-page">
@@ -16,8 +16,8 @@
       <div class="access-sections">
         <section class="edition access-login" aria-labelledby="access-heading">
           <h1 class="access-wordmark"><img src="/assets/sim-wordmark.svg?v=0.61.1" alt="SimProX · Simulación de procesos" width="656" height="168"><sup>Online</sup></h1>
-          <h2 id="access-heading">Ingresá a tu espacio de clase</h2>
-          <p>En SimProX Online, cada grupo puede explorar un escenario de simulación y compartir sus resultados para discutirlos en clase.</p>
+          <h2 id="access-heading">Ingresá a SimProX Online</h2>
+          <p class="access-lead">Usá el usuario y la clave que te dio tu docente.</p>
           <p id="access-notice" class="access-current portal-message" role="status" hidden></p>
           <div id="access-current" class="access-current" hidden><p id="access-current-label"></p><a id="access-continue" class="action" href="/online">Continuar</a><button id="access-switch" type="button" class="access-secondary">Cambiar de usuario</button></div>
           <form id="access-form">
@@ -27,9 +27,9 @@
           <p id="access-message" class="portal-message" role="status"></p>
           </form>
           <aside id="access-demo" class="access-demo" aria-labelledby="access-demo-title">
-            <h3 id="access-demo-title">¿Todavía no tenés un acceso de clase?</h3>
-            <p>Probá SimProX Online con la cuenta de demo: usuario <code>demo</code> y clave <code>simprox</code>. Tenés una hora por día para armar procesos, abrir los ejemplos y calcular con DWSIM; si salís y volvés a entrar, sigue corriendo la misma hora. La demo no guarda proyectos en la nube ni da acceso a clases, pero podés descargar tu proyecto como archivo.</p>
-            <button id="access-demo-button" type="button" class="action">Probar la demo</button>
+            <p id="access-demo-title" class="access-or"><span>¿Todavía no tenés acceso?</span></p>
+            <button id="access-demo-button" type="button" class="access-demo-button">Probar la demo</button>
+            <p class="access-demo-note">Una hora para conocer el simulador, sin cuenta.</p>
           </aside>
         </section>
       </div>

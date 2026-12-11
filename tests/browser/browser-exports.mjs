@@ -911,7 +911,7 @@ test('Calcular propio, tema único y navegación integrada',async t=>{
   assert.equal(await page.locator('.admin-header-navigation a[href="/online"]').count(),1);
   await page.goto(new URL('/acceso.html',page.url()).href,{waitUntil:'networkidle'});
   assert.equal(await page.locator('.access-page > header').count(),0);
-  assert(await page.getByRole('heading',{name:'SimProX'}).isVisible());
+  assert(await page.getByRole('heading',{name:/^SimProX · Simulación de procesos/}).isVisible());
   assert(await page.getByLabel('Usuario',{exact:true}).isVisible());
   assert(await page.getByLabel('Clave',{exact:true}).isVisible());
   assert.equal(await page.locator('#access-form input').count(),2);
