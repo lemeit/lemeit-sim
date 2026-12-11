@@ -124,6 +124,12 @@ footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2
 .guia { margin: 1.4rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--rule); text-align: start; }
 .guia figcaption h3 { margin: 0; font-size: 1.05rem; }
 .guia figcaption p { margin: .3rem 0 .75rem; max-width: none; color: #4c433c; font-size: .95rem; }
+.guia-modos { display: flex; justify-content: center; width: max-content; margin: 0 auto .7rem; padding: 3px; gap: 2px; border: 1px solid var(--rule); border-radius: 9px; background: #fff; }
+.guia-modos button { font: inherit; font-size: .92rem; font-weight: 600; padding: .3em 1em; border: 0; border-radius: 6px; background: transparent; color: #2a211a; cursor: pointer; }
+.guia-modos button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.guia-modos button:hover:not([aria-pressed="true"]) { color: var(--accent); }
+.guia-modos button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.guia-capitulos[hidden] { display: none; }
 .guia-pantalla { background: #102322; aspect-ratio: 16 / 9; box-shadow: 0 1px 0 var(--rule); }
 .guia video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .guia-actual { margin: .5rem 0 .6rem; max-width: none; color: #655c55; font-size: .9rem; text-align: center; }

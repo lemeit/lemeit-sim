@@ -6,11 +6,11 @@
   <title>SimProX · Simulación de procesos</title>
   <meta name="description" content="Simulador de procesos químicos de código abierto para la enseñanza y el aprendizaje de la ingeniería química.">
   <link rel="icon" href="/assets/favicon.svg?v=0.61.1" type="image/svg+xml">
-  <link rel="stylesheet" href="/portada.css?v=portal-21">
+  <link rel="stylesheet" href="/portada.css?v=portal-22">
 <link rel="stylesheet" href="/lemeit-signature.css?v=0.61.1">
   <link rel="stylesheet" href="/historia.css?v=0.61.1">
   <script src="/historia.js?v=0.61.1" defer></script>
-  <script src="/portada.js" defer></script>
+  <script src="/portada.js?v=guia-3" defer></script>
 </head>
 <body>
   <div class="page">
@@ -39,27 +39,37 @@
           <p>Versión <strong data-online-version="0.78.0">0.78.0</strong></p>
           <p class="portada-acciones"><a class="action" href="/online">Ingresar a SimProX Online</a></p>
           <p class="portada-demo">¿Todavía no tenés acceso? <a href="/acceso.html?demo=1">Probar la demo</a></p>
-          <figure class="guia" id="guia" aria-labelledby="guia-title" data-guia-base="https://packages.lemeit.ar/guia/v2/">
+          <figure class="guia" id="guia" aria-labelledby="guia-title" data-guia-base="https://packages.lemeit.ar/guia/v3/">
             <figcaption>
               <h3 id="guia-title">Mirá cómo se usa</h3>
-              <p>Capturas reales de SimProX Online, con resultados calculados por DWSIM. Elegí un capítulo.</p>
+              <p>Capturas reales de SimProX Online, con resultados calculados por DWSIM. Elegí el modo y un capítulo.</p>
             </figcaption>
+            <div class="guia-modos" role="group" aria-label="Modo del simulador">
+              <button type="button" data-guia-elegir="simple" aria-pressed="true">Simple</button><button type="button" data-guia-elegir="avanzado" aria-pressed="false">Avanzado</button>
+            </div>
             <div class="guia-pantalla">
-              <video id="guia-video" controls muted playsinline preload="none" width="1280" height="720" poster="https://packages.lemeit.ar/guia/v2/1-ingreso.jpg" aria-describedby="guia-actual">
-                <source src="https://packages.lemeit.ar/guia/v2/1-ingreso.webm" type="video/webm">
-                <source src="https://packages.lemeit.ar/guia/v2/1-ingreso.mp4" type="video/mp4">
+              <video id="guia-video" controls muted playsinline preload="none" width="1280" height="720" poster="https://packages.lemeit.ar/guia/v3/s1-ingreso.jpg" aria-describedby="guia-actual">
+                <source src="https://packages.lemeit.ar/guia/v3/s1-ingreso.webm" type="video/webm">
+                <source src="https://packages.lemeit.ar/guia/v3/s1-ingreso.mp4" type="video/mp4">
               </video>
             </div>
-            <p class="guia-actual" id="guia-actual" aria-live="polite">Capítulo 1 de 8 · Ingresar al simulador</p>
-            <ol class="guia-capitulos">
-              <li><button type="button" data-capitulo="1-ingreso" aria-pressed="true">Ingresar al simulador</button></li>
-              <li><button type="button" data-capitulo="2-ejemplo" aria-pressed="false">Abrir un ejemplo</button></li>
-              <li><button type="button" data-capitulo="3-armar" aria-pressed="false">Armar un proceso</button></li>
-              <li><button type="button" data-capitulo="4-calcular" aria-pressed="false">Calcular con DWSIM</button></li>
-              <li><button type="button" data-capitulo="5-recorrido" aria-pressed="false">Recorrer el proceso</button></li>
-              <li><button type="button" data-capitulo="6-equipos" aria-pressed="false">Equipos, componentes y modelos</button></li>
-              <li><button type="button" data-capitulo="7-dinamico" aria-pressed="false">Caso dinámico y gráficas</button></li>
-              <li><button type="button" data-capitulo="8-guardar" aria-pressed="false">Guardar y exportar</button></li>
+            <p class="guia-actual" id="guia-actual" aria-live="polite">Simple · capítulo 1 de 7 · Entrar o probar la demo</p>
+            <ol class="guia-capitulos" data-guia-modo="simple">
+              <li><button type="button" data-capitulo="s1-ingreso" aria-pressed="true">Entrar o probar la demo</button></li>
+              <li><button type="button" data-capitulo="s2-ejemplo" aria-pressed="false">Abrir un ejemplo y calcular</button></li>
+              <li><button type="button" data-capitulo="s3-armar" aria-pressed="false">Armar un proceso</button></li>
+              <li><button type="button" data-capitulo="s4-resultados" aria-pressed="false">Ver balances y gráficas</button></li>
+              <li><button type="button" data-capitulo="s5-explorar" aria-pressed="false">Explorar el proceso</button></li>
+              <li><button type="button" data-capitulo="s6-fluidos" aria-pressed="false">Cambiar de fluido</button></li>
+              <li><button type="button" data-capitulo="s7-guardar" aria-pressed="false">Guardar y exportar</button></li>
+            </ol>
+            <ol class="guia-capitulos" data-guia-modo="avanzado" hidden>
+              <li><button type="button" data-capitulo="a1-avanzado" aria-pressed="false">Pasar a Avanzado</button></li>
+              <li><button type="button" data-capitulo="a2-compuestos" aria-pressed="false">Compuestos y modelo termodinámico</button></li>
+              <li><button type="button" data-capitulo="a3-equipos" aria-pressed="false">Equipos de Avanzado</button></li>
+              <li><button type="button" data-capitulo="a4-dinamico" aria-pressed="false">Caso dinámico y gráficas</button></li>
+              <li><button type="button" data-capitulo="a5-explorar" aria-pressed="false">Explorar con ecuaciones</button></li>
+              <li><button type="button" data-capitulo="a6-reporte" aria-pressed="false">Reporte PDF, Excel y CSV</button></li>
             </ol>
           </figure>
         </section>

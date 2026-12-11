@@ -1,0 +1,15 @@
+{
+ "path": "/api/dynamics/tank",
+ "body": {
+  "capacity_m3": 2,
+  "height_m": 2,
+  "feed_pressure_kPa": 130,
+  "outlet_pressure_kPa": 101.325,
+  "feed_mass_flow_kg_s": 10,
+  "inlet_kv": 100,
+  "outlet_kv": 400,
+  "valve_opening_pct": 50,
+  "step_s": 5,
+  "duration_s": 600
+ }
+}
