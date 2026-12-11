@@ -44,7 +44,7 @@ function clearCookie(){return 'sim_session=; HttpOnly; Secure; SameSite=Strict; 
 // Demo pública: usuario y clave visibles en la página de acceso. Sesión firmada sin filas en D1,
 // sin nube, sin clases y con cuota propia. SIM_DEMO=off la desactiva sin publicar otra versión.
 export const DEMO_USERNAME='demo',DEMO_PASSWORD='simprox';
-const DEMO_LIFETIME=3600,DEMO_PER_MINUTE=6,DEMO_PER_HOUR_ALL=120;
+const DEMO_LIFETIME=3600,DEMO_RENEW_AFTER=86400,DEMO_PER_MINUTE=6,DEMO_PER_HOUR_ALL=120;
 const demoEnabled=env=>String(env.SIM_DEMO||'on').toLowerCase()!=='off';
 const isDemoCookie=raw=>/^d[a-f0-9]{64}$/.test(raw);
 async function demoSession(env,raw){
@@ -54,10 +54,24 @@ async function demoSession(env,raw){
  if(!(expires>now())||expires>now()+DEMO_LIFETIME+60)return null;
  return {role:'demo',class_id:null,class_name:null,class_expires_at:null,student_id:null,student_name:null,expires_at:expires,session_digest:await digest(env.SIM_SESSION_SECRET,'session:'+raw)};
 }
-async function issueDemo(env){
- const body=(now()+DEMO_LIFETIME).toString(16).padStart(8,'0')+hex(crypto.getRandomValues(new Uint8Array(12)));
- return {raw:'d'+body+(await digest(env.SIM_SESSION_SECRET,'demo:'+body)).slice(0,32),lifetime:DEMO_LIFETIME};
+// La hora de demo se cuenta por conexión (IP), no por sesión: salir y volver a entrar,
+// o abrir otra ventana, continúa la misma hora. Se renueva un día después de empezar.
+// Usa login_attempts con un actor propio (failures=0) y la limpieza diaria existente.
+async function demoWindow(request,env){
+ const db=env.SIM_AUTH_DB,key=await actorKey(request,env,'demo-window'),time=now();
+ const row=await db.prepare('SELECT window_start FROM login_attempts WHERE actor_digest=?').bind(key).first();
+ let start=row?.window_start;
+ if(!Number.isFinite(start)||time>=start+DEMO_RENEW_AFTER){
+  start=time;
+  await db.prepare('INSERT INTO login_attempts(actor_digest,failures,window_start) VALUES(?,0,?) ON CONFLICT(actor_digest) DO UPDATE SET failures=0,window_start=excluded.window_start').bind(key,start).run();
+ }
+ return {expires:start+DEMO_LIFETIME,renews:start+DEMO_RENEW_AFTER};
 }
+async function issueDemo(env,expires){
+ const body=expires.toString(16).padStart(8,'0')+hex(crypto.getRandomValues(new Uint8Array(12)));
+ return {raw:'d'+body+(await digest(env.SIM_SESSION_SECRET,'demo:'+body)).slice(0,32),lifetime:expires-now()};
+}
+const demoRenewal=time=>new Date(time*1000).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
 async function sessionFor(request,env){
   if(!configured(env))return null;
   const raw=cookie(request);if(!raw)return null;
@@ -226,7 +240,9 @@ export async function authRoute(request,env){
   const username=normalizeUsername(body.username);
   if(unified&&username===DEMO_USERNAME&&body.password===DEMO_PASSWORD){
    if(!demoEnabled(env))return json({error:'La demo no está disponible en este momento.'},403);
-   const s=await issueDemo(env);return json({ok:true,role:'demo',expires_at:now()+s.lifetime},200,{'Set-Cookie':sessionCookie(s.raw,s.lifetime)});
+   const window=await demoWindow(request,env);
+   if(window.expires<=now()+30)return json({error:'La hora de demo de esta conexión ya se usó. Podés volver a probar desde el '+demoRenewal(window.renews)+'. Para seguir trabajando, pedile un acceso de clase a tu docente.',retry_at:window.renews},429);
+   const s=await issueDemo(env,window.expires);return json({ok:true,role:'demo',expires_at:window.expires},200,{'Set-Cookie':sessionCookie(s.raw,s.lifetime)});
   }
   const kind=(unified?username===adminUsername(env):body.role==='admin')?'admin':'student';
   // Alumnado: 5 fallos por IP y usuario (un error no bloquea a todo un colegio que comparte IP) y un tope amplio por IP.
