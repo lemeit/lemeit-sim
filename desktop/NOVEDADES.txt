@@ -1,6 +1,6 @@
 ﻿SimProX Desktop 0.61.0-alpha.6 · Novedades
 
-Esta versión incorpora el editor de SimProX Online 0.71.0 y el gateway 0.66.0.
+Esta versión incorpora el editor de SimProX Online 0.72.0 y el gateway 0.66.0.
 
 EQUIPOS Y CÁLCULOS
 - Bombas: en modo Avanzado admiten una corriente de energía en el conector inferior, igual que el calentador, el compresor y el expansor. Muestra la potencia de eje.
@@ -10,8 +10,9 @@ EQUIPOS Y CÁLCULOS
 - El gateway admite una carpeta de intercambio con el motor para Debian con servicios aislados.
 
 MENÚS Y MENSAJES
-- Menús reorganizados en modo Simple: Archivo · Ejemplos · Herramientas · Ayuda. Herramientas reúne Gráficas, Balances y corrientes y Diagnóstico del proyecto.
-- Barra del modo Simple centrada en el proceso: Nuevo proyecto y un solo botón «Compuestos y modelo» (compuestos y modelo termodinámico en una ventana) a la izquierda; Calcular y Explorar proceso al centro.
+- Menús reorganizados en modo Simple: Archivo · Ejemplos · Herramientas · Ayuda. Herramientas reúne Gráficas, Balances y corrientes, Diagnóstico del proyecto y Mostrar cuadrícula. «Nuevo proyecto» está en Archivo y en la pantalla inicial.
+- Barra del modo Simple centrada en el proceso: un solo botón «Compuestos y modelo» (compuestos y modelo termodinámico en una ventana), el nombre del proyecto editable con un clic, y Calcular y Explorar proceso al centro. Explorar proceso lleva una lupa, así Calcular es el único botón de ejecutar.
+- Modo Avanzado: un solo botón «Ficha del proyecto…» (reemplaza a «Editar proyecto» y «Rótulo»), con las pestañas Actividad, Anotaciones y Rótulo e informe.
 - Errores y advertencias en español, con una sugerencia de qué revisar. Mismo formato en el aviso superior, Balances y el inspector del equipo.
 - El aviso de error trae el enlace «Ver detalle», que abre el Diagnóstico también en modo Simple.
 - Ayuda → «Simple y Avanzado»: guía de los dos modos, incluida en la aplicación y disponible sin conexión.

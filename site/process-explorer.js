@@ -194,8 +194,9 @@ const SimProcessExplorer=(()=>{
       el.classList.toggle('explorer-muted',visible&&!current);
     });
   }
-  function pause(){clearInterval(timer);timer=null;const b=$('process-explorer-play');b.textContent='▶';b.setAttribute('aria-label','Reproducir');b.setAttribute('aria-pressed','false');}
-  function play(){if(timer!==null){pause();return;}if(!visible)return;if(position===steps.length-1)position=0;render();if(steps.length<2)return;const b=$('process-explorer-play');b.textContent='Ⅱ';b.setAttribute('aria-label','Pausar');b.setAttribute('aria-pressed','true');timer=setInterval(()=>{next();if(position===steps.length-1)pause();},Number($('process-explorer-speed').value)||4000);}
+  const PLAY_ICON='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M4.5 3v10L13 8z"/></svg>',PAUSE_ICON='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>';
+  function pause(){clearInterval(timer);timer=null;const b=$('process-explorer-play');b.innerHTML=PLAY_ICON;b.setAttribute('aria-label','Reproducir');b.setAttribute('aria-pressed','false');}
+  function play(){if(timer!==null){pause();return;}if(!visible)return;if(position===steps.length-1)position=0;render();if(steps.length<2)return;const b=$('process-explorer-play');b.innerHTML=PAUSE_ICON;b.setAttribute('aria-label','Pausar');b.setAttribute('aria-pressed','true');timer=setInterval(()=>{next();if(position===steps.length-1)pause();},Number($('process-explorer-speed').value)||4000);}
   function setView(nextView){view=nextView;const panel=$('process-explorer-panel');panel.dataset.view=view;panel.querySelectorAll('[data-explorer-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.explorerView===view)));if(view!=='summary'&&!panel.classList.contains('simple-revealed'))$('explorer-prediction').querySelector('button').click();if(['mass','energy','equations','all'].includes(view))$('process-explorer-interpretation').open=true;}
   function render(){
     const panel=$('process-explorer-panel'),active=visible&&steps.length>0;

@@ -45,8 +45,42 @@ h2 { margin: 0; line-height: 1.2; font-size: clamp(1.3rem, 2.6vw, 1.75rem); }
 .muted, time { color: #655c55; font-size: .9rem; }
 .project-section { border-top: 1px solid var(--rule); margin-top: 1.85rem; padding-top: 1.25rem; }
 .releases { list-style: none; padding: 0; margin: .75rem 0 0; }
-.releases li { display: grid; grid-template-columns: 13rem 1fr; gap: .15rem 1rem; padding-block: .65rem; border-bottom: 1px solid var(--rule); }
+.releases li { display: grid; grid-template-columns: 4.25rem 1fr; grid-template-rows: auto 1fr; gap: .2rem 1.1rem; padding-block: .9rem; border-bottom: 1px solid var(--rule); }
+.releases strong { grid-column: 2; align-self: end; line-height: 1.3; }
 .releases p { grid-column: 2; margin: 0; }
+/* Fecha como hoja de calendario: banda petróleo con el mes, día en óxido y año. */
+.releases .cal {
+  grid-row: 1 / span 2;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 4.25rem;
+  overflow: hidden;
+  border-radius: .3rem;
+  background: #fbf7f1;
+  border: 1px solid #e3d8cb;
+  box-shadow: 0 2px 0 #e9dfd3, 0 3px 6px rgb(16 37 34 / .12);
+  color: #655c55;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  line-height: 1;
+}
+.cal-mes {
+  align-self: stretch;
+  padding: .3rem 0 .25rem;
+  background: #102522;
+  border-bottom: 3px solid #ce7040;
+  color: #f8f1e7;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.cal-dia { margin-top: .3rem; color: #9b3d00; font-size: 1.75rem; font-weight: 750; }
+.cal-anio { margin: .2rem 0 .35rem; font-size: .7rem; letter-spacing: .06em; }
+.cal-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 footer { border-top: 1px solid var(--rule); margin-top: 1.75rem; padding-block: 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 1.5rem; }
 footer .portal-revision { margin-inline-start: auto; text-align: end; }
 footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; margin-inline-end: auto; }
@@ -56,8 +90,9 @@ footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2
 @media (max-width: 43rem) {
   .sections { grid-template-columns: 1fr; }
   .edition > p:first-of-type { min-height: 0; }
-  .releases li { grid-template-columns: 1fr; }
-  .releases p { grid-column: 1; }
+  .releases li { grid-template-columns: 3.6rem 1fr; column-gap: .85rem; }
+  .releases .cal { width: 3.6rem; }
+  .cal-dia { font-size: 1.5rem; }
 }
 
 .edition { min-width: 0; }
