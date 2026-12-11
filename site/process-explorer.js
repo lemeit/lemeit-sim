@@ -348,6 +348,8 @@ const SimProcessExplorer=(()=>{
     $('process-explorer-speed').addEventListener('change',()=>{if(timer!==null){pause();play();}});
     $('process-explorer-expand').addEventListener('click',()=>{expanded=!expanded;panel.classList.toggle('explorer-detail',expanded);$('process-explorer-expand').textContent=expanded?'−':'+';$('process-explorer-expand').setAttribute('aria-pressed',String(expanded));if(!expanded)setView('summary');else setView('all');positionCard();});
     document.querySelectorAll('[data-explorer-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.explorerView)));
+    // Simple (0.77.0): solo Resumen, Materia y Energía, sin reproducción automática.
+    document.addEventListener('simprox-view',()=>{if(document.body.dataset.workspaceView!=='simple')return;if(timer!==null)pause();if(!['summary','mass','energy'].includes(view))setView('summary');});
     render();
     if(document.body.dataset.workspaceView==='simple')document.dispatchEvent(new Event('simprox-view'));
   }

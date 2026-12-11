@@ -20,6 +20,7 @@ globalThis.SimExamplesBrowser=(()=>{
     const button=document.createElement('button');
     button.type='button';
     button.textContent=row.dataset.number+' · '+row.querySelector('[data-example-title]').textContent;
+    if(row.dataset.mode)button.dataset.mode=row.dataset.mode;
     button.addEventListener('click',()=>row.querySelector('[data-example]').click());
     parent.append(button);
    }
@@ -29,16 +30,21 @@ globalThis.SimExamplesBrowser=(()=>{
    const groups=new Map();
    for(const row of rows){const category=row.dataset.category;if(!groups.has(category))groups.set(category,[]);groups.get(category).push(row);}
    for(const [category,items] of groups){const section=document.createElement('details');section.className='examples-category';const title=document.createElement('summary');title.textContent=names[category]||category.charAt(0).toUpperCase()+category.slice(1);section.append(title);
-    items.forEach(row=>addExample(section,row));quick.append(section);}
+    items.forEach(row=>addExample(section,row));if(items.every(row=>row.dataset.mode==='avanzado'))section.dataset.mode='avanzado';quick.append(section);}
    for(const section of quick.querySelectorAll('details')){
     section.addEventListener('toggle',()=>{if(section.open)for(const other of quick.querySelectorAll('details'))if(other!==section)other.open=false;});
    }
   }
-  function refresh(){let count=0;for(const row of rows){row.hidden=!matches({number:row.dataset.number,category:row.dataset.category,text:row.textContent},search.value,filter);if(!row.hidden)count++;}document.getElementById('examples-count').textContent=count+' de '+rows.length+' ejemplos';document.getElementById('examples-empty').hidden=count!==0;}
+  // En Simple (0.77.0) solo se listan los ejemplos que se calculan en Simple.
+  const simpleView=()=>document.body?.dataset?.workspaceView==='simple';
+  function refresh(){let count=0;const visible=rows.filter(row=>!(simpleView()&&row.dataset.mode==='avanzado'));for(const row of rows){row.hidden=!visible.includes(row)||!matches({number:row.dataset.number,category:row.dataset.category,text:row.textContent},search.value,filter);if(!row.hidden)count++;}document.getElementById('examples-count').textContent=count+' de '+visible.length+' ejemplos'+(simpleView()&&visible.length<rows.length?' · los demás, en Avanzado':'');document.getElementById('examples-empty').hidden=count!==0;}
+  // Los filtros de categoría sin ejemplos visibles (p. ej. Reactores en Simple) se ocultan.
+  const syncFilters=()=>{const simple=simpleView();dialog.querySelectorAll('[data-example-filter]').forEach(button=>{const category=button.dataset.exampleFilter;button.hidden=simple&&category!=='all'&&rows.every(row=>row.dataset.category!==category||row.dataset.mode==='avanzado');if(button.hidden&&filter===category){filter='all';dialog.querySelector('[data-example-filter="all"]')?.click();}});};
+  syncFilters();document.addEventListener('simprox-view',syncFilters);
   dialog.querySelectorAll('[data-example-title]').forEach(button=>button.onclick=()=>{const row=button.closest('.example-entry');row.querySelector('[data-example]').click();});
   search.addEventListener('input',refresh);search.addEventListener('keydown',event=>{if(event.key==='Enter')event.preventDefault();});
   dialog.querySelectorAll('[data-example-filter]').forEach(button=>button.onclick=()=>{filter=button.dataset.exampleFilter;dialog.querySelectorAll('[data-example-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));refresh();});
-  dialog.querySelectorAll('[data-example-guide]').forEach(button=>button.onclick=()=>{dialog.close();openGuide(button.dataset.exampleGuide);});refresh();
+  dialog.querySelectorAll('[data-example-guide]').forEach(button=>button.onclick=()=>{dialog.close();openGuide(button.dataset.exampleGuide);});refresh();document.addEventListener('simprox-view',refresh);
  }
  return {matches,mount};
 })();

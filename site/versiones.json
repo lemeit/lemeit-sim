@@ -1927,6 +1927,13 @@
    "resumen": "La hora de demo es por conexión. Salir y volver a entrar, o abrir otra ventana, ya no reinicia el contador: la sesión nueva termina a la misma…"
   },
   {
+   "id": "0.77.0",
+   "rama": "online",
+   "fecha": "2026-12-11",
+   "padre": "0.76.1",
+   "resumen": "Simple calcula lo que muestra. En Simple, Ejemplos y la biblioteca de casos listan solo los 17 ejemplos que se calculan en Simple (01–06, 09, 11,…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

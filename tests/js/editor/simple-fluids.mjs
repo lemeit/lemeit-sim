@@ -43,7 +43,7 @@ test('Simple: biblioteca con equipos básicos; columnas rigurosas, reactores, in
   const block=app.slice(app.indexOf('const SIMPLE_EQUIPMENT_GROUPS'),app.indexOf('const equipmentGroups'));
   for(const type of ['Mixer','Splitter','Separator','Tank','Heater','Cooler','Pump','Valve','Compressor','ShortcutColumn'])assert.match(block,new RegExp(`'${type}'`),type);
   for(const type of ['RigorousColumn','AbsorptionColumn','ConversionReactor','EquilibriumReactor','CSTR','PFR','HeatExchanger','Expander','ReliefValve'])assert.doesNotMatch(block,new RegExp(`'${type}'`),type);
-  assert.match(app,/SIMPLE_STREAM_GROUPS=\[\['Corrientes',\['MaterialStream'\]\]\]/);
+  assert.match(app,/SIMPLE_STREAM_GROUPS=\[\['Corrientes',\['MaterialStream','EnergyStream'\]\]\]/);
   assert.match(app,/objectButtons\(\[\.\.\.streamGroups\(\),\.\.\.equipmentGroups\(\)\]\)/);
 });
 test('Simple: fichas sin tamaño del símbolo, corriente con temperatura, presión y caudal, y unidades de clase',()=>{
