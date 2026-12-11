@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 53.** El ingreso a SimProX Online queda como botón principal y la demo pasa a un renglón secundario; los botones y los capítulos de la guía en video se centran. El texto de la demo ya no habla de instalar.
+
 **Portal · revisión 52.** Novedad de Online 0.76.0 sobre el evaporador y las soluciones con sal y azúcar.
 
 **Portal · revisión 51.** Novedad de Online 0.75.0: acceso de demo desde la portada.
