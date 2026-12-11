@@ -1934,6 +1934,13 @@
    "resumen": "Qc y Qr en su lugar. En el diagrama de las columnas (shortcut y rigurosa, en Simple y en Avanzado) cada carga térmica tiene su propio globo: Qc…"
   },
   {
+   "id": "0.76.3",
+   "rama": "online",
+   "fecha": "2026-12-11",
+   "padre": "0.76.2",
+   "resumen": "Ingreso más simple. La página de ingreso pide solo usuario y clave («Usá el usuario y la clave que te dio tu docente»). Debajo, separado, un botón…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

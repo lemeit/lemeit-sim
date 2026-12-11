@@ -29,6 +29,13 @@ const SimCloudProjects=(()=>{
     label.textContent=staff()?(me.teacher_name||'Administrador general'):demo()?'Demo · sin nube':(me?.student_name||'Sin identificar');
     label.title='Identidad de esta sesión';
   };
+  // La explicación de la demo aparece una vez por sesión del navegador, al entrar al editor.
+  function welcomeDemo(){
+    const dialog=$('demo-welcome');
+    if(!demo()||!dialog?.showModal)return;
+    try{if(sessionStorage.getItem('sim-demo-bienvenida'))return;sessionStorage.setItem('sim-demo-bienvenida','1');}catch{}
+    dialog.showModal();
+  }
   function resetActive(){
     active=null;revision=null;version++;dirty=false;
     if(timer)clearTimeout(timer);timer=null;
@@ -166,7 +173,7 @@ const SimCloudProjects=(()=>{
     $('cloud-projects-open').onclick=open;
     $('cloud-open-toolbar').onclick=open;
     $('cloud-save-toolbar').onclick=()=>$('cloud-save-menu').click();
-    void api('/api/auth/me').then(data=>{me=data;updateIdentity();}).catch(()=>{});
+    void api('/api/auth/me').then(data=>{me=data;updateIdentity();welcomeDemo();}).catch(()=>{});
     $('cloud-save-menu').onclick=async()=>{
       closeMenus();
       if(demo())return notice(demoNotice,true);
