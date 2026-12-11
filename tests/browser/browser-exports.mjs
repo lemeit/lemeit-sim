@@ -708,11 +708,13 @@ test('Barra por categorías, rótulo desde Proyecto y resultados acoplables a la
  const toolbar=page.getByRole('toolbar',{name:'Herramientas del proyecto y del diagrama'});
  assert.deepEqual(await toolbar.locator('.command-group').evaluateAll(groups=>groups.map(g=>g.getAttribute('aria-label'))),
    ['Archivo','Proyecto','Simulación','Diagrama','Vista','Portal']);
- for(const text of ['Insertar texto en el diagrama','Datos del rótulo','Encuadrar todo el proceso','Mostrar cuadrícula','Abrir diagrama en otra ventana','Pantalla completa']){
+ for(const text of ['Insertar texto en el diagrama','Ficha del proyecto','Encuadrar todo el proceso','Mostrar cuadrícula','Abrir diagrama en otra ventana','Pantalla completa']){
    assert.equal(await toolbar.getByRole('button',{name:text,exact:true}).locator('svg').count(),1);
  }
  await page.locator('#project-edit-menu summary').click();
- await page.getByRole('button',{name:'Datos del rótulo…',exact:true}).click();
+ await page.getByRole('button',{name:'Ficha del proyecto…',exact:true}).click();
+ assert.equal(await page.locator('#project-section-activity').isVisible(),true);
+ await page.locator('#project-tab-report').click();
  assert.equal(await page.locator('#project-section-report').isVisible(),true);
  await page.keyboard.press('Escape');
  await page.locator('#diagram-menu summary').click();
@@ -934,6 +936,11 @@ test('Explorador contextual: el lienzo permanece fijo al avanzar y ampliar detal
  const panel=page.locator('#process-explorer-panel'),next=page.locator('#process-explorer-next'),controls=page.locator('.diagram-toolbar .explorer-inline-controls');
  assert.equal(await controls.isVisible(),true);
  assert.equal(await page.locator('#canvas-wrap > #process-explorer-panel').count(),1);
+ // Cada ícono queda dentro de su botón: la cruz de Cerrar y los controles de reproducción.
+ for(const id of ['process-explorer-close','process-explorer-back','process-explorer-play','process-explorer-stop','process-explorer-next']){
+   const inside=await page.locator('#'+id).evaluate(button=>{const b=button.getBoundingClientRect(),i=button.querySelector('svg').getBoundingClientRect();return i.width>0&&i.left>=b.left&&i.right<=b.right&&i.top>=b.top&&i.bottom<=b.bottom&&Math.abs((i.top+i.bottom)/2-(b.top+b.bottom)/2)<1.5;});
+   assert.ok(inside,id+' muestra su ícono centrado dentro del botón');
+ }
  const measure=()=>page.evaluate(()=>{
    const p=document.querySelector('#process-explorer-panel').getBoundingClientRect();
    const c=document.querySelector('#canvas-wrap').getBoundingClientRect();
@@ -1554,7 +1561,7 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   await page.locator('#theme-toggle').click();
   for (const width of [1280,1422]){
     await page.setViewportSize({width,height:800});
-    for(const target of ['#calculate-button','#process-explorer-open','#simple-new','#simple-compounds','#workspace-view','#tools-menu > summary','#help-menu > summary']){
+    for(const target of ['#calculate-button','#process-explorer-open','#project-title','#simple-compounds','#workspace-view','#tools-menu > summary','#help-menu > summary']){
       const control=await page.locator(target).boundingBox();
       assert(control.x>=0&&control.x+control.width<=width,target+' queda dentro de la pantalla');
     }
@@ -1707,7 +1714,13 @@ test('Simple: Herramientas abre Balances después de calcular y la barra arma un
   assert(await dialog.isVisible());
   assert.equal(await dialog.locator('#compounds-model-select').inputValue(),await page.locator('#model-select').inputValue());
   await dialog.getByRole('button',{name:'Listo',exact:true}).click();
-  assert(await page.locator('#simple-new').isEnabled());
+  assert.equal(await page.locator('#simple-new').count(),0,'Nuevo proyecto queda en Archivo');
+  assert(await page.locator('#project-title').isVisible(),'el nombre del proyecto se ve en la barra de Simple');
+  assert.equal(await page.locator('#diagram #canvas-grid-pattern').count(),0);
+  await page.locator('#tools-menu > summary').click();
+  await page.locator('#tools-grid').click();
+  assert.equal(await page.locator('#tools-grid').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#diagram #canvas-grid-pattern').count(),1);
 });
 
 test('La ventana de Gráficas se mueve y redimensiona en Vista Simple',async t=>{
@@ -1967,7 +1980,7 @@ test('Modo Simple: Ayuda cierra los menús después de Herramientas, Acerca de l
   assert.deepEqual(order,['file-menu','examples-menu','tools-menu','help-menu']);
   await page.locator('#tools-menu > summary').click();
   const tools=await page.locator('#tools-menu .menu-panel :is(button)').evaluateAll(items=>items.filter(item=>item.offsetParent).map(item=>item.textContent.trim()));
-  assert.deepEqual(tools,['Gráficas','Balances y corrientes','Diagnóstico del proyecto…']);
+  assert.deepEqual(tools,['Gráficas','Balances y corrientes','Diagnóstico del proyecto…','Mostrar cuadrícula']);
   await page.locator('#diagnostics-button').click();
   assert(await page.locator('#diagnostics-dialog').isVisible(),'Diagnóstico se abre desde Herramientas en Simple');
   await page.keyboard.press('Escape');

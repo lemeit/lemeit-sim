@@ -1885,6 +1885,13 @@
    "resumen": "Menú Herramientas también en modo Simple. Reúne Gráficas, Balances y corrientes y Diagnóstico del proyecto…, que salen de la barra y de Ayuda.…"
   },
   {
+   "id": "0.72.0",
+   "rama": "online",
+   "fecha": "2026-12-10",
+   "padre": "0.71.0",
+   "resumen": "Ficha del proyecto, sin botones repetidos (Avanzado). «Editar proyecto» y «Rótulo» abrían la misma ventana; ahora hay un solo botón Ficha del…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
