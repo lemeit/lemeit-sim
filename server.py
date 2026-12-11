@@ -3,7 +3,7 @@ import argparse
 from column import ColumnError, column_values, is_rigorous, is_shortcut, read_rigorous, read_summary, reload_with_patches, rigorous_patch, validate_rigorous, validate_shortcut
 from reactor import KINETIC_TYPES, ReactorError, apply_patches, is_kinetic, reaction_patch, read_kinetic, reactor_patch, validate_kinetic
 from adjust import AdjustError, is_adjust, solve_adjusts, split_adjusts, validate_adjusts
-from evaporator import EvaporatorError, heater_properties as evaporator_heater, internal_names as evaporator_parts, is_evaporator, needs_passes as evaporator_needs_passes, solve_concentration as solve_evaporators, summary as evaporator_summary, tighten_flash, validate_evaporator, valve_properties as evaporator_valve
+from evaporator import EvaporatorError, heater_properties as evaporator_heater, internal_names as evaporator_parts, is_evaporator, needs_passes as evaporator_needs_passes, solve_concentration as solve_evaporators, summary as evaporator_summary, tighten_flash, validate_dilution, validate_evaporator, valve_properties as evaporator_valve
 from dynamic_tank_mcp import capabilities as dynamic_capabilities, run_tank as run_real_tank, DynamicInputError
 import hmac
 import json
@@ -434,6 +434,10 @@ def validate_graph(graph, catalog):
                 except ColumnError as error: raise InputError(str(error)) from error
             if kind == 'Mixer' and node.get('pressure_mode') is not None and node['pressure_mode'] not in MIXER_PRESSURE:
                 raise InputError(f'{name}: presión de salida del mezclador inválida.')
+            if kind == 'Mixer' and node.get('dilute_with') is not None:
+                if not isinstance(node['dilute_with'], str): raise InputError(f'{name}: agua de dilución inválida.')
+                try: validate_dilution(node, graph, compounds)
+                except EvaporatorError as error: raise InputError(str(error)) from error
             if kind == 'Separator' and (len(ins) != 1 or len(outs) != 2):
                 raise InputError(f'{name}: conectá una entrada, salida de vapor (1) y salida de líquido (2).')
             if kind == 'Evaporator':

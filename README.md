@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![SimProX Online 0.76.2](https://img.shields.io/badge/online-0.76.2-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
+[![SimProX Online 0.77.0](https://img.shields.io/badge/online-0.77.0-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -34,12 +34,12 @@ SimProX tiene **dos niveles de uso** sobre el mismo proyecto y el mismo motor DW
 | Calentador y enfriador | Temperatura de salida | Calor, variación de temperatura o fracción de vapor de salida; caída de presión |
 | Válvula | Presión de salida | Caída de presión o Kv con apertura |
 | Divisor | Fracción hacia la salida 1 | Caudal másico o caudal molar de una salida |
-| Mezclador | La menor presión de las entradas | Presión de salida mínima, promedio o máxima |
+| Mezclador | La menor presión de las entradas; dilución hasta una concentración de salida (calcula el agua) | Presión de salida mínima, promedio o máxima |
 | Bomba | Presión de salida y eficiencia | Aumento de presión o potencia; corriente de energía opcional (potencia de eje) |
 | Compresor | Presión de salida y eficiencia isentrópica | Aumento, relación de presiones o potencia; camino politrópico; corriente de energía |
 | Expansor | Presión de salida y eficiencia isentrópica | Caída de presión o potencia generada; corriente de energía |
 | Intercambiador | Calor intercambiado | Temperatura de salida caliente o fría, o área y U; sentido del flujo y caída por lado |
-| Evaporador | Presión de operación y concentración final de sólidos | Calor entregado o temperatura de operación |
+| Evaporador | Presión de operación y concentración final de sólidos o agua evaporada | Calor entregado o temperatura de operación |
 | Reactores (conversión y equilibrio) | Temperatura de salida | Isotérmico o adiabático (solo conversión) y caída de presión |
 | Ajuste y Especificación | — | Bloques lógicos para despejar una variable de diseño o vincular dos variables |
 
@@ -56,7 +56,7 @@ Los proyectos guardados y la vista Simple no cambian: los modos avanzados son ca
 | Acceso | [sim.lemeit.ar/online](https://sim.lemeit.ar/online) (el simulador; [sim.lemeit.ar](https://sim.lemeit.ar) es la portada y las descargas) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.76.2 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
+| Estado | SimProX Online 0.77.0 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
@@ -170,6 +170,7 @@ original y sugerencias orientativas, que no prueban su causa.
 | 0.67.0 | Advertencias de bomba sin caudal o alimentada con vapor (todos los procesos, ambos modos) | — |
 | 0.69.0 | Ejemplos de CSTR y PFR que reproducen casos publicados con DWSIM (FOSSEE, IIT Bombay), con comparación contra la fuente | 26, 27 |
 | 0.69.1 | El aviso de bomba también se ve en Explorar proceso; el error de DWSIM por bomba con solo vapor se muestra en español y sobre el equipo | — |
+| 0.77.0 | Evaporador por agua evaporada; dilución en el mezclador hasta una concentración de salida; sólidos disueltos en las corrientes | — |
 | 0.76.2 | Qc apunta al condensador y Qr al hervidor en el diagrama de las columnas | 21, 22 |
 | 0.76.1 | La hora de demo se cuenta por conexión: salir y volver a entrar continúa la misma hora, que se renueva al día siguiente | — |
 | 0.76.0 | Evaporador de simple efecto (concentración final, calor o temperatura) con elevación del punto de ebullición; fluidos agua de mar, agua y azúcar y salmuera de NaCl | 28, 29 |
