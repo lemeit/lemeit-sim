@@ -1892,6 +1892,13 @@
    "resumen": "Ficha del proyecto, sin botones repetidos (Avanzado). «Editar proyecto» y «Rótulo» abrían la misma ventana; ahora hay un solo botón Ficha del…"
   },
   {
+   "id": "0.73.0",
+   "rama": "online",
+   "fecha": "2026-12-11",
+   "padre": "0.72.0",
+   "resumen": "Nuevo proyecto guiado (Simple). En lugar del buscador de 1620 compuestos y la lista de 18 modelos, la ventana pregunta «¿Con qué fluido vas a…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

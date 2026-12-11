@@ -1028,6 +1028,32 @@ test('Catálogo: acceso a nombres posteriores a C y carga paginada',async t=>{
  assert.equal(await list.locator('[data-new-add="Water"]').count(),1);
  assert.match(await page.locator('#new-component-count').textContent(),/compuestos disponibles/);
 });
+test('Simple guiado: nuevo proyecto con fluido tipo y cambio de fluido en Compuestos y modelo',async t=>{
+ const page=await browserPage(t,result,undefined,'simple');
+ await page.locator('#file-menu>summary').click();
+ await page.locator('#new-project-button').click();
+ const dialog=page.locator('#new-project-dialog');
+ assert.equal(await dialog.getAttribute('data-fluid'),'agua','Agua viene elegida');
+ assert.equal(await page.locator('#new-catalog').isVisible(),false,'El catálogo no se muestra en Simple');
+ assert.equal(await page.locator('#create-project').isEnabled(),true);
+ await dialog.locator('[data-fluid-choice="otro"]').click();
+ assert.equal(await page.locator('#new-catalog').isVisible(),true,'«Otro…» muestra el catálogo y el modelo');
+ assert.equal(await page.locator('#create-project').isEnabled(),false);
+ await dialog.locator('[data-fluid-choice="agua-etanol"]').click();
+ await page.locator('#create-project').click();
+ assert.deepEqual(JSON.parse(await page.evaluate(()=>JSON.stringify({c:graph.compounds,m:graph.model}))),{c:['Water','Ethanol'],m:'NRTL'});
+ await page.locator('#simple-compounds').click();
+ assert.match(await page.locator('#fluid-current').textContent(),/Agua y etanol/);
+ assert.equal(await page.locator('#compounds-catalog').isVisible(),false);
+ await page.locator('#fluid-options [data-fluid-choice="aire"]').click();
+ assert.deepEqual(JSON.parse(await page.evaluate(()=>JSON.stringify({c:graph.compounds,m:graph.model}))),{c:['Nitrogen','Oxygen'],m:'Peng-Robinson (PR)'});
+ await page.locator('#compounds-dialog .dialog-done').click();
+ await page.keyboard.press('Alt+Shift+V');
+ await page.locator('#file-menu>summary').click();
+ await page.locator('#new-project-button').click();
+ assert.equal(await page.locator('#new-fluid').isVisible(),false,'Avanzado no muestra los fluidos tipo');
+ assert.equal(await page.locator('#new-catalog').isVisible(),true);
+});
 test('Los divisores de panel son descubribles sin desplazar su mecanismo',async t=>{
  const page=await browserPage(t);
  await openProject(page,example);
