@@ -9,8 +9,6 @@
   const toolbarHome = document.createComment('command-bar');
   toolbar.before(toolbarHome);
   const headerActions = document.querySelector('.header-actions');
-  const helpMenu = document.getElementById('help-menu');
-  const menusHome = helpMenu.parentElement;
   const query = new URLSearchParams(location.search);
   const announceView = () => document.dispatchEvent(new Event('simprox-view'));
   function apply(view) {
@@ -25,8 +23,8 @@
     selector.setAttribute('aria-checked', String(complete));
     selector.setAttribute('aria-label', complete ? 'Modo avanzado activado' : 'Modo simple activado');
     selector.title = complete ? 'Pasar a modo simple (Alt + Mayús + V)' : 'Pasar a modo avanzado (Alt + Mayús + V)';
-    if (view === 'simple') { headerActions.before(toolbar); headerActions.append(helpMenu); }
-    else { toolbarHome.after(toolbar); menusHome.append(helpMenu); }
+    if (view === 'simple') headerActions.before(toolbar);
+    else toolbarHome.after(toolbar);
     document.querySelectorAll('.app-menu[open]').forEach(menu => { menu.open = false; });
     announceView();
   }
@@ -50,6 +48,25 @@
     announceView();
   }
   balances.addEventListener('click', () => showBalances(!body.classList.contains('simple-balances')));
+  // Herramientas → Balances: en Simple usa el mismo panel que antes abría la barra;
+  // en Avanzado muestra u oculta el panel de balances como Ver → Paneles.
+  const toolsBalances = document.getElementById('tools-balances');
+  const syncToolsBalances = () => {
+    const simple = body.dataset.workspaceView === 'simple';
+    toolsBalances.disabled = simple && balances.disabled;
+    const open = simple ? body.classList.contains('simple-balances') : !document.getElementById('results-panel').hidden;
+    toolsBalances.setAttribute('aria-pressed', String(open));
+  };
+  toolsBalances.addEventListener('click', () => {
+    if (body.dataset.workspaceView === 'simple') { if (!balances.disabled) balances.click(); }
+    else document.getElementById('view-results').click();
+    document.querySelectorAll('.app-menu[open]').forEach(menu => { menu.open = false; });
+    syncToolsBalances();
+  });
+  new MutationObserver(syncToolsBalances).observe(balances, { attributes: true, attributeFilter: ['disabled', 'aria-pressed'] });
+  new MutationObserver(syncToolsBalances).observe(document.getElementById('results-panel'), { attributes: true, attributeFilter: ['hidden'] });
+  document.addEventListener('simprox-view', syncToolsBalances);
+  syncToolsBalances();
   document.getElementById('results-close').addEventListener('click', () => {
     if (body.dataset.workspaceView === 'simple') showBalances(false);
   });

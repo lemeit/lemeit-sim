@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![SimProX Online 0.70.1](https://img.shields.io/badge/online-0.70.1-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
+[![SimProX Online 0.71.0](https://img.shields.io/badge/online-0.71.0-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -44,7 +44,7 @@ SimProX tiene **dos niveles de uso** sobre el mismo proyecto y el mismo motor DW
 
 En los dos modos, SimProX advierte cuando una bomba recibe una corriente sin caudal o con vapor (fracción molar de vapor de DWSIM mayor que cero): el aviso aparece en Balances, en el inspector, en Explorar proceso y sobre el símbolo, con la sugerencia de enfriar o condensar antes de bombear. Si la entrada es todo vapor, DWSIM no resuelve el proceso: el error se muestra en español y el mismo aviso aparece sobre la bomba. Compresor y expansor avisan si su entrada no tiene caudal.
 
-Todos los errores y advertencias se muestran en español, con el mismo formato en los dos modos: aviso superior, Balances, panel del equipo y un «!» rojo sobre el símbolo del equipo que falló. Los mensajes que DWSIM devuelve en inglés se traducen desde un catálogo central (`site/engine-messages.js`, ver [docs/mensajes.md](docs/mensajes.md)); si alguno todavía no está traducido, se muestra marcado como «mensaje del motor» y el original queda en Diagnóstico. Si el cálculo falla, el aviso trae el enlace «Ver detalle», que abre Diagnóstico en los dos modos; también está en Ayuda → Diagnóstico del proyecto.
+Todos los errores y advertencias se muestran en español, con el mismo formato en los dos modos: aviso superior, Balances, panel del equipo y un «!» rojo sobre el símbolo del equipo que falló. Los mensajes que DWSIM devuelve en inglés se traducen desde un catálogo central (`site/engine-messages.js`, ver [docs/mensajes.md](docs/mensajes.md)); si alguno todavía no está traducido, se muestra marcado como «mensaje del motor» y el original queda en Diagnóstico. Si el cálculo falla, el aviso trae el enlace «Ver detalle», que abre Diagnóstico en los dos modos; también está en Herramientas → Diagnóstico del proyecto, en los dos modos.
 
 Los proyectos guardados y la vista Simple no cambian: los modos avanzados son campos opcionales y un equipo que los usa se calcula igual en Simple, con el aviso «Este equipo usa opciones avanzadas». Todos se comprobaron con el motor DWSIM real (`docs/inventario-equipos-dwsim.md`). El separador flash con temperatura o presión especificadas y las columnas quedan pendientes.
 
@@ -55,7 +55,7 @@ Los proyectos guardados y la vista Simple no cambian: los modos avanzados son ca
 | Acceso | [sim.lemeit.ar/online](https://sim.lemeit.ar/online) (el simulador; [sim.lemeit.ar](https://sim.lemeit.ar) es la portada y las descargas) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.70.1 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.6 (Debian y Windows). |
+| Estado | SimProX Online 0.71.0 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.6 (Debian y Windows). |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
@@ -169,6 +169,7 @@ original y sugerencias orientativas, que no prueban su causa.
 | 0.67.0 | Advertencias de bomba sin caudal o alimentada con vapor (todos los procesos, ambos modos) | — |
 | 0.69.0 | Ejemplos de CSTR y PFR que reproducen casos publicados con DWSIM (FOSSEE, IIT Bombay), con comparación contra la fuente | 26, 27 |
 | 0.69.1 | El aviso de bomba también se ve en Explorar proceso; el error de DWSIM por bomba con solo vapor se muestra en español y sobre el equipo | — |
+| 0.71.0 | Modo Simple: menú Herramientas con Gráficas, Balances y Diagnóstico; Ayuda al final; la barra centra Calcular y Explorar proceso y suma Nuevo proyecto y Compuestos y modelo | — |
 | 0.70.1 | El aviso de error trae «Ver detalle», que abre Diagnóstico también en modo Simple; Diagnóstico se suma a Ayuda; rangos con coma decimal y la temperatura mínima explicada con el cero absoluto | — |
 | 0.70.0 | Errores y advertencias del simulador en español y con formato homogéneo (catálogo central de mensajes de DWSIM, gateway y navegador, con respaldo «mensaje del motor») | — |
 | 0.68.0 | Ejemplos separados de CSTR (segundo orden) y PFR (primer orden) con datos de los tutoriales de DWSIM; el reactor de polimerización sale de la paleta (implementación futura) | 24, 25 |
