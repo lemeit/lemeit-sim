@@ -36,3 +36,20 @@ test('Simple: catálogo y modelo se ocultan salvo con «Otro…»; Avanzado no c
   assert.match(css,/#new-project-dialog:not\(\[data-fluid="otro"\]\) #new-catalog/);
   assert.match(css,/#compounds-dialog:not\(\[data-fluid="otro"\]\) #compounds-catalog/);
 });
+
+const app=readFileSync(new URL('../../../site/app.js',import.meta.url),'utf8');
+const column=readFileSync(new URL('../../../site/column-shortcut.js',import.meta.url),'utf8');
+test('Simple: biblioteca con equipos básicos; columnas rigurosas, reactores, intercambiador y expansor quedan en Avanzado',()=>{
+  const block=app.slice(app.indexOf('const SIMPLE_EQUIPMENT_GROUPS'),app.indexOf('const equipmentGroups'));
+  for(const type of ['Mixer','Splitter','Separator','Tank','Heater','Cooler','Pump','Valve','Compressor','ShortcutColumn'])assert.match(block,new RegExp(`'${type}'`),type);
+  for(const type of ['RigorousColumn','AbsorptionColumn','ConversionReactor','EquilibriumReactor','CSTR','PFR','HeatExchanger','Expander','ReliefValve'])assert.doesNotMatch(block,new RegExp(`'${type}'`),type);
+  assert.match(app,/SIMPLE_STREAM_GROUPS=\[\['Corrientes',\['MaterialStream'\]\]\]/);
+  assert.match(app,/objectButtons\(\[\.\.\.streamGroups\(\),\.\.\.equipmentGroups\(\)\]\)/);
+});
+test('Simple: fichas sin tamaño del símbolo, corriente con temperatura, presión y caudal, y unidades de clase',()=>{
+  assert.match(app,/if\(!isStream\(n\)&&isAdvancedView\(\)\)html\+=`<p class="inspector-section">DISEÑO/);
+  assert.match(app,/\['temperature_C','pressure_kPa','mass_flow'\]\.map\(key=>streamField\(n,key\)\)/);
+  assert.match(app,/SIMPLE_UNITS=\[\['°C','K'\],\['kPa','bar','atm'\],\['kg\/s','kg\/h'\]/);
+  assert.match(app,/group\.includes\(u\)\|\|u===unit/,'conserva la unidad que ya usa el proyecto');
+  assert.match(column,/if \(simple && !custom\)/);
+});

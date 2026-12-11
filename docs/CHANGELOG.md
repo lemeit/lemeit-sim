@@ -3,7 +3,9 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
-**Portal · revisión 50.** Novedad de Online 0.75.0: acceso de demo desde la portada.
+**Portal · revisión 51.** Novedad de Online 0.75.0: acceso de demo desde la portada.
+
+**Portal · revisión 50.** Novedad de Online 0.74.0 sobre el modo Simple con lo esencial.
 
 **Portal · revisión 49.** Novedad de Online 0.73.0 sobre el modo Simple guiado.
 
@@ -121,6 +123,14 @@ El motor DWSIM conserva su propio número de versión.
 - **Cuota propia.** 6 cálculos por minuto por sesión de demo y 120 por hora entre todas las demos juntas, aparte de las cuotas de clase. La sesión es firmada y no ocupa filas en la base; no hay datos que limpiar. La variable `SIM_DEMO=off` del Worker la apaga y corta las sesiones abiertas sin publicar otra versión.
 - El nombre de usuario `demo` queda reservado: no se puede asignar a una clase ni a una cuenta.
 - Sin cambios en el gateway ni migraciones de base.
+
+## 0.74.0 — 2026-12-11
+
+- **Biblioteca de Simple con los equipos básicos.** Se agrupan por acción: **Corriente de materia**; **Mezclar y separar** (mezclador, divisor, separador flash, tanque); **Calentar y enfriar** (calentador, enfriador); **Cambiar la presión** (bomba, válvula, compresor) y **Destilar** (columna shortcut). Columna rigurosa, columna de absorción, intercambiador, expansor, válvula de seguridad, reactores y corriente de energía quedan en Avanzado. Un proyecto o ejemplo que ya los tiene se abre, se edita y se calcula igual en Simple.
+- **Fichas con lo imprescindible (Simple).** Sin «Tamaño del símbolo». La corriente de alimentación pide temperatura, presión y caudal másico, sin especificación flash ni base del caudal; si una corriente ya usa otra especificación, muestra todos sus campos. Las unidades se reducen a las de clase (°C y K; kPa, bar y atm; kg/s y kg/h), y se conserva la que ya use el proyecto.
+- **Columna shortcut con lo mínimo (Simple).** Claves, separación deseada y reflujo; condensador total y 1 atm en toda la columna. Si el proyecto fija otras presiones o un condensador parcial, los campos se muestran.
+- **Cuadrícula en el panel del diagrama (Simple).** El botón **Cuadrícula** de la cabecera del diagrama la muestra u oculta; sale de Herramientas.
+- Avanzado no cambia. Sin cambios en el gateway.
 
 ## 0.73.0 — 2026-12-11
 
