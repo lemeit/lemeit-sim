@@ -1,11 +1,11 @@
-"""Contrato del evaporador (0.76.0). tools/probe_evaporador.py grabó los resultados del motor real que se reproducen acá."""
+"""Contrato del evaporador (0.76.0) y de la dilución en el mezclador (0.77.0). tools/probe_evaporador.py grabó los resultados del motor real que se reproducen acá."""
 import copy, json, math, unittest
 from pathlib import Path
-from evaporator import EvaporatorError, required_vapor_fraction, saturation_temperature_C, tighten_flash
+from evaporator import EvaporatorError, dilution_flow, evaporated_vapor_fraction, required_vapor_fraction, saturation_temperature_C, tighten_flash
 from server import InputError, ports, simulate, validate_graph
 
 ROOT = Path(__file__).resolve().parents[3]
-RECORDED = json.loads((ROOT / 'docs/validation/evaporator-0.76.0-debian.json').read_text(encoding='utf-8'))['cases']
+RECORDED = json.loads((ROOT / 'docs/validation/evaporator-0.77.0-debian.json').read_text(encoding='utf-8'))['cases']
 CATALOG = {'compounds': ['Water', 'Salt', 'Sucrose', 'Sodium Chloride', 'Ethanol'], 'models': ['NRTL', 'Seawater IAPWS-08'], 'engine': 'DWSIM 10.2.15'}
 XML = '<Flowsheet><FlashSettings><Setting Name="PHFlash_External_Loop_Tolerance" Value="0.0001" /><Setting Name="PHFlash_Internal_Loop_Tolerance" Value="0.0001" /><Setting Name="PTFlash_External_Loop_Tolerance" Value="0.0001" /><Setting Name="PTFlash_Internal_Loop_Tolerance" Value="0.0001" /></FlashSettings></Flowsheet>'
 
@@ -116,6 +116,51 @@ class EvaporatorContract(unittest.TestCase):
         for stream in engine.result['streams'].values():
             for phase in stream['phases']: phase['compounds']['Salt'] = phase['compounds'].pop('Sucrose')
         with self.assertRaisesRegex(InputError, 'vale hasta 12 %'): simulate(engine, g)
+
+
+    def test_evaporated_water_mode(self):
+        g = RECORDED['sugar_vacuum_evaporated_075']['graph']; validate_graph(g, CATALOG)
+        engine = Stub('sugar_vacuum_evaporated_075'); result = simulate(engine, g)
+        heater = engine.sets('EV-1 · Evaporador al vacío · calentador')
+        self.assertEqual(heater[0]['OutletVaporFraction'], 0.0)
+        self.assertEqual(heater[-1]['CalcMode'], 'OutletVaporFraction')
+        e = result['equipment']['evap']['evaporator']
+        self.assertAlmostEqual(e['vapor_kg_s'], 0.75, places=6)
+        self.assertAlmostEqual(e['concentrate_solids_pct'], 60, places=4)
+        bad = copy.deepcopy(g); bad['nodes'][1].pop('evaporated_kg_s')
+        with self.assertRaisesRegex(InputError, 'agua evaporada'): validate_graph(bad, CATALOG)
+        feed = RECORDED['sugar_vacuum_evaporated_075']['result']['streams']['feed']
+        with self.assertRaisesRegex(EvaporatorError, 'trae 0.85 kg/s de agua'): evaporated_vapor_fraction(feed, 0.9, 'EV')
+
+    def test_dilution_solves_water_flow(self):
+        g = RECORDED['syrup_dilution_20pct']['graph']; validate_graph(g, CATALOG)
+        engine = Stub('syrup_dilution_20pct'); result = simulate(engine, g)
+        d = result['equipment']['mix']['dilution']
+        self.assertAlmostEqual(d['water_kg_s'], 2.0, places=6)
+        self.assertAlmostEqual(d['outlet_solids_pct'], 20, places=6)
+        self.assertEqual(d['diluent_id'], 'water')
+        water = [kw for t, kw in engine.calls if t == 'dwsim_stream_add_material' and kw.get('name') == 'F2 · Agua']
+        self.assertAlmostEqual(water[-1]['mass_flow_kg_s'], 2.0, places=6)
+        self.assertEqual(g['nodes'][1]['mass_flow'], 1)  # el proyecto del usuario no cambia
+
+    def test_dilution_after_evaporator(self):
+        g = RECORDED['evaporate_then_dilute']['graph']
+        result = simulate(Stub('evaporate_then_dilute'), g)
+        self.assertAlmostEqual(result['equipment']['mix']['dilution']['water_kg_s'], 0.125, places=6)
+        self.assertAlmostEqual(result['equipment']['evap']['evaporator']['concentrate_solids_pct'], 60, places=4)
+
+    def test_dilution_validation(self):
+        base = RECORDED['syrup_dilution_20pct']['graph']
+        for change, message in ((lambda g: g['nodes'][2].pop('dilute_pct'), 'concentración de salida'),
+                                (lambda g: g['nodes'][2].update(dilute_with='out'), 'alimentación conectada'),
+                                (lambda g: g['nodes'][2].update(dilute_with=5), 'inválida'),
+                                (lambda g: g.update(edges=[e for e in g['edges'] if e['from'] != 'conc'], nodes=[n for n in g['nodes'] if n['id'] != 'conc']), 'otra entrada')):
+            with self.subTest(message=message):
+                g = copy.deepcopy(base); change(g)
+                with self.assertRaisesRegex(InputError, message): validate_graph(g, CATALOG)
+        streams = RECORDED['syrup_dilution_20pct']['result']['streams']
+        node = dict(base['nodes'][2], dilute_pct=70)
+        with self.assertRaisesRegex(EvaporatorError, 'debe quedar entre'): dilution_flow(node, base, streams)
 
 
 if __name__ == '__main__':

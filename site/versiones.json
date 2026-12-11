@@ -1934,10 +1934,17 @@
    "resumen": "Qc y Qr en su lugar. En el diagrama de las columnas (shortcut y rigurosa, en Simple y en Avanzado) cada carga térmica tiene su propio globo: Qc…"
   },
   {
-   "id": "0.76.3",
+   "id": "0.77.0",
    "rama": "online",
    "fecha": "2026-12-11",
    "padre": "0.76.2",
+   "resumen": "Evaporador por agua evaporada. Además de la concentración final, el evaporador se puede especificar por el agua evaporada (kg/s); las dos opciones…"
+  },
+  {
+   "id": "0.77.1",
+   "rama": "online",
+   "fecha": "2026-12-11",
+   "padre": "0.77.0",
    "resumen": "Ingreso más simple. La página de ingreso pide solo usuario y clave («Usá el usuario y la clave que te dio tu docente»). Debajo, separado, un botón…"
   },
   {

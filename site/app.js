@@ -547,8 +547,8 @@ function field(key,label,unit,value,options={}){
 const isAdvancedView=()=>document.body?.dataset?.workspaceView==='complete';
 const advancedSection=(title,body)=>`<details class="advanced-section" open><summary>${esc(title)} · avanzado</summary>${body}</details>`;
 const advancedNote=()=>'<p class="mini advanced-note">Este equipo usa opciones avanzadas. Pasá a «Avanzado» para verlas o editarlas.</p>';
-const ADVANCED_SELECTS=['calc_mode','split_mode','pressure_mode','process_path','flow_dir','thermal_mode'];
-const usesAdvanced=n=>(isReactor(n)&&((n.thermal_mode&&n.thermal_mode!=='temperature')||n.pressure_drop_kPa>0))||(['Pump','Compressor','Expander'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='outlet_pressure')||n.process_path==='polytropic'))||(n.type==='HeatExchanger'&&((n.calc_mode&&n.calc_mode!=='duty')||n.hot_dp_kPa>0||n.cold_dp_kPa>0))||(['Heater','Cooler'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='temperature')||n.pressure_drop_kPa>0))||(n.type==='Valve'&&n.calc_mode&&n.calc_mode!=='outlet_pressure')||(n.type==='Splitter'&&n.split_mode&&n.split_mode!=='ratio')||(n.type==='Mixer'&&!!n.pressure_mode)||(n.type==='Evaporator'&&(n.calc_mode||'concentration')!=='concentration');
+const ADVANCED_SELECTS=['dilute_with','calc_mode','split_mode','pressure_mode','process_path','flow_dir','thermal_mode'];
+const usesAdvanced=n=>(isReactor(n)&&((n.thermal_mode&&n.thermal_mode!=='temperature')||n.pressure_drop_kPa>0))||(['Pump','Compressor','Expander'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='outlet_pressure')||n.process_path==='polytropic'))||(n.type==='HeatExchanger'&&((n.calc_mode&&n.calc_mode!=='duty')||n.hot_dp_kPa>0||n.cold_dp_kPa>0))||(['Heater','Cooler'].includes(n.type)&&((n.calc_mode&&n.calc_mode!=='temperature')||n.pressure_drop_kPa>0))||(n.type==='Valve'&&n.calc_mode&&n.calc_mode!=='outlet_pressure')||(n.type==='Splitter'&&n.split_mode&&n.split_mode!=='ratio')||(n.type==='Mixer'&&!!n.pressure_mode)||SimEvaporator.usesAdvanced(n);
 function heaterAdvanced(n){
   const heater=n.type==='Heater',mode=n.calc_mode||'temperature';
   let body=selectField('calc_mode','Modo de cálculo',[['temperature','Temperatura de salida'],['duty',heater?'Calor agregado':'Calor retirado'],['delta_t',heater?'Aumento de temperatura':'Descenso de temperatura'],['vapor_fraction','Fracción de vapor de salida']],mode);
@@ -616,6 +616,7 @@ function renderStreamInspector(n,r){
   const tab=streamTabs.get(n.id)||(dynamicResult?'results':'conditions'),feed=isFeed(n);
   let html=`<div class="stream-tabs" role="group" aria-label="Propiedades de la corriente">${[['conditions','Condiciones'],['composition','Composición'],['results','Resultados']].map(([key,label])=>`<button type="button" data-stream-tab="${key}" aria-pressed="${tab===key}">${label}</button>`).join('')}</div>`;
   if(tab==='conditions'){
+    html+=SimEvaporator.diluentNote(n,graph);
     const basic=!isAdvancedView()&&(n.flash_spec||'TP')==='TP'&&(n.flow_basis||'mass')==='mass';
     if(basic&&feed)html+='<p class="mini">Fijá temperatura, presión y caudal; la composición va en la pestaña de al lado. DWSIM calcula el resto.</p>'+['temperature_C','pressure_kPa','mass_flow'].map(key=>streamField(n,key)).join('');
     else if(basic)html+='<p class="inspector-description">Corriente calculada por el equipo de origen. Sus condiciones se consultan en Resultados.</p>';
@@ -642,7 +643,7 @@ function renderStreamInspector(n,r){
     if(!r)return html+'<p class="mini">Sin resultados vigentes. Ejecutá Calcular para obtener las propiedades reales de DWSIM.</p>';
     const mixture=r.phases?.find(p=>p.name==='Mixture')||r.phases?.[0];
     html+='<details class="stream-phase"><summary>Unidades de los resultados</summary>'+Object.keys(streamLabels).filter(k=>k!=='vapor_fraction').map(k=>selectField('unit:'+k,streamLabels[k],Object.keys(SimproxStreams.units[k]).map(u=>[u,u]),SimproxStreams.unit(n,k))).join('')+'</details>';
-    html+='<p class="inspector-section">ESTADO GLOBAL · CALCULADO POR DWSIM</p><div class="inspector-readings">'+streamReading(n,'temperature_C',r.temperature_K-273.15)+streamReading(n,'pressure_kPa',r.pressure_Pa/1000)+streamReading(n,'mass_flow',r.mass_flow_kg_s)+streamReading(n,'molar_flow',r.molar_flow_mol_s)+streamReading(n,'vapor_fraction',r.phases?.find(p=>p.name==='Vapor')?.fraction??0)+streamReading(n,'enthalpy_kJ_kg',mixture?.enthalpy_kJ_kg)+streamReading(n,'entropy_kJ_kgK',mixture?.entropy_kJ_kgK)+`<div class="reading-row"><span>Densidad</span><b>${Number.isFinite(mixture?.density_kg_m3)&&mixture.density_kg_m3>0?shown('density_kg_m3',mixture.density_kg_m3,n,5):'—'}</b></div>`+`<div class="reading-row"><span>Caudal volumétrico</span><b>${mixture?.density_kg_m3>0?shown('volume_flow',r.mass_flow_kg_s/mixture.density_kg_m3,n,6):'—'}</b></div></div>`;
+    html+='<p class="inspector-section">ESTADO GLOBAL · CALCULADO POR DWSIM</p><div class="inspector-readings">'+streamReading(n,'temperature_C',r.temperature_K-273.15)+streamReading(n,'pressure_kPa',r.pressure_Pa/1000)+streamReading(n,'mass_flow',r.mass_flow_kg_s)+streamReading(n,'molar_flow',r.molar_flow_mol_s)+streamReading(n,'vapor_fraction',r.phases?.find(p=>p.name==='Vapor')?.fraction??0)+streamReading(n,'enthalpy_kJ_kg',mixture?.enthalpy_kJ_kg)+streamReading(n,'entropy_kJ_kgK',mixture?.entropy_kJ_kgK)+`<div class="reading-row"><span>Densidad</span><b>${Number.isFinite(mixture?.density_kg_m3)&&mixture.density_kg_m3>0?shown('density_kg_m3',mixture.density_kg_m3,n,5):'—'}</b></div>`+`<div class="reading-row"><span>Caudal volumétrico</span><b>${mixture?.density_kg_m3>0?shown('volume_flow',r.mass_flow_kg_s/mixture.density_kg_m3,n,6):'—'}</b></div>`+(()=>{const solids=SimEvaporator.solidsPct(graph,r);return solids===null?'':`<div class="reading-row" data-stream-solids><span>Sólidos disueltos</span><b>${fmt(solids,5)} %</b></div>`;})()+'</div>';
     html+='<p class="inspector-section">COMPOSICIÓN Y FASES</p><p class="mini">Fracción de fase en base molar. Líquido es el agregado de las fases líquidas: no se suma nuevamente a Líquido 1/2. Las fases ausentes se omiten. El conector puede devolver cero para propiedades no informadas.</p>';
     const names={Mixture:'Mezcla global',Vapor:'Vapor',Liquid:'Líquido total',OverallLiquid:'Líquido total',Liquid1:'Líquido 1',Liquid2:'Líquido 2',Aqueous:'Acuosa',Solid:'Sólido'};
     for(const phase of r.phases||[]){if(phase!==mixture&&!(phase.fraction>1e-10))continue;html+=`<details class="stream-phase" ${phase===mixture?'open':''}><summary>${esc(names[phase.name]||phase.name)}${phase===mixture?'':' · '+fmt(phase.fraction,6)+' mol/mol'}</summary>`;
@@ -685,7 +686,7 @@ function renderInspector(){
   if(n.type==='Valve')html+=`<p class="inspector-description">Válvula de expansión por estrangulamiento: presión absoluta de salida. La presión debe ser menor que la de entrada; DWSIM calcula temperatura y fases.</p>${(n.calc_mode||'outlet_pressure')==='outlet_pressure'||!isAdvancedView()?field('outlet_pressure_kPa','Presión de salida','kPa abs',n.outlet_pressure_kPa,{min:0.001}):''}`+(isAdvancedView()?valveAdvanced(n):usesAdvanced(n)?advancedNote():'');
   if(n.type==='Separator')html+='<p class="inspector-description">Separación de equilibrio vapor–líquido, sin reparto fijo. Puerto 1: vapor. Puerto 2: líquido. En la primera versión opera adiabáticamente con la alimentación ya acondicionada.</p>';
   if(n.type==='Splitter')html+=`<p class="inspector-description">Dos salidas con la misma composición. La fracción restante sale por el puerto 2.</p>${field('split','Fracción hacia salida 1','kg/kg',n.split,{min:0.000001})}<p class="mini">Salida 2: ${fmt(1-n.split,4)}</p>`+(isAdvancedView()?splitterAdvanced(n):usesAdvanced(n)?advancedNote():'');
-  if(n.type==='Mixer')html+='<p class="inspector-description">Mezcla adiabática, sin trabajo de eje. Admite hasta 3 entradas; la presión de salida es la menor de las entradas.</p><p class="mini">Σ ṁ<sub>e</sub> = ṁ<sub>s</sub><br>Σ (ṁ · h)<sub>e</sub> = (ṁ · h)<sub>s</sub></p>'+(isAdvancedView()?mixerAdvanced(n):usesAdvanced(n)?advancedNote():'');
+  if(n.type==='Mixer')html+='<p class="inspector-description">Mezcla adiabática, sin trabajo de eje. Admite hasta 3 entradas; la presión de salida es la menor de las entradas.</p><p class="mini">Σ ṁ<sub>e</sub> = ṁ<sub>s</sub><br>Σ (ṁ · h)<sub>e</sub> = (ṁ · h)<sub>s</sub></p>'+SimEvaporator.dilutionInspector(n,graph)+(isAdvancedView()?mixerAdvanced(n):usesAdvanced(n)?advancedNote():'');
   if(isReactor(n)){
     html+='<p class="inspector-description">Una reacción por reactor, con temperatura de salida especificada. Conectá las dos salidas: 1 vapor y 2 líquido. DWSIM comprueba el balance de elementos.</p>';
     html+=selectField('reactor-type','Modelo de reacción',[['ConversionReactor','Conversión especificada'],['EquilibriumReactor','Equilibrio químico']],n.type);
@@ -853,9 +854,10 @@ function renderResults(){
       ['Densidad','density_kg_m3',mixture?.density_kg_m3]
     ];
     const value=(key,number)=>Number.isFinite(number)?shown(key,number,null,resultDigits):'—';
+    const solids=SimEvaporator.solidsPct(graph,r);
     return `<details class="results-card stream-result">
       <summary><span>${esc(nodeById(id)?.name||r.name)}</span><strong>${value('mass_flow',r.mass_flow_kg_s)}</strong></summary>
-      <dl>${properties.map(([label,key,number])=>reading(label,value(key,number))).join('')}</dl>
+      <dl>${properties.map(([label,key,number])=>reading(label,value(key,number))).join('')}${solids===null?'':reading('Sólidos disueltos',fmt(solids,resultDigits)+' %','stream-solids')}</dl>
     </details>`;
   }).join('');
   const energyCards=graph.nodes.filter(n=>n.type==='EnergyStream').map(n=>{
@@ -1780,6 +1782,9 @@ function equipmentSpecificationIssues(node){
       break;
     case 'Evaporator':
       issues.push(...SimEvaporator.issues(node,graph.compounds));
+      break;
+    case 'Mixer':
+      issues.push(...SimEvaporator.dilutionIssues(node,graph));
       break;
     case 'Tank':
       requireNumber('volume_m3','el volumen útil en m³',0.000001,1000000);
