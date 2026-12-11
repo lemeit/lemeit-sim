@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![SimProX Online 0.72.0](https://img.shields.io/badge/online-0.72.0-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
+[![SimProX Online 0.73.0](https://img.shields.io/badge/online-0.73.0-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -26,7 +26,7 @@ El sol y la luna alternan **Lemeit claro** y **Lemeit oscuro**. El tema oscuro u
 
 SimProX tiene **dos niveles de uso** sobre el mismo proyecto y el mismo motor DWSIM. El interruptor **Simple | Avanzado** de la cabecera (o **Alt + Mayús + V**) cambia de nivel sin perder el proyecto, el zoom ni la corrida vigente. La guía completa, armada a partir de lo que el código muestra en cada modo, está en [docs/modos-simple-avanzado.md](docs/modos-simple-avanzado.md) y en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
 
-- **Simple** es el primer nivel, pensado para el aula y para empezar: menús Archivo, Ejemplos y Ayuda; barra con **＋ Equipos y corrientes**, **Calcular**, **Explorar**, **Balances** y **Gráficas**; letra y controles más grandes; Explorar pide predecir antes de mostrar el resultado; Gráficas exporta PNG. Cada equipo se especifica de una sola forma, la habitual.
+- **Simple** es el primer nivel, pensado para el aula y para empezar: menús Archivo, Ejemplos y Ayuda; barra con **＋ Equipos y corrientes**, **Calcular**, **Explorar**, **Balances** y **Gráficas**; un proyecto nuevo empieza eligiendo un fluido tipo (agua, agua y etanol, aire, benceno y tolueno o gas natural liviano) con el modelo termodinámico ya elegido, y «Otro…» abre el catálogo; letra y controles más grandes; Explorar pide predecir antes de mostrar el resultado; Gráficas exporta PNG. Cada equipo se especifica de una sola forma, la habitual.
 - **Avanzado** es el editor completo y agrega mucho más: menús Proyecto, Simulación, Diagrama, Ver y Herramientas; régimen **dinámico**; **bloques lógicos** Ajuste y Especificación; **modos de especificación** y caídas de presión en los equipos; **corriente de energía** en bomba, compresor y expansor; opciones de Gráficas (fuentes de datos, importar datos, modelo físico, reproducción, SVG, JPG y CSV); ficha, rótulo y reporte PDF; calculadora de unidades, estado de motores y diagnóstico; paneles acoplables y temas extra.
 
 | Equipo | Simple | Avanzado agrega |
@@ -55,7 +55,7 @@ Los proyectos guardados y la vista Simple no cambian: los modos avanzados son ca
 | Acceso | [sim.lemeit.ar/online](https://sim.lemeit.ar/online) (el simulador; [sim.lemeit.ar](https://sim.lemeit.ar) es la portada y las descargas) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.72.0 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
+| Estado | SimProX Online 0.73.0 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
@@ -169,6 +169,7 @@ original y sugerencias orientativas, que no prueban su causa.
 | 0.67.0 | Advertencias de bomba sin caudal o alimentada con vapor (todos los procesos, ambos modos) | — |
 | 0.69.0 | Ejemplos de CSTR y PFR que reproducen casos publicados con DWSIM (FOSSEE, IIT Bombay), con comparación contra la fuente | 26, 27 |
 | 0.69.1 | El aviso de bomba también se ve en Explorar proceso; el error de DWSIM por bomba con solo vapor se muestra en español y sobre el equipo | — |
+| 0.73.0 | Modo Simple guiado: Nuevo proyecto y Compuestos y modelo ofrecen fluidos tipo (agua, agua y etanol, aire, benceno y tolueno, gas natural liviano) con el modelo termodinámico ya elegido; «Otro…» abre el catálogo completo | — |
 | 0.72.0 | Barra de proyecto sin duplicados: «Ficha del proyecto» única en Avanzado; en Simple, nombre del proyecto en la barra, Nuevo proyecto en Archivo y cuadrícula en Herramientas; Explorar proceso con ícono de lupa | — |
 | 0.71.0 | Modo Simple: menú Herramientas con Gráficas, Balances y Diagnóstico; Ayuda al final; la barra centra Calcular y Explorar proceso y suma Nuevo proyecto y Compuestos y modelo | — |
 | 0.70.1 | El aviso de error trae «Ver detalle», que abre Diagnóstico también en modo Simple; Diagnóstico se suma a Ayuda; rangos con coma decimal y la temperatura mínima explicada con el cero absoluto | — |

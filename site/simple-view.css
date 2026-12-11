@@ -378,3 +378,21 @@ body[data-workspace-view="simple"] .app-header .command-bar #project-title:not(:
 body[data-workspace-view="simple"] .app-header .command-bar #project-title:focus{border-color:var(--spx-accent);background:var(--spx-surface);outline:0}
 body[data-workspace-view="simple"] .app-header .command-bar #project-title:disabled{color:var(--spx-text-dim);font-weight:500}
 @media (max-width:1150px){body[data-workspace-view="simple"] .app-header .command-bar{flex-wrap:wrap}body[data-workspace-view="simple"] .app-header .command-bar .project-tools{flex-basis:100%;max-width:none}}
+
+/* Arranque guiado (0.73.0): en Simple se elige un fluido tipo; el catálogo y el modelo
+   aparecen solo con «Otro…». En Avanzado los diálogos quedan como antes. */
+.fluid-choice{margin:14px 0 4px;padding:0;border:0;min-width:0}
+.fluid-choice legend,.fluid-choice .fluid-legend{padding:0;margin:0 0 8px;font-weight:600}
+.fluid-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.fluid-option{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;padding:9px 12px;text-align:left;
+  color:var(--spx-text);background:var(--spx-surface);border:1px solid var(--spx-border);border-radius:8px;cursor:pointer;font:inherit}
+.fluid-option strong{font-size:15px;font-weight:600}
+.fluid-option span{font-size:13px;color:var(--spx-text-dim)}
+.fluid-option:hover{border-color:var(--spx-accent)}
+.fluid-option[aria-pressed="true"]{background:var(--spx-accent-dim);border-color:var(--spx-accent)}
+.fluid-option.fluid-other{border-style:dashed}
+.fluid-option.fluid-other[aria-pressed="true"]{border-style:solid}
+.fluid-current{margin:0 0 12px}
+body[data-workspace-view="simple"] #new-project-dialog:not([data-fluid="otro"]) #new-catalog,
+body[data-workspace-view="simple"] #compounds-dialog:not([data-fluid="otro"]) #compounds-catalog{display:none}
+body[data-workspace-view="simple"] #compounds-dialog[data-fluid="otro"] #compounds-catalog{margin-top:14px;padding-top:12px;border-top:1px solid var(--spx-border)}

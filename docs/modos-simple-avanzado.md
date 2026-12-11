@@ -1,6 +1,6 @@
 # Modo Simple y modo Avanzado
 
-Guía vigente desde SimProX Online 0.66.1. Se armó a partir de lo que el código del editor muestra u oculta en cada modo (`site/simple-view.js`, `site/simple-view.css`, `site/app.js`) y se comprobó en el navegador. La versión para estudiantes está en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
+Guía vigente desde SimProX Online 0.66.1, actualizada en 0.73.0. Se armó a partir de lo que el código del editor muestra u oculta en cada modo (`site/simple-view.js`, `site/simple-view.css`, `site/app.js`) y se comprobó en el navegador. La versión para estudiantes está en la [wiki](https://wiki.lemeit.ar/sim/modos-simple-avanzado/).
 
 ## En pocas palabras
 
@@ -24,6 +24,7 @@ Simple no es una versión recortada del cálculo: el motor es el mismo y los res
 | Área | Simple | Avanzado |
 | --- | --- | --- |
 | Menús | Archivo · Ejemplos · Herramientas (Gráficas, Balances, Diagnóstico, Mostrar cuadrícula) · Ayuda | Archivo · Proyecto · Simulación · Diagrama · Ver · Ejemplos · Herramientas · Ayuda |
+| Nuevo proyecto y compuestos | Se elige un **fluido tipo**: Agua (IAPWS-IF97), Agua y etanol (NRTL), Aire, Benceno y tolueno o Gas natural liviano (Peng-Robinson). El modelo viene con el fluido. **Otro…** abre el catálogo de compuestos y el selector de modelo. **Compuestos y modelo** muestra el fluido del proyecto y permite cambiarlo | Catálogo completo de compuestos (hasta 8) y los 18 modelos del motor |
 | Barra | Nombre del proyecto (editable), **Compuestos y modelo** (compuestos y modelo termodinámico en una ventana), **＋ Equipos y corrientes**; luego **Calcular** y **Explorar proceso** (lupa). Nuevo proyecto está en Archivo y en la pantalla inicial | Además: nuevo, abrir y guardar en nube; ficha y rótulo; régimen de simulación; agregar equipos o corrientes por separado; insertar texto; exportar diagrama; cuadrícula; zoom; encuadrar; solo diagrama; pantalla completa |
 | Biblioteca de equipos | Corrientes, mezcla y división, separación y almacenamiento, presión y transporte, intercambio térmico, reacción (con columnas y reactores cinéticos) | Lo mismo más **Bloques lógicos**: Ajuste y Especificación |
 | Fichas de los equipos | Una especificación por equipo, la habitual | Sección **«· avanzado»** con modo de cálculo, caídas de presión y opciones (tabla de abajo) |

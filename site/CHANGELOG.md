@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 49.** Novedad de Online 0.73.0 sobre el modo Simple guiado.
+
 **Portal · revisión 48.** Las novedades del proyecto muestran la fecha como una hoja de calendario (mes, día y año) con los colores de SimProX, también en el celular.
 
 **Portal · revisión 47.** Novedad de Online 0.72.0 sobre la barra de proyecto ordenada.
@@ -109,6 +111,13 @@ El motor DWSIM conserva su propio número de versión.
 
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.73.0 — 2026-12-11
+
+- **Nuevo proyecto guiado (Simple).** En lugar del buscador de 1620 compuestos y la lista de 18 modelos, la ventana pregunta «¿Con qué fluido vas a trabajar?» y ofrece **Agua** (tablas de vapor IAPWS-IF97), **Agua y etanol** (NRTL), **Aire** (nitrógeno y oxígeno, Peng-Robinson), **Benceno y tolueno** (Peng-Robinson) y **Gas natural liviano** (metano, etano y propano, Peng-Robinson). Los modelos son los de los ejemplos validados. **Otro…** muestra el catálogo y el modelo como antes. Solo se ofrecen los fluidos que el motor conectado puede resolver.
+- **Compuestos y modelo muestra el fluido (Simple).** La ventana indica el fluido, los compuestos y el modelo del proyecto, y permite cambiar de fluido con un clic. Las corrientes conservan las fracciones de los compuestos que siguen; si una corriente se queda sin ninguno, arranca con el primer compuesto del fluido nuevo, igual que una corriente recién agregada. **Otro…** abre el catálogo y el selector de modelo.
+- Avanzado no cambia: los dos diálogos siguen mostrando el catálogo completo y el modelo. Los proyectos y ejemplos se abren igual en los dos modos.
+- Sin cambios en el gateway.
 
 ## 0.72.0 — 2026-12-10
 

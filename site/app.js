@@ -966,18 +966,22 @@ function renderCompounds(){
   const matches=(catalog?.compounds||[]).filter(c=>!graph.compounds.includes(c)&&c.toLowerCase().includes(query));
   $('compound-count').textContent=`${matches.length} coincidencias · ${Math.min(compoundDisplayLimit,matches.length)} visibles`;
   $('compound-list').innerHTML=componentChoices(matches,compoundDisplayLimit,'compounds-more')||'<p class="mini">Sin coincidencias.</p>';
+  renderFluidSummary();
 }
 function updateCompound(name,remove){
   if(busy)return;
   if(remove&&graph.compounds.length===1)return notice('El proceso necesita al menos un compuesto.',true);
   if(!remove&&graph.compounds.length>=8)return notice('Podés seleccionar hasta 8 compuestos.',true);
+  changeCompound(name,remove);
+  changed();renderCompounds();renderInspector();
+}
+function changeCompound(name,remove){
   graph.compounds=remove?graph.compounds.filter(c=>c!==name):[...graph.compounds,name];
   for(const r of graph.nodes.filter(n=>isReactor(n)||SimKinetic.isKinetic(n))){r.stoichiometry??={};if(remove)delete r.stoichiometry[name];else r.stoichiometry[name]=0;if(SimKinetic.isKinetic(r)){r.orders??={};if(remove)delete r.orders[name];else r.orders[name]=0;}}
   for(const n of graph.nodes.filter(n=>n.type==='MaterialStream')){
     if(!n.composition)n.composition=Object.fromEntries(graph.compounds.map((c,i)=>[c,i===0?1:0]));
     if(remove)delete n.composition[name];else n.composition[name]=0;
   }
-  changed();renderCompounds();renderInspector();
 }
 let desktopSavedProject=null;
 let openingDesktopFile=false;
@@ -1248,10 +1252,10 @@ function bindEvents(){
     const node=graph.nodes.find(n=>n.id===control.dataset.tankDynamic&&n.type==='Tank');
     if(node)SimTankDynamicsUI.open({node,graph,result,valid:resultValidity==='valid'});
   });
-  $('compound-button').onclick=$('simple-compounds').onclick=()=>{closeMenus();syncCompoundModel();renderCompounds();$('compounds-dialog').showModal();};
+  $('compound-button').onclick=$('simple-compounds').onclick=()=>{closeMenus();syncCompoundModel();delete $('compounds-dialog').dataset.fluid;renderCompounds();$('compounds-dialog').showModal();};
   $('compounds-model-select').onchange=e=>{const model=$('model-select');model.value=e.target.value;model.onchange({target:model});};
   $('compound-search').oninput=()=>{compoundDisplayLimit=50;renderCompounds();};
-  $('compounds-dialog').addEventListener('click',e=>{if(e.target.closest('#compounds-more')){compoundDisplayLimit+=50;renderCompounds();return;}const add=e.target.closest('[data-add-compound]'),remove=e.target.closest('[data-remove-compound]');if(add)updateCompound(add.dataset.addCompound,false);if(remove)updateCompound(remove.dataset.removeCompound,true);});
+  $('compounds-dialog').addEventListener('click',e=>{const fluid=e.target.closest('[data-fluid-choice]');if(fluid){$('compounds-dialog').dataset.fluid=fluid.dataset.fluidChoice;const preset=SimFluids.byId(fluid.dataset.fluidChoice);if(preset)applyFluid(preset);else renderFluidSummary();return;}if(e.target.closest('#compounds-more')){compoundDisplayLimit+=50;renderCompounds();return;}const add=e.target.closest('[data-add-compound]'),remove=e.target.closest('[data-remove-compound]');if(add)updateCompound(add.dataset.addCompound,false);if(remove)updateCompound(remove.dataset.removeCompound,true);});
   $('about-button').onclick=()=>$('about-dialog').showModal();
   const changeZoom=(next,anchor)=>{const before=anchor?svgPoint(anchor):{x:viewX+500/zoom,y:viewY+260/zoom};const old=zoom;zoom=Math.max(.2,Math.min(4,next));viewX=before.x-(before.x-viewX)*old/zoom;viewY=before.y-(before.y-viewY)*old/zoom;renderDiagram();};
   svg.addEventListener('wheel',e=>{e.preventDefault();if(dragging||panning||endpointDrag||resizing||bending)return;const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?520:1);changeZoom(zoom*Math.exp(-Math.max(-200,Math.min(200,delta))*.003),e);},{passive:false});
@@ -1316,7 +1320,33 @@ function newProject(){
   if(busy)return;if(!catalog)return notice('El catálogo todavía se está cargando. Volvé a intentar.',true);
   draftCompounds=[];newComponentDisplayLimit=35;$('new-component-search').value='';$('new-project-error').textContent='';
   $('new-project-model').innerHTML='<option value="">Seleccioná un modelo…</option>'+catalog.models.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
+  chooseNewFluid(simpleView()?(SimFluids.available(catalog)[0]?.id||SimFluids.OTHER):SimFluids.OTHER);
   renderNewProject();$('new-project-dialog').showModal();closeMenus();
+}
+const simpleView=()=>document.body.dataset.workspaceView==='simple';
+// Modo Simple: un fluido tipo fija compuestos y modelo; «Otro…» deja elegirlos del catálogo.
+function chooseNewFluid(id){
+  const fluid=SimFluids.byId(id);
+  $('new-project-dialog').dataset.fluid=fluid?fluid.id:SimFluids.OTHER;
+  if(fluid){draftCompounds=[...fluid.compounds];$('new-project-model').value=fluid.model;}
+  else if(SimFluids.match(draftCompounds,$('new-project-model').value)){draftCompounds=[];$('new-project-model').value='';}
+  $('new-project-error').textContent='';
+}
+function renderFluidSummary(){
+  const fluid=SimFluids.match(graph.compounds,graph.model),dialog=$('compounds-dialog');
+  if(!dialog.open||!dialog.dataset.fluid)dialog.dataset.fluid=fluid?fluid.id:SimFluids.OTHER;
+  const names=graph.compounds.join(', ')||'sin compuestos';
+  $('fluid-current').innerHTML=fluid?`Fluido: <strong>${esc(fluid.label)}</strong> · ${esc(names)} · modelo ${esc(graph.model)}.`:`Compuestos: <strong>${esc(names)}</strong> · modelo ${esc(graph.model||'sin elegir')}.`;
+  $('fluid-options').innerHTML=SimFluids.choices(catalog,dialog.dataset.fluid);
+}
+function applyFluid(fluid){
+  if(busy||!hasProject||!fluid)return;
+  for(const name of fluid.compounds.filter(c=>!graph.compounds.includes(c)))changeCompound(name,false);
+  for(const name of graph.compounds.filter(c=>!fluid.compounds.includes(c)))changeCompound(name,true);
+  graph.compounds=[...fluid.compounds];graph.model=fluid.model;$('model-select').value=fluid.model;syncCompoundModel();
+  // Una corriente que solo tenía compuestos que ya no están arranca con el primero del fluido, como una corriente nueva.
+  for(const n of graph.nodes.filter(n=>n.type==='MaterialStream'&&n.composition))if(!Object.values(n.composition).some(v=>Number(v)>0))n.composition[graph.compounds[0]]=1;
+  changed();renderCompounds();renderInspector();
 }
 function closeMenus(){document.querySelectorAll('.app-menu[open]').forEach(m=>m.removeAttribute('open'));}
 function renderNewProject(){
@@ -1327,6 +1357,7 @@ function renderNewProject(){
   const ordered=query?matches:[...suggested,...matches.filter(c=>!suggested.includes(c))];
   $('new-component-count').textContent=`${matches.length} compuestos disponibles · ${Math.min(newComponentDisplayLimit,ordered.length)} visibles`;
   $('new-component-list').innerHTML=componentChoices(ordered,newComponentDisplayLimit,'new-compounds-more')||'<p class="mini">Sin coincidencias.</p>';
+  $('new-fluid-options').innerHTML=SimFluids.choices(catalog,$('new-project-dialog').dataset.fluid);
   $('create-project').disabled=!draftCompounds.length||!$('new-project-model').value;
 }
 function clearLoadedProject(clearLocalDraft=false){
@@ -1388,7 +1419,7 @@ function bindProjectEvents(){
   $('new-project-button').onclick=newProject;$('new-project-toolbar').onclick=newProject;
   $('cancel-project').onclick=()=>$('new-project-dialog').close();$('cancel-project-bottom').onclick=()=>$('new-project-dialog').close();
   $('new-component-search').oninput=()=>{newComponentDisplayLimit=35;renderNewProject();};$('new-project-model').onchange=renderNewProject;
-  $('new-project-dialog').addEventListener('click',e=>{if(e.target.closest('#new-compounds-more')){newComponentDisplayLimit+=35;renderNewProject();return;}const add=e.target.closest('[data-new-add]'),remove=e.target.closest('[data-new-remove]');if(add&&draftCompounds.length<8&&!draftCompounds.includes(add.dataset.newAdd))draftCompounds.push(add.dataset.newAdd);if(remove)draftCompounds=draftCompounds.filter(c=>c!==remove.dataset.newRemove);renderNewProject();});
+  $('new-project-dialog').addEventListener('click',e=>{const fluid=e.target.closest('[data-fluid-choice]');if(fluid){chooseNewFluid(fluid.dataset.fluidChoice);renderNewProject();return;}if(e.target.closest('#new-compounds-more')){newComponentDisplayLimit+=35;renderNewProject();return;}const add=e.target.closest('[data-new-add]'),remove=e.target.closest('[data-new-remove]');if(add&&draftCompounds.length<8&&!draftCompounds.includes(add.dataset.newAdd))draftCompounds.push(add.dataset.newAdd);if(remove)draftCompounds=draftCompounds.filter(c=>c!==remove.dataset.newRemove);renderNewProject();});
   $('new-project-form').onsubmit=e=>{e.preventDefault();const model=$('new-project-model').value;if(!draftCompounds.length||!model)return;if(model==='Steam Tables (IAPWS-IF97)'&&(draftCompounds.length!==1||draftCompounds[0]!=='Water')){$('new-project-error').textContent='IAPWS-IF97 es para agua pura. Elegí otro modelo para esta mezcla.';return;}loadGraph({...emptyProject(),title:$('new-project-name').value.trim()||'Proceso sin título',compounds:[...draftCompounds],model});$('new-project-dialog').close();notice('');$('calculation-state').textContent='Proyecto nuevo · diagrama vacío';};
   $('start-panel').onclick=e=>{const action=e.target.closest('[data-start]')?.dataset.start;if(action==='examples')$('examples-browser-button').click();if(action==='new')newProject();if(action==='open')$('open-button').click();};
   $('recent-button').onclick=()=>{try{const saved=localStorage.getItem('lemeit-process-v1');if(saved)loadGraph(JSON.parse(saved));closeMenus();}catch(error){notice(error.message,true);}};
