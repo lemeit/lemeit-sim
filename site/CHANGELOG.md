@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 50.** Novedad de Online 0.74.0 sobre el modo Simple con lo esencial.
+
 **Portal · revisión 49.** Novedad de Online 0.73.0 sobre el modo Simple guiado.
 
 **Portal · revisión 48.** Las novedades del proyecto muestran la fecha como una hoja de calendario (mes, día y año) con los colores de SimProX, también en el celular.
@@ -111,6 +113,14 @@ El motor DWSIM conserva su propio número de versión.
 
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.74.0 — 2026-12-11
+
+- **Biblioteca de Simple con los equipos básicos.** Se agrupan por acción: **Corriente de materia**; **Mezclar y separar** (mezclador, divisor, separador flash, tanque); **Calentar y enfriar** (calentador, enfriador); **Cambiar la presión** (bomba, válvula, compresor) y **Destilar** (columna shortcut). Columna rigurosa, columna de absorción, intercambiador, expansor, válvula de seguridad, reactores y corriente de energía quedan en Avanzado. Un proyecto o ejemplo que ya los tiene se abre, se edita y se calcula igual en Simple.
+- **Fichas con lo imprescindible (Simple).** Sin «Tamaño del símbolo». La corriente de alimentación pide temperatura, presión y caudal másico, sin especificación flash ni base del caudal; si una corriente ya usa otra especificación, muestra todos sus campos. Las unidades se reducen a las de clase (°C y K; kPa, bar y atm; kg/s y kg/h), y se conserva la que ya use el proyecto.
+- **Columna shortcut con lo mínimo (Simple).** Claves, separación deseada y reflujo; condensador total y 1 atm en toda la columna. Si el proyecto fija otras presiones o un condensador parcial, los campos se muestran.
+- **Cuadrícula en el panel del diagrama (Simple).** El botón **Cuadrícula** de la cabecera del diagrama la muestra u oculta; sale de Herramientas.
+- Avanzado no cambia. Sin cambios en el gateway.
 
 ## 0.73.0 — 2026-12-11
 
