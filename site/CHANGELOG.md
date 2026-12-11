@@ -122,6 +122,11 @@ El motor DWSIM conserva su propio número de versión.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
 
+## 0.76.2 — 2026-12-11
+
+- **Qc y Qr en su lugar.** En el diagrama de las columnas (shortcut y rigurosa, en Simple y en Avanzado) cada carga térmica tiene su propio globo: **Qc** apunta al condensador, arriba, y **Qr** al hervidor (reboiler), abajo. Antes ambas aparecían juntas junto al condensador. Al pasar el mouse, el globo dice «Carga del condensador» o «Carga del hervidor».
+- Sin cambios en el gateway.
+
 ## 0.76.1 — 2026-12-11
 
 - **La hora de demo es por conexión.** Salir y volver a entrar, o abrir otra ventana, ya no reinicia el contador: la sesión nueva termina a la misma hora que la primera. Cada conexión (dirección IP) tiene una hora por día, contada desde la primera entrada; al terminar, el ingreso avisa desde cuándo se puede volver a probar. Las clases no cambian.
