@@ -1906,6 +1906,13 @@
    "resumen": "Biblioteca de Simple con los equipos básicos. Se agrupan por acción: Corriente de materia; Mezclar y separar (mezclador, divisor, separador flash,…"
   },
   {
+   "id": "0.75.0",
+   "rama": "online",
+   "fecha": "2026-12-11",
+   "padre": "0.74.0",
+   "resumen": "Acceso de demo. Usuario demo y clave simprox, a la vista en la portada («Probar la demo») y en la página de ingreso, que entra con un clic. La…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

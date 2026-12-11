@@ -40,15 +40,15 @@
    if(!response.ok)throw Error('No se pudo verificar la sesión.');
    const data=await response.json();
    if(!data.authenticated){end();return;}
-   if(!['student','admin','teacher'].includes(data.role)||!Number.isFinite(data.expires_at)||!Number.isFinite(data.server_time))throw Error('Estado de sesión incompleto.');
+   if(!['student','admin','teacher','demo'].includes(data.role)||!Number.isFinite(data.expires_at)||!Number.isFinite(data.server_time))throw Error('Estado de sesión incompleto.');
    session=data;clock={server:data.server_time+(performance.now()-start)/2000,local:performance.now()};expired=false;
-   const admin=data.role==='admin',teacher=data.role==='teacher';
+   const admin=data.role==='admin',teacher=data.role==='teacher',demo=data.role==='demo';
    el('session-countdown-label').hidden=admin;
    el('session-countdown').hidden=admin;
    if(admin)el('session-countdown').textContent='';
-   el('session-role').textContent=admin?'Administrador general':teacher?'Docente':'Alumno';
+   el('session-role').textContent=admin?'Administrador general':teacher?'Docente':demo?'Demo':'Alumno';
    el('session-name').hidden=admin;
-   el('session-name').textContent=admin?'':(data.teacher_name||data.class_name||'Clase');
+   el('session-name').textContent=admin?'':demo?'Sin guardado en la nube':(data.teacher_name||data.class_name||'Clase');
    el('session-name').title=el('session-name').textContent;
    el('session-countdown-label').textContent='Acceso restante';
    el('session-note').textContent=!admin&&data.class_expires_at>data.expires_at?'Clase hasta '+new Date(data.class_expires_at*1000).toLocaleString('es-AR')+' · la sesión puede renovarse al ingresar.':'';

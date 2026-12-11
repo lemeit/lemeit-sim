@@ -42,7 +42,10 @@ export async function handle(request, env, assets=ASSETS) {
   if(url.pathname.startsWith('/api/')) {
     const gate=await authorize(request,env);
     if(!gate.ok)return gate.response;
-    if(url.pathname==='/api/projects'||url.pathname.startsWith('/api/projects/'))return projectRoute(request,env,gate.session);
+    if(url.pathname==='/api/projects'||url.pathname.startsWith('/api/projects/')){
+      if(gate.session.role==='demo')return error(403,'En la demo los proyectos no se guardan en la nube. Descargá una copia (.json) o usá la biblioteca de este navegador.');
+      return projectRoute(request,env,gate.session);
+    }
     const catalog=url.pathname==='/api/catalog'&&request.method==='GET';
     const status=url.pathname==='/api/status'&&request.method==='GET';
     const calculate=url.pathname==='/api/simulate'&&request.method==='POST';

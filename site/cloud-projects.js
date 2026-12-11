@@ -15,6 +15,8 @@ const SimCloudProjects=(()=>{
   const student=()=>me?.role==='student';
   const identified=()=>student()&&!!me.student_name;
   const staff=()=>['admin','teacher'].includes(me?.role);
+  const demo=()=>me?.role==='demo';
+  const demoNotice='En la demo los proyectos no se guardan en la nube. Descargá una copia (.json) desde Archivo o usá la biblioteca de este navegador. Para guardar en la nube, pedí un acceso de clase.';
   const available=()=>staff()||identified();
   const adminReadOnly='En esta sesión podés consultar los proyectos de clase. Para guardar este proyecto en esta sesión, descargá una copia JSON.';
   const status=message=>{$('cloud-project-status').textContent=message;};
@@ -24,7 +26,7 @@ const SimCloudProjects=(()=>{
     $('cloud-project-intro').hidden=staff();
     const label=$('cloud-user-label');
     if(!label)return;
-    label.textContent=staff()?(me.teacher_name||'Administrador general'):(me?.student_name||'Sin identificar');
+    label.textContent=staff()?(me.teacher_name||'Administrador general'):demo()?'Demo · sin nube':(me?.student_name||'Sin identificar');
     label.title='Identidad de esta sesión';
   };
   function resetActive(){
@@ -56,7 +58,8 @@ const SimCloudProjects=(()=>{
   }
   async function open(){
     if(globalThis.SimDesktop)return;
-    closeMenus();status('Conectando con la biblioteca…');
+    closeMenus();
+    if(demo())return notice(demoNotice,true);status('Conectando con la biblioteca…');
     $('cloud-project-dialog').showModal();
     try{await refreshIdentity();if(available())await list();}
     catch(error){status((globalThis.SimMessages?.fromError(error)??error.message));}
@@ -166,6 +169,7 @@ const SimCloudProjects=(()=>{
     void api('/api/auth/me').then(data=>{me=data;updateIdentity();}).catch(()=>{});
     $('cloud-save-menu').onclick=async()=>{
       closeMenus();
+      if(demo())return notice(demoNotice,true);
       if(!hasProject())return notice('Primero creá o abrí un proyecto.',true);
       if(!identified()){
         pendingSave=true;
