@@ -1185,7 +1185,7 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
 #server-dialog .console-boot .boot-sigma{font:700 47px/1 Georgia,serif;color:#CF263B}
 #server-dialog .console-boot .boot-im{font:700 7px/1.25 monospace;white-space:pre;color:#F4F3EE;letter-spacing:-.4px}
 #server-dialog .console-boot .boot-title{font-weight:700;color:#F4F3EE}
-#server-dialog .console-boot .boot-ready{margin-top:6px;color:#737e80}
+#server-dialog .console-boot .boot-ready{margin-top:6px;color:#8d989a}
 #server-dialog .monitor-help{font-size:10px;color:var(--spx-text-dim);margin:10px 0}
 #server-dialog .monitor-help summary{cursor:pointer}
 #server-dialog .monitor-help p{font-size:10px;line-height:1.5}

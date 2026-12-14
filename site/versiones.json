@@ -1983,6 +1983,13 @@
    "resumen": "Demo sin confusión con el motor de nube. La etiqueta de la demo pasa de «Demo · sin nube» a «Demo · sin guardar proyectos»: la demo calcula con…"
   },
   {
+   "id": "0.78.5",
+   "rama": "online",
+   "fecha": "2026-12-14",
+   "padre": "0.78.4",
+   "resumen": "Consola de conexión legible. En Ayuda → Monitor de conexión, el logo de SimProX que encabeza la consola se dibujaba con los colores oscuros del…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
