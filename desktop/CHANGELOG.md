@@ -4,10 +4,13 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 
 ## 0.61.0-alpha.6 — Pendiente de compilar
 
-- Incorpora el editor 0.72.0 y el gateway 0.66.0. Menú Herramientas en modo Simple (Gráficas, Balances, Diagnóstico y cuadrícula), barra de Simple con «Compuestos y modelo» y el nombre del proyecto, «Ficha del proyecto…» única en Avanzado y Explorar proceso con lupa. Bombas con corriente de energía opcional en modo Avanzado y avisos de resultado cuando la entrada no tiene caudal o trae vapor. Mensajes de error y advertencia en español con un catálogo central. Diagnóstico accesible desde Ayuda en los dos modos. Guía de los modos Simple y Avanzado dentro de la aplicación. Ejemplos 24 a 27 de reactores cinéticos.
+- Incorpora el editor 0.78.3 y el gateway 0.78.3 (cambian `server.py` y `evaporator.py`; los paquetes de Windows y Debian los llevan). Evaporador con cuatro modos de especificación y avisos, dilución en el mezclador, fluidos de agua de mar, azúcar y salmuera, ejemplos 24 a 29, bombas con corriente de energía y Qc/Qr en su lugar.
+- Modo Simple rediseñado: nuevo proyecto guiado por fluido, equipos básicos, fichas mínimas, menús cortos y Explorar proceso con tres pestañas. Avanzado con «Ficha del proyecto…» única.
+- Mensajes de error y advertencia en español, sin suponer causas y con los datos indicados; «Ver detalle» abre el Diagnóstico. Corrientes sin caudal sin propiedades sin sentido. El aviso de tiempo agotado sugiere reducir etapas o reflujo.
 - Todas las descargas y exportaciones muestran un aviso con el nombre del archivo y la carpeta Descargas.
 - Instalador de Windows: asocia la extensión `.sim` con SimProX (doble clic para abrir un proyecto) y suma en la última pantalla la casilla «Ver las novedades de esta versión», desmarcada por defecto, que abre `NOVEDADES.txt` incluido en el instalador. Pendiente de probar en una instalación limpia, con y sin la aplicación ya abierta.
-- Los instaladores cambian el ícono de la aplicación instalable de Online (insignia verde «Online»); no afecta a Desktop.
+- Debian: el paquete y el kit sin conexión ya registran `.sim` por tipo MIME; se compilan con la misma revisión y se prueban sin red.
+- El acceso de demo es solo de Online y no forma parte de Desktop.
 
 ## 0.61.0-alpha.5 — 2026-12-09
 
