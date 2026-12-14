@@ -2,6 +2,10 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
+## Cambios para la próxima versión
+
+- El ícono de SimProX Desktop lleva la insignia «Desktop», como el superíndice de la portada y con su mismo color óxido (la de Online es verde). En los tamaños de 16 a 32 px queda solo el monograma. Windows usa `desktop/assets/icon-desktop.ico` y Debian instala los PNG de 48 a 512 px; Desktop deja de usar los íconos del sitio.
+
 ## 0.61.0-alpha.5 — 2026-12-09
 
 - Incorpora el editor 0.65.3: los puertos del CSTR tocan el recipiente, con la alimentación por la tapa y el producto por la pared baja; los globos de resultado de equipos salen del borde del símbolo y apuntan al equipo; la salida de vapor del condensador parcial parte del codo del tubo de cabeza; el inspector de Vista Simple usa una escala armónica.
