@@ -40,7 +40,7 @@ jobs:
           test ! -e /usr/bin/sim-desktop
           test -x /usr/bin/simprox
           desktop-file-validate /usr/share/applications/ar.lemeit.sim.desktop.desktop
-          test -f /usr/share/icons/hicolor/scalable/apps/ar.lemeit.sim.desktop.svg
+          for size in 48 64 128 256 512; do test -f "/usr/share/icons/hicolor/${size}x${size}/apps/ar.lemeit.sim.desktop.png"; done
           rm -rf "$legacy"
           test -x /usr/lib/simprox/simprox
           test -f /usr/share/simprox/site/index.html
