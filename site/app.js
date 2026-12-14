@@ -1906,7 +1906,7 @@ function paintConnection(){
   const actual=resultValidity==='valid'&&lastCalculation?.state==='completed'&&['windows','debian','cloud'].includes(lastCalculation.engine)?' · cálculo: '+engineShort(lastCalculation.engine):'';
   $('engine-current').textContent=student?(engineOnline?(selectedEngine==='cloud'?'Motor de respaldo':'Motor habitual'):'Sin motor disponible'):globalThis.SimDesktop?('Motor local · '+engineShort(selectedEngine)):(engineMode==='auto'?'Automático · '+(engineOnline?engineShort(selectedEngine)+(selectedEngine==='cloud'?' (respaldo)':''):'sin motor'):'Fijado · '+engineShort(selectedEngine))+actual;
   $('engine-metrics').textContent=student?'':connectionCheck?`${connectionCheck.http?'HTTP '+connectionCheck.http:'sin HTTP'} · ${connectionCheck.ms} ms · hace ${age} s`:'';
-  $('connection-monitor-button').title=student?labels[state]:`Abrir monitor de conexión · ${labels[state]}`;
+  $('connection-monitor-button').title=student?labels[state]:`Abrir estado de motores · ${labels[state]}`;
 }
 function renderServerDetails(){
   renderConnectionTrace();
@@ -2026,9 +2026,8 @@ function bindWorkspaceTools(){
   $('engine-select').onchange=event=>selectCalculationEngine(event.target.value);
   document.addEventListener('sim-session-role',event=>{const admin=event.detail?.role==='admin';document.body.dataset.sessionRole=admin?'admin':'student';$('engine-select').hidden=!admin;document.querySelector('label[for="engine-select"]').hidden=!admin;if(!admin&&engineMode!=='auto'&&!auxiliaryWorkspace)void selectCalculationEngine('auto');paintConnection();});
   if(auxiliaryWorkspace){$('engine-select').disabled=true;$('engine-select').title='El motor se elige en la ventana principal';}
-  $('connection-monitor-button').onclick=()=>{if(document.body.dataset.sessionRole!=='admin'){notice(engineOnline?'Servicio de cálculo disponible.':'Servicio de cálculo no disponible.');return;}renderServerDetails();$('server-dialog').showModal();closeMenus();};$('server-refresh').onclick=()=>checkEngine();$('server-copy').onclick=event=>void SimStatusCopy.copy(serverStatusText(),event.currentTarget);
-  $('monitor-auto').checked=!auxiliaryWorkspace;
-  monitorTimer=setInterval(()=>{if(!busy&&$('monitor-auto').checked&&!document.hidden)checkEngine({silent:true});},30000);connectionPaintTimer=setInterval(()=>{if(!document.hidden)paintConnection();},1000);
+  $('connection-monitor-button').onclick=()=>{if(document.body.dataset.sessionRole!=='admin'){notice(engineOnline?'Servicio de cálculo disponible.':'Servicio de cálculo no disponible.');return;}renderServerDetails();closeMenus();const services=$('services-button');if(services)services.click();else $('services-dialog')?.showModal();};$('server-refresh').onclick=()=>checkEngine();$('server-copy').onclick=event=>void SimStatusCopy.copy(serverStatusText(),event.currentTarget);
+  monitorTimer=setInterval(()=>{if(!busy&&!auxiliaryWorkspace&&!document.hidden)checkEngine({silent:true});},30000);connectionPaintTimer=setInterval(()=>{if(!document.hidden)paintConnection();},1000);
   $('diagnostics-filter').onchange=renderDiagnosticLog;
   $('diagnostics-clear').onclick=()=>{diagnosticEvents.length=0;renderDiagnosticLog();$('diagnostics-copy-status').textContent='Eventos locales limpiados';};
   $('diagnostics-copy').onclick=async()=>{const button=$('diagnostics-copy'),status=$('diagnostics-copy-status'),content=diagnosticReport();try{if(!navigator.clipboard?.writeText)throw Error('Clipboard API no disponible');await navigator.clipboard.writeText(content);status.textContent='Copiado';button.textContent='Copiado ✓';}catch{status.textContent='No se pudo copiar. Usá Exportar reporte JSON.';button.textContent='No se pudo copiar';}clearTimeout(button._copyTimer);button._copyTimer=setTimeout(()=>{button.textContent='Copiar consola';},1800);};

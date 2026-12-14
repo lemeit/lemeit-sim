@@ -61,7 +61,7 @@ el MCP opcional ni el motor Debian.
 
 ## Estado y registros
 
-En el portal seleccionar Windows y abrir el monitor de conexión. HTTP 200 del
+En el portal seleccionar Windows y abrir Estado de motores (Herramientas o el indicador de la barra inferior). HTTP 200 del
 catálogo significa API accesible; una corrida tiene su propio evento de cálculo.
 Los registros privados del gateway y del túnel quedan en `.local/runtime`.
 No publicar registros sin revisar ni compartir archivos de claves.
