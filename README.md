@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![SimProX Online 0.79.0](https://img.shields.io/badge/online-0.79.0-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
+[![SimProX Online 0.79.1](https://img.shields.io/badge/online-0.79.1-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -56,7 +56,7 @@ Los proyectos guardados y la vista Simple no cambian: los modos avanzados son ca
 | Acceso | [sim.lemeit.ar/online](https://sim.lemeit.ar/online) (el simulador; [sim.lemeit.ar](https://sim.lemeit.ar) es la portada y las descargas) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.79.0 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
+| Estado | SimProX Online 0.79.1 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.5 (Debian y Windows). |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
@@ -170,6 +170,7 @@ original y sugerencias orientativas, que no prueban su causa.
 | 0.67.0 | Advertencias de bomba sin caudal o alimentada con vapor (todos los procesos, ambos modos) | — |
 | 0.69.0 | Ejemplos de CSTR y PFR que reproducen casos publicados con DWSIM (FOSSEE, IIT Bombay), con comparación contra la fuente | 26, 27 |
 | 0.69.1 | El aviso de bomba también se ve en Explorar proceso; el error de DWSIM por bomba con solo vapor se muestra en español y sobre el equipo | — |
+| 0.79.1 | Quien entra con el acceso del grupo ve el grupo y «Identificarme» en la barra inferior, en lugar de «Sin identificar» | — |
 | 0.79.0 | Estado de motores reúne el Monitor de conexión: motor en uso con su consola arriba y todos los motores abajo; el indicador de la barra abre esa ventana (solo administración) | — |
 | 0.78.6 | Texto de la consola de conexión más claro y de 11 px | — |
 | 0.78.5 | Logo de la consola de conexión legible sobre el fondo oscuro | — |

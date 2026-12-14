@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 63.** Novedad de Online 0.79.1: identificarse desde la barra inferior.
+
 **Portal · revisión 62.** Novedad de Online 0.78.4: la demo dice «sin guardar proyectos» y el respaldo en la nube aparece «En reposo».
 
 **Portal · revisión 61.** La guía en video se rehace para la interfaz actual y se divide como el programa: un selector Simple / Avanzado arriba del video, siete capítulos cortos de Simple (entrar o probar la demo, abrir un ejemplo, armar un proceso, balances y gráficas, explorar, cambiar de fluido, guardar y exportar) y seis de Avanzado (pasar a Avanzado, compuestos y modelo, equipos de Avanzado, caso dinámico, explorar con ecuaciones, reporte y tablas). Resultados calculados por DWSIM 0.78.2; los videos se sirven desde packages.lemeit.ar/guia/v3.
@@ -136,6 +138,11 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.79.1 — 2026-12-14
+
+- **Identificarse desde la barra inferior.** Al entrar con el usuario y el código del grupo, SimProX todavía no sabe qué alumno es, y la barra inferior decía «Sin identificar». Ahora muestra el nombre del grupo y un botón «Identificarme» que abre Mis proyectos en el paso de alias y clave personal. Una vez identificado, la barra muestra el alias. Las cuentas individuales de alumno, docentes, administración y demo no cambian; Desktop tampoco.
+- Solo editor: sin cambios en el gateway.
 
 ## 0.79.0 — 2026-12-14
 

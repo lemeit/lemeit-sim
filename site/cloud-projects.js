@@ -26,9 +26,13 @@ const SimCloudProjects=(()=>{
     $('cloud-project-intro').hidden=staff();
     const label=$('cloud-user-label');
     if(!label)return;
-    label.textContent=staff()?(me.teacher_name||'Administrador general'):demo()?'Demo · sin guardar proyectos':(me?.student_name||'Sin identificar');
-    label.title='Identidad de esta sesión';
+    // Con el código del grupo no hay alumno hasta que se identifica: se muestra el grupo y el acceso para identificarse.
+    const pending=student()&&!identified();
+    label.textContent=staff()?(me.teacher_name||'Administrador general'):demo()?'Demo · sin guardar proyectos':pending?(me.class_name||'Clase')+' ·':(me?.student_name||'Sin identificar');
+    label.title=pending?'Ingresaste con el acceso del grupo. Identificate para guardar tus proyectos.':'Identidad de esta sesión';
     label.classList.toggle('is-demo',demo());
+    const identify=$('cloud-identify-footer');
+    if(identify)identify.hidden=!pending;
   };
   // La explicación de la demo aparece una vez por sesión del navegador, al entrar al editor.
   function welcomeDemo(){
@@ -192,6 +196,8 @@ const SimCloudProjects=(()=>{
     $('cloud-project-copy').onclick=()=>void save(true);
     $('cloud-class-select').onchange=()=>void list();
     $('cloud-switch-student').onclick=()=>void switchStudent();
+    const identifyFooter=$('cloud-identify-footer');
+    if(identifyFooter)identifyFooter.onclick=async()=>{await open();if(!$('cloud-identification').hidden)$('cloud-identify-alias').focus();};
     $('cloud-project-dialog').addEventListener('close',()=>{pendingSave=false;});
     $('cloud-identify-form').onsubmit=async event=>{
       event.preventDefault();
