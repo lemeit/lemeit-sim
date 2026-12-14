@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 62.** Novedad de Online 0.78.4: la demo dice «sin guardar proyectos» y el respaldo en la nube aparece «En reposo».
+
 **Portal · revisión 61.** La guía en video se rehace para la interfaz actual y se divide como el programa: un selector Simple / Avanzado arriba del video, siete capítulos cortos de Simple (entrar o probar la demo, abrir un ejemplo, armar un proceso, balances y gráficas, explorar, cambiar de fluido, guardar y exportar) y seis de Avanzado (pasar a Avanzado, compuestos y modelo, equipos de Avanzado, caso dinámico, explorar con ecuaciones, reporte y tablas). Resultados calculados por DWSIM 0.78.2; los videos se sirven desde packages.lemeit.ar/guia/v3.
 
 **Portal · revisión 60.** Novedad de Online 0.78.3 sobre los mensajes de error que no suponen causas.
@@ -133,6 +135,12 @@ El motor DWSIM conserva su propio número de versión.
 
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.78.4 — 2026-12-14
+
+- **Demo sin confusión con el motor de nube.** La etiqueta de la demo pasa de «Demo · sin nube» a «Demo · sin guardar proyectos»: la demo calcula con todos los motores, incluido el respaldo en la nube; lo que no hace es guardar en «Mis proyectos». La ventana de bienvenida y el aviso de la biblioteca usan las mismas palabras.
+- **Respaldo en la nube «En reposo».** En Estado de motores, antes de pulsar «Comprobar nube» la tarjeta del motor de nube dice «En reposo · se activa con el primer cálculo» en gris, en lugar de «Sin comprobación», porque el servicio se apaga solo cuando no se usa y arranca con el primer cálculo. Si se comprueba y no responde, sigue mostrándose como «Sin estado confirmado», con una orientación propia: volver a comprobar, ya que el arranque puede demorar unos segundos.
+- Solo editor: sin cambios en el gateway.
 
 ## 0.78.3 — 2026-12-11
 

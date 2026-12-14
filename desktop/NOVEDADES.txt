@@ -1,6 +1,6 @@
 ﻿SimProX Desktop 0.61.0-alpha.6 · Novedades
 
-Esta versión incorpora el editor de SimProX Online 0.78.3 y el gateway 0.78.3. Windows y Debian incluyen el motor DWSIM 10.2.15 y funcionan sin conexión.
+Esta versión incorpora el editor de SimProX Online 0.78.4 y el gateway 0.78.4. Windows y Debian incluyen el motor DWSIM 10.2.15 y funcionan sin conexión.
 
 EQUIPOS Y CÁLCULOS
 - Evaporador (Simple y Avanzado): se especifica por concentración final de sólidos o por agua evaporada; en Avanzado también por calor entregado o por temperatura de operación. Avisa cuando la solución no hierve a esa presión, indica la temperatura de ebullición del agua pura y muestra que el vapor sale recalentado por la elevación del punto de ebullición.

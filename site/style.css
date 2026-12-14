@@ -1381,7 +1381,7 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
 .status-copy-fallback{display:block;width:100%;margin-top:8px;font:12px/1.4 ui-monospace,Consolas,monospace}.engine-card>.portal-button{margin:4px 0 8px}.motors-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}.engine-card{display:block;min-width:0;min-height:0;max-height:none;height:auto;overflow:visible;padding:18px;border:1px solid var(--spx-border);border-radius:6px;background:var(--spx-surface);margin:0;align-self:start}
 .engine-card h3,.sim-shell dialog .engine-card h3{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 12px;font-size:15px;line-height:1.4;font-weight:600}.engine-card h3 span{font-weight:400;font-size:10px;color:var(--spx-text-dim)}
 .engine-card .summary{display:inline-block;margin:0 0 14px;padding:4px 7px;border:1px solid var(--spx-border);border-radius:4px;font-size:11px;line-height:1.4}
-.engine-card[data-state=ready] .summary{color:var(--spx-good);border-color:var(--spx-good)}.engine-card[data-state=unconfirmed] .summary{color:var(--spx-moderate)}
+.engine-card[data-state=ready] .summary{color:var(--spx-good);border-color:var(--spx-good)}.engine-card[data-state=unconfirmed] .summary{color:var(--spx-moderate)}.engine-card[data-state=idle] .summary{color:var(--spx-text-dim)}
 .engine-card dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 14px;margin:0;padding:0;font-size:11px;line-height:1.5}.engine-card dt{color:var(--spx-text-dim);margin:0}.engine-card dd{min-width:0;overflow-wrap:anywhere;margin:0;text-align:right}
 .services-auto{display:flex!important;align-items:center;gap:8px;font-size:11px!important;color:var(--spx-text-dim);margin:0}.services-auto input{margin:0!important;width:15px;height:15px;accent-color:var(--spx-accent)}.services-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .services-history{border-top:1px solid var(--spx-border);padding:14px 0 0;margin:16px 0 0}.services-history>summary{font-size:12px;font-weight:600;cursor:pointer;color:var(--spx-text-dim)}.services-history ol{padding-left:20px;font-size:11px;color:var(--spx-text-dim);line-height:1.65;overflow-wrap:anywhere}
@@ -2038,6 +2038,7 @@ body.diagram-focus.diagram-library .sim-cad-workspace>.sim-cad-slot:has(.equipme
 .diagram-footer #result-validity{margin-inline-start:auto}
 .diagram-footer :is(#canvas-model,#canvas-run-time){font-size:10px;color:var(--spx-text-dim)}
 footer .cloud-user-label{max-width:130px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+footer .cloud-user-label.is-demo{max-width:none;flex-shrink:0}
 #results-panel .results-heading{flex-wrap:nowrap;gap:4px!important;justify-content:flex-start;margin-bottom:0;padding:4px!important}
 #results-panel .results-heading h2{flex:1 1 auto!important;margin:0;min-width:0;font-size:12px!important}
 #results-panel .results-heading>.sim-cad-controls,#results-panel .results-heading>.results-tools{flex:none;margin:0;gap:2px}

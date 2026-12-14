@@ -104,7 +104,7 @@ async function check(engine){
       'Comprobaciones fallidas consecutivas':entry.failures,
       'Última comprobación':stamp,
       'Diagnóstico':err.message,
-      'Orientación':'Verificá alimentación, gateway, túnel y versión instalada. Sin estado no equivale necesariamente a equipo apagado.'
+      'Orientación':engine==='cloud'?'El respaldo no respondió. Si estaba en reposo, el arranque puede demorar unos segundos: volvé a comprobar antes de darlo por caído.':'Verificá alimentación, gateway, túnel y versión instalada. Sin estado no equivale necesariamente a equipo apagado.'
     });
   }
 }

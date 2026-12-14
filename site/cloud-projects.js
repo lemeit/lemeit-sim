@@ -16,7 +16,7 @@ const SimCloudProjects=(()=>{
   const identified=()=>student()&&!!me.student_name;
   const staff=()=>['admin','teacher'].includes(me?.role);
   const demo=()=>me?.role==='demo';
-  const demoNotice='En la demo los proyectos no se guardan en la nube. Descargá una copia (.json) desde Archivo o usá la biblioteca de este navegador. Para guardar en la nube, pedí un acceso de clase.';
+  const demoNotice='En la demo los proyectos no se guardan en «Mis proyectos». Descargá una copia (.json) desde Archivo o usá la biblioteca de este navegador. Para guardarlos en «Mis proyectos», pedí un acceso de clase.';
   const available=()=>staff()||identified();
   const adminReadOnly='En esta sesión podés consultar los proyectos de clase. Para guardar este proyecto en esta sesión, descargá una copia JSON.';
   const status=message=>{$('cloud-project-status').textContent=message;};
@@ -26,8 +26,9 @@ const SimCloudProjects=(()=>{
     $('cloud-project-intro').hidden=staff();
     const label=$('cloud-user-label');
     if(!label)return;
-    label.textContent=staff()?(me.teacher_name||'Administrador general'):demo()?'Demo · sin nube':(me?.student_name||'Sin identificar');
+    label.textContent=staff()?(me.teacher_name||'Administrador general'):demo()?'Demo · sin guardar proyectos':(me?.student_name||'Sin identificar');
     label.title='Identidad de esta sesión';
+    label.classList.toggle('is-demo',demo());
   };
   // La explicación de la demo aparece una vez por sesión del navegador, al entrar al editor.
   function welcomeDemo(){
