@@ -9,16 +9,16 @@
 
 Candidata de pruebas para Windows x64, Debian 12 amd64 y el kit Debian sin conexión: **0.61.0-alpha.6**. Integra el editor de Online 0.78.4 y el gateway 0.78.4, con Ajuste, Especificación, columnas de destilación, reactores cinéticos, evaporador y soluciones, bombas con corriente de energía, mensajes de error en español y los ejemplos 21 a 29. Motor: DWSIM MCP 10.2.15. Licencia GPL-3.0-or-later.
 
-**Debian 12 amd64:** compilación 0.54.30-alpha.3 con motor incluido. El flujo de distribución prepara un paquete Debian y un kit con las dependencias del sistema.
+**Debian 12 amd64:** compilación 0.61.0-alpha.6 con motor incluido. El flujo de distribución prepara un paquete Debian y un kit con las dependencias del sistema.
 
 Al iniciar, la bienvenida muestra el estado del servicio local, DWSIM y el catálogo termodinámico. El monograma Σ con X blanca se abre en 2,2 segundos. Un pulso recorre el PFD de flujo abierto e ilumina la bomba, el mezclador, el intercambiador de placas y el filtro y las etapas se actualizan durante el arranque y el editor se abre automáticamente al completar la carga. Si el arranque es rápido, la bienvenida permanece visible durante al menos 4,1 segundos. Si el arranque se detiene, corregí la configuración indicada y elegí **Reintentar**.
 
 ## Instalación en Debian 12 amd64
 
-El paquete `simprox_0.54.30~alpha.3_amd64.deb` incluye el editor, el gateway Python y DWSIM MCP 10.2.15. Si el Debian ya tiene las bibliotecas requeridas, se puede instalar el paquete directamente:
+El paquete `simprox_0.61.0~alpha.6_amd64.deb` incluye el editor, el gateway Python y DWSIM MCP 10.2.15. Si el Debian ya tiene las bibliotecas requeridas, se puede instalar el paquete directamente:
 
 ```bash
-sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./simprox_0.54.30~alpha.3_amd64.deb
+sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./simprox_0.61.0~alpha.6_amd64.deb
 ```
 
 ### Modo de compatibilidad gráfica (opcional)
@@ -38,13 +38,13 @@ rm ~/.config/simprox/compat-graficos
 
 `SIMPROX_COMPAT_GRAFICOS=0` lo desactiva en una ejecución aunque exista el archivo. Si el usuario ya fijó `WEBKIT_DISABLE_COMPOSITING_MODE`, se respeta ese valor. Equipo donde apareció el síntoma: Debian 12, sesión X11, GPU Intel Core Processor Integrated Graphics Controller (rev 02). Falta compararlo con otros equipos Linux.
 
-Para una instalación sin conexión con dependencias faltantes, copiar el kit `simprox_0.54.30~alpha.3-debian12-amd64-offline.tar.gz` y su SHA-256. El kit está preparado para Debian 12 amd64. Si existen bibliotecas instaladas más recientes, APT verifica su compatibilidad antes de aplicar cambios.
+Para una instalación sin conexión con dependencias faltantes, copiar el kit `simprox_0.61.0~alpha.6-debian12-amd64-offline.tar.gz` y su SHA-256. El kit está preparado para Debian 12 amd64. Si existen bibliotecas instaladas más recientes, APT verifica su compatibilidad antes de aplicar cambios.
 
 ```bash
-sha256sum -c simprox_0.54.30~alpha.3-debian12-amd64-offline.tar.gz.sha256
-tar -xzf simprox_0.54.30~alpha.3-debian12-amd64-offline.tar.gz
-sha256sum -c simprox_0.54.30~alpha.3_amd64.deb.sha256
-sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./dependencias/*.deb ./simprox_0.54.30~alpha.3_amd64.deb
+sha256sum -c simprox_0.61.0~alpha.6-debian12-amd64-offline.tar.gz.sha256
+tar -xzf simprox_0.61.0~alpha.6-debian12-amd64-offline.tar.gz
+sha256sum -c simprox_0.61.0~alpha.6_amd64.deb.sha256
+sudo apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=- install ./dependencias/*.deb ./simprox_0.61.0~alpha.6_amd64.deb
 ```
 
 Abrí **SimProX Desktop** desde el menú de aplicaciones. El paquete reemplaza al anterior `sim-desktop`. Los archivos de proyecto se guardan localmente en formato `.sim`.
