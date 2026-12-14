@@ -1987,7 +1987,7 @@
    "rama": "online",
    "fecha": "2026-12-14",
    "padre": "0.78.4",
-   "resumen": "Consola de conexión legible. En Ayuda → Monitor de conexión, el logo de SimProX que encabeza la consola se dibujaba con los colores oscuros del…"
+   "resumen": "Consola de conexión legible. En el Monitor de conexión (indicador del motor en la barra inferior), el logo de SimProX que encabeza la consola se…"
   },
   {
    "id": "0.1.0-alpha.1",
