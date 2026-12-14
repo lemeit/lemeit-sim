@@ -1997,6 +1997,13 @@
    "resumen": "Registro de la consola más fácil de leer. En la «Consola de conexión y cálculos» del Monitor de conexión, el texto pasa de 10 a 11 px y de gris a…"
   },
   {
+   "id": "0.79.0",
+   "rama": "online",
+   "fecha": "2026-12-14",
+   "padre": "0.78.6",
+   "resumen": "Estado de motores y Monitor de conexión en una sola ventana. Para la administración había dos vistas de motores casi iguales: Herramientas →…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

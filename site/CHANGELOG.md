@@ -137,6 +137,12 @@ El motor DWSIM conserva su propio número de versión.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
 
+## 0.79.0 — 2026-12-14
+
+- **Estado de motores y Monitor de conexión en una sola ventana.** Para la administración había dos vistas de motores casi iguales: Herramientas → Estado de motores y el Monitor de conexión que abría el indicador de la barra inferior. Ahora Estado de motores tiene arriba la sección «Motor en uso», con el motor elegido, la conexión, el último cálculo y la consola de conexión y cálculos (con logo), y abajo «Todos los motores» con las tarjetas de Windows, Debian y nube, la compatibilidad y el historial. El indicador de la barra inferior abre esta misma ventana. El botón de la sección pasa a llamarse «Copiar consola» y se quita la casilla de seguimiento propia del monitor: la conexión se sigue comprobando cada 30 segundos en segundo plano.
+- Sin cambios para docentes, alumnado ni demo: el indicador sigue mostrando solo si el servicio está disponible. Diagnóstico del proyecto no cambia. Desktop no cambia.
+- Solo editor: sin cambios en el gateway.
+
 ## 0.78.6 — 2026-12-14
 
 - **Registro de la consola más fácil de leer.** En la «Consola de conexión y cálculos» del Monitor de conexión, el texto pasa de 10 a 11 px y de gris a un tono casi blanco; la hora, los eventos y los avisos de error u ocupado también ganan contraste. Se mantiene el fondo oscuro de consola.

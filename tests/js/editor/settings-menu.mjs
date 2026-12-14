@@ -13,9 +13,11 @@ test('el menú de herramientas conserva configuración y diagnóstico del proyec
   assert.match(html,/Decimales de las tablas en pantalla<input id="settings-digits"/);
   assert.match(js,/\$\('settings-button'\)\.onclick/);
 });
-test('monitor de motor accesible desde indicador del pie de página',()=>{
+test('monitor de motor accesible desde indicador del pie de página, dentro de Estado de motores',()=>{
   assert.match(html,/id="connection-monitor-button"/);
-  assert.match(html,/id="server-dialog"/);
+  assert.doesNotMatch(html,/id="server-dialog"/);
+  assert.match(html,/<dialog id="services-dialog"[^]*?id="server-monitor"[^]*?id="connection-console"[^]*?id="motors"[^]*?<\/dialog>/);
+  assert.match(js,/\$\('services-button'\)/);
   assert.match(js,/\$\('connection-monitor-button'\)\.onclick/);
   assert.doesNotMatch(js,/\$\('server-status-button'\)/);
 });
