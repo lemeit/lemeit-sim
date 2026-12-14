@@ -3,6 +3,30 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 61.** La guía en video se rehace para la interfaz actual y se divide como el programa: un selector Simple / Avanzado arriba del video, siete capítulos cortos de Simple (entrar o probar la demo, abrir un ejemplo, armar un proceso, balances y gráficas, explorar, cambiar de fluido, guardar y exportar) y seis de Avanzado (pasar a Avanzado, compuestos y modelo, equipos de Avanzado, caso dinámico, explorar con ecuaciones, reporte y tablas). Resultados calculados por DWSIM 0.78.2; los videos se sirven desde packages.lemeit.ar/guia/v3.
+
+**Portal · revisión 60.** Novedad de Online 0.78.3 sobre los mensajes de error que no suponen causas.
+
+**Portal · revisión 59.** Novedad de Online 0.78.1 sobre el aviso del evaporador que no hierve.
+
+**Portal · revisión 58.** Novedad de Online 0.78.0: un modo Simple más simple.
+
+**Portal · revisión 56.** La portada ya no muestra usuario ni clave de la demo.
+
+**Portal · revisión 55.** Novedad de Online 0.77.0 sobre evaporar por agua evaporada y diluir en el mezclador.
+
+**Portal · revisión 54.** La novedad de la demo aclara que es una hora por día.
+
+**Portal · revisión 53.** El ingreso a SimProX Online queda como botón principal y la demo pasa a un renglón secundario; los botones y los capítulos de la guía en video se centran. El texto de la demo ya no habla de instalar.
+
+**Portal · revisión 52.** Novedad de Online 0.76.0 sobre el evaporador y las soluciones con sal y azúcar.
+
+**Portal · revisión 51.** Novedad de Online 0.75.0: acceso de demo desde la portada.
+
+**Portal · revisión 50.** Novedad de Online 0.74.0 sobre el modo Simple con lo esencial.
+
+**Portal · revisión 49.** Novedad de Online 0.73.0 sobre el modo Simple guiado.
+
 **Portal · revisión 48.** Las novedades del proyecto muestran la fecha como una hoja de calendario (mes, día y año) con los colores de SimProX, también en el celular.
 
 **Portal · revisión 47.** Novedad de Online 0.72.0 sobre la barra de proyecto ordenada.
@@ -109,6 +133,90 @@ El motor DWSIM conserva su propio número de versión.
 
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.78.3 — 2026-12-11
+
+- **Los errores del motor ya no suponen causas.** Antes, si DWSIM no podía calcular la presión de vapor del agua de mar, SimProX pedía bajar la concentración final aunque solo se hubiera cambiado la presión o la temperatura. Ahora el mensaje informa lo que dice DWSIM con sus valores en °C y % («…en el punto -8,15 °C y 3,5 % de sal»), aclara que ese punto es el que evaluaba el motor y no necesariamente un dato ingresado, y compara solo con los límites verificados del modelo (12 % de sal). La falla se reprodujo con el motor real cambiando solo la presión (1 kPa), solo la temperatura de alimentación (5 °C) o la temperatura de operación (105 °C).
+- **Datos indicados junto al error.** En todos los equipos, el aviso, Balances, la ficha del equipo y Diagnóstico agregan los datos que se cargaron en el equipo que falló, según su modo de cálculo, y en sus alimentaciones: por ejemplo «Datos indicados en «EV-1 · Evaporador»: presión de operación 1 kPa, concentración final 7 %. Alimentación «F1 · Agua de mar»: 25 °C, 101,325 kPa, 1 kg/s…». Si el error nombra una corriente de salida, se describe el equipo que la produce. Los errores de carga de datos («ingresá…») no la llevan.
+- **Catálogo revisado.** Las sugerencias que listaban causas «habituales» sin casos validados (entradas sin calcular, caudales negativos, composición en reactores, convergencia de columnas) ahora dicen solo lo que se deduce del mensaje de DWSIM. Un test impide volver a escribir «suele…» o «causas habituales». La guía `docs/mensajes.md` explica la regla.
+- Solo editor: sin cambios en el gateway.
+
+## 0.78.2 — 2026-12-11
+
+- **Ventana de la demo más breve.** Al entrar, «Estás usando la demo de SimProX» invita a abrir un ejemplo o armar un proceso, indica que el tiempo que queda se ve en la barra inferior y recuerda descargar la copia del proyecto porque la demo no guarda en la nube. Ya no muestra usuario y clave.
+- **Tiempo de demo en la barra inferior.** En una sesión de demo, la barra dice «Demo · Tiempo restante» junto a la cuenta regresiva.
+
+## 0.78.1 — 2026-12-11
+
+- **Aviso cuando el evaporador no evapora.** Con temperatura o calor fijados (Avanzado), si la solución no llega a hervir a la presión de operación no sale vapor. Ahora SimProX lo avisa en la barra, en Balances y en la ficha del evaporador: «A 50 °C y 20 kPa la solución no hierve: el agua pura hierve a 60,06 °C a esa presión…», con qué cambiar según el modo (subir la temperatura, aumentar el calor o bajar la presión).
+- **Temperatura de ebullición en la ficha.** La ficha del evaporador (Simple y Avanzado) muestra a qué temperatura hierve el agua pura a la presión escrita (IAPWS-IF97) y se actualiza al cambiarla.
+- **Corrientes sin caudal, en cualquier proceso.** DWSIM le asigna a una corriente con 0 kg/s la temperatura y la presión del equipo de origen y además una entalpía, una densidad y una composición de una fase que no existe (pasa con el vapor de un evaporador que no hierve, la salida vacía de un separador o un divisor, el líquido de un flash que vaporiza todo, etc.). Ahora, para todos los equipos y en Simple y Avanzado, esas propiedades se muestran como «—» en las tarjetas de corrientes, en su ficha de resultados (con una nota que lo explica), en Explorar proceso, en Gráficas y en las exportaciones (Excel/CSV, PDF). Los balances no cambian: una corriente vacía aporta 0 kg/s y 0 kW.
+- **Vapor recalentado en la ficha del evaporador.** La tarjeta de resultados explica que vapor y concentrado salen en equilibrio a la misma temperatura, así que el vapor queda recalentado tanto como la elevación del punto de ebullición (1,14 K en el ejemplo 28 al 7 %, 2,25 K al 12 %). La guía del ejemplo 28 lo menciona y suma las cifras del caso al 12 %, el borde del modelo de agua de mar.
+- **Sin «Líquido 1» repetido.** En los resultados de una corriente, «Líquido 1» y «Líquido 2» aparecen solo cuando hay dos fases líquidas; con una sola, «Líquido 1» era idéntico a «Líquido total». Vale para todos los procesos.
+- **La concentración calculada, en el diagrama.** En proyectos de soluciones, el globo de cada corriente calculada suma los sólidos disueltos (por ejemplo «61,15 °C · 20 kPa · 0,3 kg/s · 50 % sólidos»), así un cambio en la concentración pedida se ve en la corriente. El ejemplo 29 deja de llevar el % en los nombres («F1 · Jugo», «P2 · Jarabe»), que era un rótulo fijo y no cambiaba con el resultado.
+- Solo editor: sin cambios en el gateway.
+
+## 0.78.0 — 2026-12-11
+
+- **Simple calcula lo que muestra.** En Simple, Ejemplos y la biblioteca de casos listan solo los 17 ejemplos que se calculan en Simple (01–06, 09, 11, 12, 14, 15, 17–19, 21, 28 y 29); los de reactores, intercambiador, expansor, columna rigurosa y dinámica quedan en Avanzado. Si un proyecto abierto en Simple usa equipos u opciones de Avanzado, Calcular no lo envía al motor: avisa qué lo requiere y ofrece «Pasar a Avanzado». El proyecto se puede ver y editar igual.
+- **Menús más cortos en Simple.** Archivo sin Reporte PDF ni biblioteca del navegador; Herramientas con Gráficas y Balances y corrientes (Diagnóstico queda en Avanzado y en «Ver detalle» de los avisos); Ayuda con Acerca de, Manual, Simple y Avanzado y Tecito.
+- **Explorar proceso en Simple** con tres pestañas (Resumen, Materia y Energía) y sin reproducción automática. En ambos modos estrena un ícono propio con la paleta de SimProX: una lupa sobre un equipo.
+- **Barra de Simple:** el nombre del proyecto se ve como un campo para escribir (fondo claro, borde y lápiz) y el botón «Equipos y corrientes» muestra el texto completo. La corriente de energía vuelve a la biblioteca de Simple.
+- **Cuadrícula:** el botón del panel pasa a ser un interruptor discreto abajo a la derecha del diagrama, lejos de la barra de avisos.
+## 0.77.1 — 2026-12-11
+
+- **Ingreso más simple.** La página de ingreso pide solo usuario y clave («Usá el usuario y la clave que te dio tu docente»). Debajo, separado, un botón secundario **Probar la demo** con una línea breve; ya no muestra usuario ni clave de demo ni un párrafo de condiciones. La portada tampoco los muestra.
+- **La demo se explica al entrar.** La primera vez que se abre el editor en una sesión de demo, una ventana cuenta qué se puede hacer, cuánto dura, que no guarda en la nube y cómo descargar el proyecto.
+- Sin cambios en el servidor ni en el gateway.
+
+## 0.77.0 — 2026-12-11
+
+- **Evaporador por agua evaporada.** Además de la concentración final, el evaporador se puede especificar por el **agua evaporada** (kg/s); las dos opciones están en Simple y en Avanzado («Qué se especifica»). Calor entregado y temperatura de operación siguen solo en Avanzado. Se resuelve con las mismas pasadas que la concentración final y se comprueba que el vapor coincida con lo pedido; si se pide más agua de la que trae la alimentación, el aviso lo dice en español.
+- **Dilución en el mezclador.** En la ficha del mezclador (Simple y Avanzado), «Agua de dilución» elige una de sus alimentaciones y «Concentración de salida de sólidos» fija el % másico de la salida. SimProX despeja el caudal de esa alimentación del balance de sólidos, ṁ = (S − x·M)/(x − x<sub>agua</sub>), y lo recalcula en pasadas si aguas arriba hay un evaporador. Los resultados muestran el agua de dilución necesaria; la corriente de agua avisa que su caudal es solo el de partida. Si la concentración pedida no queda entre la del agua y la de las otras entradas, se rechaza con un mensaje en español.
+- **Sólidos disueltos en las corrientes.** En proyectos con agua y un soluto no volátil (sal, cloruro de sodio, azúcar) o con evaporador o dilución, la tarjeta de cada corriente y su ficha de resultados muestran «Sólidos disueltos, %» (todo lo que no es agua), calculado.
+- Comprobado con el motor real (`tools/probe_evaporador.py`, `docs/validation/evaporator-0.77.0-debian.json`): 0,75 kg/s evaporados de jugo al 15 % dejan el jarabe al 60 % (igual que el ejemplo 29); jarabe al 60 % diluido al 20 % pide 2 kg/s de agua por kg/s; salmuera de NaCl al 25 % diluida al 10 %, 1,5 kg/s; evaporar al 60 % y diluir al 40 %, 0,125 kg/s.
+- **Gateway 0.77.0.** Cambian `server.py` y `evaporator.py`: hay que actualizar los gateways de Windows y Debian y reconstruir la imagen de la nube. Un gateway anterior rechaza el modo agua evaporada y la dilución.
+
+## 0.76.2 — 2026-12-11
+
+- **Qc y Qr en su lugar.** En el diagrama de las columnas (shortcut y rigurosa, en Simple y en Avanzado) cada carga térmica tiene su propio globo: **Qc** apunta al condensador, arriba, y **Qr** al hervidor (reboiler), abajo. Antes ambas aparecían juntas junto al condensador. Al pasar el mouse, el globo dice «Carga del condensador» o «Carga del hervidor».
+- Sin cambios en el gateway.
+
+## 0.76.1 — 2026-12-11
+
+- **La hora de demo es por conexión.** Salir y volver a entrar, o abrir otra ventana, ya no reinicia el contador: la sesión nueva termina a la misma hora que la primera. Cada conexión (dirección IP) tiene una hora por día, contada desde la primera entrada; al terminar, el ingreso avisa desde cuándo se puede volver a probar. Las clases no cambian.
+- Sin migraciones ni cambios en el gateway.
+
+## 0.76.0 — 2026-12-11
+
+- **Evaporador.** Equipo nuevo, en Simple y en Avanzado (biblioteca «Mezclar y separar»): una alimentación y dos salidas, vapor (puerto 1) y concentrado (puerto 2). Se fija la **presión de operación** y la **concentración final de sólidos** del concentrado (% másico de todo lo que no es agua); en Avanzado también se puede fijar el **calor entregado** o la **temperatura de operación**. Los resultados muestran temperatura, temperatura de ebullición del agua pura a esa presión (IAPWS-IF97), **elevación del punto de ebullición**, vapor, concentrado, sólidos y calor. DWSIM no trae evaporador: el gateway lo arma con una válvula, un calentador y un separador flash del motor, resuelve la concentración pedida en pasadas y ajusta la tolerancia del flash a 10⁻⁸ para que los balances cierren (residuo de masa menor que 10⁻¹¹ kg/s). La alimentación debe llegar con una presión mayor o igual que la de operación.
+- **Fluidos tipo nuevos (Simple):** **Agua de mar** (Water y Salt, Seawater IAPWS-08, hasta 12 % de sal), **Agua y azúcar** (sacarosa, NRTL) y **Salmuera de NaCl** (NRTL, sin disociación). Comprobados con el motor real; detalle en `docs/soluciones-salinas.md`.
+- **Agua de mar fuera de rango.** Si una salmuera supera el 12 % de sal, SimProX lo rechaza con un mensaje en español en lugar de mostrar temperaturas sin sentido; el error «Seawater vapor pressure did not converge» y la falta del compuesto Salt también se traducen.
+- **Ejemplos 28 y 29:** desalación de agua de mar por evaporación (3,5 % → 7 %) y concentración de jugo azucarado al vacío (15 % → 60 % a 20 kPa), con resolución paso a paso y resultados de referencia.
+- **Gateway 0.76.0.** Cambia `server.py` y se suma `evaporator.py` (también en los paquetes Desktop y la imagen de la nube): hay que actualizar los gateways de Windows y Debian y reconstruir la imagen de la nube. Un gateway anterior rechaza el evaporador con un aviso; el resto sigue igual.
+
+## 0.75.0 — 2026-12-11
+
+- **Acceso de demo.** Usuario `demo` y clave `simprox`, a la vista en la portada («Probar la demo») y en la página de ingreso, que entra con un clic. La sesión dura una hora y permite el editor, los ejemplos, el catálogo, calcular con DWSIM, Explorar, Gráficas y exportar (PDF, imagen, Excel/CSV y copia .json). El pie la identifica como «Demo · sin guardado en la nube».
+- **Sin nube ni clases en la demo.** El servidor rechaza la biblioteca en la nube, la identidad de alumno, la administración de clases, equipos y cuentas. En el editor, Abrir biblioteca y Guardar en la nube explican que la demo no guarda en la nube y ofrecen la copia .json o la biblioteca del navegador.
+- **Cuota propia.** 6 cálculos por minuto por sesión de demo y 120 por hora entre todas las demos juntas, aparte de las cuotas de clase. La sesión es firmada y no ocupa filas en la base; no hay datos que limpiar. La variable `SIM_DEMO=off` del Worker la apaga y corta las sesiones abiertas sin publicar otra versión.
+- El nombre de usuario `demo` queda reservado: no se puede asignar a una clase ni a una cuenta.
+- Sin cambios en el gateway ni migraciones de base.
+
+## 0.74.0 — 2026-12-11
+
+- **Biblioteca de Simple con los equipos básicos.** Se agrupan por acción: **Corriente de materia**; **Mezclar y separar** (mezclador, divisor, separador flash, tanque); **Calentar y enfriar** (calentador, enfriador); **Cambiar la presión** (bomba, válvula, compresor) y **Destilar** (columna shortcut). Columna rigurosa, columna de absorción, intercambiador, expansor, válvula de seguridad, reactores y corriente de energía quedan en Avanzado. Un proyecto o ejemplo que ya los tiene se abre, se edita y se calcula igual en Simple.
+- **Fichas con lo imprescindible (Simple).** Sin «Tamaño del símbolo». La corriente de alimentación pide temperatura, presión y caudal másico, sin especificación flash ni base del caudal; si una corriente ya usa otra especificación, muestra todos sus campos. Las unidades se reducen a las de clase (°C y K; kPa, bar y atm; kg/s y kg/h), y se conserva la que ya use el proyecto.
+- **Columna shortcut con lo mínimo (Simple).** Claves, separación deseada y reflujo; condensador total y 1 atm en toda la columna. Si el proyecto fija otras presiones o un condensador parcial, los campos se muestran.
+- **Cuadrícula en el panel del diagrama (Simple).** El botón **Cuadrícula** de la cabecera del diagrama la muestra u oculta; sale de Herramientas.
+- Avanzado no cambia. Sin cambios en el gateway.
+
+## 0.73.0 — 2026-12-11
+
+- **Nuevo proyecto guiado (Simple).** En lugar del buscador de 1620 compuestos y la lista de 18 modelos, la ventana pregunta «¿Con qué fluido vas a trabajar?» y ofrece **Agua** (tablas de vapor IAPWS-IF97), **Agua y etanol** (NRTL), **Aire** (nitrógeno y oxígeno, Peng-Robinson), **Benceno y tolueno** (Peng-Robinson) y **Gas natural liviano** (metano, etano y propano, Peng-Robinson). Los modelos son los de los ejemplos validados. **Otro…** muestra el catálogo y el modelo como antes. Solo se ofrecen los fluidos que el motor conectado puede resolver.
+- **Compuestos y modelo muestra el fluido (Simple).** La ventana indica el fluido, los compuestos y el modelo del proyecto, y permite cambiar de fluido con un clic. Las corrientes conservan las fracciones de los compuestos que siguen; si una corriente se queda sin ninguno, arranca con el primer compuesto del fluido nuevo, igual que una corriente recién agregada. **Otro…** abre el catálogo y el selector de modelo.
+- Avanzado no cambia: los dos diálogos siguen mostrando el catálogo completo y el modelo. Los proyectos y ejemplos se abren igual en los dos modos.
+- Sin cambios en el gateway.
 
 ## 0.72.0 — 2026-12-10
 

@@ -1,15 +1,4 @@
 {
- "GET /api/dynamics/capabilities": {
-  "status": 200,
-  "request": null,
-  "body": {
-   "supported": true,
-   "source": "dwsim-mcp",
-   "missing_tools": [],
-   "workload": "water_tank_valves",
-   "max_steps": 240
-  }
- },
  "POST /api/dynamics/tank": {
   "status": 200,
   "request": {

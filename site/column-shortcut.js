@@ -48,7 +48,7 @@ const SimColumn = (() => {
     return html;
   }
 
-  function inspector(node, graph) {
+  function inspector(node, graph, {simple = false} = {}) {
     if (isRigorous(node)) return rigorousInspector(node);
     clean(node, graph.compounds);
     const options = [['', 'Elegí…'], ...graph.compounds.map(name => [name, name])];
@@ -61,9 +61,15 @@ const SimColumn = (() => {
     html += field('hk_in_distillate', 'Fracción molar del clave pesado en el destilado', 'mol/mol', node.hk_in_distillate, {min: 0.000000001});
     html += '<p class="inspector-section">OPERACIÓN</p>';
     html += field('reflux_ratio', 'Relación de reflujo L/D (debe superar la mínima)', '', node.reflux_ratio, {min: 0.01});
-    html += field('condenser_pressure_kPa', 'Presión del condensador', 'kPa', node.condenser_pressure_kPa, {min: 0.1});
-    html += field('reboiler_pressure_kPa', 'Presión del reboiler', 'kPa', node.reboiler_pressure_kPa, {min: 0.1});
-    html += selectField('condenser_type', 'Condensador', [['total', 'Total'], ['partial', 'Parcial']], node.condenser_type || 'total');
+    // Simple: presiones a 1 atm y condensador total, salvo que el proyecto ya fije otra cosa.
+    const base = defaults(graph.compounds);
+    const custom = ['condenser_pressure_kPa', 'reboiler_pressure_kPa', 'condenser_type'].some(key => (node[key] ?? base[key]) !== base[key]);
+    if (simple && !custom) html += '<p class="mini">Condensador total y presión de 1 atm (101,325 kPa) en toda la columna.</p>';
+    else {
+      html += field('condenser_pressure_kPa', 'Presión del condensador', 'kPa', node.condenser_pressure_kPa, {min: 0.1});
+      html += field('reboiler_pressure_kPa', 'Presión del reboiler', 'kPa', node.reboiler_pressure_kPa, {min: 0.1});
+      html += selectField('condenser_type', 'Condensador', [['total', 'Total'], ['partial', 'Parcial']], node.condenser_type || 'total');
+    }
     html += '<p class="mini">Las cargas térmicas se calculan y se informan en los resultados; no hace falta conectar corrientes de energía.</p>';
     return html;
   }

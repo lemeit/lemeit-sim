@@ -54,10 +54,24 @@ test('Ficha del proyecto: un solo botón y una sola entrada de menú (sin «Dato
   assert.match(html,/id="exercise-open"[^>]*>Ficha del proyecto…</);
   assert.match(html,/data-project-tab="report"[^>]*>Rótulo e informe</);
 });
-test('Simple: Herramientas permite mostrar u ocultar la cuadrícula',()=>{
-  assert.match(html,/<div class="simple-only">[^]*?id="tools-grid"[^>]*>Mostrar cuadrícula</);
+test('Simple: la cuadrícula es un interruptor discreto dentro del diagrama, no un menú',()=>{
+  assert.match(html,/<div id="canvas-wrap" class="canvas-wrap">[^]*?id="tools-grid" class="simple-only grid-switch"[^>]*role="switch"/);
+  assert.doesNotMatch(html.slice(html.indexOf('<div class="diagram-toolbar">'),html.indexOf('id="canvas-wrap"')),/tools-grid/);
+  const tools=html.slice(html.indexOf('id="tools-menu"'),html.indexOf('id="help-menu"'));
+  assert.doesNotMatch(tools,/tools-grid|Mostrar cuadrícula/);
   assert.match(js,/\$\('tools-grid'\)\.onclick=\(\)=>\$\('view-grid'\)\.click\(\)/);
   assert.match(js,/\['tools-grid',gridVisible\]/);
+  assert.match(js,/role'\)==='switch'\)button\.setAttribute\('aria-checked'/);
+  assert.match(read('simple-view.css'),/\.grid-switch\{position:absolute;right:14px;bottom:10px/);
+});
+test('Simple: Herramientas deja solo Gráficas y Balances; lo técnico queda en Avanzado',()=>{
+  const tools=html.slice(html.indexOf('id="tools-menu"'),html.indexOf('id="help-menu"'));
+  assert.match(tools,/id="diagnostics-button" class="advanced-only"/);
+  assert.match(html,/id="report-pdf-menu" class="advanced-only"/);
+  assert.match(html,/id="local-projects-open" class="advanced-only"/);
+  assert.match(read('simple-view.css'),/body\[data-workspace-view="simple"\] \.advanced-only,/);
+  const shell=read('desktop-shell.js');
+  assert.match(shell,/button\('Catálogo[^']*',[^)]*,true\)/);
 });
 test('Explorar proceso usa lupa y no el triángulo de Calcular',()=>{
   const button=html.match(/<button id="process-explorer-open"[^]*?<\/button>/)[0];

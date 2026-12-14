@@ -48,6 +48,7 @@ const SimProcessExplorer=(()=>{
     Cooler:['Q̇ = ΔḢ','El calor retirado se expresa con signo negativo hacia el fluido.'],
     HeatExchanger:['ΔḢ caliente + ΔḢ fría ≈ 0','El calor se intercambia entre las dos corrientes. El cierre global supone un equipo sin intercambio térmico con el ambiente.'],
     Valve:['hₛ ≈ hₑ','El estrangulamiento es isoentálpico si se desprecian calor, trabajo y cambios de energía cinética y potencial.'],
+    Evaporator:['ṁ_F·x_F = ṁ_C·x_C · Q̇ = ΔḢ','El vapor es agua: los sólidos disueltos salen todos en el concentrado. El calor entregado aumenta el flujo de entalpía y evapora el agua.'],
     Tank:['τ = Vρₑ / ṁₑ','El tiempo de residencia del líquido relaciona el inventario másico con el caudal de alimentación. El balance es estacionario.'],
     Pump:['Ẇ hacia el fluido ≈ ΔḢ','La bomba aporta trabajo de eje al líquido, bajo la aproximación adiabática.'],
     Compressor:['Ẇ hacia el fluido ≈ ΔḢ','La compresión adiabática consume trabajo de eje.'],
@@ -58,6 +59,9 @@ const SimProcessExplorer=(()=>{
   const unavailable='Sin dato de DWSIM';
   const value=(v,unit)=>Number.isFinite(v)?toNumber(v,unit,8):unavailable;
   const mixture=stream=>stream?.phases?.find(phase=>phase.name==='Mixture');
+  // Para mostrar: una corriente sin caudal no tiene propiedades de fase (0.78.1). Los balances siguen usando mixture().
+  const noFlow=stream=>Math.abs(stream?.mass_flow_kg_s)<1e-12;
+  const shownH=stream=>noFlow(stream)?'— sin caudal':value(mixture(stream)?.enthalpy_kJ_kg,'kJ/kg');
   function enthalpyFlow(ids,streams){
     const terms=ids.map(id=>{
       const state=streams?.[id], h=mixture(state)?.enthalpy_kJ_kg;
@@ -116,8 +120,10 @@ const SimProcessExplorer=(()=>{
     }
     if(node.type==='Expander')parent.append(row('Potencia de eje generada por DWSIM',value(result.equipment?.[node.id]?.shaft_power_generated_kW,'kW')));
     if(node.type==='Tank')parent.append(row('Tiempo de residencia de DWSIM',value(result.equipment?.[node.id]?.residence_time_s,'s')));
+    const evaporation=node.type==='Evaporator'?result.equipment?.[node.id]?.evaporator:null;
+    if(evaporation){parent.append(row('Sólidos · alimentación → concentrado',value(evaporation.feed_solids_pct,'%')+' → '+value(evaporation.concentrate_solids_pct,'%')));parent.append(row('Vapor producido',value(evaporation.vapor_kg_s,'kg/s')));if(Number.isFinite(evaporation.boiling_point_rise_K))parent.append(row('Elevación del punto de ebullición',value(evaporation.boiling_point_rise_K,'K')));}
     if(node.type==='Valve'){
-      parent.append(row('hₑ → hₛ',value(mixture(result.streams?.[inlets[0]])?.enthalpy_kJ_kg,'kJ/kg')+' → '+value(mixture(result.streams?.[outlets[0]])?.enthalpy_kJ_kg,'kJ/kg')));
+      parent.append(row('hₑ → hₛ',shownH(result.streams?.[inlets[0]])+' → '+shownH(result.streams?.[outlets[0]])));
     }
     if(node.type==='Splitter'){
       const feed=result.streams?.[inlets[0]]?.mass_flow_kg_s;
@@ -242,7 +248,7 @@ const SimProcessExplorer=(()=>{
           row('Temperatura',value(Number.isFinite(state.temperature_K)?state.temperature_K-273.15:NaN,'°C')),
           row('Presión absoluta',value(Number.isFinite(state.pressure_Pa)?state.pressure_Pa/1000:NaN,'kPa')),
           row('Caudal molar',value(state.molar_flow_mol_s,'mol/s')),
-          row('Entalpía específica',value(mixture(state)?.enthalpy_kJ_kg,'kJ/kg')));
+          row('Entalpía específica',shownH(state)));
       }
     }else{
       const bal=result.balances?.find(b=>b.id===step.id),equipment=result.equipment?.[step.id];
@@ -345,6 +351,8 @@ const SimProcessExplorer=(()=>{
     $('process-explorer-speed').addEventListener('change',()=>{if(timer!==null){pause();play();}});
     $('process-explorer-expand').addEventListener('click',()=>{expanded=!expanded;panel.classList.toggle('explorer-detail',expanded);$('process-explorer-expand').textContent=expanded?'−':'+';$('process-explorer-expand').setAttribute('aria-pressed',String(expanded));if(!expanded)setView('summary');else setView('all');positionCard();});
     document.querySelectorAll('[data-explorer-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.explorerView)));
+    // Simple (0.78.0): solo Resumen, Materia y Energía, sin reproducción automática.
+    document.addEventListener('simprox-view',()=>{if(document.body.dataset.workspaceView!=='simple')return;if(timer!==null)pause();if(!['summary','mass','energy'].includes(view))setView('summary');});
     render();
     if(document.body.dataset.workspaceView==='simple')document.dispatchEvent(new Event('simprox-view'));
   }
