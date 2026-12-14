@@ -1210,6 +1210,13 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
 #server-dialog .console-boot pre.boot-logo{color:#E88B5A;font:600 12px/1.16 monospace;letter-spacing:0;white-space:pre;overflow-x:auto;max-width:100%;text-shadow:0 0 9px #e88b5a22}
 #server-dialog .console-boot .boot-title{font-weight:500;color:#c6cdcb}
 @media(max-width:540px){#server-dialog .console-boot pre.boot-logo{font-size:9px}}
+/* 0.78.6: registro de la consola legible sobre fondo oscuro (texto más claro y de 11 px) */
+#server-dialog .connection-console{font-size:11px;line-height:1.6;color:#eef2ef}
+#server-dialog .connection-console .console-boot{color:#e4e9e6;font-size:11px}
+#server-dialog .connection-console time{color:#d3dde1}
+#server-dialog .connection-console span{color:#e2eaed}
+#server-dialog .connection-console .trace-offline{color:#ff9aa6}
+#server-dialog .connection-console .trace-busy{color:#f0d68e}
 
 /* Ventanas 0.7.2: cabecera fuera del área desplazable. */
 .sim-shell dialog {
