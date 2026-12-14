@@ -2043,6 +2043,8 @@ body.diagram-focus.diagram-library .sim-cad-workspace>.sim-cad-slot:has(.equipme
 .diagram-footer :is(#canvas-model,#canvas-run-time){font-size:10px;color:var(--spx-text-dim)}
 footer .cloud-user-label{max-width:130px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 footer .cloud-user-label.is-demo{max-width:none;flex-shrink:0}
+footer .cloud-identify-footer{flex-shrink:0;padding:2px 7px;border:1px solid var(--spx-border);border-radius:4px;background:var(--spx-surface);color:var(--spx-accent,inherit);font:inherit;font-size:inherit;cursor:pointer}
+footer .cloud-identify-footer:hover{border-color:currentColor}
 #results-panel .results-heading{flex-wrap:nowrap;gap:4px!important;justify-content:flex-start;margin-bottom:0;padding:4px!important}
 #results-panel .results-heading h2{flex:1 1 auto!important;margin:0;min-width:0;font-size:12px!important}
 #results-panel .results-heading>.sim-cad-controls,#results-panel .results-heading>.results-tools{flex:none;margin:0;gap:2px}
