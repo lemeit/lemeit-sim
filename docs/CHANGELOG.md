@@ -137,6 +137,11 @@ El motor DWSIM conserva su propio número de versión.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
 
+## 0.78.5 — 2026-12-14
+
+- **Consola de conexión legible.** En el Monitor de conexión (indicador del motor en la barra inferior), el logo de SimProX que encabeza la consola se dibujaba con los colores oscuros del tema claro sobre el fondo negro de la consola y casi no se veía. Ahora usa una versión clara del logo (`assets/sim-logo-oscuro.svg`) y la línea separadora es un poco más visible.
+- Solo editor: sin cambios en el gateway.
+
 ## 0.78.4 — 2026-12-14
 
 - **Demo sin confusión con el motor de nube.** La etiqueta de la demo pasa de «Demo · sin nube» a «Demo · sin guardar proyectos»: la demo calcula con todos los motores, incluido el respaldo en la nube; lo que no hace es guardar en «Mis proyectos». La ventana de bienvenida y el aviso de la biblioteca usan las mismas palabras.
