@@ -131,6 +131,7 @@ El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
 
+- El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
 

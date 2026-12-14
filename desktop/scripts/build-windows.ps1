@@ -46,7 +46,7 @@ if (!$BuildInstaller) { return }
 
 $tauri = Join-Path $root 'desktop/src-tauri'
 New-Item -ItemType Directory -Force (Join-Path $tauri 'icons') | Out-Null
-Copy-Item (Join-Path $root 'site/favicon.ico') (Join-Path $tauri 'icons/icon.ico') -Force
+Copy-Item (Join-Path $root 'desktop/assets/icon-desktop.ico') (Join-Path $tauri 'icons/icon.ico') -Force
 $manifest = Join-Path $tauri 'Cargo.toml'
 $cargoLock = Join-Path $tauri 'Cargo.lock'
 if (!(Test-Path $cargoLock)) {
