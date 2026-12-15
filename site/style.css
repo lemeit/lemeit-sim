@@ -2796,3 +2796,10 @@ html[data-boot-guard]:not([data-ready]) body{visibility:hidden;animation:boot-re
 #server-monitor .monitor-log-title{font-size:11px;font-weight:600;margin:12px 0 6px}
 #server-monitor .connection-console{height:220px;max-height:34dvh}
 #services-dialog .services-all-title{margin:0 0 8px}
+
+/* Cabecera completa de Online con el mismo tamaño de letra que Desktop; la marca queda en la misma línea. */
+body[data-workspace-view="complete"] .app-header :is(.app-menu > summary,.app-menu-trigger,#workspace-view){
+  font:500 13px/1.2 var(--spx-font-sans);
+  min-height:28px;
+}
+body[data-workspace-view="complete"] .app-header #workspace-view{padding:2px;min-height:24px}
