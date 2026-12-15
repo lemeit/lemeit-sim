@@ -30,7 +30,7 @@ MENSAJES
 - El ícono de SimProX Online instalado desde el navegador tiene esquinas redondeadas. Si ya lo tenías instalado, volvé a instalarlo para verlo.
 
 ARCHIVOS
-- Los proyectos se guardan como archivos .sim. En Windows, el instalador asocia la extensión .sim con SimProX: un doble clic abre el proyecto.
+- Los proyectos se guardan como archivos .sim. En Windows, el instalador asocia la extensión .sim con SimProX: un doble clic abre el proyecto. Si SimProX ya está abierto, lo abre en esa misma ventana y pregunta antes si hay cambios sin guardar.
 
 DOCUMENTACIÓN
 - Ayuda → «Simple y Avanzado»: guía de los dos modos, incluida en la aplicación y disponible sin conexión.

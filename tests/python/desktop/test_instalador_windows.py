@@ -29,5 +29,18 @@ class InstaladorWindowsTests(unittest.TestCase):
         self.assertIn('NOVEDADES.txt', texto)
 
 
+class UnaSolaInstanciaTests(unittest.TestCase):
+    def test_un_segundo_doble_clic_avisa_a_la_ventana_abierta(self):
+        cargo = (TAURI / 'Cargo.toml').read_text(encoding='utf-8')
+        main = (TAURI / 'src/main.rs').read_text(encoding='utf-8')
+        editor = (ROOT / 'site/app.js').read_text(encoding='utf-8')
+        self.assertIn('tauri-plugin-single-instance', cargo)
+        self.assertIn('tauri_plugin_single_instance::init', main)
+        self.assertIn("simprox-abrir-proyecto", main)
+        self.assertIn("addEventListener('simprox-abrir-proyecto'", editor)
+        # El fragmento de apertura depende del proyecto pendiente, no solo de los argumentos del proceso.
+        self.assertIn('project.0.lock()', main)
+
+
 if __name__ == '__main__':
     unittest.main()
