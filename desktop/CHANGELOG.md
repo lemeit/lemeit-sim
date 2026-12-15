@@ -4,12 +4,13 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 
 ## 0.61.0-alpha.6 — Pendiente de compilar
 
-- Incorpora el editor 0.78.4 y el gateway 0.78.4 (cambian `server.py` y `evaporator.py`; los paquetes de Windows y Debian los llevan). Evaporador con cuatro modos de especificación y avisos, dilución en el mezclador, fluidos de agua de mar, azúcar y salmuera, ejemplos 24 a 29, bombas con corriente de energía y Qc/Qr en su lugar.
+- Incorpora el editor 0.79.1 y el gateway 0.79.1 (cambian `server.py` y `evaporator.py`; los paquetes de Windows y Debian los llevan). Evaporador con cuatro modos de especificación y avisos, dilución en el mezclador, fluidos de agua de mar, azúcar y salmuera, ejemplos 24 a 29, bombas con corriente de energía y Qc/Qr en su lugar.
 - Modo Simple rediseñado: nuevo proyecto guiado por fluido, equipos básicos, fichas mínimas, menús cortos y Explorar proceso con tres pestañas. Avanzado con «Ficha del proyecto…» única.
 - Mensajes de error y advertencia en español, sin suponer causas y con los datos indicados; «Ver detalle» abre el Diagnóstico. Corrientes sin caudal sin propiedades sin sentido. El aviso de tiempo agotado sugiere reducir etapas o reflujo.
 - Todas las descargas y exportaciones muestran un aviso con el nombre del archivo y la carpeta Descargas.
 - Instalador de Windows: asocia la extensión `.sim` con SimProX (doble clic para abrir un proyecto) y suma en la última pantalla la casilla «Ver las novedades de esta versión», desmarcada por defecto, que abre `NOVEDADES.txt` incluido en el instalador. Pendiente de probar en una instalación limpia, con y sin la aplicación ya abierta.
 - Debian: el paquete y el kit sin conexión ya registran `.sim` por tipo MIME; se compilan con la misma revisión y se prueban sin red.
+- El ícono de SimProX Desktop lleva la insignia «Desktop», como el superíndice de la portada y con su mismo color óxido (la de Online es verde). En los tamaños de 16 a 32 px queda solo el monograma. Windows usa `desktop/assets/icon-desktop.ico` y Debian instala los PNG de 48 a 512 px; Desktop deja de usar los íconos del sitio.
 - El acceso de demo es solo de Online y no forma parte de Desktop.
 
 ## 0.61.0-alpha.5 — 2026-12-09

@@ -8,9 +8,9 @@ fn main(){
         write_if_changed(&format!("../bootstrap/{asset}"), &std::fs::read(source).expect("read welcome asset"));
     }
     std::fs::create_dir_all("icons").expect("create icons");
-    write_if_changed("icons/icon.png", include_bytes!("../../site/assets/icon-512.png"));
+    write_if_changed("icons/icon.png", include_bytes!("../assets/icon-desktop-512.png"));
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref()==Ok("windows"){
-        write_if_changed("icons/icon.ico", include_bytes!("../../site/favicon.ico"));
+        write_if_changed("icons/icon.ico", include_bytes!("../assets/icon-desktop.ico"));
     }
     tauri_build::try_build(
         tauri_build::Attributes::new()

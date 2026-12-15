@@ -59,7 +59,7 @@ test('el copiar de cada ventana es un botón de texto junto a las acciones, nunc
     assert.ok(!/class="dialog-copy"/.test(html),page);
   }
   const index=readFileSync(new URL('../../../site/index.html',import.meta.url),'utf8');
-  assert.match(index,/<button id="server-copy" type="button" class="outline-button"[^>]*>Copiar estado<\/button>/);
+  assert.match(index,/<button id="server-copy" type="button" class="outline-button"[^>]*>Copiar consola<\/button>/);
   assert.match(index,/<button type="button" id="diagnostics-copy" class="outline-button"[^>]*>Copiar consola<\/button>/);
   assert.ok(!index.includes('server-copy-log'));
   assert.match(index,/<option value="cloud">/);

@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 63.** Novedad de Online 0.79.1: identificarse desde la barra inferior.
+
 **Portal · revisión 62.** Novedad de Online 0.78.4: la demo dice «sin guardar proyectos» y el respaldo en la nube aparece «En reposo».
 
 **Portal · revisión 61.** La guía en video se rehace para la interfaz actual y se divide como el programa: un selector Simple / Avanzado arriba del video, siete capítulos cortos de Simple (entrar o probar la demo, abrir un ejemplo, armar un proceso, balances y gráficas, explorar, cambiar de fluido, guardar y exportar) y seis de Avanzado (pasar a Avanzado, compuestos y modelo, equipos de Avanzado, caso dinámico, explorar con ecuaciones, reporte y tablas). Resultados calculados por DWSIM 0.78.2; los videos se sirven desde packages.lemeit.ar/guia/v3.
@@ -133,8 +135,30 @@ El motor DWSIM conserva su propio número de versión.
 
 ## Cambios para la próxima versión
 
+- El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.79.1 — 2026-12-14
+
+- **Identificarse desde la barra inferior.** Al entrar con el usuario y el código del grupo, SimProX todavía no sabe qué alumno es, y la barra inferior decía «Sin identificar». Ahora muestra el nombre del grupo y un botón «Identificarme» que abre Mis proyectos en el paso de alias y clave personal. Una vez identificado, la barra muestra el alias. Las cuentas individuales de alumno, docentes, administración y demo no cambian; Desktop tampoco.
+- Solo editor: sin cambios en el gateway.
+
+## 0.79.0 — 2026-12-14
+
+- **Estado de motores y Monitor de conexión en una sola ventana.** Para la administración había dos vistas de motores casi iguales: Herramientas → Estado de motores y el Monitor de conexión que abría el indicador de la barra inferior. Ahora Estado de motores tiene arriba la sección «Motor en uso», con el motor elegido, la conexión, el último cálculo y la consola de conexión y cálculos (con logo), y abajo «Todos los motores» con las tarjetas de Windows, Debian y nube, la compatibilidad y el historial. El indicador de la barra inferior abre esta misma ventana. El botón de la sección pasa a llamarse «Copiar consola» y se quita la casilla de seguimiento propia del monitor: la conexión se sigue comprobando cada 30 segundos en segundo plano.
+- Sin cambios para docentes, alumnado ni demo: el indicador sigue mostrando solo si el servicio está disponible. Diagnóstico del proyecto no cambia. Desktop no cambia.
+- Solo editor: sin cambios en el gateway.
+
+## 0.78.6 — 2026-12-14
+
+- **Registro de la consola más fácil de leer.** En la «Consola de conexión y cálculos» del Monitor de conexión, el texto pasa de 10 a 11 px y de gris a un tono casi blanco; la hora, los eventos y los avisos de error u ocupado también ganan contraste. Se mantiene el fondo oscuro de consola.
+- Solo editor: sin cambios en el gateway.
+
+## 0.78.5 — 2026-12-14
+
+- **Consola de conexión legible.** En el Monitor de conexión (indicador del motor en la barra inferior), el logo de SimProX que encabeza la consola se dibujaba con los colores oscuros del tema claro sobre el fondo negro de la consola y casi no se veía. Ahora usa una versión clara del logo (`assets/sim-logo-oscuro.svg`) y la línea separadora es un poco más visible.
+- Solo editor: sin cambios en el gateway.
 
 ## 0.78.4 — 2026-12-14
 

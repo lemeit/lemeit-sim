@@ -1032,7 +1032,7 @@ body.diagram-focus .command-bar{flex-shrink:0}
 .results-tools button,.results-tools a{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:24px;border:1px solid var(--spx-border);border-radius:3px;background:transparent;color:var(--spx-text);font-size:10px;padding:2px 6px;text-decoration:none;cursor:pointer}
 .results-tools button:disabled{opacity:.35}.results-heading #result-meta{margin-left:auto}
 .hide-canvas-hints .connection-hint,.hide-canvas-hints .canvas-caption{display:none}
-#server-dialog,#diagnostics-dialog,#settings-dialog{width:min(650px,calc(100vw - 32px));max-height:85vh;overflow:auto}
+#diagnostics-dialog,#settings-dialog{width:min(650px,calc(100vw - 32px));max-height:85vh;overflow:auto}
 .diagnostic-message{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--spx-surface-2);padding:10px;font-size:11px}
 #diagnostics-content li{margin:8px 0;font-size:12px}#diagnostics-content time{font-size:10px;color:var(--spx-text-dim)}
 #server-details dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px}#server-details dd{margin:0;overflow-wrap:anywhere}.settings-check{display:flex;gap:8px;font-size:12px}
@@ -1150,66 +1150,70 @@ footer .engine-state{margin:0;max-width:none!important;font-size:9px}.engine-met
 @media(max-width:540px){#server-details .monitor-summary{align-items:flex-start;flex-direction:column}#server-details .monitor-status{white-space:normal}}
 
 /* Identidad monoespaciada del monitor: no modifica el footer global. */
-#server-dialog .monitor-brand{display:flex;align-items:center;gap:18px;min-width:0;padding:10px 13px;margin:0 0 12px;border:1px solid var(--spx-border);border-radius:4px;background:#101215;color:#F4F3EE}
-#server-dialog .monitor-brand pre{font:600 12px/1.22 var(--spx-font-mono),monospace;letter-spacing:0;margin:0;white-space:pre;color:#F4F3EE}
-#server-dialog .monitor-brand span{font:10px/1.5 var(--spx-font-mono),monospace;letter-spacing:1.1px;color:#c5c8c6}
-@media(max-width:540px){#server-dialog .monitor-brand{gap:12px}#server-dialog .monitor-brand pre{font-size:9px}#server-dialog .monitor-brand span{font-size:8px;letter-spacing:.3px}}
+#server-monitor .monitor-brand{display:flex;align-items:center;gap:18px;min-width:0;padding:10px 13px;margin:0 0 12px;border:1px solid var(--spx-border);border-radius:4px;background:#101215;color:#F4F3EE}
+#server-monitor .monitor-brand pre{font:600 12px/1.22 var(--spx-font-mono),monospace;letter-spacing:0;margin:0;white-space:pre;color:#F4F3EE}
+#server-monitor .monitor-brand span{font:10px/1.5 var(--spx-font-mono),monospace;letter-spacing:1.1px;color:#c5c8c6}
+@media(max-width:540px){#server-monitor .monitor-brand{gap:12px}#server-monitor .monitor-brand pre{font-size:9px}#server-monitor .monitor-brand span{font-size:8px;letter-spacing:.3px}}
 
-#server-dialog .monitor-brand-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
-#server-dialog .monitor-brand-copy span{font:600 11px/1.4 var(--spx-font-mono),monospace;letter-spacing:1px;color:#F4F3EE}
-#server-dialog .monitor-brand-copy small{font:10px/1.5 var(--spx-font-sans),sans-serif;color:#c5c8c6}
-#server-dialog .monitor-brand-copy a{color:#e1e3df;text-decoration:underline;text-underline-offset:2px}
-#server-dialog .monitor-brand-copy a:hover{color:white}
-@media(max-width:540px){#server-dialog .monitor-brand{align-items:flex-start;flex-direction:column;gap:9px}#server-dialog .monitor-brand-copy small{font-size:9px}}
+#server-monitor .monitor-brand-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+#server-monitor .monitor-brand-copy span{font:600 11px/1.4 var(--spx-font-mono),monospace;letter-spacing:1px;color:#F4F3EE}
+#server-monitor .monitor-brand-copy small{font:10px/1.5 var(--spx-font-sans),sans-serif;color:#c5c8c6}
+#server-monitor .monitor-brand-copy a{color:#e1e3df;text-decoration:underline;text-underline-offset:2px}
+#server-monitor .monitor-brand-copy a:hover{color:white}
+@media(max-width:540px){#server-monitor .monitor-brand{align-items:flex-start;flex-direction:column;gap:9px}#server-monitor .monitor-brand-copy small{font-size:9px}}
 
 /* Marca técnica SimProx: sigma real + lettering monoespaciado IM. */
-#server-dialog .monitor-ascii{display:flex;align-items:center;gap:2px;flex:0 0 auto;white-space:nowrap}
-#server-dialog .monitor-sigma{display:block;font-family:Georgia,serif;font-size:69px;font-weight:700;line-height:1;color:#CF263B;letter-spacing:-6px}
-#server-dialog .monitor-ascii pre{font:700 11px/1.20 monospace;letter-spacing:-.6px;margin:0;white-space:pre;color:#F4F3EE}
-#server-dialog .monitor-brand-copy .monitor-brand-subtitle{font:9px/1.5 var(--spx-font-mono),monospace;letter-spacing:.7px;color:#a6adad}
-@media(max-width:540px){#server-dialog .monitor-sigma{font-size:55px}#server-dialog .monitor-ascii pre{font-size:9px}}
+#server-monitor .monitor-ascii{display:flex;align-items:center;gap:2px;flex:0 0 auto;white-space:nowrap}
+#server-monitor .monitor-sigma{display:block;font-family:Georgia,serif;font-size:69px;font-weight:700;line-height:1;color:#CF263B;letter-spacing:-6px}
+#server-monitor .monitor-ascii pre{font:700 11px/1.20 monospace;letter-spacing:-.6px;margin:0;white-space:pre;color:#F4F3EE}
+#server-monitor .monitor-brand-copy .monitor-brand-subtitle{font:9px/1.5 var(--spx-font-mono),monospace;letter-spacing:.7px;color:#a6adad}
+@media(max-width:540px){#server-monitor .monitor-sigma{font-size:55px}#server-monitor .monitor-ascii pre{font-size:9px}}
 
 /* Monitor 0.6.x: cabecera de arranque dentro del log desplazable, sin bloque institucional fijo. */
-#server-dialog{width:min(620px,calc(100vw - 28px));max-height:85dvh;overflow-y:auto}
-#server-dialog #server-details .monitor-summary{padding:10px 12px;border-radius:3px}
-#server-dialog #server-details .monitor-summary strong{font-size:13px}
-#server-dialog #server-details .monitor-explanation{margin:7px 1px 10px;font-size:10px;line-height:1.5}
-#server-dialog #server-details dl{grid-template-columns:minmax(145px,1fr) minmax(0,1.35fr);gap:6px 12px;font-size:11px;margin:9px 1px}
-#server-dialog #server-details dt{color:var(--spx-text-dim)}
-#server-dialog #server-details dd{margin:0;min-width:0;overflow-wrap:anywhere}
-#server-dialog .monitor-auto{margin:10px 0;font-size:10px}
-#server-dialog .monitor-log-title{font-size:11px;margin:10px 0 6px}
-#server-dialog .connection-console{height:200px;min-height:130px;max-height:30dvh;overflow-y:auto;padding:10px;font:10px/1.55 var(--spx-font-mono),monospace}
-#server-dialog .connection-console .console-boot{padding:1px 0 13px;margin-bottom:9px;border-bottom:1px solid #ffffff16;color:#bfc6c4;font-size:10px;line-height:1.6}
-#server-dialog .console-boot pre{display:flex;align-items:center;gap:7px;margin:0 0 8px;white-space:pre;color:#F4F3EE;line-height:1.08}
-#server-dialog .console-boot .boot-sigma{font:700 47px/1 Georgia,serif;color:#CF263B}
-#server-dialog .console-boot .boot-im{font:700 7px/1.25 monospace;white-space:pre;color:#F4F3EE;letter-spacing:-.4px}
-#server-dialog .console-boot .boot-title{font-weight:700;color:#F4F3EE}
-#server-dialog .console-boot .boot-ready{margin-top:6px;color:#737e80}
-#server-dialog .monitor-help{font-size:10px;color:var(--spx-text-dim);margin:10px 0}
-#server-dialog .monitor-help summary{cursor:pointer}
-#server-dialog .monitor-help p{font-size:10px;line-height:1.5}
-#server-dialog #server-refresh,#server-dialog #server-copy{margin-top:8px}#server-dialog #server-copy{margin-left:8px}
+#server-monitor #server-details .monitor-summary{padding:10px 12px;border-radius:3px}
+#server-monitor #server-details .monitor-summary strong{font-size:13px}
+#server-monitor #server-details .monitor-explanation{margin:7px 1px 10px;font-size:10px;line-height:1.5}
+#server-monitor #server-details dl{grid-template-columns:minmax(145px,1fr) minmax(0,1.35fr);gap:6px 12px;font-size:11px;margin:9px 1px}
+#server-monitor #server-details dt{color:var(--spx-text-dim)}
+#server-monitor #server-details dd{margin:0;min-width:0;overflow-wrap:anywhere}
+#server-monitor .monitor-log-title{font-size:11px;margin:10px 0 6px}
+#server-monitor .connection-console{height:200px;min-height:130px;max-height:30dvh;overflow-y:auto;padding:10px;font:10px/1.55 var(--spx-font-mono),monospace}
+#server-monitor .connection-console .console-boot{padding:1px 0 13px;margin-bottom:9px;border-bottom:1px solid #ffffff16;color:#bfc6c4;font-size:10px;line-height:1.6}
+#server-monitor .console-boot pre{display:flex;align-items:center;gap:7px;margin:0 0 8px;white-space:pre;color:#F4F3EE;line-height:1.08}
+#server-monitor .console-boot .boot-sigma{font:700 47px/1 Georgia,serif;color:#CF263B}
+#server-monitor .console-boot .boot-im{font:700 7px/1.25 monospace;white-space:pre;color:#F4F3EE;letter-spacing:-.4px}
+#server-monitor .console-boot .boot-title{font-weight:700;color:#F4F3EE}
+#server-monitor .console-boot .boot-ready{margin-top:6px;color:#8d989a}
+#server-monitor .monitor-help{font-size:10px;color:var(--spx-text-dim);margin:10px 0}
+#server-monitor .monitor-help summary{cursor:pointer}
+#server-monitor .monitor-help p{font-size:10px;line-height:1.5}
 #about-dialog .about-credits{padding:11px 12px;background:var(--spx-surface-2);border-left:2px solid var(--spx-accent);font-size:11px;line-height:1.65}
 #about-dialog .about-credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:540px){#server-dialog #server-details dl{grid-template-columns:1fr 1.2fr;gap:6px 8px;font-size:10px}}
+@media(max-width:540px){#server-monitor #server-details dl{grid-template-columns:1fr 1.2fr;gap:6px 8px;font-size:10px}}
 
 /* Rótulo clásico de terminal, sin bloques Unicode ni color obligatorio. */
-#server-dialog .console-boot pre{align-items:center;gap:9px}
-#server-dialog .console-boot .boot-sigma{font:normal 53px/1 Georgia,serif;color:#F4F3EE}
-#server-dialog .console-boot .boot-im{font:normal 10px/1.15 monospace;letter-spacing:0;color:#F4F3EE}
-#server-dialog .console-boot .boot-title{font-size:11px;font-weight:500;color:#c6cdcb}
-@media(max-width:540px){#server-dialog .console-boot .boot-sigma{font-size:44px}#server-dialog .console-boot .boot-im{font-size:8px}}
+#server-monitor .console-boot pre{align-items:center;gap:9px}
+#server-monitor .console-boot .boot-sigma{font:normal 53px/1 Georgia,serif;color:#F4F3EE}
+#server-monitor .console-boot .boot-im{font:normal 10px/1.15 monospace;letter-spacing:0;color:#F4F3EE}
+#server-monitor .console-boot .boot-title{font-size:11px;font-weight:500;color:#c6cdcb}
+@media(max-width:540px){#server-monitor .console-boot .boot-sigma{font-size:44px}#server-monitor .console-boot .boot-im{font-size:8px}}
 
 /* Presentación clásica de terminal: solo caracteres de texto, sin tipografía pseudo-FIGlet. */
-#server-dialog .console-boot pre.boot-classic{display:block;margin:0 0 8px;color:#e6e8e4;font:normal 10px/1.28 var(--spx-font-mono),monospace;letter-spacing:0;white-space:pre;overflow-x:auto;max-width:100%}
-#server-dialog .console-boot .boot-ready{letter-spacing:0}
-@media(max-width:540px){#server-dialog .console-boot pre.boot-classic{font-size:8px}}
+#server-monitor .console-boot pre.boot-classic{display:block;margin:0 0 8px;color:#e6e8e4;font:normal 10px/1.28 var(--spx-font-mono),monospace;letter-spacing:0;white-space:pre;overflow-x:auto;max-width:100%}
+#server-monitor .console-boot .boot-ready{letter-spacing:0}
+@media(max-width:540px){#server-monitor .console-boot pre.boot-classic{font-size:8px}}
 
 /* Logo ASCII SimProx en mayúsculas: tono cobre anaranjado, solo dentro del arranque del log. */
-#server-dialog .console-boot pre.boot-logo{color:#E88B5A;font:600 12px/1.16 monospace;letter-spacing:0;white-space:pre;overflow-x:auto;max-width:100%;text-shadow:0 0 9px #e88b5a22}
-#server-dialog .console-boot .boot-title{font-weight:500;color:#c6cdcb}
-@media(max-width:540px){#server-dialog .console-boot pre.boot-logo{font-size:9px}}
+#server-monitor .console-boot pre.boot-logo{color:#E88B5A;font:600 12px/1.16 monospace;letter-spacing:0;white-space:pre;overflow-x:auto;max-width:100%;text-shadow:0 0 9px #e88b5a22}
+#server-monitor .console-boot .boot-title{font-weight:500;color:#c6cdcb}
+@media(max-width:540px){#server-monitor .console-boot pre.boot-logo{font-size:9px}}
+/* 0.78.6: registro de la consola legible sobre fondo oscuro (texto más claro y de 11 px) */
+#server-monitor .connection-console{font-size:11px;line-height:1.6;color:#eef2ef}
+#server-monitor .connection-console .console-boot{color:#e4e9e6;font-size:11px}
+#server-monitor .connection-console time{color:#d3dde1}
+#server-monitor .connection-console span{color:#e2eaed}
+#server-monitor .connection-console .trace-offline{color:#ff9aa6}
+#server-monitor .connection-console .trace-busy{color:#f0d68e}
 
 /* Ventanas 0.7.2: cabecera fuera del área desplazable. */
 .sim-shell dialog {
@@ -1843,7 +1847,7 @@ footer #session-banner #session-role{font:600 10px/1.4 var(--spx-font-sans);colo
 .diagram-footer #calculation-state{display:none!important}
 .canvas-caption #recycle-caption{font-style:normal}
 
-/* Consola técnica de diagnóstico: independiente del monitor de conexión. */
+/* Consola técnica de diagnóstico: independiente de la consola de Estado de motores. */
 #diagnostics-dialog{width:min(920px,calc(100vw - 24px));max-height:90vh}
 #diagnostics-dialog .dialog-body{max-height:calc(90vh - 62px);overflow:auto}
 .diagnostics-console-header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:15px 0 7px;font-size:12px}
@@ -2039,6 +2043,8 @@ body.diagram-focus.diagram-library .sim-cad-workspace>.sim-cad-slot:has(.equipme
 .diagram-footer :is(#canvas-model,#canvas-run-time){font-size:10px;color:var(--spx-text-dim)}
 footer .cloud-user-label{max-width:130px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 footer .cloud-user-label.is-demo{max-width:none;flex-shrink:0}
+footer .cloud-identify-footer{flex-shrink:0;padding:2px 7px;border:1px solid var(--spx-border);border-radius:4px;background:var(--spx-surface);color:var(--spx-accent,inherit);font:inherit;font-size:inherit;cursor:pointer}
+footer .cloud-identify-footer:hover{border-color:currentColor}
 #results-panel .results-heading{flex-wrap:nowrap;gap:4px!important;justify-content:flex-start;margin-bottom:0;padding:4px!important}
 #results-panel .results-heading h2{flex:1 1 auto!important;margin:0;min-width:0;font-size:12px!important}
 #results-panel .results-heading>.sim-cad-controls,#results-panel .results-heading>.results-tools{flex:none;margin:0;gap:2px}
@@ -2781,3 +2787,12 @@ html[data-boot-guard]:not([data-ready]) body{visibility:hidden;animation:boot-re
 /* 0.72.0: los íconos de botones del explorador no heredan la posición absoluta del SVG del diagrama
    (ese estilo dejaba la cruz de Cerrar fuera de su botón y desalineaba el botón Siguiente). */
 .canvas-wrap #process-explorer-panel button svg,.explorer-inline-controls button svg{position:static;inset:auto;width:14px;height:14px;min-width:0;min-height:0;display:block}
+
+/* 0.79.0: el Monitor de conexión vive dentro de Estado de motores */
+#server-monitor{margin:0 0 20px;padding:0 0 18px;border-bottom:1px solid var(--spx-border)}
+#server-monitor .server-monitor-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+#server-monitor .server-monitor-heading h3,#services-dialog .services-all-title{margin:0;font-size:14px;font-weight:600}
+#server-monitor .server-monitor-actions{display:flex;gap:8px;flex-wrap:wrap}
+#server-monitor .monitor-log-title{font-size:11px;font-weight:600;margin:12px 0 6px}
+#server-monitor .connection-console{height:220px;max-height:34dvh}
+#services-dialog .services-all-title{margin:0 0 8px}
