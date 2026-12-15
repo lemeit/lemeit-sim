@@ -13,27 +13,50 @@ Var SimproxNovedadesCheck
 !macroend
 
 Function SimproxFinishShow
-  ; La casilla se ubica justo debajo de la que crea la plantilla («crear acceso directo», id 1204).
+  ; Las casillas de la plantilla se crean con nsDialogs y no tienen un identificador fijo. Se recorren los botones del
+  ; diálogo, se toma el de más abajo y la casilla nueva se ubica debajo, con su mismo ancho, alto y tipografía.
   FindWindow $0 "#32770" "" $HWNDPARENT
-  GetDlgItem $1 $0 1204
-  System::Alloc 16
-  Pop $2
-  System::Call 'user32::GetWindowRect(p r1, p r2)'
-  System::Call 'user32::MapWindowPoints(p 0, p r0, p r2, i 2)'
-  System::Call '*$2(i .r3, i .r4, i .r5, i .r6)'
-  System::Free $2
-  IntOp $5 $5 - $3
-  IntOp $7 $6 - $4
-  IntOp $6 $6 + 6
-  nsDialogs::CreateControl BUTTON ${__NSD_CheckBox_STYLE} ${__NSD_CheckBox_EXSTYLE} $3 $6 $5 $7 "Ver las novedades de esta versión"
+  StrCpy $1 0
+  StrCpy $R0 0
+  StrCpy $R1 0
+  StrCpy $R2 0
+  StrCpy $R3 0
+  StrCpy $R4 0
+  ${Do}
+    FindWindow $1 "BUTTON" "" $0 $1
+    ${If} $1 == 0
+      ${Break}
+    ${EndIf}
+    System::Alloc 16
+    Pop $2
+    System::Call 'user32::GetWindowRect(p r1, p r2)'
+    System::Call 'user32::MapWindowPoints(p 0, p r0, p r2, i 2)'
+    System::Call '*$2(i .r3, i .r4, i .r5, i .r6)'
+    System::Free $2
+    ${If} $6 > $R0
+      StrCpy $R0 $6
+      StrCpy $R1 $3
+      IntOp $R2 $5 - $3
+      IntOp $R3 $6 - $4
+      StrCpy $R4 $1
+    ${EndIf}
+  ${Loop}
+  ${If} $R4 == 0
+    Return
+  ${EndIf}
+  IntOp $R0 $R0 + 6
+  nsDialogs::CreateControl BUTTON ${__NSD_CheckBox_STYLE} ${__NSD_CheckBox_EXSTYLE} $R1 $R0 $R2 $R3 "Ver las novedades de esta versión"
   Pop $SimproxNovedadesCheck
-  SendMessage $1 ${WM_GETFONT} 0 0 $8
+  SendMessage $R4 ${WM_GETFONT} 0 0 $8
   SendMessage $SimproxNovedadesCheck ${WM_SETFONT} $8 1
   SetCtlColors $SimproxNovedadesCheck "" "transparent"
   ${NSD_Uncheck} $SimproxNovedadesCheck
 FunctionEnd
 
 Function SimproxFinishLeave
+  ${If} $SimproxNovedadesCheck == ""
+    Return
+  ${EndIf}
   ${NSD_GetState} $SimproxNovedadesCheck $0
   ${If} $0 == ${BST_CHECKED}
     ExecShell "open" "$INSTDIR\NOVEDADES.txt"
