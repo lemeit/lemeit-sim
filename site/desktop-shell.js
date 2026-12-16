@@ -2,6 +2,7 @@
 'use strict';
 globalThis.SimDesktopShell=(()=>{
   const $=id=>document.getElementById(id);
+  const PORTAL_URL='https://sim.lemeit.ar/';
   let project, closePending=false;
   function bindProjectClose(options){project=options;}
   function confirmClose(windowClosing){
@@ -123,11 +124,12 @@ globalThis.SimDesktopShell=(()=>{
     const shortcuts=()=>show('Atajos de teclado','desktop-help.html','#desktop-shortcuts');
     const modes=()=>show('Simple y Avanzado','desktop-help.html','#desktop-modes');
     const button=(label,action,advanced=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(advanced)b.classList.add('advanced-only');b.addEventListener('click',()=>{closeMenus();action();});return b;};
-    const external=(label,url)=>{const a=document.createElement('a');a.classList.add('advanced-only');a.textContent=label+' ↗';a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
+    const external=(label,url,advanced=true)=>{const a=document.createElement('a');if(advanced)a.classList.add('advanced-only');a.textContent=label+' ↗';a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
+    // La portada del proyecto (sim.lemeit.ar) queda visible en Simple y Avanzado.
     // En Simple (0.77.0) Ayuda deja Manual, Tutoriales y ejemplos, Simple y Avanzado y Acerca de.
     const advancedRule=()=>{const hr=document.createElement('hr');hr.classList.add('advanced-only');return hr;};
     const about=$('about-button');
-    menu.replaceChildren(button('Manual de usuario · F1',manual),button('Tutoriales y ejemplos',()=>$('examples-browser-button').click()),button('Guía de resoluciones',()=>{if(!$('guide-dialog').open)SimGuide.open($('guide-dialog'),$('guide-host'));},true),button('Catálogo de equipos',catalog,true),button('Simple y Avanzado',modes),button('Atajos de teclado',shortcuts,true),advancedRule(),external('Wiki de SimProX','https://wiki.lemeit.ar/sim/'),external('Manual en línea','https://wiki.lemeit.ar/sim/manual-de-uso/'),external('Tutoriales DWSIM','https://dwsim.org/tutorials/en/index.html'),external('Repositorio','https://github.com/lemeit/lemeit-sim'),external('Informar un problema','https://github.com/lemeit/lemeit-sim/issues'),document.createElement('hr'),button('Licencias y créditos',()=>document.querySelector('.footer-info a[href="licenses/NOTICE.md"]')?.click(),true),about);
+    menu.replaceChildren(external('Portada de SimProX',PORTAL_URL,false),button('Manual de usuario · F1',manual),button('Tutoriales y ejemplos',()=>$('examples-browser-button').click()),button('Guía de resoluciones',()=>{if(!$('guide-dialog').open)SimGuide.open($('guide-dialog'),$('guide-host'));},true),button('Catálogo de equipos',catalog,true),button('Simple y Avanzado',modes),button('Atajos de teclado',shortcuts,true),advancedRule(),external('Wiki de SimProX','https://wiki.lemeit.ar/sim/'),external('Manual en línea','https://wiki.lemeit.ar/sim/manual-de-uso/'),external('Tutoriales DWSIM','https://dwsim.org/tutorials/en/index.html'),external('Repositorio','https://github.com/lemeit/lemeit-sim'),external('Informar un problema','https://github.com/lemeit/lemeit-sim/issues'),document.createElement('hr'),button('Licencias y créditos',()=>document.querySelector('.footer-info a[href="licenses/NOTICE.md"]')?.click(),true),about);
     about.textContent='Acerca de SimProX Desktop';
     const footer=document.querySelector('.footer-info summary');if(footer)footer.textContent='Licencias';
     document.addEventListener('keydown',event=>{if(event.key==='F1'&&!document.querySelector('dialog[open]')){event.preventDefault();void manual();}});
@@ -177,6 +179,8 @@ globalThis.SimDesktopShell=(()=>{
     const about=$('about-dialog');
     if(about){
       about.querySelector('h2').textContent='Acerca de SimProX Desktop';
+      const portal=about.querySelector('#about-portal-link');
+      if(portal){portal.href=PORTAL_URL;portal.rel='noopener noreferrer';}
       const edition=about.querySelector('#about-desktop-platform');
       if(edition){
         const platform={win32:'Windows',linux:'GNU/Linux'}[globalThis.SimDesktopPlatform];
