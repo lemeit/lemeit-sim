@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 65.** Descargas publica Desktop 0.61.0-alpha.6 para Windows y Debian, con el kit sin conexión y los ZIP de fuentes, y enlaza la guía de instalación con capturas; suma la novedad de Desktop 0.61.0 alpha 6 y retira la quinta más antigua (incluye el aviso «Windows protegió su PC»). Créditos apunta a la revisión de esa compilación.
+
 **Portal · revisión 64.** El superíndice «Desktop» pasa del óxido, que se leía como alerta, al azul pizarra (#3d5a80), el mismo de la insignia del ícono de Desktop.
 
 **Portal · revisión 63.** Novedad de Online 0.79.1: identificarse desde la barra inferior.
