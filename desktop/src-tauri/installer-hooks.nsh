@@ -7,6 +7,14 @@
 
 Var SimproxNovedadesCheck
 
+; Si la carpeta de instalación hereda la compresión NTFS (los íconos se ven con
+; dos flechas azules), la deja sin comprimir. Es silencioso y si falla no
+; interrumpe la instalación.
+!macro NSIS_HOOK_POSTINSTALL
+  nsExec::Exec 'compact /u /s:"$INSTDIR" /i /q'
+  Pop $0
+!macroend
+
 !macro NSIS_HOOK_PREFINISHPAGE
   !define MUI_PAGE_CUSTOMFUNCTION_SHOW SimproxFinishShow
   !define MUI_PAGE_CUSTOMFUNCTION_LEAVE SimproxFinishLeave

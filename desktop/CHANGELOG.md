@@ -10,6 +10,7 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 - Todas las descargas y exportaciones muestran un aviso con el nombre del archivo y la carpeta Descargas.
 - Instalador de Windows: asocia la extensión `.sim` con SimProX (doble clic para abrir un proyecto) y suma en la última pantalla la casilla «Ver las novedades de esta versión», desmarcada por defecto, que abre `NOVEDADES.txt` incluido en el instalador. Pendiente de probar en una instalación limpia, con y sin la aplicación ya abierta.
 - Una sola copia abierta: un doble clic en un `.sim` con SimProX Desktop ya abierto no lanza otra instancia; trae la ventana al frente y abre el proyecto (pregunta antes si hay cambios sin guardar).
+- Instalador de Windows: al terminar deja la carpeta de instalación sin compresión NTFS (`compact /u`), para que el acceso directo no muestre las dos flechas azules cuando la carpeta de programas del usuario está comprimida.
 - Debian: el paquete y el kit sin conexión ya registran `.sim` por tipo MIME; se compilan con la misma revisión y se prueban sin red.
 - El ícono de SimProX Desktop lleva la insignia «Desktop», como el superíndice de la portada y con su mismo color óxido (la de Online es verde). En los tamaños de 16 a 32 px queda solo el monograma. Windows usa `desktop/assets/icon-desktop.ico` y Debian instala los PNG de 48 a 512 px; Desktop deja de usar los íconos del sitio.
 - El acceso de demo es solo de Online y no forma parte de Desktop.

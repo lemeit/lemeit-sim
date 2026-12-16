@@ -27,6 +27,7 @@ MENSAJES
 
 ÍCONOS
 - SimProX Desktop tiene ícono propio, con la insignia «Desktop» (la de Online es verde) en el instalador, el acceso directo y el menú de aplicaciones de Debian.
+- Si el acceso directo mostraba dos flechas azules (carpeta comprimida por Windows), el instalador ahora deja SimProX sin comprimir.
 - El ícono de SimProX Online instalado desde el navegador tiene esquinas redondeadas. Si ya lo tenías instalado, volvé a instalarlo para verlo.
 
 ARCHIVOS

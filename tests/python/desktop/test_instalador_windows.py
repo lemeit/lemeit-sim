@@ -25,6 +25,8 @@ class InstaladorWindowsTests(unittest.TestCase):
     def test_los_ganchos_agregan_una_casilla_desmarcada_que_abre_el_archivo(self):
         texto = (TAURI / 'installer-hooks.nsh').read_text(encoding='utf-8')
         self.assertIn('NSIS_HOOK_PREFINISHPAGE', texto)
+        self.assertIn('NSIS_HOOK_POSTINSTALL', texto)
+        self.assertIn('compact /u', texto)
         self.assertIn('${NSD_Uncheck}', texto)
         self.assertIn('NOVEDADES.txt', texto)
 
