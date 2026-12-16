@@ -23,7 +23,12 @@ Var SimproxNovedadesCheck
 Function SimproxFinishShow
   ; Las casillas de la plantilla se crean con nsDialogs y no tienen un identificador fijo. Se recorren los botones del
   ; diálogo, se toma el de más abajo y la casilla nueva se ubica debajo, con su mismo ancho, alto y tipografía.
+  ; $HWNDPARENT contiene el diálogo interno de NSIS (#32770) y este, a su vez, el diálogo de nsDialogs con las casillas.
   FindWindow $0 "#32770" "" $HWNDPARENT
+  FindWindow $9 "#32770" "" $0
+  ${If} $9 != 0
+    StrCpy $0 $9
+  ${EndIf}
   StrCpy $1 0
   StrCpy $R0 0
   StrCpy $R1 0
