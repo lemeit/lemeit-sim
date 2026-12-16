@@ -1,6 +1,6 @@
 [package]
 name = "simprox"
-version = "0.61.0-alpha.5"
+version = "0.61.0-alpha.6"
 edition = "2021"
 license = "GPL-3.0-or-later"
 
@@ -12,4 +12,5 @@ tauri = { version = "2", features = [] }
 
 tauri-plugin-opener = "2"
 tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
 tempfile = "3"

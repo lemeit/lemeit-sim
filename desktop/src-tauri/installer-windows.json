@@ -4,10 +4,20 @@
     "targets": ["nsis"],
     "icon": ["icons/icon.ico"],
     "resources": {
-      "../../.build/windows-runtime/": "simprox-runtime/"
+      "../../.build/windows-runtime/": "simprox-runtime/",
+      "../NOVEDADES.txt": "NOVEDADES.txt"
     },
+    "fileAssociations": [
+      {
+        "ext": ["sim"],
+        "name": "Proyecto de SimProX",
+        "description": "Proyecto de SimProX",
+        "mimeType": "application/x-lemeit-sim",
+        "role": "Editor"
+      }
+    ],
     "windows": {
-      "nsis": { "installMode": "currentUser", "languages": ["Spanish"] },
+      "nsis": { "installMode": "currentUser", "languages": ["Spanish"], "installerHooks": "installer-hooks.nsh" },
       "webviewInstallMode": { "type": "offlineInstaller", "silent": true }
     }
   }

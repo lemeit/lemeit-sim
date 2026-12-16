@@ -176,7 +176,7 @@ fn retry_startup(startup: State<'_, StartupState>) {
 }
 
 #[tauri::command]
-fn open_editor(window: WebviewWindow, startup: State<'_, StartupState>) -> Result<(), String> {
+fn open_editor(window: WebviewWindow, startup: State<'_, StartupState>, project: State<'_, StartupProject>) -> Result<(), String> {
     {
         let mut state = startup.lock().unwrap();
         if state.phase != "ready" {
@@ -185,7 +185,7 @@ fn open_editor(window: WebviewWindow, startup: State<'_, StartupState>) -> Resul
         verify_gateway(&mut state)?;
     }
     let mut url: tauri::Url = GATEWAY_URL.parse().expect("URL local válida");
-    if std::env::args_os().nth(1).is_some() {
+    if project.0.lock().map(|path| path.is_some()).unwrap_or(false) {
         url.set_fragment(Some("abrir-proyecto"));
     }
     window.navigate(url)
@@ -298,6 +298,21 @@ fn save_file(
 fn main() {
     let editor_opened = AtomicBool::new(false);
     let app = tauri::Builder::default()
+        // Un doble clic en un .sim con SimProX ya abierto no lanza otra copia: avisa a la ventana abierta, que lo abre.
+        .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
+            let path = args.into_iter().skip(1).find(|arg| !arg.starts_with('-')).map(PathBuf::from);
+            if let Some(window) = app.get_webview_window("main") {
+                let _ = window.unminimize();
+                let _ = window.show();
+                let _ = window.set_focus();
+                if let Some(path) = path {
+                    if let Ok(mut slot) = app.state::<StartupProject>().0.lock() {
+                        *slot = Some(path);
+                    }
+                    let _ = window.eval("window.dispatchEvent(new Event('simprox-abrir-proyecto'))");
+                }
+            }
+        }))
         .on_page_load(move |webview, payload| {
             if webview.label() != "main"
                 || payload.event() != tauri::webview::PageLoadEvent::Finished

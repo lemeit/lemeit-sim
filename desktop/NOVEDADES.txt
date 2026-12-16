@@ -1,0 +1,39 @@
+﻿SimProX Desktop 0.61.0-alpha.6 · Novedades
+
+Esta versión incorpora el editor de SimProX Online 0.79.3 y el gateway 0.79.3. Windows y Debian incluyen el motor DWSIM 10.2.15 y funcionan sin conexión.
+
+EQUIPOS Y CÁLCULOS
+- Evaporador (Simple y Avanzado): se especifica por concentración final de sólidos o por agua evaporada; en Avanzado también por calor entregado o por temperatura de operación. Avisa cuando la solución no hierve a esa presión, indica la temperatura de ebullición del agua pura y muestra que el vapor sale recalentado por la elevación del punto de ebullición.
+- Dilución en el mezclador: se elige la alimentación que es agua y la concentración de salida, y SimProX calcula el caudal.
+- Fluidos nuevos: agua de mar (hasta 12 % de sal), agua y azúcar, y salmuera de NaCl. Las corrientes muestran los sólidos disueltos.
+- Ejemplos nuevos: 24 y 25 (reactores CSTR y PFR de los tutoriales de DWSIM), 26 y 27 (casos del proyecto FOSSEE), 28 (desalación de agua de mar) y 29 (concentración de jugo de azúcar al vacío).
+- Bombas: en modo Avanzado admiten una corriente de energía, como el calentador, el compresor y el expansor. Avisos cuando no hay caudal o entra vapor.
+- Columnas: Qc apunta al condensador y Qr al hervidor.
+- Ejemplos 06 a 16 y 21 a 23 contrastados con DWSIM de escritorio, con coincidencia en todos.
+- Una corriente sin caudal ya no muestra entalpía ni densidad de una fase que no existe.
+
+MODO SIMPLE
+- Nuevo proyecto guiado: se elige el fluido (agua, agua y etanol, aire, benceno y tolueno, gas natural liviano, agua de mar, agua y azúcar, salmuera) y el modelo termodinámico se asigna solo. «Otro…» abre el catálogo completo.
+- Equipos básicos agrupados por acción, fichas con lo imprescindible y columna shortcut con lo mínimo.
+- Ejemplos y cálculo acotados a lo que Simple resuelve; si un proyecto usa algo de Avanzado, SimProX lo avisa y ofrece pasar a Avanzado.
+- Menús cortos: Archivo · Ejemplos · Herramientas · Ayuda. Barra con el nombre del proyecto editable, «Compuestos y modelo», Calcular y Explorar proceso (con tres pestañas: Resumen, Materia y Energía).
+- Avanzado: un solo botón «Ficha del proyecto…».
+
+MENSAJES
+- Errores y advertencias en español. Informan lo que dice DWSIM, con sus valores, sin suponer causas, y agregan los datos cargados en el equipo que falló.
+- El aviso de error trae el enlace «Ver detalle», que abre el Diagnóstico.
+- Si un cálculo supera el límite de tiempo, el aviso sugiere reducir etapas o reflujo en las columnas rigurosas.
+- Todas las descargas y exportaciones muestran un aviso con el nombre del archivo.
+
+ÍCONOS
+- SimProX Desktop tiene ícono propio, con la insignia «Desktop» (la de Online es verde) en el instalador, el acceso directo y el menú de aplicaciones de Debian.
+- Si el acceso directo mostraba dos flechas azules (carpeta comprimida por Windows), el instalador ahora deja SimProX sin comprimir.
+- El ícono de SimProX Online instalado desde el navegador tiene esquinas redondeadas. Si ya lo tenías instalado, volvé a instalarlo para verlo.
+
+ARCHIVOS
+- Los proyectos se guardan como archivos .sim. En Windows, el instalador asocia la extensión .sim con SimProX: un doble clic abre el proyecto. Si SimProX ya está abierto, lo abre en esa misma ventana y pregunta antes si hay cambios sin guardar.
+
+DOCUMENTACIÓN
+- Ayuda → «Simple y Avanzado»: guía de los dos modos, incluida en la aplicación y disponible sin conexión.
+- Manual por capítulos, guía en video y guías de ejemplos 21 a 29 en la wiki y en el sitio.
+- Historial completo: https://sim.lemeit.ar/versiones

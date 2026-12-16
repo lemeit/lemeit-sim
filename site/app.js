@@ -1365,6 +1365,7 @@ async function init(){
   if(catalog)$('model-select').innerHTML='<option value="">Sin modelo seleccionado</option>'+catalog.models.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
   renderCompounds();updateControls();
   if(globalThis.SimDesktop&&location.hash==='#abrir-proyecto')await openDesktopProject(true);
+  if(globalThis.SimDesktop)addEventListener('simprox-abrir-proyecto',()=>{openDesktopProject(true);});
 }
 function newProject(){
   if(busy)return;if(!catalog)return notice('El catálogo todavía se está cargando. Volvé a intentar.',true);

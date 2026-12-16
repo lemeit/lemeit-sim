@@ -2,8 +2,17 @@
 
 El historial de Desktop es independiente del [historial del portal](../docs/CHANGELOG.md). Las entradas alpha son hitos de desarrollo, no distribuciones publicadas.
 
-## Cambios para la próxima versión
+## 0.61.0-alpha.6 — Pendiente de compilar
 
+- Incorpora el editor 0.79.3 y el gateway 0.79.3 (cambian `server.py` y `evaporator.py`; los paquetes de Windows y Debian los llevan). Evaporador con cuatro modos de especificación y avisos, dilución en el mezclador, fluidos de agua de mar, azúcar y salmuera, ejemplos 24 a 29, bombas con corriente de energía y Qc/Qr en su lugar.
+- Modo Simple rediseñado: nuevo proyecto guiado por fluido, equipos básicos, fichas mínimas, menús cortos y Explorar proceso con tres pestañas. Avanzado con «Ficha del proyecto…» única.
+- Mensajes de error y advertencia en español, sin suponer causas y con los datos indicados; «Ver detalle» abre el Diagnóstico. Corrientes sin caudal sin propiedades sin sentido. El aviso de tiempo agotado sugiere reducir etapas o reflujo.
+- Todas las descargas y exportaciones muestran un aviso con el nombre del archivo y la carpeta Descargas.
+- Instalador de Windows: asocia la extensión `.sim` con SimProX (doble clic para abrir un proyecto) y suma en la última pantalla el enlace «Ver las novedades de esta versión», que abre `NOVEDADES.txt` incluido en el instalador. Pendiente de probar en una instalación limpia, con y sin la aplicación ya abierta.
+- Una sola copia abierta: un doble clic en un `.sim` con SimProX Desktop ya abierto no lanza otra instancia; trae la ventana al frente y abre el proyecto (pregunta antes si hay cambios sin guardar).
+- Instalador de Windows: al terminar deja la carpeta de instalación sin compresión NTFS (`compact /u`), para que el acceso directo no muestre las dos flechas azules cuando la carpeta de programas del usuario está comprimida.
+- Debian: el paquete y el kit sin conexión ya registran `.sim` por tipo MIME; se compilan con la misma revisión y se prueban sin red.
+- El acceso de demo es solo de Online y no forma parte de Desktop.
 - Ayuda y Acerca de incluyen la Portada de SimProX (sim.lemeit.ar) en Simple y Avanzado; se abre en el navegador del sistema.
 - El ícono de SimProX Desktop lleva la insignia «Desktop» en azul pizarra (#3d5a80), el mismo color del superíndice «Desktop» de la portada, de la bienvenida, de la barra de título y del logotipo (no verde, que es Online, ni óxido, que parecía una alerta). La insignia va en todos los tamaños, también en la barra de tareas, como en Online. Windows usa `desktop/assets/icon-desktop.ico` y Debian instala los PNG de 48 a 512 px; Desktop deja de usar los íconos del sitio.
 
