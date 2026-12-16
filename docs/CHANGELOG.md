@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 64.** El superíndice «Desktop» pasa del óxido, que se leía como alerta, al azul pizarra (#3d5a80), el mismo de la insignia del ícono de Desktop.
+
 **Portal · revisión 63.** Novedad de Online 0.79.1: identificarse desde la barra inferior.
 
 **Portal · revisión 62.** Novedad de Online 0.78.4: la demo dice «sin guardar proyectos» y el respaldo en la nube aparece «En reposo».
@@ -138,6 +140,11 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.79.3 — 2026-12-16
+
+- **Portada de SimProX en ambos modos.** El enlace a la portada del proyecto (sim.lemeit.ar) aparece en Ayuda y en Acerca de tanto en Simple como en Avanzado; antes solo se veía en Avanzado de Online. En Desktop se suma también, en Ayuda y en Acerca de, y abre la portada en el navegador.
+- Solo editor: sin cambios en el gateway.
 
 ## 0.79.2 — 2026-12-15
 

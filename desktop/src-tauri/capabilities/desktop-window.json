@@ -26,6 +26,9 @@
       "identifier": "opener:allow-open-url",
       "allow": [
         {
+          "url": "https://sim.lemeit.ar/"
+        },
+        {
           "url": "https://github.com/lemeit/lemeit-sim*"
         },
         {

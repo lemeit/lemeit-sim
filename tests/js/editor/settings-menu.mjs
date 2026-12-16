@@ -80,3 +80,20 @@ test('Explorar proceso usa lupa y no el triángulo de Calcular',()=>{
   assert.match(button,/class="explorer-icon"[^]*?<circle/);
   assert.doesNotMatch(button,/M4 2\.5 12\.5 8 4 13\.5Z/);
 });
+test('la portada de SimProX está en Ayuda y Acerca de, en Simple y Avanzado, Online y Desktop',()=>{
+  const help=html.slice(html.indexOf('id="help-menu"'),html.indexOf('</details></nav>'));
+  const link=help.match(/<a id="help-portal-link"[^>]*>Portada de SimProX<\/a>/)?.[0];
+  assert.ok(link,'falta la portada en Ayuda');
+  assert.doesNotMatch(link,/advanced-only|desktop-hidden/);
+  const about=html.match(/<dialog id="about-dialog"[^]*?<\/dialog>/)[0];
+  const aboutLink=about.match(/<a id="about-portal-link"[^>]*>Portada de SimProX<\/a>/)?.[0];
+  assert.ok(aboutLink,'falta la portada en Acerca de');
+  assert.doesNotMatch(aboutLink,/advanced-only|desktop-hidden/);
+  const shell=read('desktop-shell.js');
+  assert.match(shell,/PORTAL_URL='https:\/\/sim\.lemeit\.ar\/'/);
+  assert.match(shell,/external\('Portada de SimProX',PORTAL_URL,false\)/);
+  assert.match(shell,/#about-portal-link[^]*?portal\.href=PORTAL_URL/);
+  const capability=JSON.parse(readFileSync(new URL('../../../desktop/src-tauri/capabilities/desktop-window.json',import.meta.url),'utf8'));
+  const opener=capability.permissions.find(p=>p.identifier==='opener:allow-open-url');
+  assert.ok(opener.allow.some(rule=>rule.url==='https://sim.lemeit.ar/'));
+});
