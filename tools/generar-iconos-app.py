@@ -4,8 +4,8 @@
   pwa-icon-512.png con el mismo radio que el ícono de Desktop (rx 42 de 192).
   El ícono maskable queda cuadrado: el sistema operativo le aplica su máscara.
 - SimProX Desktop: parte de site/assets/icon-512.png, redondea las esquinas y
-  agrega la insignia «Desktop» con el color de la portada (#943900, el
-  --accent de site/portada.css), para no confundirla con la verde de Online.
+  agrega la insignia «Desktop» en azul (#1565C0; ni el óxido de la portada, que
+  se confundía con el rojo, ni el verde de Online).
   Escribe desktop/assets/icon-desktop-512.png, los PNG del tema hicolor de
   Debian y desktop/assets/icon-desktop.ico.
 
@@ -20,7 +20,7 @@ SITE = ROOT / "site" / "assets"
 DESKTOP = ROOT / "desktop" / "assets"
 RADIUS = 42 / 192  # mismo redondeo que site/assets/favicon.svg y site/favicon.ico
 SS = 4  # supermuestreo para bordes suaves
-DESKTOP_COLOR = "#943900"
+DESKTOP_COLOR = "#1565C0"
 FONT = Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf")
 ICO_SIZES = [16, 24, 32, 48, 64, 128, 256]
 HICOLOR_SIZES = [48, 64, 128, 256, 512]
