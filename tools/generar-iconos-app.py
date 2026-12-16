@@ -9,7 +9,7 @@
   Escribe desktop/assets/icon-desktop-512.png, los PNG del tema hicolor de
   Debian y desktop/assets/icon-desktop.ico.
 
-Uso: python3 tools/generar-iconos-app.py  (requiere Pillow; es idempotente).
+Uso: python3 tools/generar-iconos-app.py  (requiere Pillow).
 """
 from pathlib import Path
 
@@ -24,7 +24,7 @@ DESKTOP_COLOR = "#943900"
 FONT = Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf")
 ICO_SIZES = [16, 24, 32, 48, 64, 128, 256]
 HICOLOR_SIZES = [48, 64, 128, 256, 512]
-BADGE_MIN = 48  # debajo de 48 px la insignia no se lee: queda solo el monograma
+BADGE_MIN = 0  # la insignia va en todos los tamaños, también en la barra de tareas (16 a 32 px), como en Online
 
 
 def rounded_mask(size):
@@ -62,7 +62,10 @@ def with_badge(base, text, color):
 def main():
     for name in ("pwa-icon-192.png", "pwa-icon-512.png"):
         path = SITE / name
-        round_corners(Image.open(path)).save(path, optimize=True)
+        img = Image.open(path).convert("RGBA")
+        if img.getpixel((0, 0))[3] == 0:
+            continue  # ya redondeado: volver a aplicar la máscara afinaría el borde
+        round_corners(img).save(path, optimize=True)
 
     plain = Image.open(SITE / "icon-512.png").convert("RGBA")
     tagged = round_corners(with_badge(plain, "Desktop", DESKTOP_COLOR))
