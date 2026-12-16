@@ -2011,6 +2011,13 @@
    "resumen": "Identificarse desde la barra inferior. Al entrar con el usuario y el código del grupo, SimProX todavía no sabe qué alumno es, y la barra inferior…"
   },
   {
+   "id": "0.79.2",
+   "rama": "online",
+   "fecha": "2026-12-15",
+   "padre": "0.79.1",
+   "resumen": "Menú de la cabecera completa más legible en Online. Archivo, Proyecto, Simulación, Diagrama, Ver, Ejemplos, Herramientas y Ayuda, y el selector…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

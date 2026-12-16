@@ -139,6 +139,11 @@ El motor DWSIM conserva su propio número de versión.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
 
+## 0.79.2 — 2026-12-15
+
+- **Menú de la cabecera completa más legible en Online.** Archivo, Proyecto, Simulación, Diagrama, Ver, Ejemplos, Herramientas y Ayuda, y el selector Simple/Avanzado, pasan a 13 px con peso medio, el mismo tamaño que ya tenía Desktop. La marca SimProX Online sigue en la misma línea que el menú. Sin cambios en Desktop.
+- Solo editor: sin cambios en el gateway.
+
 ## 0.79.1 — 2026-12-14
 
 - **Identificarse desde la barra inferior.** Al entrar con el usuario y el código del grupo, SimProX todavía no sabe qué alumno es, y la barra inferior decía «Sin identificar». Ahora muestra el nombre del grupo y un botón «Identificarme» que abre Mis proyectos en el paso de alias y clave personal. Una vez identificado, la barra muestra el alias. Las cuentas individuales de alumno, docentes, administración y demo no cambian; Desktop tampoco.
