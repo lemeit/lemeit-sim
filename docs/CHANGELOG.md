@@ -141,6 +141,11 @@ El motor DWSIM conserva su propio número de versión.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
 
+## 0.79.3 — 2026-12-16
+
+- **Portada de SimProX en ambos modos.** El enlace a la portada del proyecto (sim.lemeit.ar) aparece en Ayuda y en Acerca de tanto en Simple como en Avanzado; antes solo se veía en Avanzado de Online. En Desktop se suma también, en Ayuda y en Acerca de, y abre la portada en el navegador.
+- Solo editor: sin cambios en el gateway.
+
 ## 0.79.2 — 2026-12-15
 
 - **Menú de la cabecera completa más legible en Online.** Archivo, Proyecto, Simulación, Diagrama, Ver, Ejemplos, Herramientas y Ayuda, y el selector Simple/Avanzado, pasan a 13 px con peso medio, el mismo tamaño que ya tenía Desktop. La marca SimProX Online sigue en la misma línea que el menú. Sin cambios en Desktop.
