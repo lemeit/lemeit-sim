@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 64.** El superíndice «Desktop» pasa del óxido, que se leía como alerta, al azul pizarra (#3d5a80), el mismo de la insignia del ícono de Desktop.
+
 **Portal · revisión 63.** Novedad de Online 0.79.1: identificarse desde la barra inferior.
 
 **Portal · revisión 62.** Novedad de Online 0.78.4: la demo dice «sin guardar proyectos» y el respaldo en la nube aparece «En reposo».

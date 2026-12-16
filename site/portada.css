@@ -119,7 +119,7 @@ footer .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2
 .edition-title img { width: min(11rem, 52vw); height: auto; min-width: 0; }
 .edition-title sup { font-size: .52em; margin-block-start: .15rem; }
 .edition-online { color: #137343; }
-.edition-desktop { color: var(--accent); }
+.edition-desktop { color: #3d5a80; }
 
 .guia { margin: 1.4rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--rule); text-align: start; }
 .guia figcaption h3 { margin: 0; font-size: 1.05rem; }
