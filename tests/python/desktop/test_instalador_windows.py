@@ -22,12 +22,12 @@ class InstaladorWindowsTests(unittest.TestCase):
         self.assertTrue((TAURI / bundle['windows']['nsis']['installerHooks']).is_file())
         self.assertTrue((ROOT / 'desktop/NOVEDADES.txt').is_file())
 
-    def test_los_ganchos_agregan_una_casilla_desmarcada_que_abre_el_archivo(self):
+    def test_los_ganchos_agregan_un_enlace_que_abre_el_archivo(self):
         texto = (TAURI / 'installer-hooks.nsh').read_text(encoding='utf-8')
         self.assertIn('NSIS_HOOK_PREFINISHPAGE', texto)
         self.assertIn('NSIS_HOOK_POSTINSTALL', texto)
         self.assertIn('compact /u', texto)
-        self.assertIn('${NSD_Uncheck}', texto)
+        self.assertIn('MUI_FINISHPAGE_LINK_LOCATION', texto)
         self.assertIn('NOVEDADES.txt', texto)
 
 
