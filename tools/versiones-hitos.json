@@ -24,6 +24,8 @@
     {"rama": "debian", "version": "0.54.30-alpha.3", "titulo": "Paquete Debian publicado"},
     {"rama": "windows", "version": "0.54.30-alpha.3", "titulo": "Instalador Windows publicado"},
     {"rama": "debian", "version": "0.61.0-alpha.5", "fecha": "2026-12-10", "titulo": "Debian 0.61.0 alpha 5"},
-    {"rama": "windows", "version": "0.61.0-alpha.5", "fecha": "2026-12-10", "titulo": "Windows 0.61.0 alpha 5"}
+    {"rama": "windows", "version": "0.61.0-alpha.5", "fecha": "2026-12-10", "titulo": "Windows 0.61.0 alpha 5"},
+    {"rama": "debian", "version": "0.61.0-alpha.6", "fecha": "2026-12-16", "titulo": "Debian 0.61.0 alpha 6"},
+    {"rama": "windows", "version": "0.61.0-alpha.6", "fecha": "2026-12-16", "titulo": "Windows 0.61.0 alpha 6"}
   ]
 }

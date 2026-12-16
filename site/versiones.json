@@ -2350,6 +2350,14 @@
    "hito": "Debian 0.61.0 alpha 5"
   },
   {
+   "id": "0.61.0-alpha.6",
+   "rama": "debian",
+   "fecha": "2026-12-16",
+   "padre": "0.61.0-alpha.5",
+   "resumen": "Debian 0.61.0 alpha 6",
+   "hito": "Debian 0.61.0 alpha 6"
+  },
+  {
    "id": "0.54.30-alpha.3",
    "rama": "windows",
    "fecha": "2026-12-02",
@@ -2364,6 +2372,14 @@
    "padre": "0.61.0-alpha.5",
    "resumen": "Windows 0.61.0 alpha 5",
    "hito": "Windows 0.61.0 alpha 5"
+  },
+  {
+   "id": "0.61.0-alpha.6",
+   "rama": "windows",
+   "fecha": "2026-12-16",
+   "padre": "0.61.0-alpha.5",
+   "resumen": "Windows 0.61.0 alpha 6",
+   "hito": "Windows 0.61.0 alpha 6"
   }
  ]
 }
