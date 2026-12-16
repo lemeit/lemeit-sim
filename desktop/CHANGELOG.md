@@ -4,6 +4,7 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 
 ## Cambios para la próxima versión
 
+- Ayuda y Acerca de incluyen la Portada de SimProX (sim.lemeit.ar) en Simple y Avanzado; se abre en el navegador del sistema.
 - El ícono de SimProX Desktop lleva la insignia «Desktop», como el superíndice de la portada y con su mismo color óxido (la de Online es verde). En los tamaños de 16 a 32 px queda solo el monograma. Windows usa `desktop/assets/icon-desktop.ico` y Debian instala los PNG de 48 a 512 px; Desktop deja de usar los íconos del sitio.
 
 ## 0.61.0-alpha.5 — 2026-12-09
