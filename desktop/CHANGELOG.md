@@ -4,7 +4,7 @@ El historial de Desktop es independiente del [historial del portal](../docs/CHAN
 
 ## Cambios para la próxima versión
 
-- El ícono de SimProX Desktop lleva la insignia «Desktop», como el superíndice de la portada y con su mismo color óxido (la de Online es verde). La insignia va en todos los tamaños, también en la barra de tareas, como en Online. Windows usa `desktop/assets/icon-desktop.ico` y Debian instala los PNG de 48 a 512 px; Desktop deja de usar los íconos del sitio.
+- El ícono de SimProX Desktop lleva la insignia «Desktop» en azul pizarra (#3d5a80), el mismo color del superíndice «Desktop» de la portada, de la bienvenida, de la barra de título y del logotipo (no verde, que es Online, ni óxido, que parecía una alerta). La insignia va en todos los tamaños, también en la barra de tareas, como en Online. Windows usa `desktop/assets/icon-desktop.ico` y Debian instala los PNG de 48 a 512 px; Desktop deja de usar los íconos del sitio.
 
 ## 0.61.0-alpha.5 — 2026-12-09
 
