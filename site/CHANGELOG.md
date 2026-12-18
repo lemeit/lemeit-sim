@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 67.** Versión de Online 0.79.5: «Desktop» en azul en Acerca de.
+
 **Portal · revisión 66.** Versión de Online 0.79.4: «Acerca de» queda al final del menú Ayuda.
 
 **Portal · revisión 65.** Descargas publica Desktop 0.61.0-alpha.6 para Windows y Debian, con el kit sin conexión y los ZIP de fuentes, y enlaza la guía de instalación con capturas; suma la novedad de Desktop 0.61.0 alpha 6 y retira la quinta más antigua (incluye el aviso «Windows protegió su PC»). Créditos apunta a la revisión de esa compilación.
@@ -144,6 +146,11 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.79.5 — 2026-12-18
+
+- **«Desktop» en azul en Acerca de.** En SimProX Desktop, la palabra «Desktop» junto al logotipo de Acerca de se veía negra; ahora es azul pizarra (#3d5a80), y azul vivo (#5b9bf0) en el tema oscuro, igual que en la barra de título.
+- Solo editor: sin cambios en el gateway.
 
 ## 0.79.4 — 2026-12-18
 
