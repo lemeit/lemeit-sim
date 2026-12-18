@@ -28,6 +28,7 @@ Revisión del 28/11/2026 · Guías para Online 0.53.4 y Desktop 0.53.4-alpha.1 �
 - [Selección de motores](seleccion-manual-motores.md): elección manual, requisitos y límites.
 - [Despliegue automático](despliegue-automatico.md): publicación del Worker, secretos y migraciones D1.
 - [Comprobaciones](../CHECKS.md): evidencia por fecha y versión, con sus límites.
+- [Numeración de Desktop](versiones-desktop.md): cuándo sube alpha, beta, el segundo número y cuándo pasa a estable.
 - [Historial completo](CHANGELOG.md): evolución del portal; la numeración es independiente del gateway.
 - [Identidad visual](brand-sim.md): marca exacta y recursos del proyecto.
 
