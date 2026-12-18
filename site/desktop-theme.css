@@ -21,17 +21,10 @@
 .sim-desktop .site-footer{font-size:10px}
 
 /* Native chrome: only active after Tauri accepted setDecorations(false). */
-.desktop-titlebar{display:none}
-.desktop-custom-frame .desktop-titlebar{display:flex;align-items:center;flex:0 0 30px;min-height:30px;background:#15181c;color:#ebedf0;user-select:none;position:relative;z-index:21;gap:10px;padding-left:10px;box-sizing:border-box}
-.desktop-title-brand{display:flex;align-items:center;gap:9px;font-size:10px;flex:none;color:#bfc3c9}
-.desktop-title-brand img{width:104px;height:auto;pointer-events:none}
-.desktop-title-project{flex:1;min-width:0;text-align:center;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.desktop-window-controls{display:flex;align-self:stretch;flex:none}
+.desktop-window-controls{display:flex;align-self:stretch;flex:none;margin-left:6px;margin-right:-10px}
 .desktop-window-controls button{width:40px;border:0;border-radius:0;background:transparent;color:inherit;display:grid;place-items:center;padding:0;cursor:default}
 .desktop-window-controls button:hover{background:#363b42}
 .desktop-window-controls button.desktop-window-close:hover{background:#b91d32;color:white}
-.desktop-custom-frame .app-header .sim-brand{display:none}
-.desktop-custom-frame .sim-shell:not([data-workspace-view="simple"]) .app-header{height:36px;min-height:36px;gap:8px;background:var(--spx-surface);color:var(--spx-text);border-bottom:1px solid var(--spx-border)}
 .desktop-custom-frame .app-header .app-menu > summary,.desktop-custom-frame .app-header .app-menu-trigger,.desktop-custom-frame .app-header #theme-toggle{color:var(--spx-text)}
 .desktop-custom-frame .app-header .app-menu[open] > summary,.desktop-custom-frame .app-header .app-menu > summary:hover{background:var(--spx-surface-2)}
 .desktop-custom-frame .app-header .app-menu > summary{padding:4px 10px}
@@ -84,20 +77,20 @@
   box-shadow:none;
 }
 
-.sim-desktop .desktop-titlebar .desktop-window-controls button{
+.sim-desktop .app-header .desktop-window-controls button{
   background:transparent;border:0;border-radius:0;
   box-shadow:none;color:inherit;
 }
-.sim-desktop .desktop-titlebar .desktop-window-controls button:hover{
+.sim-desktop .app-header .desktop-window-controls button:hover{
   background:var(--spx-surface-2);color:var(--spx-text);
 }
-.sim-desktop .desktop-titlebar .desktop-window-controls .desktop-window-close:hover{
+.sim-desktop .app-header .desktop-window-controls .desktop-window-close:hover{
   background:var(--spx-close-hover);color:var(--spx-close-fg)!important;
 }
-.sim-desktop .desktop-titlebar .desktop-window-controls button:focus-visible{
+.sim-desktop .app-header .desktop-window-controls button:focus-visible{
   outline:2px solid currentColor;outline-offset:-3px;
 }
-.sim-desktop .desktop-titlebar button svg{
+.sim-desktop .app-header .desktop-window-controls button svg{
   color:inherit;stroke:currentColor;
 }
 .sim-desktop[data-theme="light"] .sim-shell .command-bar button:not(:disabled){
@@ -115,7 +108,7 @@
 
 /* Keep the default desktop toolbar compact and identical in order to Online. */
 
-:root:is([data-skin="paper"],[data-skin="petrol"]) .desktop-titlebar {
+:root:is([data-skin="paper"],[data-skin="petrol"]).desktop-custom-frame .app-header {
  background:var(--spx-titlebar);color:var(--spx-titlebar-text);
 }
 :root:is([data-skin="paper"],[data-skin="petrol"]).desktop-custom-frame .sim-shell .app-header {
@@ -133,11 +126,23 @@
   min-height:24px;
 }
 
-.desktop-title-brand { gap: .2rem; }
-.desktop-title-brand sup { transform: translateY(-.65em); font-weight: 650; }
-/* «Desktop» en azul: #3d5a80 sobre la barra clara de Simple y un azul vivo (#5b9bf0, 6:1) sobre la oscura de Avanzado, que con el celeste grisáceo anterior se veía apagado. */
-.desktop-title-brand sup { color: #5b9bf0; }
-:root:not([data-theme="dark"]) body[data-workspace-view="simple"] .desktop-title-brand sup { color: #3d5a80; }
 
 .sim-desktop .sim-shell #desktop-unsaved-dialog{width:min(560px,calc(100vw - 24px))}
 #desktop-unsaved-error:empty{display:none}
+
+/* Cabecera única de Desktop: misma fila que Online (marca, menús, modo, tema) más los botones de ventana. En Simple la fila también contiene la barra de comandos y crece con ella. */
+.desktop-custom-frame .sim-shell .app-header{padding-right:10px;user-select:none;-webkit-user-select:none}
+.desktop-custom-frame .sim-shell:not([data-workspace-view="simple"]) .app-header{height:42px;min-height:42px;gap:18px}
+.desktop-custom-frame .sim-shell .app-header .sim-brand{height:30px;gap:6px}
+.desktop-custom-frame .sim-shell .app-header .sim-brand>img{width:100px}
+.desktop-custom-frame .app-header .header-actions{margin-left:auto}
+/* Simple: la barra de comandos va en la misma fila si hay lugar; en ventanas de menos de 1400 px baja a una segunda fila, como en Avanzado. */
+.desktop-custom-frame .desktop-window-controls button{width:36px}
+.desktop-custom-frame .sim-shell .app-header{gap:12px}
+.desktop-custom-frame .app-header .app-menu > summary{padding:4px 8px}
+.desktop-custom-frame body[data-workspace-view="simple"] .command-bar{min-width:0;flex:1 1 0}
+@media(max-width:1400px){
+  .desktop-custom-frame body[data-workspace-view="simple"] .app-header{flex-wrap:wrap;row-gap:0}
+  .desktop-custom-frame body[data-workspace-view="simple"] .app-header .command-bar{order:5;flex:1 1 100%;padding-inline:0}
+  .desktop-custom-frame body[data-workspace-view="simple"] .app-header .app-menus,.desktop-custom-frame body[data-workspace-view="simple"] .app-header .sim-brand{min-height:42px}
+}

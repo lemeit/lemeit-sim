@@ -2650,7 +2650,7 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 :root[data-theme="dark"][data-skin="petrol"] {--spx-accent-fg:#102522}
 
 /* La cabecera usa Lemeit con las dos apariencias principales. */
-:root:is([data-skin="light"],[data-skin="dark"]) :is(.sim-shell .app-header,.portal-header,.desktop-custom-frame .desktop-titlebar) {
+:root:is([data-skin="light"],[data-skin="dark"]) :is(.sim-shell .app-header,.portal-header) {
  background:var(--spx-titlebar);color:var(--spx-titlebar-text);border-color:var(--spx-border);
 }
 :root:is([data-skin="light"],[data-skin="dark"]) :is(.app-header .app-menu > summary,.portal-header-link,.portal-header #theme-toggle,.app-header #theme-toggle,.desktop-titlebar button,.desktop-title-project,.desktop-title-brand) {

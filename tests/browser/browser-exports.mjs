@@ -1789,33 +1789,35 @@ test('La ventana de Gráficas se mueve y redimensiona en Vista Simple',async t=>
   assert(resized.width>moved.width&&resized.height>moved.height);
 });
 
-test('Desktop Simple reserva espacio para los menús debajo del título de ventana',async t=>{
+test('Desktop reúne marca, menús y botones de ventana en una sola fila',async t=>{
   const page=await browserPage(t,result,async page=>{
     await page.route('**/desktop-mode.js',route=>route.fulfill({contentType:'text/javascript',body:"globalThis.SimDesktop=true;globalThis.SimDesktopEngine='debian';"}));
   },'simple');
   assert.equal(await page.locator('.sim-brand sup:visible').innerText(),'Desktop');
   await page.evaluate(()=>{
     document.documentElement.classList.add('sim-desktop','desktop-custom-frame');
-    const title=document.createElement('div');
-    title.className='desktop-titlebar';
-    title.innerHTML='<div class="desktop-window-controls"><button aria-label="Minimizar">−</button></div>';
-    document.querySelector('.app-header').before(title);
+    const controls=document.createElement('div');
+    controls.className='desktop-window-controls';
+    controls.innerHTML='<button aria-label="Minimizar">−</button><button aria-label="Maximizar">□</button><button aria-label="Cerrar">×</button>';
+    document.querySelector('.app-header').append(controls);
   });
+  assert.equal(await page.locator('.desktop-titlebar').count(),0);
   const minimize=page.getByRole('button',{name:'Minimizar'});
   for(const view of ['simple','complete']){
     if(await page.locator('body').getAttribute('data-workspace-view')!==view)await page.locator('#workspace-view').click();
-    assert.equal(await minimize.evaluate(button=>getComputedStyle(button).color),'rgb(42, 33, 26)');
+    const header=await page.locator('.app-header').boundingBox();
+    for(const sel of ['.sim-brand','#file-menu > summary','#help-menu > summary','#workspace-view','#theme-toggle']){
+      const box=await page.locator(sel).first().boundingBox();
+      assert(box&&box.y>=header.y-1&&box.y+box.height<=header.y+header.height+1,sel+' fuera de la fila en '+view+' '+JSON.stringify({box,header}));
+    }
+    await page.screenshot({path:'/tmp/hdr-'+view+'.png',clip:{x:0,y:0,width:1280,height:130}});
+    const box=await minimize.boundingBox();
+    assert(box&&box.y>=header.y-1&&box.y+box.height<=header.y+header.height+1);
+    assert(box.x>(await page.locator('#theme-toggle').boundingBox()).x);
   }
   await page.locator('#workspace-view').click();
   for(const width of [1280,900]){
     await page.setViewportSize({width,height:800});
-    const title=await page.locator('.desktop-titlebar').boundingBox();
-    const header=await page.locator('.app-header').boundingBox();
-    assert(title&&header&&header.y>=title.y+title.height);
-    for(const id of ['file-menu > summary','calculate-button','workspace-view']){
-      const control=await page.locator('#'+id).boundingBox();
-      assert(control&&control.y>=header.y&&control.y+control.height<=header.y+header.height);
-    }
     await page.locator('#examples-menu > summary').click();
     assert(await page.getByText('Por número',{exact:true}).isVisible());
     await page.locator('#examples-menu > summary').click();
