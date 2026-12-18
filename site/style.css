@@ -2736,6 +2736,8 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 .about-product sup { font: 650 .75rem/1.2 var(--spx-font-sans); letter-spacing: normal; }
 .about-product .about-online { color: #137343; }
 :root[data-theme="dark"] .about-product .about-online { color: #86efa9; }
+.about-product .about-desktop { color: #3d5a80; }
+:root[data-theme="dark"] .about-product .about-desktop { color: #5b9bf0; }
 #about-dialog .about-desktop, .sim-desktop #about-dialog .about-online { display: none; }
 .sim-desktop #about-dialog .about-desktop { display: inline; }
 
