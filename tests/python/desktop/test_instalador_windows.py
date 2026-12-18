@@ -31,6 +31,20 @@ class InstaladorWindowsTests(unittest.TestCase):
         self.assertIn('NOVEDADES.txt', texto)
 
 
+    def test_la_licencia_lleva_la_nota_en_espanol_y_la_gpl_sin_cambios(self):
+        bundle = json.loads((TAURI / 'installer-windows.json').read_text(encoding='utf-8'))['bundle']
+        self.assertEqual(bundle['licenseFile'], '../../.build/LICENCIA-instalador.txt')
+        nota = (ROOT / 'desktop/LICENCIA-NOTA.txt').read_text(encoding='utf-8')
+        self.assertIn('Copyright (C) Luciano Lamaita y colaboradores.', nota)
+        self.assertIn('RESUMEN NO OFICIAL', nota)
+        self.assertIn('original en inglés', nota)
+        self.assertNotIn('GNU GENERAL PUBLIC LICENSE', nota)
+        script = (ROOT / 'desktop/scripts/build-windows.ps1').read_text(encoding='utf-8')
+        self.assertIn("'desktop/LICENCIA-NOTA.txt'", script)
+        self.assertIn("LICENCIA-instalador.txt", script)
+        self.assertIn('cat desktop/LICENCIA-NOTA.txt LICENSE', (ROOT / 'desktop/scripts/build-debian.sh').read_text(encoding='utf-8'))
+
+
 class UnaSolaInstanciaTests(unittest.TestCase):
     def test_un_segundo_doble_clic_avisa_a_la_ventana_abierta(self):
         cargo = (TAURI / 'Cargo.toml').read_text(encoding='utf-8')

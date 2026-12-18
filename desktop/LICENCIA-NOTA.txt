@@ -1,0 +1,27 @@
+SimProX Desktop
+Copyright (C) Luciano Lamaita y colaboradores.
+
+NOTA EN ESPAÑOL (RESUMEN NO OFICIAL)
+
+SimProX se distribuye bajo la Licencia Pública General de GNU, versión 3
+o (a su elección) cualquier versión posterior (GPL-3.0-or-later).
+
+En resumen, usted puede:
+  - usar el programa con cualquier fin;
+  - estudiar cómo funciona y modificarlo;
+  - copiarlo y redistribuirlo, con o sin cambios,
+siempre que lo distribuya bajo esta misma licencia, conserve los avisos
+de copyright y ofrezca el código fuente correspondiente.
+
+El programa se entrega SIN NINGUNA GARANTÍA, en la medida permitida por la ley.
+
+Este resumen es solo orientativo y no reemplaza a la licencia. El único
+texto con validez legal es el original en inglés que figura a continuación.
+Hay traducciones no oficiales en https://www.gnu.org/licenses/translations.html
+
+SimProX incluye componentes de terceros (por ejemplo, el motor DWSIM y
+bibliotecas de .NET) con sus propias licencias. Consulte AVISOS.md y
+FUENTES.txt, que se instalan junto con la aplicación.
+
+------------------------------------------------------------------------
+

@@ -54,6 +54,11 @@ if (!(Test-Path $cargoLock)) {
 }
 $version = (Select-String -Path $manifest -Pattern '^version = "([^"]+)"').Matches[0].Groups[1].Value
 $sourceZip = Join-Path $root "desktop/dist/simprox_${version}_win-x64-fuentes-simprox.zip"
+# Licencia de la pantalla «Acuerdo de licencia»: nota en español y, debajo, la GPL en inglés sin cambios.
+# Tauri la convierte a UTF-8 con BOM; acá se unen los dos textos con saltos de línea de Windows.
+$installerLicense = Join-Path $build 'LICENCIA-instalador.txt'
+$licenseLines = @(Get-Content -LiteralPath (Join-Path $root 'desktop/LICENCIA-NOTA.txt') -Encoding utf8) + @(Get-Content -LiteralPath (Join-Path $root 'LICENSE') -Encoding utf8)
+[System.IO.File]::WriteAllText($installerLicense, (($licenseLines -join "`r`n") + "`r`n"), (New-Object System.Text.UTF8Encoding $false))
 & $python (Join-Path $PSScriptRoot 'packaging-licenses.py') desktop $runtime $sourceZip
 
 Push-Location (Join-Path $root 'desktop')

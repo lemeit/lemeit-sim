@@ -3,6 +3,7 @@
     "active": true,
     "targets": ["nsis"],
     "icon": ["icons/icon.ico"],
+    "licenseFile": "../../.build/LICENCIA-instalador.txt",
     "resources": {
       "../../.build/windows-runtime/": "simprox-runtime/",
       "../NOVEDADES.txt": "NOVEDADES.txt"
