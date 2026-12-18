@@ -32,6 +32,7 @@ MENSAJES
 
 ARCHIVOS
 - Los proyectos se guardan como archivos .sim. En Windows, el instalador asocia la extensión .sim con SimProX: un doble clic abre el proyecto. Si SimProX ya está abierto, lo abre en esa misma ventana y pregunta antes si hay cambios sin guardar.
+- El instalador muestra la licencia con una nota en español al inicio: aviso de copyright y resumen no oficial de la GPL. Debajo sigue el texto original en inglés, que es el que rige.
 
 DOCUMENTACIÓN
 - Ayuda → «Simple y Avanzado»: guía de los dos modos, incluida en la aplicación y disponible sin conexión.

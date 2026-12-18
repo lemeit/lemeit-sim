@@ -53,9 +53,7 @@ printf 'DWSIM MCP %s\nBinario: %s\nSHA-256: %s\nCódigo fuente: https://github.c
 cp -R site "$stage/usr/share/simprox/"
 install -m644 desktop/README.md desktop/DISTRIBUTION.md desktop/AVISOS.md "$stage/usr/share/doc/simprox/"
 {
-    printf 'SimProX Desktop — Copyright Luciano Lamaita y colaboradores.\n'
-    printf 'GPL-3.0-or-later. Consultá AVISOS.md y FUENTES.txt para los componentes incluidos.\n\n'
-    cat LICENSE
+    cat desktop/LICENCIA-NOTA.txt LICENSE
 } > "$stage/usr/share/doc/simprox/copyright"
 python3 desktop/scripts/packaging-licenses.py dotnet \
     "$stage/usr/lib/simprox/dwsim/dwsim-mcp.deps.json" "$stage/usr/share/doc/simprox/dotnet"
