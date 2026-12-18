@@ -2708,7 +2708,7 @@ details:not(.app-menu)[open]>summary::before{content:'';background-size:7px 1px,
 
 .sim-brand .brand-online { color: #137343; }
 .sim-brand .brand-desktop { color: #3d5a80; }
-:root[data-theme="dark"] .sim-brand .brand-desktop { color: #9db8d9; }
+:root[data-theme="dark"] .sim-brand .brand-desktop { color: #5b9bf0; }
 .access-wordmark sup,
 :root[data-theme="dark"] .sim-brand .brand-online { color: #86efa9; }
 

@@ -135,8 +135,8 @@
 
 .desktop-title-brand { gap: .2rem; }
 .desktop-title-brand sup { transform: translateY(-.65em); font-weight: 650; }
-/* «Desktop» en azul pizarra: claro sobre la barra oscura, #3d5a80 sobre la clara de Simple. */
-.desktop-title-brand sup { color: #9db8d9; }
+/* «Desktop» en azul: #3d5a80 sobre la barra clara de Simple y un azul vivo (#5b9bf0, 6:1) sobre la oscura de Avanzado, que con el celeste grisáceo anterior se veía apagado. */
+.desktop-title-brand sup { color: #5b9bf0; }
 :root:not([data-theme="dark"]) body[data-workspace-view="simple"] .desktop-title-brand sup { color: #3d5a80; }
 
 .sim-desktop .sim-shell #desktop-unsaved-dialog{width:min(560px,calc(100vw - 24px))}
