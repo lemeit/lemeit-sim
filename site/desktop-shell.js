@@ -52,10 +52,7 @@ globalThis.SimDesktopShell=(()=>{
     const win=globalThis.__TAURI__?.window?.getCurrentWindow?.();
     const header=document.querySelector('.app-header');
     if(!win||!header||location.origin!=='http://127.0.0.1:5920'||location.pathname!=='/'||location.search)return;
-    const bar=document.createElement('div');bar.className='desktop-titlebar';
-    bar.innerHTML='<div class="desktop-title-brand"><img src="assets/sim-wordmark.svg?v=0.54.24" alt="SimProX · Simulación de procesos"><sup>Desktop</sup></div><div class="desktop-title-project" aria-label="Proyecto actual"></div><div class="desktop-window-controls"></div>';
-    const title=bar.querySelector('.desktop-title-project');
-    const controls=bar.querySelector('.desktop-window-controls');
+    const controls=document.createElement('div');controls.className='desktop-window-controls';
     const fail=error=>console.error('Control de ventana Desktop:',error);
     const action=(name,path,fn)=>{
       const button=document.createElement('button');button.type='button';button.title=name;button.setAttribute('aria-label',name);
@@ -74,14 +71,12 @@ globalThis.SimDesktopShell=(()=>{
     action('Cerrar','<path d="m4 4 8 8m0-8-8 8"/>',async()=>{
       if(interceptsNativeClose||await confirmClose(true))await win.close();
     }).classList.add('desktop-window-close');
-    bar.addEventListener('mousedown',event=>{
-      if(event.button!==0||event.target.closest('button'))return;
+    header.addEventListener('mousedown',event=>{
+      if(event.button!==0||event.target.closest('button,summary,a,input,select,label,.menu-panel'))return;
       if(event.detail===2){void win.toggleMaximize().catch(fail);return;}
       if(event.detail===1)void win.startDragging().catch(fail);
     });
-    const syncTitle=()=>{const next=$('project-title')?.value||'Ningún proyecto abierto';if(title.textContent!==next)title.textContent=next;};
-    syncTitle();
-    header.before(bar);
+    header.append(controls);
     const edges=[];
     for(const direction of ['North','South','East','West','NorthEast','NorthWest','SouthEast','SouthWest']){
       const edge=document.createElement('div');edge.className='desktop-resize-edge desktop-resize-'+direction.toLowerCase();
@@ -91,9 +86,8 @@ globalThis.SimDesktopShell=(()=>{
     try{
       await win.setDecorations(false);
       document.documentElement.classList.add('desktop-custom-frame');
-      setInterval(syncTitle,500);
     }catch(error){
-      bar.remove();edges.forEach(e=>e.remove());fail(error);
+      controls.remove();edges.forEach(e=>e.remove());fail(error);
       await win.setDecorations(true).catch(fail);
     }
   }
