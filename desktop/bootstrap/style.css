@@ -30,7 +30,7 @@ header {
 .brand { position: relative; width: min(100%, 242px); min-width: 0; margin: 0; }
 .brand { display: flex; align-items: flex-start; gap: 4px; }
 .brand img { display: block; width: 100%; min-width: 0; flex: 1; height: auto; }
-.brand sup { font-size: .75rem; line-height: 1.2; color: #9db8d9; }
+.brand sup { font-size: .75rem; line-height: 1.2; color: #5b9bf0; }
 .welcome-meta { display: grid; justify-items: end; gap: .35rem; padding-top: 8px; }
 .welcome-meta { --spx-text: var(--text); --spx-text-dim: var(--muted); }
 .version { color: var(--muted); font: .78rem monospace; white-space: nowrap; }

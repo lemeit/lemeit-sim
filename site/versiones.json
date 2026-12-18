@@ -2025,6 +2025,13 @@
    "resumen": "Portada de SimProX en ambos modos. El enlace a la portada del proyecto (sim.lemeit.ar) aparece en Ayuda y en Acerca de tanto en Simple como en…"
   },
   {
+   "id": "0.79.4",
+   "rama": "online",
+   "fecha": "2026-12-18",
+   "padre": "0.79.3",
+   "resumen": "«Acerca de» al final de Ayuda. En todas las versiones (Online y Desktop, Simple y Avanzado) «Acerca de SimProX» es la última opción del menú…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
