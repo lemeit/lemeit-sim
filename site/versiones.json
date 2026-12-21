@@ -2060,6 +2060,13 @@
    "resumen": "Ayuda igual en los dos modos. El menú Ayuda de Online muestra en Simple y en Avanzado el manual de uso, «Simple y Avanzado: qué cambia», la «Wiki…"
   },
   {
+   "id": "0.80.2",
+   "rama": "online",
+   "fecha": "2026-12-21",
+   "padre": "0.80.1",
+   "resumen": "Felder 4.7. El caso 30 pasa a ser el problema 4.7 de Felder y Rousseau, Elementary Principles of Chemical Processes (3.ª ed., 2005, capítulo 4, p.…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

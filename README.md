@@ -1,6 +1,6 @@
 <img src="site/assets/sim-logo.svg" alt="SimProX · Simulación de procesos" width="360">
 
-[![SimProX Online 0.80.1](https://img.shields.io/badge/online-0.80.1-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
+[![SimProX Online 0.80.2](https://img.shields.io/badge/online-0.80.2-9B3D00?style=flat-square&labelColor=2A211A&color=9B3D00)](https://sim.lemeit.ar/online)
 [![Motor DWSIM 10.2.15](https://img.shields.io/badge/motor-DWSIM%2010.2.15-F4F3EE?style=flat-square&labelColor=2A211A)](https://dwsim.org/)
 [![Windows y Debian](https://img.shields.io/badge/motores-Windows%20%2F%20Debian-F4F3EE?style=flat-square&labelColor=2A211A)](docs/seleccion-manual-motores.md)
 [![Licencia GPL](https://img.shields.io/badge/licencia-GPL--3.0--or--later-9B3D00?style=flat-square&labelColor=2A211A)](LICENSE)
@@ -56,7 +56,7 @@ Los proyectos guardados y la vista Simple no cambian: los modos avanzados son ca
 | Acceso | [sim.lemeit.ar/online](https://sim.lemeit.ar/online) (el simulador; [sim.lemeit.ar](https://sim.lemeit.ar) es la portada y las descargas) | Aplicación nativa Tauri 2, en desarrollo |
 | Cálculo | Gateway y DWSIM MCP | Gateway local y DWSIM MCP local |
 | Proyectos | Nube y copias JSON | Copias JSON y biblioteca local |
-| Estado | SimProX Online 0.80.1 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.6 (Debian y Windows). |
+| Estado | SimProX Online 0.80.2 | Paquete publicado: 0.54.30-alpha.3. Candidata de pruebas: 0.61.0-alpha.6 (Debian y Windows). |
 
 SimProX Online puede usar un motor de respaldo en la nube (opcional, [guía](docs/motor-nube-respaldo.md)): en modo automático entra solo si no responden los motores de Windows y Debian, y el pie lo indica como «Nube (respaldo)».
 
@@ -170,6 +170,7 @@ original y sugerencias orientativas, que no prueban su causa.
 | 0.67.0 | Advertencias de bomba sin caudal o alimentada con vapor (todos los procesos, ambos modos) | — |
 | 0.69.0 | Ejemplos de CSTR y PFR que reproducen casos publicados con DWSIM (FOSSEE, IIT Bombay), con comparación contra la fuente | 26, 27 |
 | 0.69.1 | El aviso de bomba también se ve en Explorar proceso; el error de DWSIM por bomba con solo vapor se muestra en español y sobre el equipo | — |
+| 0.80.2 | El caso 30 pasa a ser el problema 4.7 de Felder y Rousseau (3.ª ed.): extracción líquido–líquido de una etapa, con el enunciado del libro y su resolución por balances de materia | No requiere cambiar el gateway |
 | 0.80.1 | El menú Ayuda muestra los mismos enlaces a la wiki en Simple y en Avanzado, con el portal de la wiki | No requiere cambiar el gateway |
 | 0.80.0 | Equipo nuevo «Separador de componentes» (balance de materia con porcentaje de cada compuesto por salida) y caso 30, el primer problema de Felder, con su categoría en el menú de ejemplos | Requiere gateway 0.80.0 |
 | 0.79.6 | La exportación (CSV, XLSX y «Todo») suma la tabla «Composición»: fracciones másicas y molares de cada componente en la mezcla y en cada fase de cada corriente | — |
