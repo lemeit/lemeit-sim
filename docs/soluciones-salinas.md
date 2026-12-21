@@ -38,7 +38,7 @@ Con el motor real: jarabe al 60 % diluido al 20 % pide 2 kg/s de agua por kg/s d
 
 Con agua y un soluto no volátil (Salt, Sodium Chloride, Sucrose y otras sales y azúcares comunes), o en proyectos con evaporador o dilución, cada corriente muestra «Sólidos disueltos, %»: la fracción másica de todo lo que no es agua en la mezcla global. En una mezcla de agua y etanol no se muestra, porque el resto no son sólidos.
 
-## Cristalizador (próximo paso)
+## Cristalizador (0.81.0)
 
 DWSIM 10.2.15 trae la operación **Crystallizer** y dwsim-mcp la expone (`dwsim_unitop_add type=Crystallizer`). Probado con el motor real:
 

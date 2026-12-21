@@ -2088,6 +2088,13 @@
    "resumen": "Caso 30. Las corrientes de salida del extractor (extracto y refinado) se abren sin cruzarse. Solo ejemplo: sin cambios en el gateway (la versión…"
   },
   {
+   "id": "0.81.0",
+   "rama": "online",
+   "fecha": "2026-12-21",
+   "padre": "0.80.5",
+   "resumen": "Cristalizador. Equipo nuevo, en Simple y en Avanzado: una alimentación y dos salidas (1 cristales, 2 aguas madres). Se elige el soluto y el…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
