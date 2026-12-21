@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 73.** Versión de Online 0.80.4: nombres compatibles con el motor de Windows.
+
 **Portal · revisión 72.** Versión de Online 0.80.3: separador de componentes con el motor de Windows.
 
 **Portal · revisión 71.** Versión de Online 0.80.2: caso 30 como problema 4.7 de Felder.
@@ -156,6 +158,12 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.80.4 — 2026-12-21
+
+- **Nombres compatibles con el motor de Windows.** El motor de Windows guarda los nombres con la página de códigos de la consola (cp850) y cambia por «?» los caracteres que no existen ahí, por ejemplo «ṁ» o la raya «–»; después no encontraba el objeto («No simulation object with tag…», HTTP 422). El gateway convierte esos caracteres a su equivalente simple antes de enviarlos al motor; los resultados se siguen identificando por el identificador del equipo.
+- **Caso 30.** Los nombres del ejemplo usan solo caracteres compatibles.
+- **Gateway 0.80.4.** Cambia `server.py`: hay que actualizar los gateways de Windows y Debian y reconstruir la imagen de la nube (`docs/motor-nube-respaldo.md`). La versión mínima del gateway sube a 0.80.4.
 
 ## 0.80.3 — 2026-12-21
 
