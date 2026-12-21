@@ -5,6 +5,9 @@ La sonda 1 mostró que el tipo ComponentSeparator existe pero que dwsim_unitop_s
 prueba varias formas de escribir las especificaciones en el XML, recarga el flowsheet, lo resuelve y lee las dos salidas.
 No modifica el repositorio: escribe un informe JSON.
 
+Las especificaciones se escriben con la forma que guarda DWSIM (atributos SepSpec, SpecUnit y SpecValue). La interfaz de DWSIM 10.2.15
+no guarda el tipo porcentaje (queda MassFlow), por eso se prueba escribirlo en el XML.
+
 Alimentación (base 100 kg/h de solución de ácido acético al 18 % más 14,33 kg/h de hexanol): extracto (salida 1) =
 97,7 % del ácido y todo el hexanol; el agua sale entera por la salida 2. Se espera extracto = 14,33 + 17,59 = 31,92 kg/h.
 
@@ -24,21 +27,39 @@ A_SALIDA_1 = {'Water': 0.0, 'Acetic acid': 97.7, '1-hexanol': 100.0}
 
 
 def bloque(forma):
-    """Escribe <SeparationSpecs> con una de las formas candidatas."""
-    elemento, spec = forma['elemento'], forma['spec']
+    """Escribe <SeparationSpecs> con la forma real que guarda DWSIM (atributos), vista en un archivo de DWSIM de escritorio."""
     filas = ''
-    for nombre, porcentaje in A_SALIDA_1.items():
-        filas += (f'<{elemento}><ComponentID>{nombre}</ComponentID><SepSpec>{spec}</SepSpec>'
-                  f'<SpecValue>{porcentaje}</SpecValue><SpecUnit>%</SpecUnit></{elemento}>')
+    for nombre, valor in forma['valores'].items():
+        filas += (f'<SeparationSpec ID="{nombre}" CompID="{nombre}" SepSpec="{forma["spec"]}" '
+                  f'SpecUnit="{forma["unidad"]}" SpecValue="{valor}" />')
     return f'<SeparationSpecs>{filas}</SeparationSpecs>'
 
 
+ENTRADA_KG_S = {k: v / 3600 for k, v in KG_H.items()}
+PORCENTAJE = {k: v for k, v in A_SALIDA_1.items()}
+FRACCION = {k: v / 100 for k, v in A_SALIDA_1.items()}
+ABSOLUTO = {k: ENTRADA_KG_S[k] * A_SALIDA_1[k] / 100 for k in A_SALIDA_1}  # kg/s hacia la salida 1
 FORMAS = [
-    {'nombre': 'SeparationSpec + SepSpec numérico (2 = % del caudal másico de entrada)', 'elemento': 'SeparationSpec', 'spec': 2},
-    {'nombre': 'ComponentSeparationSpec + SepSpec numérico', 'elemento': 'ComponentSeparationSpec', 'spec': 2},
-    {'nombre': 'SeparationSpec + SepSpec con nombre', 'elemento': 'SeparationSpec', 'spec': 'PercentInletMassFlow'},
-    {'nombre': 'Item + SepSpec numérico', 'elemento': 'Item', 'spec': 2},
+    {'nombre': 'PercentInletMassFlow, valor 97,7 y unidad %', 'spec': 'PercentInletMassFlow', 'unidad': '%', 'valores': PORCENTAJE},
+    {'nombre': 'PercentInletMassFlow, valor 0,977 y unidad -', 'spec': 'PercentInletMassFlow', 'unidad': '-', 'valores': FRACCION},
+    {'nombre': 'PercentInletMassFlow, valor 97,7 y unidad -', 'spec': 'PercentInletMassFlow', 'unidad': '-', 'valores': PORCENTAJE},
+    {'nombre': 'MassFlow absoluto en kg/s, unidad -', 'spec': 'MassFlow', 'unidad': '-', 'valores': ABSOLUTO},
+    {'nombre': 'MassFlow absoluto en kg/s, unidad kg/s', 'spec': 'MassFlow', 'unidad': 'kg/s', 'valores': ABSOLUTO},
 ]
+
+
+def flujos(resultado):
+    """Busca en el resultado de una corriente los valores cuyo nombre menciona caudal másico."""
+    hallado = []
+    def recorrer(x, ruta):
+        if isinstance(x, dict):
+            for k, v in x.items(): recorrer(v, ruta + '/' + str(k))
+        elif isinstance(x, list):
+            for i, v in enumerate(x): recorrer(v, f'{ruta}[{i}]')
+        elif isinstance(x, (int, float)) and 'mass' in ruta.lower() and 'flow' in ruta.lower():
+            hallado.append((ruta, x))
+    recorrer(resultado, '')
+    return hallado[:4]
 
 
 def armar(engine):
@@ -95,9 +116,7 @@ def main():
                   f"\n   specs tras recargar: {(r.get('xml_tras_recargar') or '')[:300]}", flush=True)
             for nombre in ('S1', 'S2'):
                 if r.get(nombre):
-                    txt = json.dumps(r[nombre], ensure_ascii=False)
-                    mm = re.findall(r'"mass_flow[^"]*":\s*(?:\{[^}]*\}|[-0-9.eE]+)', txt)
-                    print(f'   {nombre}: {mm[:3] or txt[:300]}', flush=True)
+                    print(f'   {nombre}: {flujos(r[nombre]) or json.dumps(r[nombre], ensure_ascii=False)[:300]}', flush=True)
     salida = Path(args.output)
     salida.parent.mkdir(parents=True, exist_ok=True)
     salida.write_text(json.dumps(informe, ensure_ascii=False, indent=1), encoding='utf-8')
