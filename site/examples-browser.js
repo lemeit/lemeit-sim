@@ -26,7 +26,7 @@ globalThis.SimExamplesBrowser=(()=>{
    }
    rows.forEach(row=>addExample(numbered,row));
    quick.append(numbered);
-   const names={balances:'Balances de materia',energia:'Energía',mezclas:'Mezcla y separación',reacciones:'Reactores',recirculacion:'Recirculación',dinamica:'Dinámica',equipos:'Equipos'};
+   const names={balances:'Balances de materia',energia:'Energía',mezclas:'Mezcla y separación',reacciones:'Reactores',recirculacion:'Recirculación',dinamica:'Dinámica',equipos:'Equipos',felder:'Problemas de Felder'};
    const groups=new Map();
    for(const row of rows){const category=row.dataset.category;if(!groups.has(category))groups.set(category,[]);groups.get(category).push(row);}
    for(const [category,items] of groups){const section=document.createElement('details');section.className='examples-category';const title=document.createElement('summary');title.textContent=names[category]||category.charAt(0).toUpperCase()+category.slice(1);section.append(title);

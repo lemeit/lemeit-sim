@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "title": "30 · Felder: extracción de ácido acético con hexanol y destilación",
+  "compounds": [
+    "Water",
+    "Acetic acid",
+    "1-hexanol"
+  ],
+  "model": "NRTL",
+  "learning": "Problema de Felder (extracción líquido–líquido y destilación). Con los balances a mano se obtiene el hexanol que hay que alimentar (14,33 kg/h por cada 100 kg/h de solución) y cómo se reparte cada compuesto en cada etapa. Cargá esos repartos en los dos separadores de componentes y comprobá en SimProX las composiciones que da el enunciado y que se recupera el 95,5 % del ácido en el destilado.",
+  "nodes": [
+    {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Solución de ácido acético",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 0.0277777778,
+      "composition": {
+        "Water": 0.82,
+        "Acetic acid": 0.18,
+        "1-hexanol": 0
+      },
+      "x": 60,
+      "y": 120
+    },
+    {
+      "id": "hexanol",
+      "type": "MaterialStream",
+      "name": "F2 · Hexanol puro",
+      "temperature_C": 25,
+      "pressure_kPa": 101.325,
+      "mass_flow": 0.0039805556,
+      "composition": {
+        "Water": 0,
+        "Acetic acid": 0,
+        "1-hexanol": 1
+      },
+      "x": 60,
+      "y": 300
+    },
+    {
+      "id": "mix",
+      "type": "Mixer",
+      "name": "M-1 · Alimentación al extractor",
+      "x": 290,
+      "y": 200
+    },
+    {
+      "id": "fext",
+      "type": "MaterialStream",
+      "name": "C1 · Alimentación del extractor",
+      "x": 470,
+      "y": 210
+    },
+    {
+      "id": "ext",
+      "type": "ComponentSeparator",
+      "name": "CS-1 · Extractor líquido–líquido",
+      "to_outlet1": {
+        "Water": 0,
+        "Acetic acid": 97.71,
+        "1-hexanol": 100
+      },
+      "x": 690,
+      "y": 190
+    },
+    {
+      "id": "raff",
+      "type": "MaterialStream",
+      "name": "P1 · Refinado (agua)",
+      "x": 950,
+      "y": 60
+    },
+    {
+      "id": "extract",
+      "type": "MaterialStream",
+      "name": "P2 · Extracto",
+      "x": 950,
+      "y": 250
+    },
+    {
+      "id": "col",
+      "type": "ComponentSeparator",
+      "name": "CS-2 · Columna de destilación",
+      "to_outlet1": {
+        "Water": 0,
+        "Acetic acid": 97.77,
+        "1-hexanol": 5
+      },
+      "x": 1170,
+      "y": 230
+    },
+    {
+      "id": "dist",
+      "type": "MaterialStream",
+      "name": "P3 · Destilado",
+      "x": 1430,
+      "y": 120
+    },
+    {
+      "id": "bott",
+      "type": "MaterialStream",
+      "name": "P4 · Fondo (hexanol)",
+      "x": 1430,
+      "y": 330
+    }
+  ],
+  "edges": [
+    {
+      "from": "feed",
+      "to": "mix"
+    },
+    {
+      "from": "hexanol",
+      "to": "mix",
+      "toIndex": 1
+    },
+    {
+      "from": "mix",
+      "to": "fext"
+    },
+    {
+      "from": "fext",
+      "to": "ext"
+    },
+    {
+      "from": "ext",
+      "to": "raff",
+      "fromIndex": 1
+    },
+    {
+      "from": "ext",
+      "to": "extract",
+      "fromIndex": 0
+    },
+    {
+      "from": "extract",
+      "to": "col"
+    },
+    {
+      "from": "col",
+      "to": "dist",
+      "fromIndex": 0
+    },
+    {
+      "from": "col",
+      "to": "bott",
+      "fromIndex": 1
+    }
+  ]
+}

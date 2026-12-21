@@ -17,7 +17,7 @@ test('Simple calcula solo los equipos de su biblioteca y en régimen estacionari
 test('los ejemplos marcados para Avanzado son justo los que Simple no puede calcular',()=>{
   const html=read('index.html');const browser=html.slice(html.indexOf('<dialog id="examples-dialog"'));
   const articles=[...browser.matchAll(/<article class="example-entry"([^>]*)>([^]*?)<\/article>/g)];
-  assert.equal(articles.length,29);
+  assert.equal(articles.length,30);
   let advanced=0;
   for(const [,attrs,body] of articles){
     const ids=[...body.matchAll(/data-example="([^"]+)"/g)].map(m=>m[1]);assert.ok(ids.length,attrs);
