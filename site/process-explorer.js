@@ -48,6 +48,7 @@ const SimProcessExplorer=(()=>{
     Cooler:['Q̇ = ΔḢ','El calor retirado se expresa con signo negativo hacia el fluido.'],
     HeatExchanger:['ΔḢ caliente + ΔḢ fría ≈ 0','El calor se intercambia entre las dos corrientes. El cierre global supone un equipo sin intercambio térmico con el ambiente.'],
     Valve:['hₛ ≈ hₑ','El estrangulamiento es isoentálpico si se desprecian calor, trabajo y cambios de energía cinética y potencial.'],
+    ComponentSeparator:['ṁᵢ,₁ = (pᵢ/100)·ṁᵢ,F · ṁᵢ,₂ = ṁᵢ,F − ṁᵢ,₁','Cada compuesto se reparte según el porcentaje indicado. Es un equipo hipotético de balance de materia: no calcula equilibrio de fases.'],
     Evaporator:['ṁ_F·x_F = ṁ_C·x_C · Q̇ = ΔḢ','El vapor es agua: los sólidos disueltos salen todos en el concentrado. El calor entregado aumenta el flujo de entalpía y evapora el agua.'],
     Tank:['τ = Vρₑ / ṁₑ','El tiempo de residencia del líquido relaciona el inventario másico con el caudal de alimentación. El balance es estacionario.'],
     Pump:['Ẇ hacia el fluido ≈ ΔḢ','La bomba aporta trabajo de eje al líquido, bajo la aproximación adiabática.'],

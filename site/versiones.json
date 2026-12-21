@@ -2046,6 +2046,13 @@
    "resumen": "Composición por fase en la exportación. Los CSV, el XLSX y el archivo único «Todo» incluyen una tabla nueva, «Composición», con las fracciones…"
   },
   {
+   "id": "0.80.0",
+   "rama": "online",
+   "fecha": "2026-12-21",
+   "padre": "0.79.6",
+   "resumen": "Separador de componentes. Equipo nuevo para problemas de balance de materia: una alimentación y dos salidas; para cada compuesto se indica qué…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

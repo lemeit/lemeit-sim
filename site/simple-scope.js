@@ -3,7 +3,7 @@
    Los ejemplos que lo requieren solo aparecen en Avanzado. */
 'use strict';
 globalThis.SimSimpleScope=(()=>{
-  const TYPES=Object.freeze(['MaterialStream','EnergyStream','Mixer','Splitter','Separator','Evaporator','Tank','Heater','Cooler','Pump','Valve','Compressor','ShortcutColumn']);
+  const TYPES=Object.freeze(['MaterialStream','EnergyStream','Mixer','Splitter','Separator','ComponentSeparator','Evaporator','Tank','Heater','Cooler','Pump','Valve','Compressor','ShortcutColumn']);
   const allowed=new Set(TYPES);
   // usesAdvanced y label vienen del editor; sin ellos se evalúan solo los tipos y el régimen.
   function requirements(graph,{usesAdvanced=()=>false,label=type=>type}={}){

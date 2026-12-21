@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 69.** Versión de Online 0.80.0: separador de componentes y problemas de Felder.
+
 **Portal · revisión 68.** Versión de Online 0.79.6: la exportación suma la tabla «Composición».
 
 **Portal · revisión 67.** Versión de Online 0.79.5: «Desktop» en azul en Acerca de.
@@ -148,6 +150,12 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.80.0 — 2026-12-21
+
+- **Separador de componentes.** Equipo nuevo para problemas de balance de materia: una alimentación y dos salidas; para cada compuesto se indica qué porcentaje de su caudal sale por la salida 1 y el resto sale por la salida 2. Es una «caja negra» con recuperaciones dadas: no calcula equilibrio de fases. Los resultados muestran el reparto de cada compuesto. Está en Simple y en Avanzado.
+- **Problemas de Felder.** El caso 30 (extracción de ácido acético con hexanol y destilación) trae el enunciado, la resolución a mano (95,5 % del ácido recuperado en el destilado) y el archivo para cargar. La categoría «Problemas de Felder» del menú de ejemplos reúne esta serie, que va a seguir creciendo.
+- **Gateway.** El servidor completa el reparto en el XML del flowsheet y lo recarga (DWSIM 10.2.15 no expone esas especificaciones por su interfaz normal); el tipo «% del caudal de entrada» se comprobó con el motor real (`tools/probe_separador_componentes_2.py`). La versión mínima del gateway sube a 0.80.0: hay que actualizar los gateways de Windows y Debian y reconstruir la imagen de la nube (`docs/motor-nube-respaldo.md`).
 
 ## 0.79.6 — 2026-12-21
 

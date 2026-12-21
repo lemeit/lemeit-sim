@@ -2,6 +2,7 @@
 import argparse
 from column import ColumnError, column_values, is_rigorous, is_shortcut, read_rigorous, read_summary, reload_with_patches, rigorous_patch, validate_rigorous, validate_shortcut
 from reactor import KINETIC_TYPES, ReactorError, apply_patches, is_kinetic, reaction_patch, read_kinetic, reactor_patch, validate_kinetic
+from separator import SeparatorError, apply_patches as apply_separator_patches, is_separator, separator_patch, summary as separator_summary, validate_separator
 from adjust import AdjustError, is_adjust, solve_adjusts, split_adjusts, validate_adjusts
 from evaporator import EvaporatorError, heater_properties as evaporator_heater, internal_names as evaporator_parts, is_evaporator, needs_passes as evaporator_needs_passes, solve_concentration as solve_evaporators, summary as evaporator_summary, tighten_flash, validate_dilution, validate_evaporator, valve_properties as evaporator_valve
 from dynamic_tank_mcp import capabilities as dynamic_capabilities, run_tank as run_real_tank, DynamicInputError
@@ -32,7 +33,7 @@ DESKTOP_CAPABILITIES_LOCK = threading.Lock()
 LOCK = threading.Lock()  # El motor tiene estado global: serializar una simulación completa.
 REACTORS = {'ConversionReactor', 'EquilibriumReactor'}
 REACTIVE = REACTORS | set(KINETIC_TYPES)
-KINDS = {'MaterialStream', 'EnergyStream', 'Mixer', 'Splitter', 'Heater', 'Cooler', 'Separator', 'Pump', 'Compressor', 'Expander', 'Tank', 'Valve', 'HeatExchanger', 'ShortcutColumn', 'RigorousColumn', 'Evaporator'} | REACTIVE
+KINDS = {'MaterialStream', 'EnergyStream', 'Mixer', 'Splitter', 'Heater', 'Cooler', 'Separator', 'Pump', 'Compressor', 'Expander', 'Tank', 'Valve', 'HeatExchanger', 'ShortcutColumn', 'RigorousColumn', 'Evaporator', 'ComponentSeparator'} | REACTIVE
 MODELS = ['Steam Tables (IAPWS-IF97)', "Raoult's Law", 'NRTL', 'Peng-Robinson (PR)', 'Soave-Redlich-Kwong (SRK)', 'UNIQUAC', 'UNIFAC', 'Modified UNIFAC (Dortmund)', 'Modified UNIFAC (NIST)', 'Wilson', 'Peng-Robinson 1978 (PR78)', 'Peng-Robinson / Lee-Kesler (PR/LK)', 'Lee-Kesler-Plöcker', 'Chao-Seader', 'Grayson-Streed', 'CoolProp', 'Seawater IAPWS-08', 'PC-SAFT (with Association Support) (.NET Code)']
 
 
@@ -282,7 +283,7 @@ def ports(kind):
         return {'in': ('material', 1), 'out': ('material', 1)}
     if kind == 'EnergyStream':
         return {'in': ('energy', 1), 'out': ('energy', 1)}
-    result = {'in': ('material', 3 if kind == 'Mixer' else 2 if kind == 'HeatExchanger' else 1), 'out': ('material', 3 if kind == 'RigorousColumn' else 2 if kind in ('Splitter', 'Separator', 'HeatExchanger', 'ShortcutColumn', 'Evaporator') or kind in REACTORS else 1)}
+    result = {'in': ('material', 3 if kind == 'Mixer' else 2 if kind == 'HeatExchanger' else 1), 'out': ('material', 3 if kind == 'RigorousColumn' else 2 if kind in ('Splitter', 'Separator', 'HeatExchanger', 'ShortcutColumn', 'Evaporator', 'ComponentSeparator') or kind in REACTORS else 1)}
     # Bomba (desde 0.66): la corriente de energía es opcional y se ofrece en modo avanzado, como en DWSIM.
     if kind in ('Heater', 'Compressor', 'Pump'): result['energy-in'] = ('energy', 1)
     if kind in ('Cooler', 'Expander'): result['energy-out'] = ('energy', 1)
@@ -440,6 +441,11 @@ def validate_graph(graph, catalog):
                 except EvaporatorError as error: raise InputError(str(error)) from error
             if kind == 'Separator' and (len(ins) != 1 or len(outs) != 2):
                 raise InputError(f'{name}: conectá una entrada, salida de vapor (1) y salida de líquido (2).')
+            if kind == 'ComponentSeparator':
+                if len(ins) != 1 or len(outs) != 2:
+                    raise InputError(f'{name}: conectá una alimentación, la salida 1 y la salida 2.')
+                try: validate_separator(node, name, compounds)
+                except SeparatorError as error: raise InputError(str(error)) from error
             if kind == 'Evaporator':
                 if len(ins) != 1 or len(outs) != 2:
                     raise InputError(f'{name}: conectá una alimentación, la salida de vapor (1) y la de concentrado (2).')
@@ -699,6 +705,15 @@ def simulate(engine, graph):
                 except InputError as error: raise InputError('El motor no pudo cargar el evaporador: ' + str(error)) from error
             try: fid = reload_with_patches(call, lambda: engine.call('dwsim_flowsheet_close', flowsheet_id=fid), load_tight, {}, tighten_flash, EXCHANGE_DIR)
             except (ColumnError, EvaporatorError) as error: raise InputError(str(error)) from error
+        if any(is_separator(n) for n in graph['nodes']):
+            # Las fracciones por compuesto no se pueden fijar con dwsim_unitop_set: se completan en el XML y se recarga (separator.py).
+            ids_sep = {o['name']: o['id'] for o in call('dwsim_flowsheet_list_objects')['objects']}
+            sep_patches = {ids_sep[n['name']]: separator_patch(n, graph['compounds']) for n in graph['nodes'] if is_separator(n)}
+            def load_separator(path):
+                try: return engine.call('dwsim_flowsheet_load', filepath=path)['flowsheet_id']
+                except InputError as error: raise InputError('El motor no pudo cargar el separador de componentes: ' + str(error)) from error
+            try: fid = reload_with_patches(call, lambda: engine.call('dwsim_flowsheet_close', flowsheet_id=fid), load_separator, sep_patches, apply_separator_patches, EXCHANGE_DIR)
+            except (ColumnError, SeparatorError) as error: raise InputError(str(error)) from error
         solved = call('dwsim_solve_run', timeout_s=30)
         if not solved.get('ok'):
             text = '; '.join(str(e) for e in solved.get('errors', []))
@@ -738,6 +753,14 @@ def simulate(engine, graph):
             product = streams[next(e['to'] for e in graph['edges'] if e['from'] == node['id'])]
             try: unit['kinetic'] = read_kinetic(unit, node, feed, product)
             except ReactorError as error: raise InputError(node['name'] + ': ' + str(error)) from error
+        for node in graph['nodes']:
+            if not is_separator(node): continue
+            unit = equipment[node['id']]
+            if not unit.get('calculated') or unit.get('error'):
+                raise InputError(node['name'] + ': el separador de componentes no terminó de calcularse. ' + str(unit.get('error') or ''))
+            def outlet(index): return streams[next(e['to'] for e in graph['edges'] if e['from'] == node['id'] and e.get('fromIndex', 0) == index)]
+            try: unit['separation'] = separator_summary(node, streams[next(e['from'] for e in graph['edges'] if e['to'] == node['id'])], outlet(0), outlet(1), graph['compounds'])
+            except SeparatorError as error: raise InputError(str(error)) from error
         if graph['model'] == SEAWATER:
             for node in graph['nodes']:
                 if node['type'] != 'MaterialStream': continue

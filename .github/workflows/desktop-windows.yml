@@ -13,6 +13,7 @@ on:
       - 'column.py'
       - 'reactor.py'
       - 'evaporator.py'
+      - 'separator.py'
       - 'dynamic_tank_mcp.py'
       - '.github/workflows/desktop-windows.yml'
 

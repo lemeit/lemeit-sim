@@ -43,7 +43,7 @@ install -Dm644 desktop/debian/ar.lemeit.sim.desktop.xml "$stage/usr/share/mime/p
 for size in 48 64 128 256 512; do
   install -Dm644 "desktop/assets/icon-desktop-$size.png" "$stage/usr/share/icons/hicolor/${size}x${size}/apps/ar.lemeit.sim.desktop.png"
 done
-install -m644 server.py dynamic_tank_mcp.py recycle.py adjust.py column.py reactor.py evaporator.py package.json "$stage/usr/share/simprox/"
+install -m644 server.py dynamic_tank_mcp.py recycle.py adjust.py column.py reactor.py evaporator.py separator.py package.json "$stage/usr/share/simprox/"
 install -Dm644 desktop/dwsim-child.py "$stage/usr/share/simprox/desktop/dwsim-child.py"
 cp -a "$target/engine/opt/dwsim-mcp" "$stage/usr/lib/simprox/dwsim"
 test -x "$stage/usr/lib/simprox/dwsim/dwsim-mcp"
