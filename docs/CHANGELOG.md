@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 68.** Versión de Online 0.79.6: la exportación suma la tabla «Composición».
+
 **Portal · revisión 67.** Versión de Online 0.79.5: «Desktop» en azul en Acerca de.
 
 **Portal · revisión 66.** Versión de Online 0.79.4: «Acerca de» queda al final del menú Ayuda.
@@ -146,6 +148,11 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.79.6 — 2026-12-21
+
+- **Composición por fase en la exportación.** Los CSV, el XLSX y el archivo único «Todo» incluyen una tabla nueva, «Composición», con las fracciones másicas y molares de cada componente en la mezcla global y en cada fase (vapor, líquido) de cada corriente, y la fracción molar de cada fase. Antes había que abrir cada corriente en pantalla para ver el equilibrio. Las fases se listan con las mismas reglas que el panel de la corriente.
+- Solo editor: sin cambios en el gateway.
 
 ## 0.79.5 — 2026-12-18
 
