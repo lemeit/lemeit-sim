@@ -2,7 +2,7 @@
 import argparse
 from column import ColumnError, column_values, is_rigorous, is_shortcut, read_rigorous, read_summary, reload_with_patches, rigorous_patch, validate_rigorous, validate_shortcut
 from reactor import KINETIC_TYPES, ReactorError, apply_patches, is_kinetic, reaction_patch, read_kinetic, reactor_patch, validate_kinetic
-from separator import SeparatorError, apply_patches as apply_separator_patches, is_separator, separator_patch, summary as separator_summary, validate_separator
+from separator import SeparatorError, find_object_id as find_separator_id, apply_patches as apply_separator_patches, is_separator, separator_patch, summary as separator_summary, validate_separator
 from adjust import AdjustError, is_adjust, solve_adjusts, split_adjusts, validate_adjusts
 from evaporator import EvaporatorError, heater_properties as evaporator_heater, internal_names as evaporator_parts, is_evaporator, needs_passes as evaporator_needs_passes, solve_concentration as solve_evaporators, summary as evaporator_summary, tighten_flash, validate_dilution, validate_evaporator, valve_properties as evaporator_valve
 from dynamic_tank_mcp import capabilities as dynamic_capabilities, run_tank as run_real_tank, DynamicInputError
@@ -707,8 +707,10 @@ def simulate(engine, graph):
             except (ColumnError, EvaporatorError) as error: raise InputError(str(error)) from error
         if any(is_separator(n) for n in graph['nodes']):
             # Las fracciones por compuesto no se pueden fijar con dwsim_unitop_set: se completan en el XML y se recarga (separator.py).
-            ids_sep = {o['name']: o['id'] for o in call('dwsim_flowsheet_list_objects')['objects']}
-            sep_patches = {ids_sep[n['name']]: separator_patch(n, graph['compounds']) for n in graph['nodes'] if is_separator(n)}
+            objects_sep = call('dwsim_flowsheet_list_objects')['objects']
+            separators = [n for n in graph['nodes'] if is_separator(n)]
+            try: sep_patches = {find_separator_id(objects_sep, n['name'], len(separators)): separator_patch(n, graph['compounds']) for n in separators}
+            except SeparatorError as error: raise InputError(str(error)) from error
             def load_separator(path):
                 try: return engine.call('dwsim_flowsheet_load', filepath=path)['flowsheet_id']
                 except InputError as error: raise InputError('El motor no pudo cargar el separador de componentes: ' + str(error)) from error

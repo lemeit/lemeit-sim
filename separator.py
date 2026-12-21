@@ -80,3 +80,21 @@ def summary(node, feed, out1, out2, compounds):
             raise SeparatorError(f'{node["name"]}: el motor no respetó el reparto pedido para {compound}.')
         result[compound] = {'percent_outlet1': percent, 'in_kg_s': entering, 'outlet1_kg_s': first, 'outlet2_kg_s': second}
     return result
+
+
+def _normal(text):
+    import unicodedata
+    text = unicodedata.normalize('NFKD', str(text)).encode('ascii', 'ignore').decode()
+    return ''.join(ch for ch in text.casefold() if ch.isalnum())
+
+
+def find_object_id(objects, name, kind_count=1):
+    """Identificador del equipo en la lista del motor. Windows y Linux no devuelven el nombre igual (guiones, acentos), así que se compara el nombre exacto, luego uno normalizado y, con un único separador en el proceso, el único objeto de ese tipo."""
+    for item in objects:
+        if item.get('name') == name: return item['id']
+    wanted = _normal(name)
+    found = [item for item in objects if _normal(item.get('name', '')) == wanted]
+    if len(found) == 1: return found[0]['id']
+    typed = [item for item in objects if 'componentseparator' in _normal(item.get('type', '') or item.get('typename', '') or item.get('class', ''))]
+    if kind_count == 1 and len(typed) == 1: return typed[0]['id']
+    raise SeparatorError('No se encontró «' + name + '» en la lista de objetos del motor. Objetos informados: ' + ', '.join(repr(item.get('name')) + ' [' + str(item.get('type', '?')) + ']' for item in objects) + '.')

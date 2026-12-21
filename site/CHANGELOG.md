@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 72.** Versión de Online 0.80.3: separador de componentes con el motor de Windows.
+
 **Portal · revisión 71.** Versión de Online 0.80.2: caso 30 como problema 4.7 de Felder.
 
 **Portal · revisión 70.** Versión de Online 0.80.1: el menú Ayuda es igual en Simple y Avanzado.
@@ -154,6 +156,11 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.80.3 — 2026-12-21
+
+- **Separador de componentes con Windows.** El gateway buscaba el equipo en la lista de objetos del motor por su nombre exacto; el motor de Windows lo informa distinto del de la nube (Linux) y el cálculo fallaba con un `KeyError` (HTTP 503). Ahora compara el nombre exacto, luego uno normalizado (sin acentos ni signos) y, con un único separador, el único objeto de ese tipo; si no lo encuentra, el error lista los objetos que informa el motor.
+- **Gateway 0.80.3.** Cambia `server.py` y `separator.py`: hay que actualizar los gateways de Windows y Debian y reconstruir la imagen de la nube (`docs/motor-nube-respaldo.md`). La versión mínima del gateway sube a 0.80.3.
 
 ## 0.80.2 — 2026-12-21
 

@@ -86,6 +86,13 @@ class SeparatorContract(unittest.TestCase):
         self.assertAlmostEqual(result['streams']['raffinate']['mass_flow_kg_s'] * 3600, 82.414, places=3)
         self.assertAlmostEqual(result['balances'][0]['mass_residual'], 0, places=12)
 
+    def test_object_lookup_tolerates_other_names(self):
+        from separator import find_object_id
+        objs = [{'name': 'CS-1 - Extractor liquido-liquido', 'id': 'a', 'type': 'ComponentSeparator'}, {'name': 'M-1', 'id': 'b', 'type': 'Mixer'}]
+        self.assertEqual(find_object_id(objs, 'CS-1 · Extractor líquido–líquido', 1), 'a')
+        self.assertEqual(find_object_id([{'name': 'otro', 'id': 'z', 'type': 'ComponentSeparator'}], 'CS-1', 1), 'z')
+        with self.assertRaisesRegex(SeparatorError, 'Objetos informados'): find_object_id([{'name': 'x', 'id': 'q'}], 'CS-1', 1)
+
     def test_engine_that_ignores_the_spec_is_reported(self):
         feed, bad = stream(FEED), stream({'Water': 82, 'Acetic acid': 18, '1-hexanol': 14.33})
         with self.assertRaisesRegex(SeparatorError, 'no respetó'):
