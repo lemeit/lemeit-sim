@@ -2094,13 +2094,13 @@ test('Simple 0.78.0: ejemplos de Avanzado ocultos y aviso con «Pasar a Avanzado
 test('Separador de componentes: ficha con un porcentaje por compuesto y ejemplo 30 cargado',async t=>{
   const page=await browserPage(t);
   await reloadCompleteEditor(page);
-  await openProject(page,await load('../../site/examples/FelderHexanol.json'));
-  assert.equal(await page.locator('#diagram .equipment-node').count(),3);
+  await openProject(page,await load('../../site/examples/Felder4_7.json'));
+  assert.equal(await page.locator('#diagram .equipment-node').count(),2);
   await page.locator('#diagram [data-node="ext"] .equipment-hit').click({force:true});
   const fields=page.locator('#inspector [data-field^="to_outlet1:"]');
-  assert.deepEqual(await fields.evaluateAll(inputs=>inputs.map(i=>[i.dataset.field,i.value])),[['to_outlet1:Water','0'],['to_outlet1:Acetic acid','97.71'],['to_outlet1:1-hexanol','100']]);
+  assert.deepEqual(await fields.evaluateAll(inputs=>inputs.map(i=>[i.dataset.field,i.value])),[['to_outlet1:Water','0'],['to_outlet1:Acetic acid','96.1328'],['to_outlet1:1-hexanol','100']]);
   await fields.nth(1).fill('90');
-  await page.locator('#diagram [data-node="col"] .equipment-hit').click({force:true});
+  await page.locator('#diagram [data-node="mix"] .equipment-hit').click({force:true});
   await page.locator('#diagram [data-node="ext"] .equipment-hit').click({force:true});
   assert.equal(await page.locator('#inspector [data-field="to_outlet1:Acetic acid"]').inputValue(),'90');
   assert.deepEqual(await page.locator('#diagram [data-node="ext"] .port').count(),3);

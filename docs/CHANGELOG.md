@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 71.** Versión de Online 0.80.2: caso 30 como problema 4.7 de Felder.
+
 **Portal · revisión 70.** Versión de Online 0.80.1: el menú Ayuda es igual en Simple y Avanzado.
 
 **Portal · revisión 69.** Versión de Online 0.80.0: separador de componentes y problemas de Felder.
@@ -152,6 +154,12 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.80.2 — 2026-12-21
+
+- **Felder 4.7.** El caso 30 pasa a ser el problema 4.7 de Felder y Rousseau, *Elementary Principles of Chemical Processes* (3.ª ed., 2005, capítulo 4, p. 158): una etapa de extracción de ácido acético con 1-hexanol sobre 400 g/min de solución. Trae el enunciado parafraseado con los apartados (a) a (d) del libro, la resolución por balances de materia y los resultados esperados (ṁ_C = 416,4, ṁ_E = 460,6 y ṁ_R = 355,8 g/min). Un único Separador de componentes representa el extractor. Reemplaza al caso 30 anterior (extracción con destilación), cuyos datos no correspondían a un problema del libro; la destilación no se modela con separadores.
+- **Ayuda.** Se quita la entrada «Portal de la wiki» (`wiki.lemeit.ar`) que se había sumado en la 0.80.1: ese portal reúne otros proyectos y desorienta a quien usa SimProX. «Wiki de SimProX» (`wiki.lemeit.ar/sim/`) es el portal de SimProX.
+- Solo sitio y Desktop: sin cambios en el gateway (la versión mínima sigue en 0.80.0).
 
 ## 0.80.1 — 2026-12-21
 
