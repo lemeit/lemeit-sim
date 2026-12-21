@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 75.** Versión de Online 0.81.0: cristalizador.
+
 **Portal · revisión 74.** Versión de Online 0.80.5: el caso 30 se abre sin corrientes cruzadas.
 
 **Portal · revisión 73.** Versión de Online 0.80.4: nombres compatibles con el motor de Windows.
@@ -160,6 +162,12 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.81.0 — 2026-12-21
+
+- **Cristalizador.** Equipo nuevo, en Simple y en Avanzado: una alimentación y dos salidas (1 cristales, 2 aguas madres). Se elige el soluto y el solvente, la temperatura de operación y se carga la curva de solubilidad como puntos (temperatura y g de soluto cada 100 g de solvente, al menos 3); SimProX ajusta un polinomio de segundo grado y lo entrega a la operación Crystallizer de DWSIM. El resultado muestra los cristales, las aguas madres, el soluto recuperado, la concentración de las aguas madres frente a la solubilidad y la **temperatura de saturación de la alimentación**, calculada con la misma curva.
+- **Gateway 0.81.0.** Se suma `crystallizer.py` (también en los paquetes Desktop y en la imagen de la nube) y cambia `server.py`: hay que actualizar los gateways de Windows y Debian y reconstruir la imagen de la nube (`docs/motor-nube-respaldo.md`). La versión mínima del gateway sube a 0.81.0.
+- Falta comprobar el equipo con el motor real de Windows y sumar su primer ejemplo de Felder.
 
 ## 0.80.5 — 2026-12-21
 

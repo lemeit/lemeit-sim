@@ -14,6 +14,7 @@ on:
       - 'reactor.py'
       - 'evaporator.py'
       - 'separator.py'
+      - 'crystallizer.py'
       - 'dynamic_tank_mcp.py'
       - '.github/workflows/desktop-windows.yml'
 

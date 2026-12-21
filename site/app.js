@@ -10,6 +10,7 @@ const TYPES = {
   Tank: {label:'Tanque',short:'Tanque',icon:'tank',prefix:'TK',w:80,h:80},
   Evaporator: {label:'Evaporador',short:'Evaporador',prefix:'EV-',w:100,h:140},
   ComponentSeparator: {label:'Separador de componentes',short:'Sep. componentes',prefix:'CS-',w:100,h:100},
+  Crystallizer: {label:'Cristalizador',short:'Cristalizador',prefix:'CR-',w:100,h:120},
   Expander: {label:'Expansor',short:'Expansor',icon:'expander',prefix:'X',w:80,h:80},
   Compressor: {label:'Compresor',short:'Compresor',icon:'compressor',prefix:'K',w:80,h:80},
   Pump: {label:'Bomba',short:'Bomba',icon:'pump',prefix:'P',w:80,h:80},
@@ -38,7 +39,7 @@ const LOGIC_GROUP=['Bloques lógicos',['Adjust','Spec']];
 // los tiene se sigue abriendo, editando y calculando en Simple.
 const SIMPLE_STREAM_GROUPS=[['Corrientes',['MaterialStream','EnergyStream']]];
 const SIMPLE_EQUIPMENT_GROUPS=[
-  ['Mezclar y separar',['Mixer','Splitter','ComponentSeparator','Separator','Evaporator','Tank']],
+  ['Mezclar y separar',['Mixer','Splitter','ComponentSeparator','Separator','Evaporator','Crystallizer','Tank']],
   ['Calentar y enfriar',['Heater','Cooler']],
   ['Cambiar la presión',['Pump','Valve','Compressor']],
   ['Destilar',['ShortcutColumn']]
@@ -47,7 +48,7 @@ const equipmentGroups=()=>document.body.dataset.workspaceView==='complete'?[...E
 const streamGroups=()=>document.body.dataset.workspaceView==='complete'?STREAM_GROUPS:SIMPLE_STREAM_GROUPS;
 const EQUIPMENT_GROUPS=[
   ['Mezcla y división',['Mixer','Splitter']],
-  ['Separación y almacenamiento',['ComponentSeparator','Separator','Evaporator','ShortcutColumn','RigorousColumn','AbsorptionColumn','Tank']],
+  ['Separación y almacenamiento',['ComponentSeparator','Separator','Evaporator','Crystallizer','ShortcutColumn','RigorousColumn','AbsorptionColumn','Tank']],
   ['Presión y transporte',['Pump','Compressor','Expander','Valve','ReliefValve']],
   ['Intercambio térmico',['HeatExchanger','Heater','Cooler']],
   ['Reacción',['ConversionReactor','EquilibriumReactor','CSTR','PFR']]
@@ -222,6 +223,7 @@ const equipmentPorts = {
   Mixer: [[0,.2],[0,.5],[0,.8],[1,.5]],
   Splitter: [[0,.5],[1,.2],[1,.8]],
   ComponentSeparator: [[0,.5],[1,.2],[1,.8]],
+  Crystallizer: [[0,.5],[1,.2],[1,.8]],
   Separator: [[.25,.2],[.5,0,'up'],[.75,5/7]],
   Tank: [[.1,.5],[.9,.5]], // paredes del símbolo SVG (10% y 90%)
   Evaporator: [[.15,.62],[.5,0,'up'],[.85,.82]], // alimentación a la calandria, vapor arriba, concentrado por la pared baja
@@ -547,6 +549,13 @@ function renderDiagram(){
   $('connection-hint').classList.toggle('active',!!pending);
   updateControls();if(typeof SimProcessExplorer!=='undefined')SimProcessExplorer.emphasize();
 }
+function crystallizerInspector(n){
+  const options=graph.compounds.map(c=>[c,c]);
+  const solute=selectField('solute','Soluto que cristaliza',[['','Elegí un compuesto'],...options],n.solute??'');
+  const solvent=selectField('solvent','Solvente',options,n.solvent??(graph.compounds.includes('Water')?'Water':graph.compounds[0]));
+  const rows=(n.solubility||[]).map((p,i)=>`<div class="crystal-point"><label class="field"><span class="field-label"><span>Temperatura ${i+1}</span><span>°C</span></span><input data-field="sol:${i}:T_C" type="number" step="any" value="${esc(p.T_C??'')}"></label><label class="field"><span class="field-label"><span>Solubilidad ${i+1}</span><span>g / 100 g solvente</span></span><input data-field="sol:${i}:g_per_100g" type="number" step="any" min="0" value="${esc(p.g_per_100g??'')}"></label><button type="button" class="outline-button" data-crystal-del="${i}" aria-label="Quitar el punto ${i+1}">Quitar</button></div>`).join('');
+  return `<p class="inspector-description">Cristalización por enfriamiento: la alimentación se lleva a la temperatura de operación y el soluto que excede la solubilidad sale como cristales (salida 1); las aguas madres saturadas salen por la salida 2. La curva de solubilidad se carga con puntos leídos de un gráfico o de una tabla (al menos 3).</p>${solute}${solvent}${field('temperature_C','Temperatura de operación','°C',n.temperature_C)}<h4>Curva de solubilidad</h4>${rows}<button type="button" class="outline-button" data-crystal-add="1">Agregar punto</button><p class="mini">Se ajusta un polinomio de segundo grado a los puntos. El resultado informa la temperatura de saturación de la alimentación.</p>`;
+}
 function componentSeparatorInspector(n){
   const rows=graph.compounds.map(c=>field(`to_outlet1:${c}`,`${c} → salida 1`,'%',n.to_outlet1?.[c],{min:0})).join('');
   return `<p class="inspector-description">Equipo de balance de materia: para cada compuesto se indica qué porcentaje de lo que entra sale por la salida 1; el resto sale por la salida 2. No calcula equilibrio: es una «caja negra» con recuperaciones dadas, como en los problemas de balances de materia. Las dos salidas quedan a la temperatura y presión de la entrada.</p>${rows}<p class="mini">Cada valor va de 0 a 100. Por la salida 2 sale el resto: 100 − valor.</p>`;
@@ -704,6 +713,7 @@ function renderInspector(){
   if(n.type==='Separator')html+='<p class="inspector-description">Separación de equilibrio vapor–líquido, sin reparto fijo. Puerto 1: vapor. Puerto 2: líquido. En la primera versión opera adiabáticamente con la alimentación ya acondicionada.</p>';
   if(n.type==='Splitter')html+=`<p class="inspector-description">Dos salidas con la misma composición. La fracción restante sale por el puerto 2.</p>${field('split','Fracción hacia salida 1','kg/kg',n.split,{min:0.000001})}<p class="mini">Salida 2: ${fmt(1-n.split,4)}</p>`+(isAdvancedView()?splitterAdvanced(n):usesAdvanced(n)?advancedNote():'');
   if(n.type==='ComponentSeparator')html+=componentSeparatorInspector(n);
+  if(n.type==='Crystallizer')html+=crystallizerInspector(n);
   if(n.type==='Mixer')html+='<p class="inspector-description">Mezcla adiabática, sin trabajo de eje. Admite hasta 3 entradas; la presión de salida es la menor de las entradas.</p><p class="mini">Σ ṁ<sub>e</sub> = ṁ<sub>s</sub><br>Σ (ṁ · h)<sub>e</sub> = (ṁ · h)<sub>s</sub></p>'+SimEvaporator.dilutionInspector(n,graph)+(isAdvancedView()?mixerAdvanced(n):usesAdvanced(n)?advancedNote():'');
   if(isReactor(n)){
     html+='<p class="inspector-description">Una reacción por reactor, con temperatura de salida especificada. Conectá las dos salidas: 1 vapor y 2 líquido. DWSIM comprueba el balance de elementos.</p>';
@@ -860,6 +870,7 @@ function renderResults(){
   const reading=(label,value,kind='')=>`<div${kind?' class="'+kind+'"':''}><dt>${label}</dt><dd>${value}</dd></div>`;
   const mass=value=>shown('mass_flow',value,null,6);
   const residual=value=>shown('mass_flow',value,null,9);
+  const crystallizationTable=c=>c?`<details class="component-balances" open><summary>Cristalización</summary><dl>${reading('Soluto que cristaliza',esc(c.solute))}${reading('Cristales',mass(c.crystals_kg_s))}${reading('Aguas madres',mass(c.liquor_kg_s))}${reading('Soluto recuperado como cristales',fmt(c.yield_pct,resultDigits)+' %')}${reading('Alimentación',fmt(c.feed_g_per_100g,resultDigits)+' g / 100 g de solvente')}${reading('Temperatura de saturación de la alimentación',c.saturation_temperature_C==null?'fuera de la curva cargada':fmt(c.saturation_temperature_C,resultDigits)+' °C')}${reading('Aguas madres a '+fmt(c.temperature_C,resultDigits)+' °C',fmt(c.liquor_g_per_100g,resultDigits)+' g / 100 g de solvente (solubilidad '+fmt(c.solubility_g_per_100g,resultDigits)+')')}${reading('Error del ajuste de la curva',fmt(c.curve_error_pct,2)+' %')}</dl></details>`:'';
   const separationTable=sep=>sep?`<details class="component-balances" open><summary>Reparto por componente</summary><table class="mini-table"><thead><tr><th>Compuesto</th><th>Entra</th><th>Salida 1</th><th>Salida 2</th><th>% a la salida 1</th></tr></thead><tbody>${Object.entries(sep).map(([c,v])=>`<tr><td>${esc(c)}</td><td>${mass(v.in_kg_s)}</td><td>${mass(v.outlet1_kg_s)}</td><td>${mass(v.outlet2_kg_s)}</td><td>${Number(v.percent_outlet1).toLocaleString('es-AR',{maximumFractionDigits:4})} %</td></tr>`).join('')}</tbody></table></details>`:'';
   const precisePower=value=>Number.isFinite(value)?(value!==0&&Math.abs(value)<0.0005?value.toExponential(3).replace('e',' × 10^').replace(/\^([+-]?)0*(\d+)/,(_,sign,d)=>'^'+(sign==='-'?'-':'')+d).replace(/\^(-?\d+)/,(_,power)=>'<sup>'+power+'</sup>'):fmt(value,resultDigits))+' kW':'—';
   const streamCards=Object.entries(result.streams).map(([id,r])=>{
@@ -893,7 +904,7 @@ function renderResults(){
     const type=nodeById(b.id)?.type;
     const isHX=type==='HeatExchanger';
     const adiabatic=['Mixer','Splitter','Valve'].includes(type);
-    const hypothetical=type==='ComponentSeparator';
+    const hypothetical=type==='ComponentSeparator'||type==='Crystallizer';
     const hx=isHX?SimproxFiles.thermalExchange(graph,result,b.id):null;
     const powerLabel=hypothetical?'Cambio de entalpía de la separación · equipo hipotético, no es un calor real':adiabatic?'Residuo de entalpía · Q̇ = 0 en el modelo':isHX?'Cambio neto de entalpía · no potencia intercambiada':b.reactive?'Calor del reactor (DWSIM)':b.energy_kind==='shaft'?'Trabajo de eje al fluido':'Calor neto al fluido';
     const compounds=Object.entries(b.components||{}).map(([name,v])=>`<div class="component-result">
@@ -912,6 +923,7 @@ function renderResults(){
       ${reading(powerLabel,isHX||adiabatic||hypothetical?precisePower(b.heat_to_fluid_kW):shown('power_kW',b.heat_to_fluid_kW))}
       ${isHX?hx?reading('Potencia cedida por lado caliente',shown('power_kW',hx.ceded_kW))+reading('Potencia recibida por lado frío',shown('power_kW',hx.received_kW))+reading('Potencia intercambiada (aprox.)',shown('power_kW',hx.exchanged_kW),'thermal-transfer')+reading('Residuo de energía entre los dos lados',precisePower(hx.residual_kW),'energy-residual'):reading('Potencia entre los lados','Sin datos completos de las cuatro corrientes'):''}</dl>
       ${separationTable(result.equipment?.[b.id]?.separation)}
+      ${crystallizationTable(result.equipment?.[b.id]?.crystallization)}
       ${compounds?`<details class="component-balances"><summary>Por componente</summary>${compounds}</details>`:''}
     </article>`;
   }).join('');
@@ -980,7 +992,7 @@ async function calculateProject(){
    delete payload.learning;delete payload.exercise;delete payload.annotations;delete payload.simulation;delete payload.saved_run;delete payload.chart_settings;let calculationHttp=null,simulationRequested=false,transportFailed=false;
   lastCalculation={time:new Date().toISOString(),engine:calculationEngine,ok:null,state:'running',message:'Cálculo iniciado'};recordActivity('Cálculo iniciado');debugEvent('INFO','Preparación del cálculo',{engine:selectedEngine,stage:'preflight'});renderServerDetails();
   try{
-    const newEquipment=payload.nodes.filter(n=>['Compressor','Expander','Tank','Evaporator','ComponentSeparator'].includes(n.type));
+    const newEquipment=payload.nodes.filter(n=>['Compressor','Expander','Tank','Evaporator','ComponentSeparator','Crystallizer'].includes(n.type));
     const hasRecirculation=diagramHasRecirculation(payload);
     const hasAdjust=payload.nodes.some(n=>n.type==='Adjust'||n.type==='Spec');
     const hasPumpEnergy=SimEngineRouting.requirements(payload).pumpEnergy;
@@ -1039,6 +1051,7 @@ function changeCompound(name,remove){
   graph.compounds=remove?graph.compounds.filter(c=>c!==name):[...graph.compounds,name];
   for(const r of graph.nodes.filter(n=>isReactor(n)||SimKinetic.isKinetic(n))){r.stoichiometry??={};if(remove)delete r.stoichiometry[name];else r.stoichiometry[name]=0;if(SimKinetic.isKinetic(r)){r.orders??={};if(remove)delete r.orders[name];else r.orders[name]=0;}}
   for(const s of graph.nodes.filter(n=>n.type==='ComponentSeparator')){if(remove&&s.to_outlet1)delete s.to_outlet1[name];}
+  for(const s of graph.nodes.filter(n=>n.type==='Crystallizer')){if(remove){if(s.solute===name)delete s.solute;if(s.solvent===name)delete s.solvent;}}
   for(const n of graph.nodes.filter(n=>n.type==='MaterialStream')){
     if(!n.composition)n.composition=Object.fromEntries(graph.compounds.map((c,i)=>[c,i===0?1:0]));
     if(remove)delete n.composition[name];else n.composition[name]=0;
@@ -1270,7 +1283,7 @@ function bindEvents(){
     if(e.key==='Escape'){selection=null;marquee=null;pending=null;endpointDrag=null;dragging=null;resizing=null;bending=null;$('canvas-wrap').classList.remove('object-drop-delete');$('diagram-trash-zone').hidden=true;renderDiagram();renderInspector();}
     if(SimDiagramInteractions.isDeleteShortcut(e)&&hasProject&&selection&&!busy){e.preventDefault();removeSelected();}
   });
-  $('inspector').addEventListener('click',e=>{const tab=e.target.closest('[data-stream-tab]');if(tab){streamTabs.set(selection.node,tab.dataset.streamTab);renderInspector();return;}if(e.target.closest('#delete-selected'))removeSelected();});
+  $('inspector').addEventListener('click',e=>{const crystalAdd=e.target.closest('[data-crystal-add]'),crystalDel=e.target.closest('[data-crystal-del]');if((crystalAdd||crystalDel)&&!busy){const c=nodeById(selection?.node);if(c?.type==='Crystallizer'){c.solubility??=[];if(crystalAdd)c.solubility.push({T_C:'',g_per_100g:''});else c.solubility.splice(Number(crystalDel.dataset.crystalDel),1);changed();renderInspector();}return;}const tab=e.target.closest('[data-stream-tab]');if(tab){streamTabs.set(selection.node,tab.dataset.streamTab);renderInspector();return;}if(e.target.closest('#delete-selected'))removeSelected();});
   $('inspector').addEventListener('input',e=>{
     if(busy)return;const key=e.target.dataset.field,n=nodeById(selection?.node);
     if(!key||!n||e.target.value===''||e.target.tagName==='SELECT')return;
@@ -1278,7 +1291,7 @@ function bindEvents(){
     if(key==='scale'){const value=Number(e.target.value);if(Number.isFinite(value)&&value>=50&&value<=300){n.scale=value/100;changed({physical:false});}return;}
     if(key==='name'){const value=e.target.value.trim();if(value&&!graph.nodes.some(other=>other!==n&&other.name===value)){n.name=value;changed({physical:false});if(result)renderResults();}return;}
     const value=Number(e.target.value);if(!Number.isFinite(value))return;
-    if(key.startsWith('fraction:')){n.composition??={};n.composition[key.slice(9)]=value/(n.fraction_display==='percent'?100:1);}else if(key.startsWith('stoich:')){n.stoichiometry??={};n.stoichiometry[key.slice(7)]=value;}else if(key.startsWith('order:')){n.orders??={};n.orders[key.slice(6)]=value;}else if(key.startsWith('to_outlet1:')){n.to_outlet1??={};n.to_outlet1[key.slice(11)]=value;}else n[key]=value;
+    if(key.startsWith('fraction:')){n.composition??={};n.composition[key.slice(9)]=value/(n.fraction_display==='percent'?100:1);}else if(key.startsWith('stoich:')){n.stoichiometry??={};n.stoichiometry[key.slice(7)]=value;}else if(key.startsWith('order:')){n.orders??={};n.orders[key.slice(6)]=value;}else if(key.startsWith('to_outlet1:')){n.to_outlet1??={};n.to_outlet1[key.slice(11)]=value;}else if(key.startsWith('sol:')){const [,i,field]=key.split(':');(n.solubility??=[])[Number(i)]??={};n.solubility[Number(i)][field]=value;}else n[key]=value;
     changed();
   });
   $('inspector').addEventListener('change',e=>{
@@ -1293,6 +1306,7 @@ function bindEvents(){
     if(ADVANCED_SELECTS.includes(key)){if(e.target.value==='')delete n[key];else n[key]=e.target.value;changed();renderInspector();return;}
     if(['pressure_drop_kPa','hot_dp_kPa','cold_dp_kPa'].includes(key)&&e.target.value===''){delete n[key];changed();renderInspector();return;}
     if(key==='flash_spec'){n.flash_spec=e.target.value;changed();renderInspector();return;}
+    if(n.type==='Crystallizer'&&(key==='solute'||key==='solvent')){if(e.target.value==='')delete n[key];else n[key]=e.target.value;changed();renderInspector();return;}
     if(key==='scale'){const value=Number(e.target.value);if(Number.isFinite(value)&&value>=50&&value<=300){n.scale=value/100;changed({physical:false});}else notice('El tamaño gráfico debe estar entre 50 y 300 %.',true);renderInspector();return;}
     if(['base_compound','phase','reactor-type'].includes(key)){if(key==='reactor-type'){n.type=e.target.value;if(n.type==='EquilibriumReactor'&&n.thermal_mode==='adiabatic')delete n.thermal_mode;}else n[key]=e.target.value;changed();renderInspector();return;}
     if(key==='name'){const value=e.target.value.trim();if(!value||graph.nodes.some(other=>other!==n&&other.name===value)){notice('Usá un nombre único y no vacío.',true);renderInspector();return;}n.name=value;changed({physical:false});if(result)renderResults();}
@@ -1809,6 +1823,15 @@ function equipmentSpecificationIssues(node){
     case 'Evaporator':
       issues.push(...SimEvaporator.issues(node,graph.compounds));
       break;
+    case 'Crystallizer':{
+      if(!graph.compounds.includes(node.solute))issues.push('elegí el soluto que cristaliza.');
+      if(!graph.compounds.includes(node.solvent||'Water'))issues.push('elegí el solvente.');
+      else if(node.solute===(node.solvent||'Water'))issues.push('el soluto y el solvente deben ser distintos.');
+      requireNumber('temperature_C','la temperatura de operación en °C',-50,300);
+      const pts=node.solubility||[];
+      if(pts.length<3||pts.some(p=>!valid(p.T_C,-50,300)||!valid(p.g_per_100g,0.000001,100000)))issues.push('cargá al menos 3 puntos de la curva de solubilidad, con temperatura y g de soluto cada 100 g de solvente.');
+      else{const temps=pts.map(p=>p.T_C);if(new Set(temps).size!==temps.length)issues.push('la curva de solubilidad tiene dos puntos con la misma temperatura.');else if(valid(node.temperature_C,-50,300)&&(node.temperature_C<Math.min(...temps)||node.temperature_C>Math.max(...temps)))issues.push('la temperatura de operación está fuera de la curva de solubilidad cargada.');}
+      break;}
     case 'ComponentSeparator':{
       const missing=graph.compounds.filter(c=>!valid(node.to_outlet1?.[c],0,100));
       if(missing.length)issues.push(`indicá el porcentaje (de 0 a 100) que sale por la salida 1 para: ${missing.join(', ')}.`);
@@ -1857,7 +1880,7 @@ function reviewGraph(){
       // Reflejar las cantidades exigidas por validate_graph() en el gateway.
       // El mezclador admite de una a tres entradas; el resto tiene aridad fija.
       const expectedFeeds=n.type==='HeatExchanger'?2:1;
-      const expectedProducts=n.type==='RigorousColumn'&&n.condenser_type==='partial'?3:['Splitter','Separator','Evaporator','ComponentSeparator','HeatExchanger','ShortcutColumn','RigorousColumn'].includes(n.type)||isReactor(n)?2:1;
+      const expectedProducts=n.type==='RigorousColumn'&&n.condenser_type==='partial'?3:['Splitter','Separator','Evaporator','ComponentSeparator','Crystallizer','HeatExchanger','ShortcutColumn','RigorousColumn'].includes(n.type)||isReactor(n)?2:1;
       if(n.type==='Mixer'){
         if(feeds.length<1||feeds.length>3)issues.push(`${n.name}: conectá entre una y tres alimentaciones de materia.`);
       }else if(feeds.length!==expectedFeeds){

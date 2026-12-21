@@ -47,6 +47,8 @@ const DwsimSymbols = (() => {
     Separator: path('M25 20 A25 20 0 0 1 75 20 V80 A25 20 0 0 1 25 80 Z') +
       line('M25 20 H75 M25 80 H75'),
     // Caja con cruz, como el separador de componentes de DWSIM (símbolo propio, sin geometría de DWSIM).
+    // Cristalizador: recipiente con cristales (símbolo propio).
+    Crystallizer: rect(10, 5, 80, 90) + line('M10 70 L50 95 L90 70') + line('M30 45 L40 55 M55 40 L65 50 M45 62 L52 70'),
     ComponentSeparator: rect(5, 5, 90, 90) + line('M5 5 L95 95 M95 5 L5 95'),
     Tank: tank,
     // Símbolo propio (DWSIM no trae evaporador): cuerpo vertical con calandria de tubos y cámara de vapor arriba.
