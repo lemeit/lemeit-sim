@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 70.** Versión de Online 0.80.1: el menú Ayuda es igual en Simple y Avanzado.
+
 **Portal · revisión 69.** Versión de Online 0.80.0: separador de componentes y problemas de Felder.
 
 **Portal · revisión 68.** Versión de Online 0.79.6: la exportación suma la tabla «Composición».
@@ -150,6 +152,12 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.80.1 — 2026-12-21
+
+- **Ayuda igual en los dos modos.** El menú Ayuda de Online muestra en Simple y en Avanzado el manual de uso, «Simple y Avanzado: qué cambia», la «Wiki de SimProX» (antes «Fundamentos y ejercicios · Wiki», solo en Avanzado) y el «Portal de la wiki» (`wiki.lemeit.ar`). Los tutoriales de DWSIM, en inglés, siguen solo en Avanzado.
+- **Desktop.** Su menú Ayuda suma las mismas entradas en línea en los dos modos; el manual local (F1), los tutoriales y ejemplos y «Simple y Avanzado» siguen siendo locales.
+- Solo sitio y Desktop: sin cambios en el gateway (la versión mínima sigue en 0.80.0).
 
 ## 0.80.0 — 2026-12-21
 
