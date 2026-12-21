@@ -2074,6 +2074,13 @@
    "resumen": "Separador de componentes con Windows. El gateway buscaba el equipo en la lista de objetos del motor por su nombre exacto; el motor de Windows lo…"
   },
   {
+   "id": "0.80.4",
+   "rama": "online",
+   "fecha": "2026-12-21",
+   "padre": "0.80.3",
+   "resumen": "Nombres compatibles con el motor de Windows. El motor de Windows guarda los nombres con la página de códigos de la consola (cp850) y cambia por…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

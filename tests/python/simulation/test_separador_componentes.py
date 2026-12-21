@@ -93,6 +93,12 @@ class SeparatorContract(unittest.TestCase):
         self.assertEqual(find_object_id([{'name': 'otro', 'id': 'z', 'type': 'ComponentSeparator'}], 'CS-1', 1), 'z')
         with self.assertRaisesRegex(SeparatorError, 'Objetos informados'): find_object_id([{'name': 'x', 'id': 'q'}], 'CS-1', 1)
 
+    def test_engine_names_use_only_console_characters(self):
+        from server import engine_safe
+        self.assertEqual(engine_safe('F2 · 1-hexanol (ṁ_C) líquido–líquido'), 'F2 · 1-hexanol (m_C) líquido-líquido')
+        self.assertEqual(engine_safe('Ácido acético · Alimentación'), 'Ácido acético · Alimentación')
+        self.assertEqual(engine_safe('x→y'), 'x_y')
+
     def test_engine_that_ignores_the_spec_is_reported(self):
         feed, bad = stream(FEED), stream({'Water': 82, 'Acetic acid': 18, '1-hexanol': 14.33})
         with self.assertRaisesRegex(SeparatorError, 'no respetó'):

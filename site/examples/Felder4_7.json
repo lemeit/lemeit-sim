@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "title": "30 · Felder 4.7 · extracción líquido–líquido de ácido acético con hexanol",
+  "title": "30 · Felder 4.7 · extracción líquido-líquido de ácido acético con hexanol",
   "compounds": [
     "Water",
     "Acetic acid",
@@ -27,7 +27,7 @@
     {
       "id": "hexanol",
       "type": "MaterialStream",
-      "name": "F2 · 1-hexanol puro (ṁ_C)",
+      "name": "F2 · 1-hexanol puro",
       "temperature_C": 25,
       "pressure_kPa": 101.325,
       "mass_flow": 0.0069402568,
@@ -56,7 +56,7 @@
     {
       "id": "ext",
       "type": "ComponentSeparator",
-      "name": "CS-1 · Extractor líquido–líquido",
+      "name": "CS-1 · Extractor líquido-líquido",
       "to_outlet1": {
         "Water": 0,
         "Acetic acid": 96.1328,

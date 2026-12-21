@@ -6,7 +6,9 @@ from separator import SeparatorError, find_object_id as find_separator_id, apply
 from adjust import AdjustError, is_adjust, solve_adjusts, split_adjusts, validate_adjusts
 from evaporator import EvaporatorError, heater_properties as evaporator_heater, internal_names as evaporator_parts, is_evaporator, needs_passes as evaporator_needs_passes, solve_concentration as solve_evaporators, summary as evaporator_summary, tighten_flash, validate_dilution, validate_evaporator, valve_properties as evaporator_valve
 from dynamic_tank_mcp import capabilities as dynamic_capabilities, run_tank as run_real_tank, DynamicInputError
+import copy
 import hmac
+import unicodedata
 import json
 import math
 import os
@@ -514,6 +516,28 @@ def validate_graph(graph, catalog):
     return by_id
 
 
+ENGINE_CODEPAGE = 'cp850'
+DASHES = dict.fromkeys(map(ord, '\u2010\u2011\u2012\u2013\u2014\u2212'), '-')
+
+
+def engine_safe(text):
+    """El motor de Windows guarda los nombres con la página de códigos de la consola (cp850): lo que no existe ahí pasa a «?» y después no se encuentra el objeto. Se reemplaza por su equivalente simple (ṁ → m, – → -)."""
+    out = []
+    for ch in str(text).translate(DASHES):
+        try: ch.encode(ENGINE_CODEPAGE)
+        except UnicodeEncodeError:
+            ch = unicodedata.normalize('NFKD', ch).encode('ascii', 'ignore').decode() or '_'
+        out.append(ch)
+    return ''.join(out)
+
+
+def engine_safe_graph(graph):
+    safe = copy.deepcopy(graph)
+    for node in safe['nodes']:
+        if 'name' in node: node['name'] = engine_safe(node['name'])
+    return safe
+
+
 def simulate(engine, graph):
     catalog = engine.get_catalog()
     by_id = validate_graph(graph, catalog)
@@ -529,6 +553,8 @@ def simulate(engine, graph):
     if evaporator_needs_passes(graph):
         try: return solve_evaporators(graph, lambda opened: simulate(engine, opened))
         except EvaporatorError as error: raise InputError(str(error)) from error
+    graph = engine_safe_graph(graph)
+    by_id = {n['id']: n for n in graph['nodes']}
     started = time.monotonic()
     fid = engine.call('dwsim_flowsheet_create', name='Proceso pedagógico')['flowsheet_id']
     def call(tool, **kw): return engine.call(tool, flowsheet_id=fid, **kw)
