@@ -79,7 +79,7 @@ test('Ejemplo 6 resuelto: ida y vuelta XLSX con números, unidades, formatos y a
   const numeric=Array.from(row.matchAll(/<c t="n" s="\d+"><v>([^<]+)<\/v><\/c>/g),match=>Number(match[1]));
   assert.deepEqual(numeric,Array.from(sheets[0].rows[i+1].slice(1)));
  }
- const info=entries['xl/worksheets/sheet4.xml'];
+ const info=entries['xl/worksheets/sheet5.xml'];
  assert.match(info,/<c t="inlineStr"><is><t xml:space="preserve">=1\+1<\/t>/);
 });
 
@@ -130,4 +130,18 @@ test('potencia de la corriente de energía sigue la flecha y conserva cero',()=>
  assert.equal(api.energyTransfer(graph,null,'e'),null);
  graph.edges=[];
  assert.equal(api.energyTransfer(graph,result,'e'),null);
+});
+
+test('La tabla Composición lista las fracciones por componente de cada fase, como el panel de la corriente',()=>{
+ const graph={title:'Flash',nodes:[{id:'f',name:'Alimentación'},{id:'v',name:'Vapor'},{id:'z',name:'Sin flujo'}]};
+ const phase=(name,fraction,w,y)=>({name,fraction,compounds:{Water:{mass_fraction:w,mole_fraction:y},Ethanol:{mass_fraction:1-w,mole_fraction:1-y}}});
+ const result={model:'NRTL',streams:{
+  f:{mass_flow_kg_s:2,phases:[phase('Mixture',1,.5,.7),phase('Vapor',.4,.3,.5),phase('OverallLiquid',.6,.6,.8),phase('Liquid1',.6,.6,.8)]},
+  z:{mass_flow_kg_s:0,phases:[phase('Mixture',1,1,1)]}},balances:[]};
+ const sheet=api.tables(graph,result).find(s=>s.name==='Composición');
+ assert.deepEqual(Array.from(sheet.rows[0]),['Corriente','Fase','Fracción de la fase [mol/mol]','Componente','Fracción másica [kg/kg]','Fracción molar [mol/mol]']);
+ assert.deepEqual(Array.from(sheet.rows.slice(1).map(r=>r.slice(0,4).join('|'))),['Alimentación|Mezcla global|1|Water','Alimentación|Mezcla global|1|Ethanol','Alimentación|Vapor|0.4|Water','Alimentación|Vapor|0.4|Ethanol','Alimentación|Líquido total|0.6|Water','Alimentación|Líquido total|0.6|Ethanol']);
+ assert.equal(sheet.rows[3][4],.3);assert.equal(sheet.rows[3][5],.5);
+ assert.equal(api.tables(graph,result).at(-1).name,'Datos');
+ assert.ok(api.unified(api.tables(graph,result)).some(r=>r[0]==='Composición'&&r[3]==='Fracción molar [mol/mol]'));
 });

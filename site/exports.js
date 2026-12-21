@@ -56,7 +56,20 @@ const SimproxFiles=(()=>{
   const balances=[['Equipo','Entrada [kg/s]','Salida [kg/s]','Residuo masa [kg/s]','Energía neta al fluido [kW]','Reactivo','Tipo de transferencia','Potencia cedida (HX) [kW]','Potencia recibida (HX) [kW]','Potencia intercambiada aprox. (HX) [kW]','Residuo energético (HX) [kW]']];
   const components=[['Equipo','Componente','Entrada [kg/s]','Salida [kg/s]','Residuo o consumo neto [kg/s]','Interpretación']];
   for(const b of result.balances||[]){const type=graph.nodes.find(n=>n.id===b.id)?.type;const hx=type==='HeatExchanger'?thermalExchange(graph,result,b.id):null;balances.push([name(b.id),b.mass_in,b.mass_out,b.mass_residual,b.heat_to_fluid_kW,b.reactive?'Sí':'No',['Mixer','Splitter','Valve'].includes(type)?'Residuo de entalpía (adiabático)':type==='HeatExchanger'?'Cambio neto de entalpía · no potencia interna':b.energy_kind==='shaft'?'Trabajo de eje':'Calor',hx?.ceded_kW??null,hx?.received_kW??null,hx?.exchanged_kW??null,hx?.residual_kW??null]);for(const [compound,c] of Object.entries(b.components||{}))components.push([name(b.id),compound,c.in_kg_s,c.out_kg_s,c.residual_kg_s,b.reactive?'Consumo (+), generación (−)':'Residuo']);}
-  return [{name:'Corrientes',rows:streams},{name:'Balances',rows:balances},{name:'Componentes',rows:components},{name:'Datos',rows:[['Proyecto',graph.title],['Modelo',result.model],['Motor','DWSIM'],['Duración [s]',result.elapsed_s],['Exportado [UTC]',new Date().toISOString()],['Origen','Simulación calculada por DWSIM; no mediciones experimentales']]}];
+  // Composición por fase de cada corriente, con las mismas reglas que el panel de la corriente: la mezcla global siempre;
+  // el vapor y los líquidos solo si existen (Líquido 1 solo si hay un segundo líquido).
+  const phaseNames={Mixture:'Mezcla global',Vapor:'Vapor',Liquid:'Líquido total',OverallLiquid:'Líquido total',Liquid1:'Líquido 1',Liquid2:'Líquido 2',Aqueous:'Acuosa',Solid:'Sólido'};
+  const composition=[['Corriente','Fase','Fracción de la fase [mol/mol]','Componente','Fracción másica [kg/kg]','Fracción molar [mol/mol]']];
+  for(const [id,r] of Object.entries(result.streams||{})){
+   if(Math.abs(r.mass_flow_kg_s)<1e-12)continue;
+   const phases=r.phases||[],mixture=phases.find(p=>p.name==='Mixture')??phases[0],twoLiquids=phases.some(p=>p.name==='Liquid2'&&p.fraction>1e-10);
+   for(const ph of phases){
+    if(ph!==mixture&&!(ph.fraction>1e-10))continue;
+    if(ph.name==='Liquid1'&&!twoLiquids)continue;
+    for(const [compound,v] of Object.entries(ph.compounds||{}))composition.push([name(id),phaseNames[ph.name]||ph.name,ph===mixture?1:ph.fraction,compound,v.mass_fraction,v.mole_fraction]);
+   }
+  }
+  return [{name:'Corrientes',rows:streams},{name:'Balances',rows:balances},{name:'Componentes',rows:components},{name:'Composición',rows:composition},{name:'Datos',rows:[['Proyecto',graph.title],['Modelo',result.model],['Motor','DWSIM'],['Duración [s]',result.elapsed_s],['Exportado [UTC]',new Date().toISOString()],['Origen','Simulación calculada por DWSIM; no mediciones experimentales']]}];
  }
  // Una tabla rectangular: cada valor conserva sección, registro, objeto y unidad en el campo.
  function unified(sheets){

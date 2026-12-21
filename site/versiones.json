@@ -2039,6 +2039,13 @@
    "resumen": "«Desktop» en azul en Acerca de. En SimProX Desktop, la palabra «Desktop» junto al logotipo de Acerca de se veía negra; ahora es azul pizarra…"
   },
   {
+   "id": "0.79.6",
+   "rama": "online",
+   "fecha": "2026-12-21",
+   "padre": "0.79.5",
+   "resumen": "Composición por fase en la exportación. Los CSV, el XLSX y el archivo único «Todo» incluyen una tabla nueva, «Composición», con las fracciones…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
