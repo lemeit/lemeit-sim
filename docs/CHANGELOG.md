@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 74.** Versión de Online 0.80.5: el caso 30 se abre sin corrientes cruzadas.
+
 **Portal · revisión 73.** Versión de Online 0.80.4: nombres compatibles con el motor de Windows.
 
 **Portal · revisión 72.** Versión de Online 0.80.3: separador de componentes con el motor de Windows.
@@ -158,6 +160,10 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.80.5 — 2026-12-21
+
+- **Caso 30.** Las corrientes de salida del extractor (extracto y refinado) se abren sin cruzarse. Solo ejemplo: sin cambios en el gateway (la versión mínima sigue en 0.80.4).
 
 ## 0.80.4 — 2026-12-21
 

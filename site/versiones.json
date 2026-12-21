@@ -2081,6 +2081,13 @@
    "resumen": "Nombres compatibles con el motor de Windows. El motor de Windows guarda los nombres con la página de códigos de la consola (cp850) y cambia por…"
   },
   {
+   "id": "0.80.5",
+   "rama": "online",
+   "fecha": "2026-12-21",
+   "padre": "0.80.4",
+   "resumen": "Caso 30. Las corrientes de salida del extractor (extracto y refinado) se abren sin cruzarse. Solo ejemplo: sin cambios en el gateway (la versión…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

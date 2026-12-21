@@ -70,14 +70,14 @@
       "type": "MaterialStream",
       "name": "R · Refinado",
       "x": 950,
-      "y": 60
+      "y": 250
     },
     {
       "id": "extract",
       "type": "MaterialStream",
       "name": "E · Extracto",
       "x": 950,
-      "y": 250
+      "y": 60
     }
   ],
   "edges": [
