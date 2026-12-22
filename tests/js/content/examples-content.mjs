@@ -24,7 +24,7 @@ test('el índice enlaza todos los ejercicios en orden',()=>{
   const links=[...index.matchAll(/href="#([^"]+)"/g)].map(match=>match[1]);
   const sections=[...guide.matchAll(/<section id="([^"]+)"><details/g)].map(match=>match[1]);
   assert.deepEqual(links,sections);
-  assert.deepEqual(links.slice(-10),['CstrButylAcetate','PfrEthyleneGlycol','EthyleneGlycolCSTR','EthyleneGlycolPFR','SeawaterEvaporator','SugarVacuumEvaporator','Felder4_7','Felder6_5_2','Felder4_4_1','Felder4_4_2']);
+  assert.deepEqual(links.slice(-10),['PfrEthyleneGlycol','EthyleneGlycolCSTR','EthyleneGlycolPFR','SeawaterEvaporator','SugarVacuumEvaporator','Felder4_7','Felder6_5_2','Felder4_4_1','Felder4_4_2','Felder4_5_1']);
 });
 
 test('caso 06 utiliza operaciones admitidas y conexiones únicas',()=>{

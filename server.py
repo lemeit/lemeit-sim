@@ -27,7 +27,7 @@ import xml.etree.ElementTree as ET
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from recycle import simple_recycle_shape, solve_simple_recycle, RecycleError
+from recycle import simple_recycle_shape, solve_simple_recycle, solve_general_recycle, find_tear_edges, RecycleError
 
 ROOT = Path(__file__).resolve().parent
 GATEWAY_STARTED_AT = time.time()
@@ -371,7 +371,6 @@ def validate_graph(graph, catalog):
         raise InputError('En una recirculación el divisor debe usar una fracción (razón), no un caudal fijo.')
     def visit(ident):
         if ident in active:
-            if not recycle_shape: raise InputError('Recirculación no admitida: solo se admiten recirculaciones con lazo simple Mezclador → Divisor → Mezclador, sin reacción.')
             return
         if ident in done: return
         active.add(ident)
@@ -554,6 +553,11 @@ def simulate(engine, graph):
     if recycle_shape:
         try:
             return solve_simple_recycle(graph, recycle_shape, lambda opened: simulate(engine, opened))
+        except RecycleError as error:
+            raise InputError(str(error)) from error
+    if find_tear_edges(graph):
+        try:
+            return solve_general_recycle(graph, lambda opened: simulate(engine, opened))
         except RecycleError as error:
             raise InputError(str(error)) from error
     if evaporator_needs_passes(graph):
@@ -925,7 +929,7 @@ def gateway_status():
         'uptime_s': max(0, int(time.time() - GATEWAY_STARTED_AT)),
         'state': 'busy' if LOCK.locked() else 'ready',
         'supported_equipment': sorted(KINDS),
-        'supported_features': ['simple_material_recycle', 'adjust_block', 'pump_energy_stream'],
+        'supported_features': ['simple_material_recycle', 'general_material_recycle', 'adjust_block', 'pump_energy_stream'],
     }
 
 

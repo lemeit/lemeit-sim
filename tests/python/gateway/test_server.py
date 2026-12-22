@@ -51,11 +51,14 @@ class ValidationTests(unittest.TestCase):
         graph['nodes'][0]['mass_flow'] = float('nan')
         with self.assertRaises(InputError): validate_graph(graph, CATALOG)
 
-    def test_reject_cycles(self):
+    def test_cycles_are_valid_and_get_a_tear_edge(self):
+        # Desde 0.82.0 los lazos se resuelven con el reciclo general: la validación los acepta y se corta una corriente.
+        from recycle import find_tear_edges
         graph = case('Heater')
         graph['nodes'].append({'id': 'u2', 'type': 'Heater', 'name': 'Otro', 'outlet_C': 30})
         graph['edges'] += [{'from': 'b', 'to': 'u2'}, {'from': 'u2', 'to': 'a'}]
-        with self.assertRaisesRegex(InputError, 'recirculaciones'): validate_graph(graph, CATALOG)
+        validate_graph(graph, CATALOG)
+        self.assertEqual(len(find_tear_edges(graph)), 1)
 
     def test_reject_script_equipment(self):
         graph = case()

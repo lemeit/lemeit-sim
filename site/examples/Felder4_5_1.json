@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "title": "34 · Felder 4.5-1 · acondicionador de aire con reciclo",
+  "compounds": [
+    "Air",
+    "Water"
+  ],
+  "model": "Raoult's Law",
+  "learning": "Felder y Rousseau, Principios elementales de los procesos químicos (3.ª ed., 2005), capítulo 4, ejemplo 4.5-1 (parte de balances de materia). Aire fresco con 4,00 % molar de agua se mezcla con aire deshumidificado reciclado; la mezcla pasa por un acondicionador que condensa agua y deja el aire con 1,70 % molar de agua. Una fracción del aire deshumidificado se envía al ambiente y el resto se recicla. Con base de 100 mol/min de aire deshumidificado entregado, se calculan los caudales de aire fresco, de agua condensada y de aire reciclado. El enunciado no da temperatura ni presión: SimProX supone 35 °C y 101,325 kPa. El acondicionador se representa con un Separador de componentes: este caso resuelve solo los balances de materia, no los de energía.",
+  "nodes": [
+    {
+      "id": "fresh",
+      "type": "MaterialStream",
+      "name": "F1 · Aire fresco (4,00 % de agua)",
+      "x": 60,
+      "y": 200,
+      "flow_basis": "molar",
+      "molar_flow": 1.70659722,
+      "composition_basis": "molar",
+      "composition": {
+        "Air": 0.96,
+        "Water": 0.04
+      },
+      "temperature_C": 35,
+      "pressure_kPa": 101.325
+    },
+    {
+      "id": "m1",
+      "type": "Mixer",
+      "name": "M-1 · Mezcla aire fresco y reciclo",
+      "x": 290,
+      "y": 220
+    },
+    {
+      "id": "c2",
+      "type": "MaterialStream",
+      "name": "C2 · Alimentación al acondicionador",
+      "x": 480,
+      "y": 230
+    },
+    {
+      "id": "ac",
+      "type": "ComponentSeparator",
+      "name": "AC-1 · Acondicionador de aire",
+      "x": 690,
+      "y": 200,
+      "to_outlet1": {
+        "Air": 100.0,
+        "Water": 73.461896
+      }
+    },
+    {
+      "id": "c4",
+      "type": "MaterialStream",
+      "name": "C4 · Aire deshumidificado",
+      "x": 930,
+      "y": 80
+    },
+    {
+      "id": "c3",
+      "type": "MaterialStream",
+      "name": "C3 · Agua condensada",
+      "x": 930,
+      "y": 330
+    },
+    {
+      "id": "d1",
+      "type": "Splitter",
+      "name": "D-1 · División entrega/reciclo",
+      "x": 1100,
+      "y": 60,
+      "split": 0.25633038
+    },
+    {
+      "id": "prod",
+      "type": "MaterialStream",
+      "name": "P1 · Aire al ambiente (100 mol/min)",
+      "x": 1340,
+      "y": 30
+    },
+    {
+      "id": "recycle",
+      "type": "MaterialStream",
+      "name": "R1 · Aire reciclado",
+      "x": 900,
+      "y": 470,
+      "routeAxis": "y",
+      "routeY": 472
+    }
+  ],
+  "edges": [
+    {
+      "from": "fresh",
+      "to": "m1"
+    },
+    {
+      "from": "m1",
+      "to": "c2"
+    },
+    {
+      "from": "c2",
+      "to": "ac"
+    },
+    {
+      "from": "ac",
+      "to": "c4"
+    },
+    {
+      "from": "ac",
+      "to": "c3",
+      "fromIndex": 1
+    },
+    {
+      "from": "c4",
+      "to": "d1"
+    },
+    {
+      "from": "d1",
+      "to": "prod"
+    },
+    {
+      "from": "d1",
+      "to": "recycle",
+      "fromIndex": 1
+    },
+    {
+      "from": "recycle",
+      "to": "m1",
+      "toIndex": 1
+    }
+  ]
+}

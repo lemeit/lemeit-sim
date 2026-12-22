@@ -61,8 +61,9 @@ class RecycleTests(unittest.TestCase):
         graph=case()
         graph['nodes'].append({'id':'r1','type':'ConversionReactor','name':'Reactor','x':90,'y':400})
         self.assertIsNone(simple_recycle_shape(graph))
-        with self.assertRaisesRegex(InputError,'Recirculación no admitida'):
-            validate_graph(graph,{'compounds':['Water'],'models':['Steam Tables (IAPWS-IF97)']})
+        from recycle import solve_general_recycle
+        with self.assertRaisesRegex(RecycleError,'reactores'):
+            solve_general_recycle(graph,fake_open)
 
     def test_rejects_near_complete_recycle_and_nonconvergence(self):
         graph=case();next(n for n in graph['nodes'] if n['id']=='d1')['split']=.01
