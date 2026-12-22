@@ -1641,12 +1641,16 @@ function exportStem(){
   const stem=(graph.title||'').replace(/[^\p{L}\p{N}._-]+/gu,'-').slice(0,60).replace(/^[._-]+|[._-]+$/g,'')||'sim';
   return /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(stem)?'sim-'+stem:stem;
 }
+function exportMeta(){
+  return {portal:document.documentElement.dataset.portalVersion||null,gateway:gatewayCheck?.version||null,engine:engineShort(selectedEngine)+(selectedEngine==='cloud'?' (respaldo)':''),
+    typeLabels:Object.fromEntries(Object.entries(TYPES).map(([k,v])=>[k,v.label]))};
+}
 function exportResults(kind,locale='es-AR'){
   if(!result||busy){notice('Calculá el proyecto para exportar resultados vigentes.',true);return;}
-  const sheets=SimproxFiles.tables(graph,result),stem=exportStem();
+  const sheets=SimproxFiles.tables(graph,result,exportMeta()),stem=exportStem();
   if(kind==='xlsx')downloadLocal(stem+'.xlsx',SimproxFiles.xlsx(sheets),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
   else{
-    const sheet=kind==='all'?{name:'Resultados',rows:SimproxFiles.unified(sheets)}:sheets[kind==='balances'?1:0];
+    const sheet=kind==='all'?{name:'Resultados',rows:SimproxFiles.unified(sheets)}:sheets.find(x=>x.name===(kind==='balances'?'Balances':'Corrientes'));
     downloadLocal(`${stem}-${sheet.name.toLowerCase()}-${locale==='es-AR'?'coma':'punto'}.csv`,SimproxFiles.csv(sheet.rows,locale),'text/csv;charset=utf-8');
   }
   recordActivity('Resultados exportados',kind);closeMenus();
@@ -1704,10 +1708,10 @@ function bindDiagramExport(){
     const tables=[];
     if(requested.equipment)tables.push({name:'Equipos',rows:equipmentRows()});
     if(wantsResults){
-      const sheets=SimproxFiles.tables(graph,result);
-      if(requested.streams)tables.push(sheets[0]);
-      if(requested.balances)tables.push(sheets[1]);
-      if(requested.components)tables.push(sheets[2]);
+      const sheets=SimproxFiles.tables(graph,result,exportMeta()),sheet=name=>sheets.find(x=>x.name===name);
+      if(requested.streams)tables.push(sheet('Corrientes'));
+      if(requested.balances)tables.push(sheet('Balances'));
+      if(requested.components)tables.push(sheet('Componentes'));
     }
     return {format:format.value,background:form.elements.background.value,
       titleBlock:form.elements.titleBlock.checked,tables,includeActivity:isPdf&&form.elements.activity.checked,

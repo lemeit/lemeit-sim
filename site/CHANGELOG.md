@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 85.** Versión de Online 0.82.3: la exportación de resultados incluye una hoja «Resumen».
+
 **Portal · revisión 84.** Versión de Online 0.82.2: los problemas de Felder se listan aparte, con la numeración del libro.
 
 **Portal · revisión 83.** Versión de Online 0.82.1: caso 35 (Felder 4.5-2).
@@ -180,6 +182,12 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.82.3 — 2026-12-22
+
+- **Exportación de resultados ampliada.** El CSV y el Excel suman una hoja «Resumen» (queda primera) con: cantidad de equipos total y por tipo, corrientes de materia y de energía, conexiones, compuestos, alimentaciones y productos; versión de SimProX Online, versión del gateway y motor usado; duración; en procesos con reciclo, método, iteraciones, corrientes de corte y residuos; balance global de masa; calor, trabajo de eje, potencia intercambiada y cambio de entalpía del proceso; temperaturas y presiones extremas. Agrega las hojas «Balance global» (por compuesto), «Propiedades» (caudales en kg/h y kmol/h, masa molar, caudal volumétrico, fracciones de vapor y de líquido, T y P) y «Flujos por compuesto». La hoja «Datos» no cambia.
+- Las tablas se buscan por nombre y no por posición; el CSV «Resultados completos» incluye todas las secciones nuevas.
+- Solo sitio: sin cambios en el gateway.
 
 ## 0.82.2 — 2026-12-22
 

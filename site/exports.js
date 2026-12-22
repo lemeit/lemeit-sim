@@ -49,7 +49,141 @@ const SimproxFiles=(()=>{
   const power=intoEquipment?balance.heat_to_fluid_kW:-balance.heat_to_fluid_kW;
   return {equipmentId,power_kW:power===0?0:power,kind:balance.energy_kind==='shaft'?'shaft':'heat'};
  }
- function tables(graph,result){
+
+ // Resumen del proceso: estructura, ejecución, reciclo, balance global y energía.
+ // Todo se deduce de la gráfica y del resultado de DWSIM; nada se estima fuera del motor.
+ const isStream=n=>String(n.type||'').endsWith('Stream');
+ const isMaterial=n=>isStream(n)&&n.type!=='EnergyStream';
+ const mixtureOf=s=>s?.phases?.find(p=>p.name==='Mixture')??s?.phases?.[0];
+ function boundaryStreams(graph){
+  const nodes=graph.nodes||[],edges=graph.edges||[],ids=new Set(nodes.filter(isMaterial).map(n=>n.id));
+  const feeds=[],products=[];
+  for(const n of nodes.filter(isMaterial)){
+   const fromEquipment=edges.some(e=>e.to===n.id&&!ids.has(e.from)),toEquipment=edges.some(e=>e.from===n.id&&!ids.has(e.to));
+   if(!fromEquipment)feeds.push(n.id);
+   if(!toEquipment)products.push(n.id);
+  }
+  return {feeds,products};
+ }
+ const componentFlow=(result,id,compound)=>{
+  const s=result.streams?.[id],c=mixtureOf(s)?.compounds?.[compound];
+  return finite(s?.mass_flow_kg_s)&&finite(c?.mass_fraction)?s.mass_flow_kg_s*c.mass_fraction:null;
+ };
+ const enthalpyFlow=(result,id)=>{const s=result.streams?.[id],p=mixtureOf(s);return finite(s?.mass_flow_kg_s)&&finite(p?.enthalpy_kJ_kg)?s.mass_flow_kg_s*p.enthalpy_kJ_kg:null;};
+ const sum=values=>values.every(finite)?values.reduce((a,b)=>a+b,0):null;
+ function globalBalance(graph,result){
+  const {feeds,products}=boundaryStreams(graph);
+  const massIn=sum(feeds.map(id=>result.streams?.[id]?.mass_flow_kg_s)),massOut=sum(products.map(id=>result.streams?.[id]?.mass_flow_kg_s));
+  const rows=[['Compuesto','Entrada al proceso [kg/s]','Salida del proceso [kg/s]','Residuo o consumo neto [kg/s]']];
+  for(const compound of graph.compounds||[]){
+   const cin=sum(feeds.map(id=>componentFlow(result,id,compound))),cout=sum(products.map(id=>componentFlow(result,id,compound)));
+   rows.push([compound,cin,cout,finite(cin)&&finite(cout)?cin-cout:null]);
+  }
+  rows.push(['Total',massIn,massOut,finite(massIn)&&finite(massOut)?massIn-massOut:null]);
+  return {rows,feeds,products,massIn,massOut};
+ }
+ const ADIABATIC=['Mixer','Splitter','Valve'];
+ function energySummary(graph,result,boundary){
+  const typeOf=id=>graph.nodes.find(n=>n.id===id)?.type;
+  let heatIn=0,heatOut=0,shaftIn=0,shaftOut=0,exchanged=0,usable=true;
+  for(const b of result.balances||[]){
+   const type=typeOf(b.id);
+   if(!finite(b.heat_to_fluid_kW)){usable=false;continue;}
+   if(ADIABATIC.includes(type))continue;
+   if(type==='HeatExchanger'){const hx=thermalExchange(graph,result,b.id);if(hx)exchanged+=hx.exchanged_kW;continue;}
+   if(b.energy_kind==='shaft'){if(b.heat_to_fluid_kW>=0)shaftIn+=b.heat_to_fluid_kW;else shaftOut+=b.heat_to_fluid_kW;}
+   else if(b.heat_to_fluid_kW>=0)heatIn+=b.heat_to_fluid_kW;else heatOut+=b.heat_to_fluid_kW;
+  }
+  const hIn=sum(boundary.feeds.map(id=>enthalpyFlow(result,id))),hOut=sum(boundary.products.map(id=>enthalpyFlow(result,id)));
+  const delta=finite(hIn)&&finite(hOut)?hOut-hIn:null,external=heatIn+heatOut+shaftIn+shaftOut;
+  return {usable,heatIn,heatOut,shaftIn,shaftOut,exchanged,hIn,hOut,delta,external};
+ }
+ function summarySheet(graph,result,meta){
+  const nodes=graph.nodes||[],edges=graph.edges||[],name=id=>nodes.find(n=>n.id===id)?.name||id;
+  const label=type=>meta.typeLabels?.[type]||type;
+  const rows=[['Grupo','Campo','Valor']];
+  const add=(group,field,value)=>rows.push([group,field,value===undefined?null:value]);
+  const now=new Date();
+  add('Proyecto','Proyecto',graph.title);
+  add('Proyecto','Modelo termodinámico',result.model);
+  add('Proyecto','Motor de simulación',result.engine||'DWSIM');
+  add('Proyecto','Motor usado en esta corrida',meta.engine??null);
+  add('Proyecto','Versión de SimProX Online',meta.portal??null);
+  add('Proyecto','Versión del gateway',meta.gateway??null);
+  add('Proyecto','Exportado (hora local)',now.toLocaleString('es-AR',{hour12:false}));
+  add('Proyecto','Exportado [UTC]',now.toISOString());
+  const equipment=nodes.filter(n=>n.type&&!isStream(n)),counts=new Map();
+  for(const n of equipment)counts.set(n.type,(counts.get(n.type)||0)+1);
+  const material=nodes.filter(isMaterial),energy=nodes.filter(n=>n.type==='EnergyStream');
+  add('Estructura','Equipos',equipment.length);
+  for(const [type,count] of [...counts].sort((a,b)=>label(a[0]).localeCompare(label(b[0]),'es')))add('Estructura','Equipos · '+label(type),count);
+  add('Estructura','Corrientes de materia',material.length);
+  add('Estructura','Corrientes de energía',energy.length);
+  add('Estructura','Conexiones',edges.length);
+  add('Estructura','Compuestos',(graph.compounds||[]).length);
+  add('Estructura','Lista de compuestos',(graph.compounds||[]).join(', '));
+  const balance=globalBalance(graph,result);
+  add('Estructura','Alimentaciones al proceso',balance.feeds.length);
+  add('Estructura','Lista de alimentaciones',balance.feeds.map(name).join(', '));
+  add('Estructura','Productos del proceso',balance.products.length);
+  add('Estructura','Lista de productos',balance.products.map(name).join(', '));
+  add('Ejecución','Duración del cálculo [s]',result.elapsed_s);
+  const recycle=result.recycle;
+  add('Reciclo','Hay reciclo',recycle?'Sí':'No');
+  if(recycle){
+   add('Reciclo','Método',recycle.mode==='general_material'?'Reciclo general (corrientes de corte con aceleración de Anderson)':recycle.mode==='simple_material'?'Reciclo simple (sustitución directa)':recycle.mode);
+   add('Reciclo','Iteraciones',recycle.iterations);
+   if(recycle.tear_streams)add('Reciclo','Corrientes de corte',recycle.tear_streams.map(name).join(', '));
+   add('Reciclo','Residuo del caudal de retorno [kg/s]',recycle.mass_residual_kg_s);
+   add('Reciclo','Residuo de temperatura [K]',recycle.temperature_residual_K);
+   add('Reciclo','Residuo de presión [kPa]',recycle.pressure_residual_kPa);
+  }
+  add('Balance global','Masa que entra al proceso [kg/s]',balance.massIn);
+  add('Balance global','Masa que sale del proceso [kg/s]',balance.massOut);
+  add('Balance global','Residuo global de masa [kg/s]',finite(balance.massIn)&&finite(balance.massOut)?balance.massIn-balance.massOut:null);
+  const hasReaction=(result.balances||[]).some(b=>b.reactive);
+  add('Balance global','Reacción en el proceso',hasReaction?'Sí · el residuo por compuesto es consumo o generación':'No');
+  const e=energySummary(graph,result,balance);
+  if(e.usable){
+   add('Energía','Calor aportado al fluido [kW]',e.heatIn);
+   add('Energía','Calor retirado del fluido [kW]',e.heatOut);
+   add('Energía','Trabajo de eje recibido [kW]',e.shaftIn);
+   add('Energía','Trabajo de eje producido [kW]',e.shaftOut);
+   add('Energía','Potencia intercambiada entre corrientes (intercambiadores, aprox.) [kW]',e.exchanged);
+   add('Energía','Entalpía de las alimentaciones [kW]',e.hIn);
+   add('Energía','Entalpía de los productos [kW]',e.hOut);
+   add('Energía','Cambio de entalpía del proceso [kW]',e.delta);
+   add('Energía','Diferencia con calor y trabajo externos [kW]',finite(e.delta)?e.delta-e.external:null);
+  }
+  const live=Object.entries(result.streams||{}).filter(([,r])=>finite(r.temperature_K)&&r.mass_flow_kg_s>1e-12);
+  if(live.length){
+   const by=(key,pick)=>live.reduce((a,b)=>pick(b[1][key],a[1][key])?b:a);
+   const hot=by('temperature_K',(x,y)=>x>y),cold=by('temperature_K',(x,y)=>x<y),high=by('pressure_Pa',(x,y)=>x>y),low=by('pressure_Pa',(x,y)=>x<y);
+   add('Condiciones extremas','Temperatura máxima [°C]',hot[1].temperature_K-273.15);
+   add('Condiciones extremas','Corriente más caliente',name(hot[0]));
+   add('Condiciones extremas','Temperatura mínima [°C]',cold[1].temperature_K-273.15);
+   add('Condiciones extremas','Corriente más fría',name(cold[0]));
+   add('Condiciones extremas','Presión máxima [kPa]',high[1].pressure_Pa/1000);
+   add('Condiciones extremas','Corriente de mayor presión',name(high[0]));
+   add('Condiciones extremas','Presión mínima [kPa]',low[1].pressure_Pa/1000);
+   add('Condiciones extremas','Corriente de menor presión',name(low[0]));
+  }
+  return {sheet:{name:'Resumen',keyValue:true,rows},balance};
+ }
+ // Propiedades derivadas de las corrientes, sin rehacer cálculos termodinámicos.
+ function streamExtras(graph,result){
+  const name=id=>graph.nodes.find(n=>n.id===id)?.name||id;
+  const props=[['Corriente','Caudal [kg/h]','Caudal molar [kmol/h]','Masa molar [kg/kmol]','Caudal volumétrico [m³/h]','Fracción de vapor [mol/mol]','Fracción de líquido [mol/mol]','Temperatura [K]','Presión [Pa]']];
+  const flows=[['Corriente','Compuesto','Caudal másico [kg/s]','Caudal molar [mol/s]']];
+  for(const [id,r] of Object.entries(result.streams||{})){
+   const live=Math.abs(r.mass_flow_kg_s)>=1e-12,mix=mixtureOf(r),vapor=r.phases?.find(p=>p.name==='Vapor'),liquid=r.phases?.find(p=>p.name==='OverallLiquid');
+   const mw=live&&finite(r.molar_flow_mol_s)&&r.molar_flow_mol_s>0?r.mass_flow_kg_s/r.molar_flow_mol_s*1000:null;
+   props.push([name(id),convert(r.mass_flow_kg_s,v=>v*3600),convert(r.molar_flow_mol_s,v=>v*3.6),mw,live&&finite(mix?.density_kg_m3)&&mix.density_kg_m3>0?r.mass_flow_kg_s/mix.density_kg_m3*3600:null,live?(vapor?.fraction??0):null,live?(liquid?.fraction??null):null,r.temperature_K,r.pressure_Pa]);
+   for(const [compound,v] of Object.entries(mix?.compounds||{}))flows.push([name(id),compound,live?r.mass_flow_kg_s*v.mass_fraction:0,live&&finite(r.molar_flow_mol_s)?r.molar_flow_mol_s*v.mole_fraction:0]);
+  }
+  return [{name:'Propiedades',rows:props},{name:'Flujos por compuesto',rows:flows}];
+ }
+ function tables(graph,result,meta={}){
   const name=id=>graph.nodes.find(n=>n.id===id)?.name||id;
   const streams=[['Corriente','Caudal [kg/s]','Temperatura [°C]','Presión [kPa]','Entalpía [kJ/kg]','Entropía [kJ/(kg K)]','Densidad [kg/m³]','Caudal molar [mol/s]']];
   for(const [id,r] of Object.entries(result.streams||{})){const p=Math.abs(r.mass_flow_kg_s)<1e-12?{}:r.phases?.find(p=>p.name==='Mixture')??r.phases?.[0]??{};streams.push([name(id),r.mass_flow_kg_s,convert(r.temperature_K,v=>v-273.15),convert(r.pressure_Pa,v=>v/1000),p.enthalpy_kJ_kg,p.entropy_kJ_kgK,p.density_kg_m3,r.molar_flow_mol_s]);}
@@ -78,12 +212,14 @@ const SimproxFiles=(()=>{
    for(const [compound,v] of Object.entries(unit?.separation||{}))separation.push([name(id),compound,v.in_kg_s,v.outlet1_kg_s,v.outlet2_kg_s,v.percent_outlet1]);
   }
   const extra=[...(crystallization.length>1?[{name:'Cristalización',rows:crystallization}]:[]),...(separation.length>1?[{name:'Reparto',rows:separation}]:[])];
-  return [{name:'Corrientes',rows:streams},{name:'Balances',rows:balances},{name:'Componentes',rows:components},{name:'Composición',rows:composition},...extra,{name:'Datos',rows:[['Proyecto',graph.title],['Modelo',result.model],['Motor','DWSIM'],['Duración [s]',result.elapsed_s],['Exportado [UTC]',new Date().toISOString()],['Origen','Simulación calculada por DWSIM; no mediciones experimentales']]}];
+  const {sheet:summary,balance}=summarySheet(graph,result,meta||{});
+  return [summary,{name:'Corrientes',rows:streams},{name:'Balances',rows:balances},{name:'Componentes',rows:components},{name:'Composición',rows:composition},...extra,{name:'Balance global',rows:balance.rows},...streamExtras(graph,result),{name:'Datos',rows:[['Proyecto',graph.title],['Modelo',result.model],['Motor','DWSIM'],['Duración [s]',result.elapsed_s],['Exportado [UTC]',new Date().toISOString()],['Origen','Simulación calculada por DWSIM; no mediciones experimentales']]}];
  }
  // Una tabla rectangular: cada valor conserva sección, registro, objeto y unidad en el campo.
  function unified(sheets){
   const rows=[['Sección','Registro','Objeto','Campo','Valor']];
   for(const sheet of sheets){
+   if(sheet.keyValue){sheet.rows.slice(1).forEach((row,i)=>rows.push([sheet.name,i+1,row[0],row[1],row[2]]));continue;}
    if(sheet.name==='Datos'){sheet.rows.forEach((row,i)=>rows.push([sheet.name,i+1,'Proyecto',row[0],row[1]]));continue;}
    const [headers,...records]=sheet.rows;
    records.forEach((record,i)=>headers.slice(1).forEach((field,j)=>rows.push([sheet.name,i+1,record[0],field,record[j+1]])));
