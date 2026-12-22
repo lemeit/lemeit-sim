@@ -98,7 +98,7 @@ class GeneralRecycleTest(unittest.TestCase):
         self.assertEqual(g, before)
 
 
-MW = {'Air': 28.96, 'Water': 18.015}
+MW = {'Air': 28.96, 'Water': 18.015, 'Potassium Chromate': 194.19}
 
 
 def balance_engine(torn):
@@ -143,7 +143,7 @@ class FelderExample451Test(unittest.TestCase):
         example = json.loads((ROOT / 'site' / 'examples' / 'Felder4_5_1.json').read_text(encoding='utf-8'))
         result = solve_general_recycle(example, balance_engine)
         moles = lambda sid, c: result['streams'][sid]['mass_flow_kg_s'] * result['streams'][sid]['phases'][0]['compounds'][c]['mass_fraction'] * 1000 / MW[c] * 60
-        total = lambda sid: sum(moles(sid, c) for c in MW)
+        total = lambda sid: sum(moles(sid, c) for c in ('Air', 'Water'))
         self.assertAlmostEqual(total('fresh'), 102.4, delta=0.05)       # mol/min de aire fresco
         self.assertAlmostEqual(total('c2'), 392.5, delta=0.05)
         self.assertAlmostEqual(moles('c3', 'Water'), 2.4, delta=0.05)    # agua condensada
@@ -151,6 +151,23 @@ class FelderExample451Test(unittest.TestCase):
         self.assertAlmostEqual(total('prod'), 100.0, delta=1e-6)
         self.assertAlmostEqual(moles('c2', 'Water') / total('c2'), 0.023, places=5)
         self.assertAlmostEqual(moles('c4', 'Water') / total('c4'), 0.017, places=5)
+        self.assertLessEqual(result['recycle']['iterations'], 8)
+
+
+class FelderExample452Test(unittest.TestCase):
+    def test_example_matches_the_book_balances(self):
+        example = json.loads((ROOT / 'site' / 'examples' / 'Felder4_5_2.json').read_text(encoding='utf-8'))
+        result = solve_general_recycle(example, balance_engine)
+        kgh = lambda sid: result['streams'][sid]['mass_flow_kg_s'] * 3600
+        frac = lambda sid, c: result['streams'][sid]['phases'][0]['compounds'][c]['mass_fraction']
+        self.assertAlmostEqual(kgh('vap'), 2950, delta=3)          # agua evaporada (libro: 2950 kg/h)
+        self.assertAlmostEqual(kgh('cake'), 1547.5, delta=3)       # cristales + solución de la torta
+        self.assertAlmostEqual(kgh('recycle'), 5650, delta=3)
+        self.assertAlmostEqual(kgh('c3'), 7200, delta=3)
+        self.assertAlmostEqual(kgh('c1'), 10150, delta=3)
+        self.assertAlmostEqual(kgh('recycle') / 4500, 1.26, delta=0.005)
+        self.assertAlmostEqual(frac('c3', 'Potassium Chromate'), 0.494, places=4)
+        self.assertAlmostEqual(frac('recycle', 'Potassium Chromate'), 0.364, places=4)
         self.assertLessEqual(result['recycle']['iterations'], 8)
 
 
