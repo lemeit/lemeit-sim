@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "title": "32 · Felder 4.4-1 · proceso de dos unidades",
+  "compounds": [
+    "Water",
+    "Ethanol"
+  ],
+  "model": "NRTL",
+  "learning": "Felder y Rousseau, Principios elementales de los procesos químicos (3.ª ed., 2005), capítulo 4, ejemplo 4.4-1. Proceso continuo en estado estacionario con dos unidades, un punto de mezcla y corrientes de dos componentes, A y B. Los caudales y composiciones de las corrientes 1, 2 y 3 se obtienen por balances sobre el sistema global y sobre cada subsistema. El libro no nombra las sustancias: SimProX usa agua como A y etanol como B. Cada unidad se representa con un Separador de componentes cuyos repartos resultan de los balances.",
+  "nodes": [
+    {
+      "id": "f1",
+      "type": "MaterialStream",
+      "name": "F1 · Alimentación (100 kg/h)",
+      "x": 60,
+      "y": 200,
+      "mass_flow": 0.027777777777777776,
+      "composition": {
+        "Water": 0.5,
+        "Ethanol": 0.5
+      },
+      "temperature_C": 25,
+      "pressure_kPa": 101.325
+    },
+    {
+      "id": "u1",
+      "type": "ComponentSeparator",
+      "name": "U1 · Unidad 1",
+      "x": 270,
+      "y": 170,
+      "to_outlet1": {
+        "Water": 72.0,
+        "Ethanol": 8.0
+      }
+    },
+    {
+      "id": "p1",
+      "type": "MaterialStream",
+      "name": "P1 · Producto (40 kg/h)",
+      "x": 520,
+      "y": 60
+    },
+    {
+      "id": "c1",
+      "type": "MaterialStream",
+      "name": "C1 · Corriente 1",
+      "x": 520,
+      "y": 260
+    },
+    {
+      "id": "f2",
+      "type": "MaterialStream",
+      "name": "F2 · Alimentación (30 kg/h)",
+      "x": 520,
+      "y": 420,
+      "mass_flow": 0.008333333333333333,
+      "composition": {
+        "Water": 0.3,
+        "Ethanol": 0.7
+      },
+      "temperature_C": 25,
+      "pressure_kPa": 101.325
+    },
+    {
+      "id": "m1",
+      "type": "Mixer",
+      "name": "M-1 · Punto de mezcla",
+      "x": 720,
+      "y": 260
+    },
+    {
+      "id": "c2",
+      "type": "MaterialStream",
+      "name": "C2 · Corriente 2",
+      "x": 900,
+      "y": 270
+    },
+    {
+      "id": "u2",
+      "type": "ComponentSeparator",
+      "name": "U2 · Unidad 2",
+      "x": 1090,
+      "y": 240,
+      "to_outlet1": {
+        "Water": 78.26087,
+        "Ethanol": 17.910448
+      }
+    },
+    {
+      "id": "p2",
+      "type": "MaterialStream",
+      "name": "P2 · Producto (30 kg/h)",
+      "x": 1340,
+      "y": 120
+    },
+    {
+      "id": "c3",
+      "type": "MaterialStream",
+      "name": "C3 · Corriente 3",
+      "x": 1340,
+      "y": 330
+    }
+  ],
+  "edges": [
+    {
+      "from": "f1",
+      "to": "u1"
+    },
+    {
+      "from": "u1",
+      "to": "p1"
+    },
+    {
+      "from": "u1",
+      "to": "c1",
+      "fromIndex": 1
+    },
+    {
+      "from": "c1",
+      "to": "m1"
+    },
+    {
+      "from": "f2",
+      "to": "m1",
+      "toIndex": 1
+    },
+    {
+      "from": "m1",
+      "to": "c2"
+    },
+    {
+      "from": "c2",
+      "to": "u2"
+    },
+    {
+      "from": "u2",
+      "to": "p2"
+    },
+    {
+      "from": "u2",
+      "to": "c3",
+      "fromIndex": 1
+    }
+  ]
+}

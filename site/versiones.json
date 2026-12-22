@@ -2130,6 +2130,13 @@
    "resumen": "Caso 31. Al abrirlo el editor avisaba «El archivo tiene objetos inválidos»: el nombre de la corriente de alimentación tenía 47 caracteres y el…"
   },
   {
+   "id": "0.81.6",
+   "rama": "online",
+   "fecha": "2026-12-22",
+   "padre": "0.81.5",
+   "resumen": "Caso 32. Ejemplo 4.4-1 de Felder y Rousseau (3.ª ed., 2005): proceso de dos unidades y un punto de mezcla con corrientes de dos componentes. Los…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

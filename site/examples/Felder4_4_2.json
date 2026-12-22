@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "title": "33 · Felder 4.4-2 · extracción en dos etapas",
+  "compounds": [
+    "Acetone",
+    "Water",
+    "Methyl isobutyl ketone"
+  ],
+  "model": "NRTL",
+  "learning": "Felder y Rousseau, Principios elementales de los procesos químicos (3.ª ed., 2005), capítulo 4, ejemplo 4.4-2. Extracción de acetona de una mezcla acetona–agua con metil isobutil cetona (MIBK) en dos etapas mezclador–sedimentador, con base de 100 kg de alimentación. Se modelan los dos extractores y el punto donde se juntan los extractos. La columna de destilación del libro no se incluye: con los datos del enunciado sus productos son indeterminados, como el propio ejemplo demuestra.",
+  "nodes": [
+    {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Alimentación acetona–agua",
+      "x": 60,
+      "y": 150,
+      "mass_flow": 0.027777777777777776,
+      "composition": {
+        "Acetone": 0.5,
+        "Methyl isobutyl ketone": 0,
+        "Water": 0.5
+      },
+      "temperature_C": 25,
+      "pressure_kPa": 101.325
+    },
+    {
+      "id": "s1",
+      "type": "MaterialStream",
+      "name": "S1 · MIBK a la etapa 1 (100 kg)",
+      "x": 60,
+      "y": 330,
+      "mass_flow": 0.027777777777777776,
+      "composition": {
+        "Acetone": 0,
+        "Methyl isobutyl ketone": 1,
+        "Water": 0
+      },
+      "temperature_C": 25,
+      "pressure_kPa": 101.325
+    },
+    {
+      "id": "mx1",
+      "type": "Mixer",
+      "name": "M-1 · Mezclador etapa 1",
+      "x": 270,
+      "y": 230
+    },
+    {
+      "id": "e1in",
+      "type": "MaterialStream",
+      "name": "C1 · Alimentación del extractor 1",
+      "x": 440,
+      "y": 240
+    },
+    {
+      "id": "ex1",
+      "type": "ComponentSeparator",
+      "name": "X-1 · Extractor 1",
+      "x": 640,
+      "y": 210,
+      "to_outlet1": {
+        "Acetone": 79.808568,
+        "Methyl isobutyl ketone": 97.932108,
+        "Water": 14.540189
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "MaterialStream",
+      "name": "E1 · Extracto 1",
+      "x": 900,
+      "y": 60
+    },
+    {
+      "id": "raf1",
+      "type": "MaterialStream",
+      "name": "R1 · Refinado 1",
+      "x": 900,
+      "y": 330
+    },
+    {
+      "id": "s2",
+      "type": "MaterialStream",
+      "name": "S2 · MIBK a la etapa 2 (75 kg)",
+      "x": 640,
+      "y": 500,
+      "mass_flow": 0.020833333333333332,
+      "composition": {
+        "Acetone": 0,
+        "Methyl isobutyl ketone": 1,
+        "Water": 0
+      },
+      "temperature_C": 25,
+      "pressure_kPa": 101.325
+    },
+    {
+      "id": "mx2",
+      "type": "Mixer",
+      "name": "M-2 · Mezclador etapa 2",
+      "x": 1080,
+      "y": 380
+    },
+    {
+      "id": "e2in",
+      "type": "MaterialStream",
+      "name": "C2 · Alimentación del extractor 2",
+      "x": 1250,
+      "y": 390
+    },
+    {
+      "id": "ex2",
+      "type": "ComponentSeparator",
+      "name": "X-2 · Extractor 2",
+      "x": 1440,
+      "y": 360,
+      "to_outlet1": {
+        "Acetone": 77.373572,
+        "Methyl isobutyl ketone": 99.105205,
+        "Water": 6.093637
+      }
+    },
+    {
+      "id": "ext2",
+      "type": "MaterialStream",
+      "name": "E2 · Extracto 2",
+      "x": 1700,
+      "y": 230
+    },
+    {
+      "id": "raf2",
+      "type": "MaterialStream",
+      "name": "R2 · Refinado 2",
+      "x": 1700,
+      "y": 520
+    },
+    {
+      "id": "mx3",
+      "type": "Mixer",
+      "name": "M-3 · Extracto combinado",
+      "x": 1480,
+      "y": 60
+    },
+    {
+      "id": "comb",
+      "type": "MaterialStream",
+      "name": "E · Extracto combinado",
+      "x": 1700,
+      "y": 70
+    }
+  ],
+  "edges": [
+    {
+      "from": "feed",
+      "to": "mx1"
+    },
+    {
+      "from": "s1",
+      "to": "mx1",
+      "toIndex": 1
+    },
+    {
+      "from": "mx1",
+      "to": "e1in"
+    },
+    {
+      "from": "e1in",
+      "to": "ex1"
+    },
+    {
+      "from": "ex1",
+      "to": "ext1"
+    },
+    {
+      "from": "ex1",
+      "to": "raf1",
+      "fromIndex": 1
+    },
+    {
+      "from": "raf1",
+      "to": "mx2"
+    },
+    {
+      "from": "s2",
+      "to": "mx2",
+      "toIndex": 1
+    },
+    {
+      "from": "mx2",
+      "to": "e2in"
+    },
+    {
+      "from": "e2in",
+      "to": "ex2"
+    },
+    {
+      "from": "ex2",
+      "to": "ext2"
+    },
+    {
+      "from": "ex2",
+      "to": "raf2",
+      "fromIndex": 1
+    },
+    {
+      "from": "ext1",
+      "to": "mx3"
+    },
+    {
+      "from": "ext2",
+      "to": "mx3",
+      "toIndex": 1
+    },
+    {
+      "from": "mx3",
+      "to": "comb"
+    }
+  ]
+}
