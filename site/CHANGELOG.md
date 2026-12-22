@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 81.** Versión de Online 0.81.6: casos 32 y 33 (Felder 4.4-1 y 4.4-2).
+
 **Portal · revisión 80.** Versión de Online 0.81.5: el caso 31 se abre correctamente.
 
 **Portal · revisión 79.** Versión de Online 0.81.4: conexiones del cristalizador.
@@ -172,6 +174,12 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.81.6 — 2026-12-22
+
+- **Caso 32.** Ejemplo 4.4-1 de Felder y Rousseau (3.ª ed., 2005): proceso de dos unidades y un punto de mezcla con corrientes de dos componentes. Los caudales y composiciones de las corrientes 1, 2 y 3 se obtienen por balances (60,0 kg/h con 0,233; 90,0 kg/h con 0,255; 60,0 kg/h con 0,0833 de A). El libro no nombra las sustancias: se usan agua (A) y etanol (B).
+- **Caso 33.** Ejemplo 4.4-2: extracción de acetona de una mezcla acetona–agua con MIBK en dos etapas, con base de 100 kg. Se modelan los dos extractores y el punto donde se juntan los extractos; la columna de destilación no se incluye porque, como muestra el propio ejemplo, sus productos son indeterminados con los datos del enunciado.
+- Solo sitio: sin cambios en el gateway.
 
 ## 0.81.5 — 2026-12-22
 
