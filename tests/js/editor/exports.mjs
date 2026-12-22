@@ -145,3 +145,13 @@ test('La tabla Composición lista las fracciones por componente de cada fase, co
  assert.equal(api.tables(graph,result).at(-1).name,'Datos');
  assert.ok(api.unified(api.tables(graph,result)).some(r=>r[0]==='Composición'&&r[3]==='Fracción molar [mol/mol]'));
 });
+
+test('exportación suma las hojas de cristalización y de reparto del separador',()=>{
+ const crystallization={solute:'Potassium Nitrate',solvent:'Water',temperature_C:30,crystals_kg_s:0.006789,liquor_kg_s:0.020989,solute_in_kg_s:0.013386,solute_crystals_kg_s:0.006789,solute_liquor_kg_s:0.006597,yield_pct:50.7,feed_g_per_100g:93.01,liquor_g_per_100g:45.84,solubility_g_per_100g:45.84,feed_temperature_C:100,saturation_temperature_C:53.46,curve_error_pct:2.4,coefficients:{A:0.45,B:0.02,C:0.0002}};
+ const sheets=api.tables({title:'Cristalizador',nodes:[{id:'c',name:'CR-1'},{id:'s',name:'CS-1'}]},{streams:{},balances:[],equipment:{c:{crystallization},s:{separation:{Water:{percent_outlet1:0,in_kg_s:1,outlet1_kg_s:0,outlet2_kg_s:1}}}}});
+ const names=sheets.map(s=>s.name);
+ assert.equal(names.slice(-3).join('|'),'Cristalización|Reparto|Datos');
+ const row=sheets.find(s=>s.name==='Cristalización').rows[1];
+ assert.equal(row[0],'CR-1');assert.equal(row[14],53.46);assert.equal(sheets.find(s=>s.name==='Reparto').rows[1][5],0);
+ assert.equal(api.tables({title:'x',nodes:[]},{streams:{},balances:[]}).some(s=>s.name==='Cristalización'),false);
+});

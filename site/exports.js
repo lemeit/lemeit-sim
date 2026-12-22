@@ -69,7 +69,16 @@ const SimproxFiles=(()=>{
     for(const [compound,v] of Object.entries(ph.compounds||{}))composition.push([name(id),phaseNames[ph.name]||ph.name,ph===mixture?1:ph.fraction,compound,v.mass_fraction,v.mole_fraction]);
    }
   }
-  return [{name:'Corrientes',rows:streams},{name:'Balances',rows:balances},{name:'Componentes',rows:components},{name:'Composición',rows:composition},{name:'Datos',rows:[['Proyecto',graph.title],['Modelo',result.model],['Motor','DWSIM'],['Duración [s]',result.elapsed_s],['Exportado [UTC]',new Date().toISOString()],['Origen','Simulación calculada por DWSIM; no mediciones experimentales']]}];
+  // Equipos con resultados propios: cristalizador y reparto del separador de componentes.
+  const crystallization=[['Equipo','Soluto','Solvente','Temperatura de operación [°C]','Cristales [kg/s]','Aguas madres [kg/s]','Soluto en la alimentación [kg/s]','Soluto en los cristales [kg/s]','Soluto en las aguas madres [kg/s]','Soluto recuperado [%]','Alimentación [g/100 g solvente]','Aguas madres [g/100 g solvente]','Solubilidad a la temperatura de operación [g/100 g solvente]','Temperatura de la alimentación [°C]','Temperatura de saturación de la alimentación [°C]','Error del ajuste de la curva [%]','Coeficiente A [g/g]','Coeficiente B [g/g/K]','Coeficiente C [g/g/K²]']];
+  const separation=[['Equipo','Compuesto','Entrada [kg/s]','Salida 1 [kg/s]','Salida 2 [kg/s]','Porcentaje a la salida 1 [%]']];
+  for(const [id,unit] of Object.entries(result.equipment||{})){
+   const c=unit?.crystallization;
+   if(c)crystallization.push([name(id),c.solute,c.solvent,c.temperature_C,c.crystals_kg_s,c.liquor_kg_s,c.solute_in_kg_s,c.solute_crystals_kg_s,c.solute_liquor_kg_s,c.yield_pct,c.feed_g_per_100g,c.liquor_g_per_100g,c.solubility_g_per_100g,c.feed_temperature_C,c.saturation_temperature_C,c.curve_error_pct,c.coefficients?.A,c.coefficients?.B,c.coefficients?.C]);
+   for(const [compound,v] of Object.entries(unit?.separation||{}))separation.push([name(id),compound,v.in_kg_s,v.outlet1_kg_s,v.outlet2_kg_s,v.percent_outlet1]);
+  }
+  const extra=[...(crystallization.length>1?[{name:'Cristalización',rows:crystallization}]:[]),...(separation.length>1?[{name:'Reparto',rows:separation}]:[])];
+  return [{name:'Corrientes',rows:streams},{name:'Balances',rows:balances},{name:'Componentes',rows:components},{name:'Composición',rows:composition},...extra,{name:'Datos',rows:[['Proyecto',graph.title],['Modelo',result.model],['Motor','DWSIM'],['Duración [s]',result.elapsed_s],['Exportado [UTC]',new Date().toISOString()],['Origen','Simulación calculada por DWSIM; no mediciones experimentales']]}];
  }
  // Una tabla rectangular: cada valor conserva sección, registro, objeto y unidad en el campo.
  function unified(sheets){

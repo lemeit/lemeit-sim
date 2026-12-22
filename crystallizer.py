@@ -146,5 +146,6 @@ def summary(node, feed, crystals, liquor):
             'solute_in_kg_s': solute_in, 'solute_crystals_kg_s': solute_crystals, 'solute_liquor_kg_s': solute_liquor,
             'yield_pct': solute_crystals / solute_in * 100,
             'feed_g_per_100g': ratio * 100, 'liquor_g_per_100g': liquor_conc * 100, 'solubility_g_per_100g': saturated * 100,
+            'feed_temperature_C': (feed['temperature_K'] - 273.15) if feed.get('temperature_K') is not None else None,
             'saturation_temperature_C': saturation_temperature(node, ratio), 'curve_error_pct': fit['max_error_pct'],
             'coefficients': {'A': fit['A'], 'B': fit['B'], 'C': fit['C']}}

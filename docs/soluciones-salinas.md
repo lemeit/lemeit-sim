@@ -45,3 +45,7 @@ DWSIM 10.2.15 trae la operación **Crystallizer** y dwsim-mcp la expone (`dwsim_
 - Propiedades por nombre del XML: `Mode` como número (0 enfriamiento, 1 evaporativo, 2 antisolvente), `SoluteCompound`, `SolventCompound`, `OperatingT_K`, `Sol_A`, `Sol_B`, `Sol_C` (Csat en g/g de solvente = A + B(T − 298,15) + C(T − 298,15)²), `EvaporationFraction`.
 - Puertos: entrada 0 alimentación, entrada 1 antisolvente (opcional); salida 0 cristales, 1 aguas madres, 2 vapor. Sin puerto de energía; informa el calor.
 - Es un balance de masa con la curva de solubilidad que se le da: KNO3 al 40 % enfriado de 60 a 20 °C dio 0,2104 kg/s de cristales (52,6 %), igual que la cuenta a mano. Es coherente con NRTL; con el paquete de electrolitos las aguas madres se recalculan y quedan inconsistentes. El modo antisolvente ignora la temperatura de operación: conviene dejarlo afuera.
+
+### Verificación del cristalizador de SimProX (0.81.0)
+
+Con DWSIM 10.2.15 en Windows, 100 kg/h de KNO3 al 48,19 % a 100 °C enfriados a 30 °C con una curva de solubilidad cargada por puntos (0 a 100 °C) dieron 24,44 kg/h de cristales (sólido puro a 30 °C) y aguas madres de 45,84 g cada 100 g de agua, igual que la solubilidad a esa temperatura; los balances por componente cierran con residuo cero. La temperatura de saturación de la alimentación con el ajuste de segundo grado es 53,46 °C (por interpolación entre puntos, 53,1 °C). La energía que informa DWSIM para este equipo no incluye el calor de cristalización y se muestra como referencial.
