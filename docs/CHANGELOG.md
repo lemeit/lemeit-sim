@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 77.** Versión de Online 0.81.2: resultados del cristalizador.
+
 **Portal · revisión 76.** Versión de Online 0.81.1: botón Calcular naranja en Avanzado.
 
 **Portal · revisión 75.** Versión de Online 0.81.0: cristalizador.
@@ -164,6 +166,14 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.81.2 — 2026-12-22
+
+- **Tarjeta del cristalizador.** Se ordena en «Producto» (soluto, cristales, aguas madres, soluto recuperado) y «Saturación» (alimentación en g cada 100 g de solvente, temperatura de saturación, cuánto está la alimentación por encima de la saturación, aguas madres y solubilidad a la temperatura de operación) y muestra el error del ajuste de la curva.
+- **Rótulos.** El cambio de entalpía del cristalizador ya no se presenta como «equipo hipotético» (eso era del separador de componentes): se informa como referencial, porque DWSIM no incluye el calor de cristalización. En las corrientes con fase sólida, «Sólidos disueltos» pasa a «Fase sólida».
+- **CSV y Excel.** Hojas nuevas «Cristalización» (cristales, aguas madres, solutos, concentraciones, solubilidad, temperaturas de la alimentación y de saturación, error y coeficientes del ajuste) y «Reparto» (reparto por compuesto del separador de componentes). Solo aparecen si el proyecto tiene esos equipos.
+- **Gateway 0.81.2.** `server.py` informa además la temperatura de la alimentación del cristalizador: hay que actualizar los gateways de Windows y Debian y reconstruir la imagen de la nube. La versión mínima del gateway sube a 0.81.2.
+- **Verificación.** El cristalizador y el caso 30 se comprobaron con DWSIM 10.2.15 en Windows (y el caso 30 también en la nube).
 
 ## 0.81.1 — 2026-12-22
 

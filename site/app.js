@@ -870,7 +870,7 @@ function renderResults(){
   const reading=(label,value,kind='')=>`<div${kind?' class="'+kind+'"':''}><dt>${label}</dt><dd>${value}</dd></div>`;
   const mass=value=>shown('mass_flow',value,null,6);
   const residual=value=>shown('mass_flow',value,null,9);
-  const crystallizationTable=c=>c?`<details class="component-balances" open><summary>Cristalización</summary><dl>${reading('Soluto que cristaliza',esc(c.solute))}${reading('Cristales',mass(c.crystals_kg_s))}${reading('Aguas madres',mass(c.liquor_kg_s))}${reading('Soluto recuperado como cristales',fmt(c.yield_pct,resultDigits)+' %')}${reading('Alimentación',fmt(c.feed_g_per_100g,resultDigits)+' g / 100 g de solvente')}${reading('Temperatura de saturación de la alimentación',c.saturation_temperature_C==null?'fuera de la curva cargada':fmt(c.saturation_temperature_C,resultDigits)+' °C')}${reading('Aguas madres a '+fmt(c.temperature_C,resultDigits)+' °C',fmt(c.liquor_g_per_100g,resultDigits)+' g / 100 g de solvente (solubilidad '+fmt(c.solubility_g_per_100g,resultDigits)+')')}${reading('Error del ajuste de la curva',fmt(c.curve_error_pct,2)+' %')}</dl></details>`:'';
+  const crystallizationTable=c=>c?`<details class="component-balances" open><summary>Cristalización</summary><h4>Producto</h4><dl>${reading('Soluto que cristaliza',esc(c.solute))}${reading('Cristales',mass(c.crystals_kg_s))}${reading('Aguas madres',mass(c.liquor_kg_s))}${reading('Soluto recuperado como cristales',fmt(c.yield_pct,resultDigits)+' %')}</dl><h4>Saturación</h4><dl>${reading('Alimentación',fmt(c.feed_g_per_100g,resultDigits)+' g / 100 g de solvente')}${reading('Temperatura de saturación de la alimentación',c.saturation_temperature_C==null?'fuera de la curva cargada':fmt(c.saturation_temperature_C,resultDigits)+' °C')}${c.saturation_temperature_C!=null&&c.feed_temperature_C!=null?reading('Alimentación por encima de la saturación',fmt(c.feed_temperature_C-c.saturation_temperature_C,resultDigits)+' K'):''}${reading('Aguas madres a '+fmt(c.temperature_C,resultDigits)+' °C',fmt(c.liquor_g_per_100g,resultDigits)+' g / 100 g de solvente')}${reading('Solubilidad a '+fmt(c.temperature_C,resultDigits)+' °C',fmt(c.solubility_g_per_100g,resultDigits)+' g / 100 g de solvente')}</dl><p class="mini">Curva ajustada con un polinomio de segundo grado; error máximo ${fmt(c.curve_error_pct,2)} %.</p></details>`:'';
   const separationTable=sep=>sep?`<details class="component-balances" open><summary>Reparto por componente</summary><table class="mini-table"><thead><tr><th>Compuesto</th><th>Entra</th><th>Salida 1</th><th>Salida 2</th><th>% a la salida 1</th></tr></thead><tbody>${Object.entries(sep).map(([c,v])=>`<tr><td>${esc(c)}</td><td>${mass(v.in_kg_s)}</td><td>${mass(v.outlet1_kg_s)}</td><td>${mass(v.outlet2_kg_s)}</td><td>${Number(v.percent_outlet1).toLocaleString('es-AR',{maximumFractionDigits:4})} %</td></tr>`).join('')}</tbody></table></details>`:'';
   const precisePower=value=>Number.isFinite(value)?(value!==0&&Math.abs(value)<0.0005?value.toExponential(3).replace('e',' × 10^').replace(/\^([+-]?)0*(\d+)/,(_,sign,d)=>'^'+(sign==='-'?'-':'')+d).replace(/\^(-?\d+)/,(_,power)=>'<sup>'+power+'</sup>'):fmt(value,resultDigits))+' kW':'—';
   const streamCards=Object.entries(result.streams).map(([id,r])=>{
@@ -887,9 +887,10 @@ function renderResults(){
     ];
     const value=(key,number)=>Number.isFinite(number)?shown(key,number,null,resultDigits):'—';
     const solids=empty?null:SimEvaporator.solidsPct(graph,r);
+    const solidPhase=empty?null:r.phases?.find(p=>p.name==='Solid'&&p.fraction>1e-10);
     return `<details class="results-card stream-result">
       <summary><span>${esc(nodeById(id)?.name||r.name)}</span><strong>${value('mass_flow',r.mass_flow_kg_s)}</strong></summary>
-      <dl>${properties.map(([label,key,number])=>reading(label,value(key,number))).join('')}${solids===null?'':reading('Sólidos disueltos',fmt(solids,resultDigits)+' %','stream-solids')}</dl>
+      <dl>${properties.map(([label,key,number])=>reading(label,value(key,number))).join('')}${solidPhase?reading('Fase sólida',fmt(solidPhase.fraction*100,resultDigits)+' % (base molar)','stream-solids'):solids===null?'':reading('Sólidos disueltos',fmt(solids,resultDigits)+' %','stream-solids')}</dl>
     </details>`;
   }).join('');
   const energyCards=graph.nodes.filter(n=>n.type==='EnergyStream').map(n=>{
@@ -904,9 +905,9 @@ function renderResults(){
     const type=nodeById(b.id)?.type;
     const isHX=type==='HeatExchanger';
     const adiabatic=['Mixer','Splitter','Valve'].includes(type);
-    const hypothetical=type==='ComponentSeparator'||type==='Crystallizer';
+    const hypothetical=type==='ComponentSeparator';
     const hx=isHX?SimproxFiles.thermalExchange(graph,result,b.id):null;
-    const powerLabel=hypothetical?'Cambio de entalpía de la separación · equipo hipotético, no es un calor real':adiabatic?'Residuo de entalpía · Q̇ = 0 en el modelo':isHX?'Cambio neto de entalpía · no potencia intercambiada':b.reactive?'Calor del reactor (DWSIM)':b.energy_kind==='shaft'?'Trabajo de eje al fluido':'Calor neto al fluido';
+    const powerLabel=type==='Crystallizer'?'Cambio de entalpía informado por DWSIM · referencial, sin calor de cristalización':hypothetical?'Cambio de entalpía de la separación · equipo hipotético, no es un calor real':adiabatic?'Residuo de entalpía · Q̇ = 0 en el modelo':isHX?'Cambio neto de entalpía · no potencia intercambiada':b.reactive?'Calor del reactor (DWSIM)':b.energy_kind==='shaft'?'Trabajo de eje al fluido':'Calor neto al fluido';
     const compounds=Object.entries(b.components||{}).map(([name,v])=>`<div class="component-result">
       <h4>${esc(name)}</h4><dl>
       ${reading('Entrada',mass(v.in_kg_s))}
@@ -920,7 +921,7 @@ function renderResults(){
       <dl>${reading('Entrada másica',mass(b.mass_in))}
       ${reading('Salida másica',mass(b.mass_out))}
       ${reading('Residuo másico',residual(b.mass_residual))}
-      ${reading(powerLabel,isHX||adiabatic||hypothetical?precisePower(b.heat_to_fluid_kW):shown('power_kW',b.heat_to_fluid_kW))}
+      ${reading(powerLabel,isHX||adiabatic||hypothetical||type==='Crystallizer'?precisePower(b.heat_to_fluid_kW):shown('power_kW',b.heat_to_fluid_kW))}
       ${isHX?hx?reading('Potencia cedida por lado caliente',shown('power_kW',hx.ceded_kW))+reading('Potencia recibida por lado frío',shown('power_kW',hx.received_kW))+reading('Potencia intercambiada (aprox.)',shown('power_kW',hx.exchanged_kW),'thermal-transfer')+reading('Residuo de energía entre los dos lados',precisePower(hx.residual_kW),'energy-residual'):reading('Potencia entre los lados','Sin datos completos de las cuatro corrientes'):''}</dl>
       ${separationTable(result.equipment?.[b.id]?.separation)}
       ${crystallizationTable(result.equipment?.[b.id]?.crystallization)}

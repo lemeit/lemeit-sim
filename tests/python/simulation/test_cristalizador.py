@@ -27,7 +27,7 @@ def graph(**extra):
 
 def stream(solute, water):
     total = solute + water
-    return {'mass_flow_kg_s': total, 'phases': [{'name': 'Mixture', 'enthalpy_kJ_kg': 0.0,
+    return {'mass_flow_kg_s': total, 'temperature_K': 373.15, 'phases': [{'name': 'Mixture', 'enthalpy_kJ_kg': 0.0,
             'compounds': {'Water': {'mass_fraction': water / total if total else 0}, 'Potassium Nitrate': {'mass_fraction': solute / total if total else 0}}}]}
 
 
@@ -79,6 +79,7 @@ class CrystallizerContract(unittest.TestCase):
         self.assertAlmostEqual(data['crystals_kg_s'] * 3600, 24.5, delta=1.0)
         self.assertAlmostEqual(data['liquor_g_per_100g'], data['solubility_g_per_100g'], places=6)
         self.assertAlmostEqual(data['saturation_temperature_C'], 55, delta=2)
+        self.assertAlmostEqual(data['feed_temperature_C'], 100, places=6)
         self.assertAlmostEqual(result['balances'][0]['mass_residual'], 0, places=12)
 
 
