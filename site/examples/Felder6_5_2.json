@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "title": "31 · Felder 6.5-2 · cristalización de KNO3 por enfriamiento",
+  "compounds": [
+    "Water",
+    "Potassium Nitrate"
+  ],
+  "model": "NRTL",
+  "learning": "Felder y Rousseau, Principios elementales de los procesos químicos (3.ª ed., 2005), capítulo 6, ejemplo 6.5-2. Una solución acuosa con 60 % en masa de KNO3 a 80 °C se enfría a 40 °C en un cristalizador. Se piden la temperatura de saturación de la alimentación (74 °C según el libro) y el porcentaje del KNO3 que cristaliza (58,2 % según el libro). La curva de solubilidad se carga con puntos leídos de la figura 6.5-1; por eso los resultados difieren levemente de los del libro, que también lee la figura.",
+  "nodes": [
+    {
+      "id": "feed",
+      "type": "MaterialStream",
+      "name": "F1 · Solución de KNO3 al 60 % a 80 C (100 kg/h)",
+      "temperature_C": 80,
+      "pressure_kPa": 101.325,
+      "mass_flow": 0.0277777778,
+      "composition": {
+        "Water": 0.4,
+        "Potassium Nitrate": 0.6
+      },
+      "x": 60,
+      "y": 170
+    },
+    {
+      "id": "cr",
+      "type": "Crystallizer",
+      "name": "CR-1 · Cristalizador a 40 C",
+      "solute": "Potassium Nitrate",
+      "solvent": "Water",
+      "temperature_C": 40,
+      "solubility": [
+        {
+          "T_C": 30,
+          "g_per_100g": 46
+        },
+        {
+          "T_C": 40,
+          "g_per_100g": 63
+        },
+        {
+          "T_C": 50,
+          "g_per_100g": 85
+        },
+        {
+          "T_C": 60,
+          "g_per_100g": 110
+        },
+        {
+          "T_C": 70,
+          "g_per_100g": 138
+        },
+        {
+          "T_C": 80,
+          "g_per_100g": 170
+        }
+      ],
+      "x": 380,
+      "y": 140
+    },
+    {
+      "id": "crystals",
+      "type": "MaterialStream",
+      "name": "P1 · Cristales de KNO3",
+      "x": 700,
+      "y": 60
+    },
+    {
+      "id": "liquor",
+      "type": "MaterialStream",
+      "name": "P2 · Aguas madres a 40 C",
+      "x": 700,
+      "y": 270
+    }
+  ],
+  "edges": [
+    {
+      "from": "feed",
+      "to": "cr"
+    },
+    {
+      "from": "cr",
+      "to": "crystals",
+      "fromIndex": 0
+    },
+    {
+      "from": "cr",
+      "to": "liquor",
+      "fromIndex": 1
+    }
+  ]
+}
