@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 78.** Versión de Online 0.81.3: caso 31 (Felder 6.5-2) y símbolo del cristalizador de DWSIM.
+
 **Portal · revisión 77.** Versión de Online 0.81.2: resultados del cristalizador.
 
 **Portal · revisión 76.** Versión de Online 0.81.1: botón Calcular naranja en Avanzado.
@@ -166,6 +168,12 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.81.3 — 2026-12-22
+
+- **Caso 31.** Ejemplo 6.5-2 de Felder y Rousseau (3.ª ed., 2005): una solución de KNO₃ al 60 % en masa a 80 °C se enfría a 40 °C en un cristalizador. Se pide la temperatura de saturación de la alimentación (74 °C según el libro) y el porcentaje de KNO₃ que cristaliza (58,2 % según el libro). La curva de solubilidad se carga con puntos leídos de la figura 6.5-1, por lo que los resultados de SimProX difieren levemente de los del libro (que también lee la figura).
+- **Símbolo del cristalizador.** Pasa a dibujarse con el diseño de DWSIM (tanque de fondo cónico, motor y agitador arriba, tubo de aspiración y cristales), con la atribución GPL de `site/dwsim-symbols.js`.
+- Solo sitio: sin cambios en el gateway.
 
 ## 0.81.2 — 2026-12-22
 
