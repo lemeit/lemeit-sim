@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 76.** Versión de Online 0.81.1: botón Calcular naranja en Avanzado.
+
 **Portal · revisión 75.** Versión de Online 0.81.0: cristalizador.
 
 **Portal · revisión 74.** Versión de Online 0.80.5: el caso 30 se abre sin corrientes cruzadas.
@@ -162,6 +164,10 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.81.1 — 2026-12-22
+
+- **Botón Calcular.** En Avanzado el botón era gris y solo se ponía naranja al pasar el mouse; ahora es naranja cuando no hay un cálculo vigente, como en Simple. Los estados verde (cálculo válido), ámbar (calculando) y rojo (falló) no cambian. Solo sitio: sin cambios en el gateway.
 
 ## 0.81.0 — 2026-12-21
 

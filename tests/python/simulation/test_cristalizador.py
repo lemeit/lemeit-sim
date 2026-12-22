@@ -4,23 +4,23 @@ import unittest
 from crystallizer import CrystallizerError, csat, fit_curve, points, properties, saturation_temperature
 from server import InputError, ports, simulate, validate_graph
 
-CATALOG = {'compounds': ['Water', 'Potassium nitrate'], 'models': ['NRTL'], 'engine': 'DWSIM 10.2.15'}
+CATALOG = {'compounds': ['Water', 'Potassium Nitrate'], 'models': ['NRTL'], 'engine': 'DWSIM 10.2.15'}
 DATA = [(0, 13.3), (10, 20.9), (20, 31.6), (30, 45.8), (40, 63.9), (50, 85.5), (60, 110), (70, 138), (80, 169), (90, 202), (100, 246)]
 KNO3 = 0.4819  # fracción másica de la alimentación a 100 °C
 TOTAL = 100 / 3600  # kg/s
 
 
 def node(**extra):
-    data = {'id': 'cr', 'type': 'Crystallizer', 'name': 'CR-1 · Cristalizador', 'solute': 'Potassium nitrate', 'solvent': 'Water', 'temperature_C': 30,
+    data = {'id': 'cr', 'type': 'Crystallizer', 'name': 'CR-1 · Cristalizador', 'solute': 'Potassium Nitrate', 'solvent': 'Water', 'temperature_C': 30,
             'solubility': [{'T_C': t, 'g_per_100g': s} for t, s in DATA]}
     data.update(extra)
     return data
 
 
 def graph(**extra):
-    return {'compounds': ['Water', 'Potassium nitrate'], 'model': 'NRTL', 'nodes': [
+    return {'compounds': ['Water', 'Potassium Nitrate'], 'model': 'NRTL', 'nodes': [
         {'id': 'feed', 'type': 'MaterialStream', 'name': 'F1', 'temperature_C': 100, 'pressure_kPa': 101.325, 'mass_flow': TOTAL,
-         'composition': {'Water': 1 - KNO3, 'Potassium nitrate': KNO3}},
+         'composition': {'Water': 1 - KNO3, 'Potassium Nitrate': KNO3}},
         node(**extra), {'id': 'crystals', 'type': 'MaterialStream', 'name': 'P1 · Cristales'}, {'id': 'liquor', 'type': 'MaterialStream', 'name': 'P2 · Aguas madres'}],
         'edges': [{'from': 'feed', 'to': 'cr'}, {'from': 'cr', 'to': 'crystals', 'fromIndex': 0}, {'from': 'cr', 'to': 'liquor', 'fromIndex': 1}]}
 
@@ -28,7 +28,7 @@ def graph(**extra):
 def stream(solute, water):
     total = solute + water
     return {'mass_flow_kg_s': total, 'phases': [{'name': 'Mixture', 'enthalpy_kJ_kg': 0.0,
-            'compounds': {'Water': {'mass_fraction': water / total if total else 0}, 'Potassium nitrate': {'mass_fraction': solute / total if total else 0}}}]}
+            'compounds': {'Water': {'mass_fraction': water / total if total else 0}, 'Potassium Nitrate': {'mass_fraction': solute / total if total else 0}}}]}
 
 
 class Stub:
@@ -63,7 +63,7 @@ class CrystallizerContract(unittest.TestCase):
 
     def test_properties_for_dwsim(self):
         p = properties(node())
-        self.assertEqual((p['Mode'], p['SoluteCompound'], p['SolventCompound']), (0, 'Potassium nitrate', 'Water'))
+        self.assertEqual((p['Mode'], p['SoluteCompound'], p['SolventCompound']), (0, 'Potassium Nitrate', 'Water'))
         self.assertAlmostEqual(p['OperatingT_K'], 303.15)
 
     def test_validation(self):
