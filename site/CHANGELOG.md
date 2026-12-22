@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 88.** Versión de Online 0.82.6: Felder 4.5-2 con equipos reales y la torta como dos productos.
+
 **Portal · revisión 87.** Versión de Online 0.82.5: Felder 4.5-2 vuelve a la versión con separadores de componentes.
 
 **Portal · revisión 86.** Versión de Online 0.82.4: Felder 4.5-2 con equipos reales.
@@ -186,6 +188,11 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.82.6 — 2026-12-22
+
+- **Felder 4.5-2 con Evaporador y Cristalizador reales, sin Mezclador en la torta.** El ejemplo usa Evaporador (concentra hasta 49,4 %), Cristalizador (curva de solubilidad aproximada de la literatura, 2,5 °C), Divisor y Mezclador de entrada del reciclo. La torta del libro se lee como la suma de dos productos, P1 (cristales) y P2 (solución retenida), porque el Mezclador de cristales con solución falló en DWSIM (0.82.4). La prueba con DWSIM queda pendiente en ambos motores.
+- Solo sitio: sin cambios en el gateway.
 
 ## 0.82.5 — 2026-12-22
 
