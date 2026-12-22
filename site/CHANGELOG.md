@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 82.** Versión de Online 0.82.0: reciclo general y caso 34 (Felder 4.5-1).
+
 **Portal · revisión 81.** Versión de Online 0.81.6: casos 32 y 33 (Felder 4.4-1 y 4.4-2).
 
 **Portal · revisión 80.** Versión de Online 0.81.5: el caso 31 se abre correctamente.
@@ -174,6 +176,13 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.82.0 — 2026-12-22
+
+- **Reciclo general.** SimProX resuelve lazos de reciclo con cualquier equipo de materia dentro del lazo, mezclas de varios componentes y más de una corriente de reciclo. Corta el lazo con una alimentación virtual, calcula con el motor el proceso abierto y acelera la iteración con el método de Anderson (residuo relativo de caudales ≤ 1e-6, hasta 15 iteraciones). El reciclo simple de agua (ejemplos 17 a 19) conserva su resolución. Límites: sin reactores y sin bloques de ajuste dentro del proceso. Ver `docs/reciclo-general.md`.
+- **Caso 34.** Ejemplo 4.5-1 de Felder y Rousseau (3.ª ed., 2005), parte de balances de materia: acondicionador de aire con reciclo (102,4 mol de aire fresco, 2,4 mol de agua condensada y 290 mol de aire reciclado por cada 100 mol entregados).
+- **Gateway 0.82.0.** Cambian `recycle.py` y `server.py` (el servidor acepta lazos y los resuelve con el reciclo general; informa `general_material_recycle`): hay que actualizar los gateways de Windows y Debian y reconstruir la imagen de la nube (`docs/motor-nube-respaldo.md`). La versión mínima del gateway sube a 0.82.0.
+- Pendiente: verificar el caso 34 con los motores reales de Windows y de la nube.
 
 ## 0.81.6 — 2026-12-22
 
