@@ -2144,6 +2144,13 @@
    "resumen": "Reciclo general. SimProX resuelve lazos de reciclo con cualquier equipo de materia dentro del lazo, mezclas de varios componentes y más de una…"
   },
   {
+   "id": "0.82.1",
+   "rama": "online",
+   "fecha": "2026-12-22",
+   "padre": "0.82.0",
+   "resumen": "Caso 35. Ejemplo 4.5-2 de Felder y Rousseau (3.ª ed., 2005): recuperación de cromato de potasio con evaporador, cristalizador con filtro y reciclo…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",

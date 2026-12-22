@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 83.** Versión de Online 0.82.1: caso 35 (Felder 4.5-2).
+
 **Portal · revisión 82.** Versión de Online 0.82.0: reciclo general y caso 34 (Felder 4.5-1).
 
 **Portal · revisión 81.** Versión de Online 0.81.6: casos 32 y 33 (Felder 4.4-1 y 4.4-2).
@@ -176,6 +178,11 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.82.1 — 2026-12-22
+
+- **Caso 35.** Ejemplo 4.5-2 de Felder y Rousseau (3.ª ed., 2005): recuperación de cromato de potasio con evaporador, cristalizador con filtro y reciclo del filtrado (base 4500 kg/h: unos 2950 kg/h de agua evaporada, 1470 kg/h de cristales y relación de reciclo 1,26; sin reciclo, 622 kg/h de cristales). Se modela con Separadores de componentes porque las composiciones del enunciado (49,4 % y 36,4 % de K₂CrO₄) no se pueden representar con una curva de solubilidad real; la guía lo explica.
+- Solo sitio: usa el reciclo general de 0.82.0, sin cambios en el gateway.
 
 ## 0.82.0 — 2026-12-22
 

@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "title": "35 · Felder 4.5-2 · evaporación y cristalización con reciclo",
+  "compounds": [
+    "Water",
+    "Potassium Chromate"
+  ],
+  "model": "NRTL",
+  "learning": "Felder y Rousseau, Principios elementales de los procesos químicos (3.ª ed., 2005), capítulo 4, ejemplo 4.5-2. Proceso para recuperar cromato de potasio cristalino de una solución acuosa: la alimentación fresca se junta con el filtrado reciclado, se concentra en un evaporador hasta 49,4 % de K2CrO4 y pasa a un cristalizador con filtro, de donde sale una torta (95 % de cristales y 5 % de solución con 36,4 % de K2CrO4) y el filtrado que se recicla. Con base de 4500 kg/h de alimentación fresca se calculan la evaporación, la producción de cristales y la relación de reciclo. El evaporador y el cristalizador con filtro se representan con Separadores de componentes cuyos repartos resultan de los balances del libro; el enunciado no da temperaturas ni presiones (SimProX supone 25 °C y 101,325 kPa).",
+  "nodes": [
+    {
+      "id": "fresh",
+      "type": "MaterialStream",
+      "name": "F1 · Solución fresca (4500 kg/h)",
+      "x": 60,
+      "y": 200,
+      "mass_flow": 1.25,
+      "composition": {
+        "Water": 0.6666666666666666,
+        "Potassium Chromate": 0.3333333333333333
+      },
+      "temperature_C": 25,
+      "pressure_kPa": 101.325
+    },
+    {
+      "id": "m1",
+      "type": "Mixer",
+      "name": "M-1 · Mezcla de fresca y reciclo",
+      "x": 290,
+      "y": 220
+    },
+    {
+      "id": "c1",
+      "type": "MaterialStream",
+      "name": "C1 · Alimentación al evaporador",
+      "x": 470,
+      "y": 230
+    },
+    {
+      "id": "ev",
+      "type": "ComponentSeparator",
+      "name": "EV-1 · Evaporador",
+      "x": 670,
+      "y": 200,
+      "to_outlet1": {
+        "Water": 44.747446,
+        "Potassium Chromate": 0.0
+      }
+    },
+    {
+      "id": "vap",
+      "type": "MaterialStream",
+      "name": "W · Agua evaporada",
+      "x": 920,
+      "y": 60
+    },
+    {
+      "id": "c3",
+      "type": "MaterialStream",
+      "name": "C3 · Alimentación al cristalizador",
+      "x": 920,
+      "y": 300
+    },
+    {
+      "id": "cf",
+      "type": "ComponentSeparator",
+      "name": "CF-1 · Cristalizador y filtro",
+      "x": 1120,
+      "y": 270,
+      "to_outlet1": {
+        "Water": 1.352195,
+        "Potassium Chromate": 42.169724
+      }
+    },
+    {
+      "id": "cake",
+      "type": "MaterialStream",
+      "name": "P1 · Torta de filtro",
+      "x": 1370,
+      "y": 150
+    },
+    {
+      "id": "recycle",
+      "type": "MaterialStream",
+      "name": "R1 · Filtrado reciclado",
+      "x": 1000,
+      "y": 500,
+      "routeAxis": "y",
+      "routeY": 502
+    }
+  ],
+  "edges": [
+    {
+      "from": "fresh",
+      "to": "m1"
+    },
+    {
+      "from": "m1",
+      "to": "c1"
+    },
+    {
+      "from": "c1",
+      "to": "ev"
+    },
+    {
+      "from": "ev",
+      "to": "vap"
+    },
+    {
+      "from": "ev",
+      "to": "c3",
+      "fromIndex": 1
+    },
+    {
+      "from": "c3",
+      "to": "cf"
+    },
+    {
+      "from": "cf",
+      "to": "cake"
+    },
+    {
+      "from": "cf",
+      "to": "recycle",
+      "fromIndex": 1
+    },
+    {
+      "from": "recycle",
+      "to": "m1",
+      "toIndex": 1
+    }
+  ]
+}
