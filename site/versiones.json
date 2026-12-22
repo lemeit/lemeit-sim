@@ -2172,6 +2172,13 @@
    "resumen": "Felder 4.5-2 con equipos. El ejemplo reemplaza los dos Separadores de componentes por un Evaporador (concentra hasta 49,4 %, agua evaporada como…"
   },
   {
+   "id": "0.82.5",
+   "rama": "online",
+   "fecha": "2026-12-22",
+   "padre": "0.82.4",
+   "resumen": "Felder 4.5-2 restituido. La versión 0.82.4 con Evaporador, Cristalizador, Divisor y Mezclador falló en DWSIM (Windows): el Mezclador que junta…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
