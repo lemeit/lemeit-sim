@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 79.** Versión de Online 0.81.4: conexiones del cristalizador.
+
 **Portal · revisión 78.** Versión de Online 0.81.3: caso 31 (Felder 6.5-2) y símbolo del cristalizador de DWSIM.
 
 **Portal · revisión 77.** Versión de Online 0.81.2: resultados del cristalizador.
@@ -168,6 +170,10 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.81.4 — 2026-12-22
+
+- **Cristalizador.** El símbolo tenía el cuerpo más angosto que la caja del equipo y los puntos de conexión quedaban separados del dibujo, de modo que las corrientes parecían no conectarse. Ahora tiene boquillas hasta el borde: entrada a la izquierda, salida 1 (cristales) por el cono y salida 2 (aguas madres) arriba a la derecha. El caso 31 se reacomodó. Solo sitio: sin cambios en el gateway.
 
 ## 0.81.3 — 2026-12-22
 

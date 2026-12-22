@@ -223,7 +223,7 @@ const equipmentPorts = {
   Mixer: [[0,.2],[0,.5],[0,.8],[1,.5]],
   Splitter: [[0,.5],[1,.2],[1,.8]],
   ComponentSeparator: [[0,.5],[1,.2],[1,.8]],
-  Crystallizer: [[0,.5],[1,.2],[1,.8]],
+  Crystallizer: [[0,.5],[1,.85],[1,.35]],
   Separator: [[.25,.2],[.5,0,'up'],[.75,5/7]],
   Tank: [[.1,.5],[.9,.5]], // paredes del símbolo SVG (10% y 90%)
   Evaporator: [[.15,.62],[.5,0,'up'],[.85,.82]], // alimentación a la calandria, vapor arriba, concentrado por la pared baja

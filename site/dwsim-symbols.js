@@ -47,7 +47,7 @@ const DwsimSymbols = (() => {
     Separator: path('M25 20 A25 20 0 0 1 75 20 V80 A25 20 0 0 1 25 80 Z') +
       line('M25 20 H75 M25 80 H75'),
     // Cristalizador de DWSIM: recipiente con fondo cónico, motor y agitador arriba, tubo de aspiración y cristales (DWSIM 10, Crystallizer.DrawIcon).
-    Crystallizer: rect(20, 23.4, 60, 54.7) + oval(50, 23.4, 30, 5.4) + path('M20 78.06 L50 95 L80 78.06 Z') +
+    Crystallizer: line('M0 50 H20 M32.3 85 H100 M80 35 H100') + rect(20, 23.4, 60, 54.7) + oval(50, 23.4, 30, 5.4) + path('M20 78.06 L50 95 L80 78.06 Z') +
       rect(42, 2, 16, 13, 2) + line('M43.5 4.6 H56.5 M43.5 7.2 H56.5 M43.5 9.8 H56.5 M43.5 12.4 H56.5') +
       line('M50 18 V62') + rect(39, 31.1, 22, 3.1, 1.5) + rect(39, 45.8, 22, 3.1, 1.5) + line('M44.5 32 V33.3 M50 32 V33.3 M55.5 32 V33.3 M44.5 46.7 V48 M50 46.7 V48 M55.5 46.7 V48') +
       line('M38 28 H62 V70 H38 Z') + line('M27.5 75 H32.5 M30 72.5 V77.5 M49.5 82 H54.5 M52 79.5 V84.5 M67.5 72 H72.5 M70 69.5 V74.5 M39.5 60 H44.5 M42 57.5 V62.5 M59.5 50 H64.5 M62 47.5 V52.5'),
