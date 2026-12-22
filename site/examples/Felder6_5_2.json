@@ -63,14 +63,14 @@
       "type": "MaterialStream",
       "name": "P1 · Cristales de KNO3",
       "x": 700,
-      "y": 60
+      "y": 250
     },
     {
       "id": "liquor",
       "type": "MaterialStream",
       "name": "P2 · Aguas madres a 40 C",
       "x": 700,
-      "y": 270
+      "y": 60
     }
   ],
   "edges": [
