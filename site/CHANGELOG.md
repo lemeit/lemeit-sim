@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 84.** Versión de Online 0.82.2: los problemas de Felder se listan aparte, con la numeración del libro.
+
 **Portal · revisión 83.** Versión de Online 0.82.1: caso 35 (Felder 4.5-2).
 
 **Portal · revisión 82.** Versión de Online 0.82.0: reciclo general y caso 34 (Felder 4.5-1).
@@ -178,6 +180,11 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.82.2 — 2026-12-22
+
+- **Problemas de Felder aparte.** Los seis problemas de Felder y Rousseau (antes casos 30 a 35) se listan separados de la lista general, con la numeración del libro y en su orden (4.4-1, 4.4-2, 4.5-1, 4.5-2, 4.7, 6.5-2), sin número correlativo: en el menú Ejemplos, la biblioteca completa (con su encabezado), la guía de ejercicios (con su grupo en el índice) y el selector. La lista general queda de 01 a 29. Los títulos de los proyectos se llaman, por ejemplo, «Felder 4.4-1 · proceso de dos unidades».
+- Solo sitio: sin cambios en el gateway.
 
 ## 0.82.1 — 2026-12-22
 

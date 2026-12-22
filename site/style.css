@@ -1702,6 +1702,9 @@ footer #session-banner #session-role{font:600 10px/1.4 var(--spx-font-sans);colo
 .example-entry{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--spx-border)}
 .example-entry[hidden],#examples-empty[hidden]{display:none}
 .example-number{font:13px var(--spx-font-mono);color:var(--spx-accent);flex:none;width:25px}
+.example-number.example-book{width:38px}
+.examples-group-title{margin:18px 0 0;padding-top:12px;border-top:2px solid var(--spx-border);font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--spx-muted,inherit)}
+.examples-group-title[hidden]{display:none}
 .example-description{flex:1;min-width:0}
 .sim-shell #examples-dialog .example-description h3{font-size:12px;margin:0 0 3px;font-weight:600}
 .sim-shell #examples-dialog .example-description p{font-size:11px;line-height:1.4;color:var(--spx-text-dim);margin:0}
