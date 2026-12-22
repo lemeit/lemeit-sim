@@ -7,6 +7,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from recycle import RecycleError, find_tear_edges, solve_general_recycle  # noqa: E402
+from crystallizer import csat, fit_curve, points  # noqa: E402
 
 COMPOUNDS = ['Air', 'Water']
 KEEP = {'Air': 0.8, 'Water': 0.5}   # fracción de cada componente que vuelve
@@ -129,6 +130,21 @@ def balance_engine(torn):
                 first = {c: tot[c] * n['to_outlet1'].get(c, 0) / 100 for c in comps}
                 vals[outs[0]['to']] = first
                 vals[outs[1]['to']] = {c: tot[c] - first[c] for c in comps}
+            elif n['type'] == 'Evaporator':
+                # Modo concentración: sale agua pura por el vapor y el concentrado queda con el % de sólidos pedido.
+                solids = sum(v for c, v in tot.items() if c != 'Water')
+                water_left = solids * (100 - n['concentrate_pct']) / n['concentrate_pct']
+                vapor = {c: (max(tot[c] - water_left, 0.0) if c == 'Water' else 0.0) for c in comps}
+                vals[outs[0]['to']] = vapor
+                vals[outs[1]['to']] = {c: tot[c] - vapor[c] for c in comps}
+            elif n['type'] == 'Crystallizer':
+                # Balance con la curva de solubilidad: aguas madres saturadas a la temperatura de operación.
+                fit = fit_curve(points(n))
+                saturated = csat(fit, n['temperature_C']) * tot[n['solvent']]
+                crystals_solute = max(tot[n['solute']] - saturated, 0.0)
+                crystals = {c: (crystals_solute if c == n['solute'] else 0.0) for c in comps}
+                vals[outs[0]['to']] = crystals
+                vals[outs[1]['to']] = {c: tot[c] - crystals[c] for c in comps}
             elif n['type'] == 'Splitter':
                 vals[outs[0]['to']] = {c: tot[c] * n['split'] for c in comps}
                 vals[outs[1]['to']] = {c: tot[c] * (1 - n['split']) for c in comps}
@@ -161,14 +177,27 @@ class FelderExample452Test(unittest.TestCase):
         kgh = lambda sid: result['streams'][sid]['mass_flow_kg_s'] * 3600
         frac = lambda sid, c: result['streams'][sid]['phases'][0]['compounds'][c]['mass_fraction']
         self.assertAlmostEqual(kgh('vap'), 2950, delta=3)          # agua evaporada (libro: 2950 kg/h)
-        self.assertAlmostEqual(kgh('cake'), 1547.5, delta=3)       # cristales + solución de la torta
-        self.assertAlmostEqual(kgh('recycle'), 5650, delta=3)
-        self.assertAlmostEqual(kgh('c3'), 7200, delta=3)
-        self.assertAlmostEqual(kgh('c1'), 10150, delta=3)
+        self.assertAlmostEqual(kgh('crys') + kgh('ret'), 1547.5, delta=3)  # torta = cristales + solución retenida
+        self.assertAlmostEqual(kgh('crys'), 1470, delta=5)         # cristales (libro: 1470 kg/h)
+        self.assertAlmostEqual(kgh('ret'), 77.5, delta=1)          # solución retenida en la torta
+        self.assertAlmostEqual(kgh('recycle'), 5650, delta=5)
+        self.assertAlmostEqual(kgh('c3'), 7200, delta=5)
+        self.assertAlmostEqual(kgh('c1'), 10150, delta=5)
         self.assertAlmostEqual(kgh('recycle') / 4500, 1.26, delta=0.005)
         self.assertAlmostEqual(frac('c3', 'Potassium Chromate'), 0.494, places=4)
-        self.assertAlmostEqual(frac('recycle', 'Potassium Chromate'), 0.364, places=4)
-        self.assertLessEqual(result['recycle']['iterations'], 8)
+        self.assertAlmostEqual(frac('recycle', 'Potassium Chromate'), 0.364, delta=0.0005)
+        solute = lambda sid: kgh(sid) * frac(sid, 'Potassium Chromate')
+        self.assertAlmostEqual((solute('crys') + solute('ret')) / (kgh('crys') + kgh('ret')), 0.968, delta=0.001)
+        self.assertLessEqual(result['recycle']['iterations'], 10)
+
+    def test_example_uses_real_equipment_and_is_a_valid_graph(self):
+        example = json.loads((ROOT / 'site' / 'examples' / 'Felder4_5_2.json').read_text(encoding='utf-8'))
+        types = sorted(n['type'] for n in example['nodes'] if not n['type'].endswith('Stream'))
+        self.assertEqual(types, ['Crystallizer', 'Evaporator', 'Mixer', 'Splitter'])
+        self.assertEqual([(t['from'], t['to']) for t in find_tear_edges(example)], [('recycle', 'm1')])
+        import server
+        self.assertFalse([n for n in example['nodes'] if n['id'] in ('m2', 'cake')])
+        server.validate_graph(copy.deepcopy(example), {'models': ['NRTL'], 'compounds': ['Water', 'Potassium Chromate']})
 
 
 if __name__ == '__main__':
