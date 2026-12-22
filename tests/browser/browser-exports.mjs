@@ -68,17 +68,17 @@ test('Guía: índice completo y navegación fija en pantallas anchas y angostas'
     await guide.locator('#guide-next').click();
     assert.match(await guide.locator('#guide-current').textContent(),/^29 ·/);
     await guide.locator('#guide-next').click();
-    assert.match(await guide.locator('#guide-current').textContent(),/^30 ·/);
+    assert.match(await guide.locator('#guide-current').textContent(),/^Felder 4.4-1 ·/);
     await guide.locator('#guide-next').click();
-    assert.match(await guide.locator('#guide-current').textContent(),/^31 ·/);
+    assert.match(await guide.locator('#guide-current').textContent(),/^Felder 4.4-2 ·/);
     await guide.locator('#guide-next').click();
-    assert.match(await guide.locator('#guide-current').textContent(),/^32 ·/);
+    assert.match(await guide.locator('#guide-current').textContent(),/^Felder 4.5-1 ·/);
     await guide.locator('#guide-next').click();
-    assert.match(await guide.locator('#guide-current').textContent(),/^33 ·/);
+    assert.match(await guide.locator('#guide-current').textContent(),/^Felder 4.5-2 ·/);
     await guide.locator('#guide-next').click();
-    assert.match(await guide.locator('#guide-current').textContent(),/^34 ·/);
+    assert.match(await guide.locator('#guide-current').textContent(),/^Felder 4.7 ·/);
     await guide.locator('#guide-next').click();
-    assert.match(await guide.locator('#guide-current').textContent(),/^35 ·/);
+    assert.match(await guide.locator('#guide-current').textContent(),/^Felder 6.5-2 ·/);
     assert.equal(await guide.locator('#guide-next').getAttribute('aria-disabled'),'true');
     assert.ok(await reader.evaluate(node=>node.scrollTop>0));
     assert.deepEqual(await pager.boundingBox(),before);
@@ -1621,7 +1621,10 @@ test('Vista Simple mantiene la corrida, el zoom y la etapa al pasar a Completa',
   const numeric=page.getByText('Por número',{exact:true});
   await numeric.click();
   const numbers=await numeric.locator('..').locator('button').allTextContents();
-  assert.deepEqual(numbers.map(label=>Number(label.split(' · ')[0])),Array.from({length:35},(_,i)=>i+1));
+  assert.deepEqual(numbers.map(label=>Number(label.split(' · ')[0])),Array.from({length:29},(_,i)=>i+1));
+  const felder=page.locator('#examples-quick-menu summary',{hasText:'Problemas de Felder'});
+  await felder.click();
+  assert.deepEqual((await felder.locator('..').locator('button').allTextContents()).map(label=>label.split(' · ')[0]),['Felder 4.4-1','Felder 4.4-2','Felder 4.5-1','Felder 4.5-2','Felder 4.7','Felder 6.5-2']);
   await page.locator('#examples-menu > summary').click();
   assert.equal(await page.locator('.app-header .command-bar').count(),1);
   assert.match(await page.locator('#simple-add').evaluate(el=>getComputedStyle(el).fontFamily),/BlinkMacSystemFont/);
@@ -2088,7 +2091,7 @@ test('Simple 0.78.0: ejemplos de Avanzado ocultos y aviso con «Pasar a Avanzado
   const page=await browserPage(t,result,undefined,'simple');
   await page.locator('#examples-menu > summary').click();
   const shown=await page.locator('#examples-quick-menu details').first().locator('button').evaluateAll(items=>items.map(item=>getComputedStyle(item).display!=='none'?item.textContent.slice(0,2):null).filter(Boolean));
-  assert.deepEqual(shown,['01','02','03','04','05','06','09','11','12','14','15','17','18','19','21','28','29','30','31','32','33','34','35']);
+  assert.deepEqual(shown,['01','02','03','04','05','06','09','11','12','14','15','17','18','19','21','28','29']);
   await page.locator('#examples-menu > summary').click();
   await page.evaluate(()=>document.querySelector('#examples-dialog [data-example="HeatExchangerWater"]').click());
   await page.locator('#calculate-button:not([disabled])').waitFor();
@@ -2098,7 +2101,7 @@ test('Simple 0.78.0: ejemplos de Avanzado ocultos y aviso con «Pasar a Avanzado
   await page.locator('#notice .notice-advanced').click();
   assert.equal(await page.evaluate(()=>document.body.dataset.workspaceView),'complete');
   await page.locator('#examples-menu > summary').click();
-  assert.equal(await page.locator('#examples-quick-menu details').first().locator('button').evaluateAll(items=>items.filter(item=>getComputedStyle(item).display!=='none').length),35,'en Avanzado vuelven todos los ejemplos');
+  assert.equal(await page.locator('#examples-quick-menu details').first().locator('button').evaluateAll(items=>items.filter(item=>getComputedStyle(item).display!=='none').length),29,'en Avanzado vuelven todos los ejemplos');
 });
 
 test('Separador de componentes: ficha con un porcentaje por compuesto y ejemplo 30 cargado',async t=>{
