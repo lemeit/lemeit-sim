@@ -2457,7 +2457,7 @@ body:not([data-session-role=admin]) [data-technical]{display:none!important}#cha
 
 /* Estado completo del comando, no solo la lámpara. */
 .command-bar #calculate-button.primary-calculate[data-state="valid"],.command-bar #calculate-button.primary-calculate[data-state="valid"]:hover:not(:disabled){background:#237344;border-color:#237344;color:#fff}
-.command-bar #calculate-button.primary-calculate[data-state="none"],.command-bar #calculate-button.primary-calculate[data-state="stale"]{background:var(--spx-surface-2);border-color:var(--spx-border);color:var(--spx-text)}
+/* 0.81.1: sin cálculo vigente el botón es naranja en Avanzado, igual que en Simple. */
 .command-bar #calculate-button.primary-calculate[data-state="calculating"]{background:#9a681b;border-color:#9a681b;color:#fff}
 .command-bar #calculate-button.primary-calculate[data-state="failed"]{background:#b52f3c;border-color:#b52f3c;color:#fff}
 /* Gráficas: panel no modal integrado al acoplamiento existente. */
