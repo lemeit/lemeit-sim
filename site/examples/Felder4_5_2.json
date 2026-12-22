@@ -6,7 +6,7 @@
     "Potassium Chromate"
   ],
   "model": "NRTL",
-  "learning": "Felder y Rousseau, Principios elementales de los procesos químicos (3.ª ed., 2005), capítulo 4, ejemplo 4.5-2. Proceso para recuperar cromato de potasio cristalino de una solución acuosa: la alimentación fresca se junta con el filtrado reciclado, se concentra en un evaporador hasta 49,4 % de K2CrO4 y pasa a un cristalizador con filtro, de donde sale una torta (95 % de cristales y 5 % de solución con 36,4 % de K2CrO4) y el filtrado que se recicla. Con base de 4500 kg/h de alimentación fresca se calculan la evaporación, la producción de cristales y la relación de reciclo. El evaporador y el cristalizador con filtro se representan con Separadores de componentes cuyos repartos resultan de los balances del libro; el enunciado no da temperaturas ni presiones (SimProX supone 25 °C y 101,325 kPa).",
+  "learning": "Felder y Rousseau, Principios elementales de los procesos químicos (3.ª ed., 2005), capítulo 4, ejemplo 4.5-2. Proceso para recuperar cromato de potasio cristalino de una solución acuosa: la alimentación fresca se junta con el filtrado reciclado, se concentra en un evaporador hasta 49,4 % de K2CrO4 y pasa a un cristalizador con filtro, de donde sale una torta (95 % de cristales y 5 % de solución con 36,4 % de K2CrO4) y el filtrado que se recicla. Con base de 4500 kg/h de alimentación fresca se calculan la evaporación, la producción de cristales y la relación de reciclo. Modelo con equipos de SimProX: el Evaporador concentra hasta 49,4 %; el Cristalizador produce cristales y aguas madres saturadas (36,4 %); SimProX no tiene un equipo Filtro, así que la torta se arma con un Divisor, que deja en la torta la fracción de aguas madres que queda retenida (1,35 %, resulta de los balances del libro), y un Mezclador, que la junta con los cristales. El enunciado no da la temperatura del cristalizador ni su curva de solubilidad: se tomó la curva aproximada de la literatura (56,3 / 60,0 / 63,7 g de K2CrO4 cada 100 g de agua a 0 / 10 / 20 °C) y se operó a 2,5 °C, donde da 57,2 g cada 100 g, es decir las aguas madres con 36,4 % del enunciado. Esa curva es una aproximación, no un dato del libro. El evaporador opera a presión atmosférica y la alimentación fresca entra a 25 °C.",
   "nodes": [
     {
       "id": "fresh",
@@ -38,14 +38,13 @@
     },
     {
       "id": "ev",
-      "type": "ComponentSeparator",
-      "name": "EV-1 · Evaporador",
+      "type": "Evaporator",
+      "name": "EV-1 · Evaporador (49,4 % de K2CrO4)",
       "x": 670,
       "y": 200,
-      "to_outlet1": {
-        "Water": 44.747446,
-        "Potassium Chromate": 0.0
-      }
+      "pressure_kPa": 101.325,
+      "calc_mode": "concentration",
+      "concentrate_pct": 49.4
     },
     {
       "id": "vap",
@@ -62,22 +61,71 @@
       "y": 300
     },
     {
-      "id": "cf",
-      "type": "ComponentSeparator",
-      "name": "CF-1 · Cristalizador y filtro",
+      "id": "cr",
+      "type": "Crystallizer",
+      "name": "CR-1 · Cristalizador a 2,5 C",
       "x": 1120,
       "y": 270,
-      "to_outlet1": {
-        "Water": 1.352195,
-        "Potassium Chromate": 42.169724
-      }
+      "solute": "Potassium Chromate",
+      "solvent": "Water",
+      "temperature_C": 2.5,
+      "solubility": [
+        {
+          "T_C": 0,
+          "g_per_100g": 56.3
+        },
+        {
+          "T_C": 10,
+          "g_per_100g": 60.0
+        },
+        {
+          "T_C": 20,
+          "g_per_100g": 63.7
+        }
+      ]
+    },
+    {
+      "id": "crys",
+      "type": "MaterialStream",
+      "name": "C4 · Cristales de K2CrO4",
+      "x": 1370,
+      "y": 300
+    },
+    {
+      "id": "liq",
+      "type": "MaterialStream",
+      "name": "C5 · Aguas madres (36,4 %)",
+      "x": 1370,
+      "y": 200
+    },
+    {
+      "id": "d1",
+      "type": "Splitter",
+      "name": "D-1 · Retención en la torta",
+      "x": 1560,
+      "y": 190,
+      "split": 0.013521947160391096
+    },
+    {
+      "id": "ret",
+      "type": "MaterialStream",
+      "name": "C6 · Solución retenida en la torta",
+      "x": 1780,
+      "y": 120
+    },
+    {
+      "id": "m2",
+      "type": "Mixer",
+      "name": "M-2 · Torta de filtro",
+      "x": 1960,
+      "y": 230
     },
     {
       "id": "cake",
       "type": "MaterialStream",
       "name": "P1 · Torta de filtro",
-      "x": 1370,
-      "y": 150
+      "x": 2160,
+      "y": 240
     },
     {
       "id": "recycle",
@@ -113,16 +161,42 @@
     },
     {
       "from": "c3",
-      "to": "cf"
+      "to": "cr"
     },
     {
-      "from": "cf",
-      "to": "cake"
+      "from": "cr",
+      "to": "crys"
     },
     {
-      "from": "cf",
+      "from": "cr",
+      "to": "liq",
+      "fromIndex": 1
+    },
+    {
+      "from": "liq",
+      "to": "d1"
+    },
+    {
+      "from": "d1",
+      "to": "ret"
+    },
+    {
+      "from": "d1",
       "to": "recycle",
       "fromIndex": 1
+    },
+    {
+      "from": "crys",
+      "to": "m2"
+    },
+    {
+      "from": "ret",
+      "to": "m2",
+      "toIndex": 1
+    },
+    {
+      "from": "m2",
+      "to": "cake"
     },
     {
       "from": "recycle",

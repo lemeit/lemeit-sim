@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 86.** Versión de Online 0.82.4: Felder 4.5-2 con equipos reales.
+
 **Portal · revisión 85.** Versión de Online 0.82.3: la exportación de resultados incluye una hoja «Resumen».
 
 **Portal · revisión 84.** Versión de Online 0.82.2: los problemas de Felder se listan aparte, con la numeración del libro.
@@ -182,6 +184,11 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.82.4 — 2026-12-22
+
+- **Felder 4.5-2 con equipos.** El ejemplo reemplaza los dos Separadores de componentes por un Evaporador (concentra hasta 49,4 %, agua evaporada como resultado), un Cristalizador (cristales y aguas madres saturadas), un Divisor y un Mezclador que arman la torta, porque SimProX no tiene un equipo Filtro. Con eso la energía del evaporador y del cristalizador la calcula DWSIM. La curva de solubilidad (aproximada de la literatura) y la temperatura de 2,5 °C son una aproximación de SimProX que reproduce el 36,4 % del enunciado; la guía lo aclara. La prueba con DWSIM queda pendiente en ambos motores (evaporador con pasadas dentro del reciclo general).
+- Solo sitio: sin cambios en el gateway.
 
 ## 0.82.3 — 2026-12-22
 
