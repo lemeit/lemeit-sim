@@ -11,7 +11,7 @@
     {
       "id": "feed",
       "type": "MaterialStream",
-      "name": "F1 · Solución de KNO3 al 60 % a 80 C (100 kg/h)",
+      "name": "F1 · KNO3 al 60 % a 80 C (100 kg/h)",
       "temperature_C": 80,
       "pressure_kPa": 101.325,
       "mass_flow": 0.0277777778,

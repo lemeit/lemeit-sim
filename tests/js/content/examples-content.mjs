@@ -235,3 +235,16 @@ test('casos 28 y 29 · evaporadores con soluciones acuosas',()=>{
   assert.equal(sugar.model,'NRTL');assert.equal(sugar.nodes.find(n=>n.type==='Evaporator').pressure_kPa,20);
   assert.ok(index.indexOf('data-example="EthyleneGlycolPFR"')<index.indexOf('data-example="SeawaterEvaporator"'));
 });
+
+test('los ejemplos cumplen las reglas de identificadores y nombres que valida el editor al abrir un archivo',()=>{
+  const ids=[...read('index.html').matchAll(/data-example="([^"]+)"/g)].map(m=>m[1]);
+  for(const id of new Set(ids)){
+    const graph=JSON.parse(read(`examples/${id}.json`));
+    const seen=new Set();
+    for(const n of graph.nodes){
+      assert.match(n.id,/^[a-zA-Z][a-zA-Z0-9_-]{0,39}$/,`${id}: identificador ${n.id}`);
+      assert.ok(!seen.has(n.id),`${id}: identificador repetido ${n.id}`);seen.add(n.id);
+      assert.ok(typeof n.name==='string'&&n.name.trim()&&n.name.length<=45,`${id}: nombre inválido (${n.name.length} caracteres) ${n.name}`);
+    }
+  }
+});
