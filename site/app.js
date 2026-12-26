@@ -153,6 +153,20 @@ function showDynamicChart(data,{title,defaultY}){
   try{globalThis.SimChartWorkspace?.accept(data,{title,defaultY});}
   catch{notice('La corrida está disponible en Balances y corrientes. No se pudo abrir Gráficas.',true);}
 }
+function runEngineLabel(){
+  // Solo administración: motor que calculó y versión de su gateway (el alumnado no la ve).
+  if(globalThis.SimDesktop||document.body.dataset.sessionRole!=='admin'||!lastCalculation?.engine||lastCalculation.state!=='completed')return '';
+  return ' · '+engineShort(lastCalculation.engine)+(lastCalculation.fallback?' (respaldo)':'')+(lastCalculation.gateway?' · gateway '+lastCalculation.gateway:'');
+}
+async function recordGatewayVersion(engine){
+  const run=lastCalculation;
+  try{
+    const response=await fetch('/api/status',{headers:{'X-SIM-Engine':engine},signal:AbortSignal.timeout(5000)});
+    if(!response.ok)return;
+    const data=await response.json();
+    if(run&&lastCalculation===run&&/^\d+\.\d+\.\d+$/.test(data.gateway_version)){run.gateway=data.gateway_version;updateControls();}
+  }catch{}
+}
 function restoreRun(run){
   const data=run?.data;
   if(!data||run.regime!==SimDynamics.regime(graph)||!['windows','debian'].includes(run.engine)||!Number.isFinite(Date.parse(run.time)))return;
@@ -207,7 +221,7 @@ function updateControls(){
   model.hidden=!hasProject||!graph.model;
   model.textContent=graph.model?'Modelo '+graph.model:'';
   duration.hidden=!result||!Number.isFinite(result.elapsed_s);
-  duration.textContent=duration.hidden?'':'Último cálculo '+fmt(result.elapsed_s,2)+' s';
+  duration.textContent=duration.hidden?'':'Último cálculo '+fmt(result.elapsed_s,2)+' s'+runEngineLabel();
   document.querySelectorAll('.palette-item').forEach(b=>b.disabled=!hasProject||busy);
   try{$('recent-button').disabled=!localStorage.getItem('lemeit-process-v1');}catch{$('recent-button').disabled=true;}
   const panel=$('start-panel');panel.hidden=graph.nodes.length>0;
@@ -1017,7 +1031,7 @@ async function calculateProject(){
     if(!response.ok)throw new Error(data.error||'No se pudo calcular.');
     if(version!==revision)throw new Error('El proceso cambió durante el cálculo. Volvé a calcular.');
     debugEvent('OK','Resultados verificados',{engine:selectedEngine,streams:Object.keys(data.streams||{}).length,equipment:Object.keys(data.equipment||{}).length,ms:Math.round(performance.now()-started)});
-    lastCalculation={time:new Date().toISOString(),engine:usedEngine,fallback,ok:true,state:'completed',http:calculationHttp,message:fallback?'Cálculo completado por el respaldo en la nube':'Cálculo completado',elapsed_s:data.elapsed_s,duration_ms:Math.round(performance.now()-started)};recordActivity(fallback?'Cálculo completado por el respaldo en la nube':'Cálculo completado',`Duración de la solicitud: ${lastCalculation.duration_ms} ms`+(fallback?` · el ${engineName(calculationEngine).toLowerCase()} no respondió`:''));traceConnection('POST /api/simulate',{kind:'calculation',engine:usedEngine,time:lastCalculation.time,state:fallback?'busy':'online',http:calculationHttp,ms:lastCalculation.duration_ms,message:fallback?'Cálculo completado por el respaldo en la nube: el '+engineName(calculationEngine).toLowerCase()+' no respondió.':'Cálculo completado.'});result=data;resultValidity='valid';$('calculation-state').textContent='Resultados vigentes';renderDiagram();renderInspector();renderResults();rememberRun('steady',data);const machineNotes=SimMachineWarnings.check(graph,result);notice((fallback&&document.body.dataset.sessionRole==='admin'?'Cálculo completado con el motor DWSIM · respaldo en la nube: el '+engineName(calculationEngine).toLowerCase()+' no respondió.':'Cálculo completado con el motor DWSIM.')+(machineNotes.length?` Atención: ${machineNotes.map(w=>w.title.toLowerCase()+' en «'+w.name+'»').join('; ')}. Revisá el aviso en Balances.`:''));
+    lastCalculation={time:new Date().toISOString(),engine:usedEngine,fallback,ok:true,state:'completed',http:calculationHttp,message:fallback?'Cálculo completado por el respaldo en la nube':'Cálculo completado',elapsed_s:data.elapsed_s,duration_ms:Math.round(performance.now()-started)};recordActivity(fallback?'Cálculo completado por el respaldo en la nube':'Cálculo completado',`Duración de la solicitud: ${lastCalculation.duration_ms} ms`+(fallback?` · el ${engineName(calculationEngine).toLowerCase()} no respondió`:''));traceConnection('POST /api/simulate',{kind:'calculation',engine:usedEngine,time:lastCalculation.time,state:fallback?'busy':'online',http:calculationHttp,ms:lastCalculation.duration_ms,message:fallback?'Cálculo completado por el respaldo en la nube: el '+engineName(calculationEngine).toLowerCase()+' no respondió.':'Cálculo completado.'});result=data;resultValidity='valid';void recordGatewayVersion(usedEngine);$('calculation-state').textContent='Resultados vigentes';renderDiagram();renderInspector();renderResults();rememberRun('steady',data);const machineNotes=SimMachineWarnings.check(graph,result);notice((fallback&&document.body.dataset.sessionRole==='admin'?'Cálculo completado con el motor DWSIM · respaldo en la nube: el '+engineName(calculationEngine).toLowerCase()+' no respondió.':'Cálculo completado con el motor DWSIM.')+(machineNotes.length?` Atención: ${machineNotes.map(w=>w.title.toLowerCase()+' en «'+w.name+'»').join('; ')}. Revisá el aviso en Balances.`:''));
   }catch(error){transportFailed=simulationRequested&&(calculationHttp===503||/fetch|NetworkError|Failed to fetch|timeout/i.test(error.message));debugEvent('ERROR','Cálculo fallido',{engine:selectedEngine,stage:simulationRequested?'POST enviado o conexión interrumpida':'validación local antes de POST',http:calculationHttp,message:error.message});lastCalculation={time:new Date().toISOString(),engine:calculationEngine,ok:false,state:'failed',http:calculationHttp,message:error.message,duration_ms:Math.round(performance.now()-started)};recordActivity('Cálculo fallido',error.message);traceConnection(simulationRequested?'POST /api/simulate':'Preflight /api/status',{kind:'calculation',time:lastCalculation.time,state:'offline',http:calculationHttp,ms:lastCalculation.duration_ms,message:'Cálculo fallido: '+error.message});failureWarnings=SimMachineWarnings.fromError(graph,error.message);notice(error.message,true,{diagnostics:true});$('calculation-state').textContent='Revisá los datos y las conexiones';$('results').innerHTML=SimMachineWarnings.html(failureWarnings)+(globalThis.SimMessages?SimMessages.html(error.message,{title:'El cálculo no se completó',names:processNames(),graph}):'')+blankResults;renderDiagram();renderInspector();renderDiagnostics();}
   finally{busy=false;updateResultValidity();if(result&&resultValidity==='valid')globalThis.SimChartWorkspace?.completed();renderServerDetails();document.body.classList.remove('calculating');updateControls();publishWorkspace(false);if(transportFailed&&engineMode==='auto')void checkEngine({silent:true,exclude:[calculationEngine]});}
 }
@@ -2068,7 +2082,7 @@ function bindWorkspaceTools(){
   $('menu-calculate').onclick=calculate;$('diagnostics-button').onclick=openDiagnostics;
   if(globalThis.SimDesktop)$('engine-select').querySelector('option[value="cloud"]')?.remove();
   $('engine-select').onchange=event=>selectCalculationEngine(event.target.value);
-  document.addEventListener('sim-session-role',event=>{const admin=event.detail?.role==='admin';document.body.dataset.sessionRole=admin?'admin':'student';$('engine-select').hidden=!admin;document.querySelector('label[for="engine-select"]').hidden=!admin;if(!admin&&engineMode!=='auto'&&!auxiliaryWorkspace)void selectCalculationEngine('auto');paintConnection();});
+  document.addEventListener('sim-session-role',event=>{const admin=event.detail?.role==='admin';document.body.dataset.sessionRole=admin?'admin':'student';$('engine-select').hidden=!admin;document.querySelector('label[for="engine-select"]').hidden=!admin;if(!admin&&engineMode!=='auto'&&!auxiliaryWorkspace)void selectCalculationEngine('auto');paintConnection();updateControls();});
   if(auxiliaryWorkspace){$('engine-select').disabled=true;$('engine-select').title='El motor se elige en la ventana principal';}
   $('connection-monitor-button').onclick=()=>{if(document.body.dataset.sessionRole!=='admin'){notice(engineOnline?'Servicio de cálculo disponible.':'Servicio de cálculo no disponible.');return;}renderServerDetails();closeMenus();const services=$('services-button');if(services)services.click();else $('services-dialog')?.showModal();};$('server-refresh').onclick=()=>checkEngine();$('server-copy').onclick=event=>void SimStatusCopy.copy(serverStatusText(),event.currentTarget);
   monitorTimer=setInterval(()=>{if(!busy&&!auxiliaryWorkspace&&!document.hidden)checkEngine({silent:true});},30000);connectionPaintTimer=setInterval(()=>{if(!document.hidden)paintConnection();},1000);

@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 90.** Versión de Online 0.82.8: el pie del simulador muestra, para administración, el motor y la versión del gateway.
+
 **Portal · revisión 89.** Versión de Online 0.82.7: energía del cristalizador corregida; requiere gateway 0.82.7.
 
 **Portal · revisión 88.** Versión de Online 0.82.6: Felder 4.5-2 con equipos reales y la torta como dos productos.
@@ -190,6 +192,11 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.82.8 — 2026-12-26
+
+- **Motor y versión del gateway en el pie del simulador.** Junto al tiempo del último cálculo, administración ve qué motor calculó (Windows, Debian o Nube, con «respaldo» si hubo conmutación) y la versión de su gateway. El alumnado no lo ve.
+- Solo sitio: sin cambios en el gateway; no hay que actualizar los motores.
 
 ## 0.82.7 — 2026-12-26
 

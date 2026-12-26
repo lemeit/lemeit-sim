@@ -2193,6 +2193,13 @@
    "resumen": "Energía del cristalizador corregida. DWSIM informaba los cristales con una base de entalpía propia (unos 2700 kJ/kg, como un vapor), incompatible…"
   },
   {
+   "id": "0.82.8",
+   "rama": "online",
+   "fecha": "2026-12-26",
+   "padre": "0.82.7",
+   "resumen": "Motor y versión del gateway en el pie del simulador. Junto al tiempo del último cálculo, administración ve qué motor calculó (Windows, Debian o…"
+  },
+  {
    "id": "0.1.0-alpha.1",
    "rama": "desktop",
    "fecha": "2026-11-26",
