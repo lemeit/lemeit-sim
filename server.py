@@ -2,7 +2,7 @@
 import argparse
 from column import ColumnError, column_values, is_rigorous, is_shortcut, read_rigorous, read_summary, reload_with_patches, rigorous_patch, validate_rigorous, validate_shortcut
 from reactor import KINETIC_TYPES, ReactorError, apply_patches, is_kinetic, reaction_patch, read_kinetic, reactor_patch, validate_kinetic
-from crystallizer import CrystallizerError, is_crystallizer, properties as crystallizer_properties, summary as crystallizer_summary, validate_crystallizer
+from crystallizer import CrystallizerError, crystal_state, is_crystallizer, reference_name as crystal_reference_name, properties as crystallizer_properties, summary as crystallizer_summary, validate_crystallizer
 from separator import SeparatorError, find_object_id as find_separator_id, apply_patches as apply_separator_patches, is_separator, separator_patch, summary as separator_summary, validate_separator
 from adjust import AdjustError, is_adjust, solve_adjusts, split_adjusts, validate_adjusts
 from evaporator import EvaporatorError, heater_properties as evaporator_heater, internal_names as evaporator_parts, is_evaporator, needs_passes as evaporator_needs_passes, solve_concentration as solve_evaporators, summary as evaporator_summary, tighten_flash, validate_dilution, validate_evaporator, valve_properties as evaporator_valve
@@ -609,6 +609,11 @@ def simulate(engine, graph):
                     prop, key, mode = ('PROP_MS_7', 'enthalpy_kJ_kg', 'Pressure_and_Enthalpy') if spec == 'PH' else ('PROP_MS_8', 'entropy_kJ_kgK', 'Pressure_and_Entropy')
                     call('dwsim_unitop_set', name=node['name'], properties={'SpecType': mode, prop: node[key]})
             elif kind == 'EnergyStream': call('dwsim_stream_add_energy', name=node['name'])
+            elif kind == 'Crystallizer':
+                call('dwsim_unitop_add', type=kind, name=node['name'])
+                # Solvente puro a la temperatura de operación: base para la entalpía de los cristales (crystallizer.crystal_state).
+                call('dwsim_stream_add_material', name=crystal_reference_name(node), temperature_K=node['temperature_C'] + 273.15, pressure_Pa=101325,
+                     mass_flow_kg_s=1, composition={c: (1.0 if c == node.get('solvent', 'Water') else 0.0) for c in graph['compounds']})
             elif kind == 'Evaporator':
                 # Válvula → calentador → recipiente flash; el recipiente lleva el nombre del evaporador (evaporator.py).
                 parts = evaporator_parts(node)
@@ -769,6 +774,16 @@ def simulate(engine, graph):
         for node in graph['nodes']:
             if node['type'] == 'MaterialStream': streams[node['id']] = call('dwsim_stream_get_results', name=node['name'])
             elif not node['type'].endswith('Stream'): equipment[node['id']] = call('dwsim_unitop_get_results', name=node['name'])
+        for node in graph['nodes']:
+            if not is_crystallizer(node): continue
+            out = {e.get('fromIndex', 0): streams[e['to']] for e in graph['edges'] if e['from'] == node['id'] and e['to'] in streams}
+            if 0 not in out or 1 not in out: continue
+            try: reference = call('dwsim_stream_get_results', name=crystal_reference_name(node))
+            except InputError: reference = None
+            state = crystal_state(node, out[1], reference)
+            if state:
+                for phase in out[0].get('phases', []):
+                    phase.update(state)
         for node in columns:
             unit = equipment[node['id']]
             if not unit.get('calculated') or unit.get('error'):

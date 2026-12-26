@@ -3,6 +3,8 @@
 La portada lleva una revisión propia. SimProX Online tiene su propia versión y Desktop muestra la del paquete instalado.
 Los cambios exclusivos de la portada incrementan su revisión.
 
+**Portal · revisión 89.** Versión de Online 0.82.7: energía del cristalizador corregida; requiere gateway 0.82.7.
+
 **Portal · revisión 88.** Versión de Online 0.82.6: Felder 4.5-2 con equipos reales y la torta como dos productos.
 
 **Portal · revisión 87.** Versión de Online 0.82.5: Felder 4.5-2 vuelve a la versión con separadores de componentes.
@@ -188,6 +190,11 @@ El motor DWSIM conserva su propio número de versión.
 - El ícono de SimProX Online instalada desde el navegador tiene las esquinas redondeadas, como el de SimProX Desktop. Los íconos se generan con `tools/generar-iconos-app.py`.
 - Cuando un cálculo supera el límite de tiempo del motor, el aviso sugiere reducir etapas o reflujo si hay una columna rigurosa.
 - La guía de ejercicios explica también cómo se verificaron los casos 24 a 27 (CSTR y PFR): 24 y 25 contra el balance de diseño y 26 y 27 contra archivos de DWSIM publicados por FOSSEE, sin contraste con DWSIM de escritorio.
+
+## 0.82.7 — 2026-12-26
+
+- **Energía del cristalizador corregida.** DWSIM informaba los cristales con una base de entalpía propia (unos 2700 kJ/kg, como un vapor), incompatible con la de las soluciones, y el cristalizador salía con calor positivo al enfriar. Ahora el gateway refiere los cristales a la solución: toma el soluto con la entalpía y la entropía que tiene disuelto en las aguas madres a la temperatura de operación, a partir de un solvente puro de referencia a esa temperatura, sin calor de cristalización ni de mezcla (el enunciado no los da). Así el calor del cristalizador y el balance de energía global del proceso son coherentes.
+- **Requiere actualizar los gateways.** Cambia `server.py`: la versión mínima del gateway sube a 0.82.7. Hay que actualizar los motores de Windows y Debian y reconstruir la imagen de la nube.
 
 ## 0.82.6 — 2026-12-22
 

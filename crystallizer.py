@@ -117,6 +117,33 @@ def saturation_temperature(node, feed_solute_per_solvent):
     return (low + high) / 2
 
 
+def reference_name(node):
+    """Corriente interna de solvente puro a la temperatura de operación; sirve para referir la entalpía de los cristales."""
+    return f"{node['name']} · solvente de referencia"
+
+
+def crystal_state(node, liquor, reference):
+    """Entalpía y entropía específicas de los cristales, referidas a las mismas bases que las soluciones.
+
+    DWSIM informa el sólido puro con una base propia (varios miles de kJ/kg, como un vapor), incompatible con las soluciones, y el balance de
+    energía del cristalizador salía con signo cambiado. Acá el soluto se toma con la propiedad que tiene disuelto en las aguas madres a la
+    temperatura de operación: h = (h_aguas madres − w_solvente·h_solvente) / w_soluto, sin calor de cristalización ni de mezcla (el
+    enunciado no lo da). Devuelve None si el motor no informó alguna de las propiedades."""
+    solute, solvent = node['solute'], node.get('solvent', 'Water')
+    mix = next((p for p in liquor.get('phases', []) if p.get('name') == 'Mixture'), (liquor.get('phases') or [None])[0])
+    ref = (reference.get('phases') or [None])[0] if reference else None
+    if not mix or not ref: return None
+    w_s = (mix.get('compounds', {}).get(solute) or {}).get('mass_fraction')
+    w_w = (mix.get('compounds', {}).get(solvent) or {}).get('mass_fraction')
+    if not isinstance(w_s, (int, float)) or not isinstance(w_w, (int, float)) or w_s <= 1e-9: return None
+    result = {}
+    for key in ('enthalpy_kJ_kg', 'entropy_kJ_kgK'):
+        a, b = mix.get(key), ref.get(key)
+        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)): return None
+        result[key] = (a - w_w * b) / w_s
+    return result
+
+
 def _mass(stream, compound):
     total = stream['mass_flow_kg_s']
     phases = stream.get('phases') or []
