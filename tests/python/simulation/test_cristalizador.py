@@ -25,9 +25,9 @@ def graph(**extra):
         'edges': [{'from': 'feed', 'to': 'cr'}, {'from': 'cr', 'to': 'crystals', 'fromIndex': 0}, {'from': 'cr', 'to': 'liquor', 'fromIndex': 1}]}
 
 
-def stream(solute, water):
+def stream(solute, water, h=0.0, s=0.0):
     total = solute + water
-    return {'mass_flow_kg_s': total, 'temperature_K': 373.15, 'phases': [{'name': 'Mixture', 'enthalpy_kJ_kg': 0.0,
+    return {'mass_flow_kg_s': total, 'temperature_K': 373.15, 'phases': [{'name': 'Mixture', 'enthalpy_kJ_kg': h, 'entropy_kJ_kgK': s,
             'compounds': {'Water': {'mass_fraction': water / total if total else 0}, 'Potassium Nitrate': {'mass_fraction': solute / total if total else 0}}}]}
 
 
@@ -44,8 +44,9 @@ class Stub:
             p = self.props
             sat = p['Sol_A'] + p['Sol_B'] * (p['OperatingT_K'] - 298.15) + p['Sol_C'] * (p['OperatingT_K'] - 298.15) ** 2
             liquor = min(solute, sat * water)
-            if kw['name'].startswith('P1'): return stream(solute - liquor, 0)
-            if kw['name'].startswith('P2'): return stream(liquor, water)
+            if kw['name'].startswith('P1'): return stream(solute - liquor, 0, 2720.0, 9.87)   # base propia del sólido puro en DWSIM
+            if kw['name'].startswith('P2'): return stream(liquor, water, -71.2, -0.26)
+            if 'referencia' in kw['name']: return stream(0, 1, -60.0, -0.2)
             return stream(solute, water)
         return {}
 
@@ -81,6 +82,17 @@ class CrystallizerContract(unittest.TestCase):
         self.assertAlmostEqual(data['saturation_temperature_C'], 55, delta=2)
         self.assertAlmostEqual(data['feed_temperature_C'], 100, places=6)
         self.assertAlmostEqual(result['balances'][0]['mass_residual'], 0, places=12)
+
+    def test_crystal_enthalpy_uses_the_solution_basis_and_the_energy_balance_cools(self):
+        result = simulate(Stub(), graph())
+        crystals = result['streams']['crystals']['phases'][0]
+        liquor = result['streams']['liquor']
+        w_s = liquor['phases'][0]['compounds']['Potassium Nitrate']['mass_fraction']
+        w_w = 1 - w_s
+        self.assertAlmostEqual(crystals['enthalpy_kJ_kg'], (-71.2 - w_w * -60.0) / w_s, places=9)
+        self.assertAlmostEqual(crystals['entropy_kJ_kgK'], (-0.26 - w_w * -0.2) / w_s, places=9)
+        self.assertLess(crystals['enthalpy_kJ_kg'], 100)   # ya no 2720 kJ/kg
+        self.assertNotIn('referencia', ' '.join(result['streams']))
 
 
 if __name__ == '__main__': unittest.main()
